@@ -27,7 +27,7 @@ CREATE TABLE "business_exit_evidence" (
 --> statement-breakpoint
 ALTER TABLE "business_exit_evidence" ADD CONSTRAINT "business_exit_evidence_business_id_businesses_id_fk" FOREIGN KEY ("business_id") REFERENCES "public"."businesses"("id") ON DELETE restrict ON UPDATE no action;
 --> statement-breakpoint
-ALTER TABLE "business_exit_evidence" ADD CONSTRAINT "business_exit_evidence_policy_version_business_exit_policies_version_fk" FOREIGN KEY ("policy_version") REFERENCES "public"."business_exit_policies"("version") ON DELETE restrict ON UPDATE no action;
+ALTER TABLE "business_exit_evidence" ADD CONSTRAINT "business_exit_evidence_policy_fk" FOREIGN KEY ("policy_version") REFERENCES "public"."business_exit_policies"("version") ON DELETE restrict ON UPDATE no action;
 --> statement-breakpoint
 ALTER TABLE "business_exit_evidence" ADD CONSTRAINT "business_exit_evidence_prepared_receipt_id_audit_log_id_fk" FOREIGN KEY ("prepared_receipt_id") REFERENCES "public"."audit_log"("id") ON DELETE restrict ON UPDATE no action;
 --> statement-breakpoint
@@ -52,7 +52,7 @@ CREATE TABLE "business_exit_occurrences" (
 --> statement-breakpoint
 ALTER TABLE "business_exit_occurrences" ADD CONSTRAINT "business_exit_occurrences_business_id_businesses_id_fk" FOREIGN KEY ("business_id") REFERENCES "public"."businesses"("id") ON DELETE restrict ON UPDATE no action;
 --> statement-breakpoint
-ALTER TABLE "business_exit_occurrences" ADD CONSTRAINT "business_exit_occurrences_evidence_id_business_exit_evidence_id_fk" FOREIGN KEY ("evidence_id") REFERENCES "public"."business_exit_evidence"("id") ON DELETE restrict ON UPDATE no action;
+ALTER TABLE "business_exit_occurrences" ADD CONSTRAINT "business_exit_occurrence_evidence_fk" FOREIGN KEY ("evidence_id") REFERENCES "public"."business_exit_evidence"("id") ON DELETE restrict ON UPDATE no action;
 --> statement-breakpoint
 ALTER TABLE "business_exit_occurrences" ADD CONSTRAINT "business_exit_occurrences_revoked_by_users_id_fk" FOREIGN KEY ("revoked_by") REFERENCES "public"."users"("id") ON DELETE restrict ON UPDATE no action;
 --> statement-breakpoint
@@ -66,9 +66,9 @@ CREATE TABLE "business_exit_cohort" (
   CONSTRAINT "business_exit_cohort_occurrence_id_membership_id_pk" PRIMARY KEY("occurrence_id","membership_id")
 );
 --> statement-breakpoint
-ALTER TABLE "business_exit_cohort" ADD CONSTRAINT "business_exit_cohort_occurrence_id_business_exit_occurrences_id_fk" FOREIGN KEY ("occurrence_id") REFERENCES "public"."business_exit_occurrences"("id") ON DELETE restrict ON UPDATE no action;
+ALTER TABLE "business_exit_cohort" ADD CONSTRAINT "business_exit_cohort_occurrence_fk" FOREIGN KEY ("occurrence_id") REFERENCES "public"."business_exit_occurrences"("id") ON DELETE restrict ON UPDATE no action;
 --> statement-breakpoint
-ALTER TABLE "business_exit_cohort" ADD CONSTRAINT "business_exit_cohort_membership_id_business_customer_memberships_id_fk" FOREIGN KEY ("membership_id") REFERENCES "public"."business_customer_memberships"("id") ON DELETE cascade ON UPDATE no action;
+ALTER TABLE "business_exit_cohort" ADD CONSTRAINT "business_exit_cohort_membership_fk" FOREIGN KEY ("membership_id") REFERENCES "public"."business_customer_memberships"("id") ON DELETE cascade ON UPDATE no action;
 --> statement-breakpoint
 CREATE INDEX "business_exit_cohort_membership_idx" ON "business_exit_cohort" USING btree ("membership_id");
 --> statement-breakpoint
