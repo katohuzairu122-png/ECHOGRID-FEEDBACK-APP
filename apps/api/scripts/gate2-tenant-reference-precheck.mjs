@@ -18,6 +18,9 @@ export const SPEC = [
   ['ai_usage_log', 'branches', 'branch_id', 'STRAIGHT'],
   ['automation_runs', 'automation_workflows', 'workflow_id', 'GUARDED_BY_TRIGGER'], // CONT-07: automation_runs_tenant_check_trg rejects a run whose workflow belongs to another business
   ['b2b_commercial_listings', 'business_assets', 'image_asset_id', 'STRAIGHT'], // B2B-EXT-03: optional, same-business reviewed image; catalogue verifies ownership on mutation and again on disclosure
+  ['business_exit_evidence', 'audit_log', 'prepared_receipt_id', 'GUARDED_BY_TRIGGER'], // PCA-02: evidence scope guard binds receipt tenant, actor and action; evidence immutable
+  ['business_exit_evidence', 'audit_log', 'reviewed_receipt_id', 'GUARDED_BY_TRIGGER'], // same guard binds the linked independent review
+  ['business_exit_occurrences', 'business_exit_evidence', 'evidence_id', 'GUARDED_BY_TRIGGER'], // occurrence guard requires evidence from the same archived business; immutable thereafter
   ['business_post_reports', 'network_posts', 'post_id', 'GUARDED_BY_TRIGGER'], // SCREEN-01F (0161): business_post_report_guard requires a business post of the stated business
   ['business_profile_revision_presentation', 'business_assets', 'cover_asset_id', 'STRAIGHT'], // A11 (0134): nullable asset reference, ON DELETE RESTRICT; assertPresentationAssets requires the asset to belong to the same business and have the right kind before it is stored
   ['business_profile_revision_presentation', 'business_assets', 'logo_asset_id', 'STRAIGHT'], // A11 (0134): same
