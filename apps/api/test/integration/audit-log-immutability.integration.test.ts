@@ -187,7 +187,10 @@ describe.skipIf(!databaseUrl)('D2-R8 audit_log immutability (real PostgreSQL)', 
     });
 
     it('the audit trigger itself denies TRUNCATE: audit_log is truncated together with every table referencing it, audit_log first, with FK checks relaxed', async () => {
-      const refs = (await q(`SELECT DISTINCT conrelid::regclass::text AS t FROM pg_constraint WHERE confrelid = 'public.audit_log'::regclass AND contype = 'f'`)).map((r) => r.t as string);
+      const refs = (await q(`WITH RECURSIVE r(rel) AS (
+        SELECT conrelid FROM pg_constraint WHERE confrelid = 'public.audit_log'::regclass AND contype = 'f'
+        UNION SELECT c.conrelid FROM pg_constraint c JOIN r ON c.confrelid = r.rel WHERE c.contype = 'f')
+        SELECT DISTINCT rel::regclass::text AS t FROM r WHERE rel <> 'public.audit_log'::regclass`)).map((r) => r.t as string);
       await admin.query('BEGIN');
       await admin.query(`SET LOCAL session_replication_role = replica`);
       const m = await msg(admin.query(`TRUNCATE audit_log, ${refs.join(', ')}`));

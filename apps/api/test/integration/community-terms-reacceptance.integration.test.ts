@@ -5,6 +5,8 @@ import { createRepositories } from '../../src/repositories';
 import { CommunityMembershipService } from '../../src/community/community-membership.service';
 import { CommunityPlatformStateService } from '../../src/community/community-platform-state.service';
 import { publishSyntheticCommunityTerms, SYNTHETIC_MEMBERSHIP_CONTROLS } from '../helpers/community-consent-fixtures';
+import { hashCommunityTermsManifest } from '../../src/community/community-terms-authority';
+import { assertCommunityTermsCurrent, communityActivityPaused } from '../../src/community/community-terms-pause';
 
 const url = process.env.DATABASE_URL;
 if (url && !['127.0.0.1', 'localhost'].includes(new URL(url).hostname)) throw new Error('Loopback disposable database required');
@@ -103,5 +105,70 @@ describe.skipIf(!url)('D5 terms re-acceptance (PostgreSQL)', () => {
     await q("insert into customer_deletion_requests(customer_id,status,scheduled_for) values($1,'pending',now() + interval '30 days')", [id]);
     expect((await open.getOffer(id, 'en'))?.activationAvailable).toBe(false);
     await expect(open.join(id, body)).rejects.toMatchObject({ code: 'COMMUNITY_ACCOUNT_DELETION_PENDING' });
+  });
+});
+
+describe.skipIf(!url)('D5 pause of new activity (PostgreSQL)', () => {
+  const client = new Client({ connectionString: url });
+  const db = buildDb(client);
+  const svc = new CommunityMembershipService(db, SYNTHETIC_MEMBERSHIP_CONTROLS);
+  const q = async (text: string, values: unknown[] = []) => (await client.query(text, values)).rows;
+  let tick = 0;
+  /** Publishes and makes current a synthetic version; `material` is the only thing that can pause anyone. */
+  async function version(material: boolean | undefined) {
+    const base = await publishSyntheticCommunityTerms(`synthetic-d5p-${crypto.randomUUID()}`);
+    // Strictly increasing across runs against the same database, so older runs' material versions never outrank this run's.
+    const publishedAt = new Date(Date.now() - 3_600_000 + tick++).toISOString();
+    const publication = { ...base, id: crypto.randomUUID(), version: `synthetic-d5p-${crypto.randomUUID()}`, publishedAt, effectiveAt: publishedAt, ...(material === undefined ? {} : { materialChange: material }), manifestHash: '' };
+    publication.manifestHash = await hashCommunityTermsManifest(publication);
+    await q('insert into community_terms_publications(id,version,publication) values($1,$2,$3)', [publication.id, publication.version, publication]);
+    await q("update community_terms_current set publication_id=$1 where purpose='community_membership'", [publication.id]);
+    return publication;
+  }
+  const accept = async (id: string) => {
+    const offer = await svc.getOffer(id, 'en'); if (!offer) throw new Error('offer');
+    return svc.join(id, { operation: offer.operation, consentAccepted: true, expectedPublicationId: offer.terms.publicationId, expectedTermsVersion: offer.terms.version,
+      expectedTermsHash: offer.terms.manifestHash, expectedArtifactHash: offer.terms.contentHash, displayedLocale: 'en', expectedTransitionId: offer.transitionId, idempotencyKey: crypto.randomUUID() });
+  };
+  const newCustomer = async () => (await createRepositories(db).customers.create({ phone: `+1558${Math.floor(Math.random() * 9e8)}`, phoneVerifiedAt: new Date() })).id;
+  beforeAll(async () => { await client.connect(); });
+  beforeEach(async () => { await q("update community_terms_current set publication_id=null where purpose='community_membership'"); });
+  afterAll(async () => { await client.end(); });
+
+  it('pauses only on a material version, clears on acceptance, and never on an unmarked or non-material one', async () => {
+    await version(undefined); const id = await newCustomer(); await accept(id);
+    const baseline = await communityActivityPaused(db, id); // a fresh acceptance of the newest version is never paused
+    await version(undefined); await version(false);
+    expect(await communityActivityPaused(db, id)).toBe(baseline);
+    expect(baseline).toBe(false);
+    await version(true);
+    expect(await communityActivityPaused(db, id)).toBe(true);
+    await expect(assertCommunityTermsCurrent(db, id)).rejects.toMatchObject({ code: 'COMMUNITY_TERMS_ACCEPTANCE_REQUIRED', status: 403 });
+    await accept(id);
+    expect(await communityActivityPaused(db, id)).toBe(false);
+    await version(false);
+    expect(await communityActivityPaused(db, id)).toBe(false);
+    await version(true);
+    expect(await communityActivityPaused(db, id)).toBe(true);
+  });
+
+  it('keeps membership, points and leaving available while paused, and never pauses a non-member or a member who left', async () => {
+    await version(undefined);
+    const member = await newCustomer(); await accept(member);
+    const left = await newCustomer(); await accept(left); await svc.leave(left);
+    await q('update community_point_accounts set points_balance=7 where customer_id=$1', [member]);
+    await version(true);
+    expect(await communityActivityPaused(db, member)).toBe(true);
+    expect(await communityActivityPaused(db, left)).toBe(false);
+    expect(await communityActivityPaused(db, await newCustomer())).toBe(false);
+    expect((await q('select status from community_memberships where customer_id=$1', [member]))[0].status).toBe('active');
+    expect((await q('select points_balance from community_point_accounts where customer_id=$1', [member]))[0].points_balance).toBe(7);
+    expect((await svc.leave(member)).membership?.status).toBe('left');
+    expect(await communityActivityPaused(db, member)).toBe(false);
+  });
+
+  it('does not pause a member who joined on the material version itself', async () => {
+    await version(true); const id = await newCustomer(); await accept(id);
+    expect(await communityActivityPaused(db, id)).toBe(false);
   });
 });
