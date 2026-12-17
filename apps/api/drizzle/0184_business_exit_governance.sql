@@ -111,7 +111,7 @@ BEGIN
     WHERE e.id=NEW.occurrence_id AND e.revoked_at IS NULL AND m.id=NEW.membership_id
       AND m.status IN ('active','suspended') AND NOT m.is_deleted AND m.joined_at<=e.effective_at
       AND NOT c.is_deleted AND c.anonymized_at IS NULL AND c.status='active'
-      AND e.effective_at=transaction_timestamp())
+      AND e.effective_at=date_trunc('milliseconds',transaction_timestamp()))
   THEN RAISE EXCEPTION 'Cohort must be captured in the exit transaction from eligible origin memberships'; END IF;
   RETURN NEW;
 END $fn$;
