@@ -50,6 +50,33 @@
         "pending": "en attente",
         "failed": "échoué"
       }
+    },
+    "operationalInbox": {
+      "title": "Notifications",
+      "recentActivity": "Activité récente des adhésions",
+      "unavailable": "Impossible de charger les notifications.",
+      "unread": "Non lues",
+      "all": "Toutes",
+      "empty": "Aucune notification.",
+      "unnamed": "Sans nom",
+      "read": "Lue",
+      "open": "Ouvrir",
+      "markUnread": "Marquer comme non lue",
+      "markRead": "Marquer comme lue",
+      "failed": "Impossible d’enregistrer. Réessayez.",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "preferences": "Préférences de la boîte de réception",
+      "preferencesHelp": "Les catégories désactivées sont masquées dans la boîte de réception et le compteur des non lues. Réactiver une catégorie restaure son historique disponible.",
+      "enabled": "Activée",
+      "muted": "Désactivée",
+      "mute": "Désactiver",
+      "enable": "Activer",
+      "kinds": {
+        "business_registered": "Nouvelle entreprise enregistrée",
+        "verification_submitted": "Demande de vérification d’entreprise envoyée",
+        "member_joined": "Nouvelle adhésion au programme de fidélité"
+      }
     }
   },
   "customer": {
