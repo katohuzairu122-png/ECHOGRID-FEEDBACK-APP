@@ -7,13 +7,13 @@ Status words (strict): **prepared**, not yet migrated, not yet deployed. Nothing
 | Item | Value |
 |---|---|
 | Last deployed (staging and production) | `2803a034` (migrations through 0182 applied on both) |
-| Candidate at preparation time | `ddd1e1247cf6ec06940bcca721b245e4ff5b2582` (main) |
-| CI on the candidate when prepared | **pending**, not green. Do nothing until the CI/CD run on the exact commit is green. |
+| Candidate (re-pinned) | `126e9d9084486cc55b3aca92b0d1646c4ebbe4d4` (current tip of main, 19 merged commits since the baseline). First pinned at `ddd1e124`, which has since been superseded. |
+| CI on the candidate | **in progress when re-pinned, not yet green.** The nearest earlier commit with a green CI/CD run is `ddd1e124`, but it is no longer the tip. Do nothing until the CI/CD run on the exact commit you will dispatch is green. |
 | Re-pin rule | If any further pull request merges, the candidate changes. Use the newest main commit whose CI is green and re-read section 3. |
 
-The workflows below pin a full 40-character commit and require the same commit as the run's HEAD, so a stale value fails safely.
+The workflows below pin a full 40-character commit and require the same commit as the run's HEAD (production deployment also requires it to be the current tip of main), so a stale value fails safely. Re-pin again if #970 or #971 (below) or any other pull request merges before the run.
 
-## 2. What is in the release (17 merged pull requests, 188 files)
+## 2. What is in the release (19 merged commits since the baseline)
 
 | PR | Feature | Database | Runtime effect |
 |---|---|---|---|
@@ -29,12 +29,14 @@ The workflows below pin a full 40-character commit and require the same commit a
 | #956 | LOY-CAM-UI: business customer account workspace | none | web |
 | #957, #958, #961, #962 | PCA-01..08: Partner Program workspace, readiness, offer drafts, attribution preview (proposed v2 architecture, guarded) | none | API and web, behind existing guards |
 | #960 | DAY-SOFT-01: softer Day theme neutrals | none | web |
+| #965 | PCA-02: business exit assessment, independent review, governance boundary (Partner Program, guarded) | none | API and web, behind existing guards |
+| #963 | D5-ACCEPT-01: an active member can accept a new Community terms version | none | API; dormant (Community terms are unpublished, joining stays closed) |
 
-Not included (open, unmerged): #959 (terms decisions, docs only), #963 / #964 / #966 (D5 acceptance step, pause, member screen; no migration; dormant until a publication is marked material). If the Owner merges any of them first, they ride along and add no migration.
+Not included (open, unmerged at re-pin): #959 (terms decisions, docs only), #970 (D5-PAUSE-01, pause on new activity) and #971 (D5-SCREEN-01, member screen and translations). Neither adds a migration; both are dormant until a publication is marked material. Note: #964 and #966 were merged into stacked branches, not main, which is why #970 and #971 carry the same changes onto main. If #970 or #971 merge before the run, the candidate changes and must be re-pinned.
 
 ## 3. Migration
 
-Exactly one new migration: `apps/api/drizzle/0183_operational_inbox.sql` (two new tables, `operational_inbox_reads` and `operational_inbox_preferences`, with primary keys, check constraints and cascade foreign keys to `users`). It is **additive only**: no column changes, no data changes, no locks on existing tables beyond the foreign-key validation of two empty tables. Re-run `git diff 2803a034 <candidate> -- apps/api/drizzle` on the final commit to confirm it is still the only change.
+Re-checked at the re-pin (`git diff 2803a034 126e9d90 -- apps/api/drizzle`): still exactly one new migration: `apps/api/drizzle/0183_operational_inbox.sql` (two new tables, `operational_inbox_reads` and `operational_inbox_preferences`, with primary keys, check constraints and cascade foreign keys to `users`). It is **additive only**: no column changes, no data changes, no locks on existing tables beyond the foreign-key validation of two empty tables. Re-run `git diff 2803a034 <candidate> -- apps/api/drizzle` on the final commit to confirm it is still the only change.
 
 Before the production run: take a Neon snapshot of the production branch and record its id (not taken yet). Recovery: the release is additive, so the safe rollback is to redeploy the previous commit; the two new tables can stay unused. A manual `DROP TABLE` is only needed if the Owner wants them gone.
 
@@ -61,7 +63,7 @@ Migration before deploy on each environment, because the new API reads the new t
 
 ## 6. Risks and open items
 
-- CI on the candidate was pending when this was written.
+- CI on the re-pinned candidate was still running when this was written; the earlier candidate `ddd1e124` did complete green.
 - Browser verification of the new screens on deployed environments is not done.
 - `wrangler.toml` still sets the old prize-era Shuffle, Badges and Drops controls to "true" (unchanged by this release; Owner decision pending).
 - `api.infini-cus.com` returned 525 at last check; the workers.dev API host was healthy.
