@@ -453,6 +453,26 @@
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "business_exit_cohort": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "PCA-02-FINAL: operator-controlled inert exit evidence/case/cohort foundations; runtime access withheld pending policy, retention and acceptance approval"
+    },
+    "business_exit_evidence": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "PCA-02-FINAL: operator-controlled inert exit evidence/case/cohort foundations; runtime access withheld pending policy, retention and acceptance approval"
+    },
+    "business_exit_occurrences": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "PCA-02-FINAL: operator-controlled inert exit evidence/case/cohort foundations; runtime access withheld pending policy, retention and acceptance approval"
+    },
+    "business_exit_policies": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "PCA-02-FINAL: operator-controlled inert exit evidence/case/cohort foundations; runtime access withheld pending policy, retention and acceptance approval"
+    },
     "business_notification_settings": {
       "class": "RUNTIME",
       "verbs": [
