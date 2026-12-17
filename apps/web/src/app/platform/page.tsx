@@ -6,6 +6,7 @@ import { getCurrentUser } from '@/lib/platform';
 import { DEPARTMENT_IDS, departmentPath, workspacesFor } from '@/lib/platform-console';
 import { consoleControls } from './platform-nav';
 import { CommandCentreStats } from './command-centre-stats';
+import { RecentRegistrationAttention } from './recent-registration-attention';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 
 const STATUS_BADGE_VARIANT: Record<PlatformBusinessDto['status'], 'success' | 'danger' | 'neutral'> = {
@@ -35,7 +36,8 @@ export default async function PlatformHomePage() {
   const tc = await getTranslations('platform.console');
   const user = await getCurrentUser();
   const role = user?.platformRole ?? null;
-  const recent = await apiFetch<PlatformBusinessDto[]>('/platform/businesses?limit=5');
+  const adminActivity = role === 'admin' && user?.impersonatedBy === null;
+  const recent = adminActivity ? [] : await apiFetch<PlatformBusinessDto[]>('/platform/businesses?limit=5');
 
   return (
     <div className="flex flex-col gap-6">
@@ -44,6 +46,7 @@ export default async function PlatformHomePage() {
         <p className="text-sm text-neutral-500">{t('description')}</p>
       </div>
       <CommandCentreStats />
+      {adminActivity && <RecentRegistrationAttention />}
       {role ? (
         <section aria-labelledby="departments-title" data-testid="departments">
           <h2 id="departments-title" className="text-lg font-semibold text-neutral-900">{tc('departmentsTitle')}</h2>
@@ -60,7 +63,7 @@ export default async function PlatformHomePage() {
           </ul>
         </section>
       ) : null}
-      <Card>
+      {!adminActivity && <Card>
         <CardHeader>
           <CardTitle>{t('recentBusinessesTitle')}</CardTitle>
           <CardDescription>{t('recentBusinessesDescription')}</CardDescription>
@@ -84,7 +87,7 @@ export default async function PlatformHomePage() {
             </ul>
           )}
         </CardContent>
-      </Card>
+      </Card>}
     </div>
   );
 }
