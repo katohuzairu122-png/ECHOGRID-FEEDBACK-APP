@@ -8,7 +8,7 @@ export type OperationalKind = typeof PLATFORM_INBOX_KINDS[number] | typeof BUSIN
 export type InboxScope = { userId: string; businessId?: string };
 type Executor = Pick<Db, 'execute'>;
 
-const keyOf = (scope: InboxScope) => scope.businessId ?? 'platform';
+const keyOf = (scope: InboxScope) => scope.businessId?.toLowerCase() ?? 'platform';
 const kindsOf = (scope: InboxScope): readonly OperationalKind[] => scope.businessId ? BUSINESS_INBOX_KINDS : PLATFORM_INBOX_KINDS;
 
 /** Read models, not a second event log. Eligibility is rechecked at read AND mutation time.
@@ -16,19 +16,20 @@ const kindsOf = (scope: InboxScope): readonly OperationalKind[] => scope.busines
  * No new persistent copy of personal information is created. */
 function source(scope: InboxScope) {
   if (scope.businessId) return sql`
-    SELECT 'member_joined'::text AS kind, e.id AS source_id, e.business_id, coalesce(c.display_name,c.full_name) AS name, e.occurred_at
+    SELECT 'member_joined'::text AS kind, e.id AS source_id, e.business_id, coalesce(c.display_name,c.full_name) AS name, e.occurred_at, a.id AS account_id
       FROM customer_onboarding_events e
       JOIN business_customer_memberships m ON m.id=e.membership_id AND m.business_id=e.business_id AND m.customer_id=e.customer_id
       JOIN customers c ON c.id=m.customer_id
       JOIN businesses b ON b.id=e.business_id
+      LEFT JOIN loyalty_accounts a ON a.membership_id=m.id AND a.business_id=m.business_id AND a.customer_id=m.customer_id AND NOT a.is_deleted
      WHERE e.business_id=${scope.businessId}::uuid AND NOT e.is_rejoin AND e.erased_at IS NULL
        AND m.status='active' AND NOT m.is_deleted AND c.status='active' AND NOT c.is_deleted
        AND c.anonymized_at IS NULL AND NOT b.is_deleted AND e.occurred_at<=now()`;
   return sql`
-    SELECT 'business_registered'::text AS kind, b.id AS source_id, b.id AS business_id, b.name, b.created_at AS occurred_at
+    SELECT 'business_registered'::text AS kind, b.id AS source_id, b.id AS business_id, b.name, b.created_at AS occurred_at, NULL::uuid AS account_id
       FROM businesses b WHERE NOT b.is_deleted AND b.created_by IS NOT NULL AND b.created_at<=now()
     UNION ALL
-    SELECT 'verification_submitted'::text, e.id, e.business_id, b.name, e.created_at
+    SELECT 'verification_submitted'::text, e.id, e.business_id, b.name, e.created_at, NULL::uuid
       FROM business_verification_events e JOIN businesses b ON b.id=e.business_id
      WHERE e.decision='submit' AND e.actor_kind='business' AND NOT b.is_deleted AND e.created_at<=now()`;
 }
@@ -41,7 +42,7 @@ function visible(scope: InboxScope) {
       WHERE coalesce(p.enabled,true)
   )`;
 }
-type ItemRow = { kind: OperationalKind; source_id: string; business_id: string; name: string | null; occurred_at: string; read_at: string | null };
+type ItemRow = { kind: OperationalKind; source_id: string; business_id: string; name: string | null; occurred_at: string; read_at: string | null; account_id: string | null };
 
 export class OperationalInboxService {
   constructor(private readonly db: Executor) {}
@@ -60,7 +61,7 @@ export class OperationalInboxService {
       unread: row.unread, more: row.items.length > opts.limit,
       items: row.items.slice(0,opts.limit).map(x => ({
         kind:x.kind, sourceId:x.source_id, businessId:x.business_id, name:x.name,
-        occurredAt:new Date(x.occurred_at).toISOString(), read:x.read_at!==null,
+        occurredAt:new Date(x.occurred_at).toISOString(), read:x.read_at!==null, accountId:x.account_id,
       })),
       preferences: kindsOf(scope).map(kind => ({ kind, enabled: flags.get(kind)!==false })),
     };
