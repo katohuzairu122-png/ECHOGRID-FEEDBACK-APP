@@ -150,4 +150,16 @@ END; $fn$;
 --> statement-breakpoint
 CREATE TRIGGER business_exit_cohort_write_guard BEFORE INSERT OR UPDATE ON business_exit_cohort FOR EACH ROW EXECUTE FUNCTION business_exit_cohort_guard();
 --> statement-breakpoint
+-- TRUNCATE denial must also hold under session_replication_role = replica (the 0054/0055 convention): the three existing truncate triggers are made ENABLE ALWAYS, and the
+-- cohort table, which had none, gets one on the shared 0054 function. Additive; no row is read or written.
+ALTER TABLE business_exit_policies ENABLE ALWAYS TRIGGER business_exit_policy_no_truncate;
+--> statement-breakpoint
+ALTER TABLE business_exit_evidence ENABLE ALWAYS TRIGGER business_exit_evidence_no_truncate;
+--> statement-breakpoint
+ALTER TABLE business_exit_occurrences ENABLE ALWAYS TRIGGER business_exit_occurrence_no_truncate;
+--> statement-breakpoint
+CREATE TRIGGER business_exit_cohort_no_truncate BEFORE TRUNCATE ON business_exit_cohort FOR EACH STATEMENT EXECUTE FUNCTION public.financial_evidence_deny_truncate();
+--> statement-breakpoint
+ALTER TABLE business_exit_cohort ENABLE ALWAYS TRIGGER business_exit_cohort_no_truncate;
+--> statement-breakpoint
 -- No authorization/evidence rows seeded. No runtime grants. No processing or notices.
