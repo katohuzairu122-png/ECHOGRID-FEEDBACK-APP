@@ -185,13 +185,13 @@ html[data-theme='dark'] [data-ws-root] {
 [data-ws-theme='light'],
 html[data-theme='light'] [data-ws-root] {
   color-scheme: light;
-  --ws-canvas: #f4f7fb;
+  --ws-canvas: #e8edf3;
   --ws-chrome: #031824;
-  --ws-surface: #ffffff;
-  --ws-surface-2: #f8fafc;
-  --ws-surface-3: #f1f5f9;
-  --ws-border: #e2e8f0;
-  --ws-border-soft: #eef2f6;
+  --ws-surface: #f8fafc;
+  --ws-surface-2: #eef2f7;
+  --ws-surface-3: #e8edf3;
+  --ws-border: #cfd8e3;
+  --ws-border-soft: #dde4ec;
   --ws-text: #0f2137;
   --ws-text-muted: #475569;
   --ws-text-faint: #5b6b80;
@@ -235,7 +235,7 @@ body:has([data-ws-root][data-ws-theme='dark']) {
   background-color: #031824;
 }
 html[data-theme='light'] body:has([data-ws-root]) {
-  background-color: #f4f7fb;
+  background-color: #e8edf3;
 }
 
 /* Solid accent control (theme-aware): mint with navy text in dark, deep emerald
