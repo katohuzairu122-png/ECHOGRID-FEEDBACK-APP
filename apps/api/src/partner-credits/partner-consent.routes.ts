@@ -30,6 +30,31 @@ partnerConsentRoutes.use('*', authenticate, resolveTenantContext, requireBusines
 partnerConsentRoutes.get('/terms', requirePermission('billing:manage'), async c =>
   ok(c, { policyVersion: 'PC-ECON/1', terms: PARTNER_TERMS_V1, termsDigest: await canonicalDigest() }),
 );
+/** PCA-01: recorded own-business enrollment, not a live eligibility decision.
+ * No credit balances, consent actor IDs, or pending applications are inferred or exposed. */
+partnerConsentRoutes.get('/status', requirePermission('billing:manage'), async c => {
+  if (c.get('impersonatedBy') || c.get('cashier')) {
+    throw new AppError('Partner enrollment status requires direct business authority.', 403, 'PARTNER_STATUS_DENIED');
+  }
+  const businessId = c.get('businessId');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const row = await new PartnerEnrollmentService(db).findForBusiness(businessId);
+    c.header('Cache-Control', 'private, no-store');
+    return ok(c, {
+      businessId,
+      enrollment: row ? {
+        status: row.status,
+        policyVersion: row.policyVersion,
+        acceptedAt: row.acceptedAt.toISOString(),
+        effectiveAt: row.effectiveAt.toISOString(),
+        suspendedAt: row.suspendedAt?.toISOString() ?? null,
+      } : null,
+    });
+  } finally {
+    c.executionCtx.waitUntil(close());
+  }
+});
 partnerConsentRoutes.post('/accept', requirePermission('billing:manage'), async c => {
   // Impersonation is explicitly not consent, even when impersonated subject has billing permissions.
   if (c.get('impersonatedBy')) throw new AppError('Impersonation cannot accept Partner terms.', 403, 'PARTNER_CONSENT_IMPERSONATION_DENIED');
