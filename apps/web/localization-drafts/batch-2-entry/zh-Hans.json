@@ -3453,7 +3453,12 @@
       "termsHeading": "参与条款，版本 {version}",
       "termsConsent": "我已阅读并同意这些参与条款。",
       "acceptTerms": "接受条款",
-      "withdrawn": "已撤回"
+      "withdrawn": "已撤回",
+      "navGroups": {
+        "discover": "发现",
+        "engage": "互动",
+        "manage": "管理"
+      }
     },
     "conversation": {
       "self": "您",

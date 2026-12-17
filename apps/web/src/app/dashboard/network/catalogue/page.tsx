@@ -10,8 +10,8 @@ import { BusinessContactConsent } from '../commercial-contact';
 import { availability, classes, kinds, type Listing } from './catalogue-options';
 
 const root = '/dashboard/network/catalogue';
-const input = 'block w-full rounded border bg-white px-3 py-2';
-const button = 'rounded border px-3 py-2 text-sm';
+const input = 'block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900';
+const button = 'rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50 text-sm';
 type Profile = { discoverable: boolean; classifications: string[]; version: number };
 type Assets = { id: string; kind: string; status: string; filename?: string };
 type Listings = { data: Listing[]; page: { hasMore: boolean } };
@@ -49,7 +49,7 @@ export default async function CommercialCataloguePage({ searchParams }: { search
     </nav>
     <h1 className="text-3xl font-semibold">{t('title')}</h1>
     {info && <p role={info === 'saved' ? 'status' : 'alert'}>{t(info)}</p>}
-    <section id="commercial-profile" className="grid gap-3 rounded-xl border p-4">
+    <section id="commercial-profile" className="grid gap-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
       <h2 className="text-xl font-semibold">{t('settings')}</h2>
       <p className="text-sm text-neutral-600">{t('settingsHelp')}</p>
       <Link href="/dashboard/profile/public" className="underline">{t('businessProfile')}</Link>
@@ -62,18 +62,18 @@ export default async function CommercialCataloguePage({ searchParams }: { search
             <input type="checkbox" name="classifications" value={value} defaultChecked={settings.classifications.includes(value)} />{t(`class.${value}`)}
           </label>)}</div>
         </fieldset>
-        <button className="w-fit rounded border px-4 py-2">{t('save')}</button>
+        <button className="w-fit rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('save')}</button>
       </form> : <p>{settings.discoverable ? t('visible') : t('hidden')}</p>}
     </section>
     {canManage && <BusinessContactConsent businessId={business.id} />}
-    {canManage && <details className="rounded-xl border p-4">
+    {canManage && <details className="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
       <summary className="font-semibold">{t('addListing')}</summary>
       <ListingForm t={t} assets={assets} />
     </details>}
     <section className="grid gap-3">
       <h2 className="text-xl font-semibold">{t('myListings')}</h2>
       {listings.data.length === 0 && <p>{t('empty')}</p>}
-      {listings.data.map((listing) => <article key={listing.id} className="grid min-w-0 gap-3 rounded-xl border p-4">
+      {listings.data.map((listing) => <article key={listing.id} className="grid min-w-0 gap-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
         <h3 className="break-words font-semibold">{listing.name}</h3>
         <p className="text-sm">{t(`kind.${listing.kind}`)} · {t(`status.${listing.status}`)}</p>
         <p className="whitespace-pre-wrap break-words">{listing.description}</p>
@@ -119,6 +119,6 @@ function ListingForm({ t, listing, assets }: { t: T; listing?: Listing; assets: 
       <option value="">{t('noImage')}</option>
       {assets.map((a) => <option value={a.id} key={a.id}>{a.filename || a.id.slice(0, 8)}</option>)}
     </select></label> : <input type="hidden" name="imageAssetId" value={listing?.imageAssetId ?? ''} />}
-    <button className="w-fit rounded border px-4 py-2">{t('save')}</button>
+    <button className="w-fit rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('save')}</button>
   </form>;
 }

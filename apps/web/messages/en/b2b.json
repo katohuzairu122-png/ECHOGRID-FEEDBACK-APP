@@ -227,7 +227,12 @@
     "reload": "Reload Business Network",
     "previousPage": "Previous page",
     "nextPage": "Next page",
-    "directoryPagination": "Business directory pages"
+    "directoryPagination": "Business directory pages",
+    "navGroups": {
+      "discover": "Discover",
+      "engage": "Engage",
+      "manage": "Manage"
+    }
   },
   "networkStatus": {
     "allCategories": "All categories",

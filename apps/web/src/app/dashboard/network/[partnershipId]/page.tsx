@@ -111,12 +111,12 @@ export default async function PartnershipWorkspacePage({
             <>{dashboard('commercialLocked')} <Link href="/dashboard/billing" className="underline">{dashboard('upgradeGrowth')}</Link></>
           ) : commercialError === 'B2B_COUNTERPARTY_NOT_ENTITLED' ? dashboard('partnerUnavailable') : dashboard('readUnavailable')}
         </p>
-        {(exits.length > 0 || proposalOffset > 0) && <section className="rounded-xl border p-5">
+        {(exits.length > 0 || proposalOffset > 0) && <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
           <h2>{t('proposals')}</h2>
           <ul className="grid gap-2">
             {exits.map((proposal) => <li key={proposal.id}>
               <form action={b2bProposalAction.bind(null, proposal.canWithdraw ? 'withdraw' : 'decline', proposal.id, partnershipId)}>
-                <button className="rounded border px-3 py-2">{t(proposal.canWithdraw ? 'withdraw' : 'declined')} · {proposal.id.slice(0, 8)}</button>
+                <button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t(proposal.canWithdraw ? 'withdraw' : 'declined')} · {proposal.id.slice(0, 8)}</button>
               </form>
             </li>)}
           </ul>
@@ -130,7 +130,7 @@ export default async function PartnershipWorkspacePage({
         <>
           <CommercialContactCard businessId={business.id} partnershipId={partnershipId} />
           {marketingPreference && (
-            <section className="rounded-xl border p-5" aria-labelledby="partner-marketing-title">
+            <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm" aria-labelledby="partner-marketing-title">
               <h2 id="partner-marketing-title" className="text-xl font-semibold">
                 {t('partnerMarketingConsent')}
               </h2>
@@ -162,7 +162,7 @@ export default async function PartnershipWorkspacePage({
                       <span>{t('partnerMarketingConsentConfirmation')}</span>
                     </label>
                   )}
-                  <button className="justify-self-start rounded border px-3 py-2 text-sm">
+                  <button className="justify-self-start rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50 text-sm">
                     {marketingPreference.status === 'opted_in'
                       ? t('withdrawPartnerMarketingConsent')
                       : t('optInPartnerMarketing')}
@@ -171,7 +171,7 @@ export default async function PartnershipWorkspacePage({
               )}
             </section>
           )}
-          <section className="rounded-xl border p-5">
+          <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
             <h2 className="text-xl font-semibold">{t('messages')}</h2>
             {!messages.length && <p className="mt-3">{t('empty')}</p>}
             {nextMessageCursor && (
@@ -184,7 +184,7 @@ export default async function PartnershipWorkspacePage({
             )}
             <ol className="mt-3 flex flex-col gap-3">
               {messages.map((message) => (
-                <li key={message.id} className="rounded bg-neutral-50 p-3">
+                <li key={message.id} className="rounded-lg bg-neutral-100 p-3">
                   <p className="text-xs text-neutral-500">
                     {message.senderBusinessId === business.id ? t('self') : t('partner')} ·{' '}
                     {new Date(message.createdAt).toLocaleString()}
@@ -203,19 +203,19 @@ export default async function PartnershipWorkspacePage({
                 name="body"
                 required
                 maxLength={4000}
-                className="min-h-24 rounded border p-3"
+                className="min-h-24 rounded-md border border-neutral-300 bg-white p-3 text-sm text-neutral-900"
               />
-              <button className="justify-self-start rounded bg-slate-900 px-4 py-2 text-white">
+              <button className="justify-self-start ws-solid rounded-md px-4 py-2 text-sm font-medium">
                 {t('send')}
               </button>
             </form>
           </section>
-          <section className="rounded-xl border p-5">
+          <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
             <h2 className="text-xl font-semibold">{t('proposals')}</h2>
             {!proposals.length && <p className="mt-3">{t('empty')}</p>}
             <ul className="mt-3 flex flex-col gap-3">
               {proposals.map((proposal) => (
-                <li key={proposal.id} className="rounded bg-neutral-50 p-4">
+                <li key={proposal.id} className="rounded-lg bg-neutral-100 p-4">
                   <h3 className="font-semibold">{proposal.title}</h3>
                   <p className="mt-2 whitespace-pre-wrap">{proposal.description}</p>
                   <p className="mt-2 text-sm text-neutral-600">
@@ -236,7 +236,7 @@ export default async function PartnershipWorkspacePage({
                             partnershipId,
                           )}
                         >
-                          <button className="rounded border px-3 py-2">{t('withdraw')}</button>
+                          <button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('withdraw')}</button>
                         </form>
                       ) : (
                         <>
@@ -248,7 +248,7 @@ export default async function PartnershipWorkspacePage({
                               partnershipId,
                             )}
                           >
-                            <button className="rounded border px-3 py-2">
+                            <button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">
                               {t('respond')} · {t('accepted')}
                             </button>
                           </form>
@@ -260,7 +260,7 @@ export default async function PartnershipWorkspacePage({
                               partnershipId,
                             )}
                           >
-                            <button className="rounded border px-3 py-2">
+                            <button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">
                               {t('respond')} · {t('declined')}
                             </button>
                           </form>
@@ -295,7 +295,7 @@ export default async function PartnershipWorkspacePage({
                 name="title"
                 required
                 maxLength={120}
-                className="rounded border p-3"
+                className="rounded-md border border-neutral-300 bg-white p-3 text-sm text-neutral-900"
               />
               <label htmlFor="proposal-description">{t('proposalDescription')}</label>
               <textarea
@@ -303,9 +303,9 @@ export default async function PartnershipWorkspacePage({
                 name="description"
                 required
                 maxLength={2000}
-                className="min-h-28 rounded border p-3"
+                className="min-h-28 rounded-md border border-neutral-300 bg-white p-3 text-sm text-neutral-900"
               />
-              <button className="justify-self-start rounded bg-slate-900 px-4 py-2 text-white">
+              <button className="justify-self-start ws-solid rounded-md px-4 py-2 text-sm font-medium">
                 {t('createProposal')}
               </button>
             </form>

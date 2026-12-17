@@ -41,11 +41,11 @@ export default async function WholesaleInbox({ searchParams }: { searchParams: P
     <h1 className="text-3xl font-semibold">{t('inbox')}</h1>
     {(params.notice === 'error' || params.notice === 'saved') && <p role={params.notice === 'error' ? 'alert' : 'status'}>{t(params.notice)}</p>}
     {accessState?.allowed === false && <p>{b('commercialLocked')} <Link href="/dashboard/billing" className="underline">{b('upgradeGrowth')}</Link></p>}
-    {canManage && preference && (full || preference.accepting) && <section className="rounded-xl border p-4">
+    {canManage && preference && (full || preference.accepting) && <section className="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
       <h2 className="font-semibold">{t('preference')}</h2>
       <p>{t(preference.accepting ? 'accepting' : 'notAccepting')}</p>
       <form action={saveInquiryPreference.bind(null, !preference.accepting)} className="mt-2">
-        <button className="rounded border px-3 py-2">{t(preference.accepting ? 'turnOff' : 'turnOn')}</button>
+        <button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t(preference.accepting ? 'turnOff' : 'turnOn')}</button>
       </form>
     </section>}
     {full && <nav className="flex flex-wrap gap-4" aria-label={t('conversationFilters')}>
@@ -56,7 +56,7 @@ export default async function WholesaleInbox({ searchParams }: { searchParams: P
     {data && <ul className="grid gap-3">
       {data.data.map((row) => {
         const logo = publicMediaUrl(row.logoAssetId);
-        return <li key={`${row.kind}:${row.id}`} className="rounded-xl border p-4">
+        return <li key={`${row.kind}:${row.id}`} className="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
           <Link href={row.kind === 'inquiry' ? `${root}/${row.id}` : `/dashboard/network/${row.id}`} prefetch={false} className="flex items-start gap-3">
             {logo && <img src={logo} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-full object-contain" />}
             <div className="min-w-0 flex-1">
@@ -65,12 +65,12 @@ export default async function WholesaleInbox({ searchParams }: { searchParams: P
               {row.listingName && <p className="break-words text-sm">{row.listingName}</p>}
               {row.preview && <p dir="auto" className="truncate text-start">{row.preview}</p>}
             </div>
-            {row.unread > 0 && <span className="shrink-0 rounded-full border px-2 text-xs">{t('unread', { count: row.unread })}</span>}
+            {row.unread > 0 && <span className="shrink-0 rounded-full border border-neutral-300 bg-neutral-100 px-2 text-xs">{t('unread', { count: row.unread })}</span>}
           </Link>
         </li>;
       })}
     </ul>}
-    {exits && exits.data.length > 0 && <section className="grid gap-3 rounded-xl border p-4">
+    {exits && exits.data.length > 0 && <section className="grid gap-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
       <h2 className="font-semibold">{t('manageWithoutAccess')}</h2>
       {exits.data.map((row) => <div className="flex flex-wrap gap-2" key={row.id}>
         <span dir="ltr">{row.id.slice(0, 8)}</span><span>{t(row.status)}</span>

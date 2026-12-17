@@ -3453,7 +3453,12 @@
       "termsHeading": "Katılım koşulları, sürüm {version}",
       "termsConsent": "Bu katılım koşullarını okudum ve kabul ediyorum.",
       "acceptTerms": "Koşulları kabul et",
-      "withdrawn": "Geri çekildi"
+      "withdrawn": "Geri çekildi",
+      "navGroups": {
+        "discover": "Keşfet",
+        "engage": "Etkileşim",
+        "manage": "Yönet"
+      }
     },
     "conversation": {
       "self": "Siz",

@@ -3453,7 +3453,12 @@
       "termsHeading": "Obukwakkulizo bw’okwetaba, enkyusa {version}",
       "termsConsent": "Nsomye obukwakkulizo buno obw’okwetaba era mbukkiriza.",
       "acceptTerms": "Kkiriza obukwakkulizo",
-      "withdrawn": "Kiggyiddwayo"
+      "withdrawn": "Kiggyiddwayo",
+      "navGroups": {
+        "discover": "Zuula",
+        "engage": "Kwatagana",
+        "manage": "Okuddukanya"
+      }
     },
     "conversation": {
       "self": "Ggwe",

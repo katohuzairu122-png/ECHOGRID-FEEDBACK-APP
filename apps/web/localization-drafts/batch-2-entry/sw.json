@@ -3453,7 +3453,12 @@
       "termsHeading": "Masharti ya kushiriki, toleo {version}",
       "termsConsent": "Nimesoma na kukubali masharti haya ya kushiriki.",
       "acceptTerms": "Kubali masharti",
-      "withdrawn": "Imeondolewa"
+      "withdrawn": "Imeondolewa",
+      "navGroups": {
+        "discover": "Gundua",
+        "engage": "Shirikiana",
+        "manage": "Simamia"
+      }
     },
     "conversation": {
       "self": "Wewe",

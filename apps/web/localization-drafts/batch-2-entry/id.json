@@ -3453,7 +3453,12 @@
       "termsHeading": "Ketentuan partisipasi, versi {version}",
       "termsConsent": "Saya telah membaca dan menyetujui ketentuan partisipasi ini.",
       "acceptTerms": "Setujui ketentuan",
-      "withdrawn": "Telah ditarik"
+      "withdrawn": "Telah ditarik",
+      "navGroups": {
+        "discover": "Temukan",
+        "engage": "Terhubung",
+        "manage": "Kelola"
+      }
     },
     "conversation": {
       "self": "Anda",

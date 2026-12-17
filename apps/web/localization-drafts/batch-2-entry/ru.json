@@ -3453,7 +3453,12 @@
       "termsHeading": "Условия участия, версия {version}",
       "termsConsent": "Я прочитал условия участия и согласен с ними.",
       "acceptTerms": "Принять условия",
-      "withdrawn": "Отозвано"
+      "withdrawn": "Отозвано",
+      "navGroups": {
+        "discover": "Поиск",
+        "engage": "Взаимодействие",
+        "manage": "Управление"
+      }
     },
     "conversation": {
       "self": "Вы",
