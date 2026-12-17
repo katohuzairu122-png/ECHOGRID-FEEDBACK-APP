@@ -68,6 +68,7 @@ import { kioskRoutes, kioskTerminalRoutes } from './kiosk-terminal/kiosk.routes'
 import { loyaltyCustomerRoutes } from './loyalty/loyalty-customer.routes';
 import { analyticsRoutes } from './analytics/analytics.routes';
 import { notificationsRoutes } from './notifications/notifications.routes';
+import { platformOperationalInboxRoutes, businessOperationalInboxRoutes } from './notifications/operational-inbox.routes';
 import { platformBusinessRoutes } from './platform/business-directory.routes';
 import { platformB2bRoutes } from './platform/b2b.routes';
 import { platformCustomerRoutes } from './platform/customer-directory.routes';
@@ -313,6 +314,8 @@ api.route('/kiosk-terminals', kioskTerminalRoutes);
 api.route('/kiosk', kioskRoutes);
 api.route('/analytics', analyticsRoutes);
 api.route('/notifications', notificationsRoutes);
+api.route('/operational-inbox', businessOperationalInboxRoutes);
+api.route('/platform/operational-inbox', platformOperationalInboxRoutes);
 api.route('/messaging/me', messagingCustomerRoutes);
 api.route('/messaging', messagingRoutes);
 // Continuing Development Block 5.1 (S7.1 minimal manual review) -- reads
