@@ -4564,6 +4564,21 @@
           "pending": "tertunda",
           "failed": "gagal"
         }
+      },
+      "welcomeGift": {
+        "title": "Hadiah sambutan",
+        "points": "Poin bonus",
+        "help": "Satu hadiah per akun loyalitas. Poin akan ditambahkan ke saldo pelanggan.",
+        "confirm": "Saya mengonfirmasi hadiah satu kali ini.",
+        "send": "Berikan poin sambutan",
+        "sending": "Mengirim…",
+        "given": "Hadiah sambutan diberikan: {points} poin",
+        "errors": {
+          "invalid": "Masukkan jumlah yang valid dan konfirmasi hadiah.",
+          "unavailable": "Hadiah sambutan ini tidak tersedia.",
+          "alreadyGiven": "Hadiah sambutan sudah diberikan.",
+          "failed": "Status hadiah tidak dapat dikonfirmasi. Coba lagi dengan jumlah yang sama untuk memeriksa."
+        }
       }
     },
     "customer": {
