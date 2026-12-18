@@ -1050,6 +1050,15 @@
       ],
       "reason": "REWARD-NOTIFY-01 customer loyalty inbox: rows are derived from committed ledger and entitlement rows (INSERT ... ON CONFLICT DO NOTHING), read and marked read by the owning customer only; no DELETE (cascade on customer removal)"
     },
+    "customer_sanction_appeals": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "MASTER-02c sanction appeals: the owning customer inserts an appeal, a platform administrator decides it (UPDATE of the review columns); no DELETE (governance hold, cascade on customer removal)"
+    },
     "customer_sanctions": {
       "class": "RUNTIME",
       "verbs": [
