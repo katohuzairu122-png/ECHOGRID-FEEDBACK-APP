@@ -45,7 +45,7 @@ for (const row of rows) {
       await page.goto(url(row.locale));
       const values = await page.locator('select[name="category"] option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
       expect(values).not.toContain('SECURITY_VULNERABILITY');
-      expect(values.filter((v) => v !== '')).toHaveLength(9); // the ten categories minus the confidential one
+      expect(values.filter((v) => v !== '')).toHaveLength(13); // the fourteen categories minus the confidential one
       await expect(page.locator('input[name="translationKey"]')).toHaveCount(0);
       await expect(page.locator('input[name="route"]')).toHaveCount(0);
     });
