@@ -95,7 +95,7 @@ describe.skipIf(!process.env.DATABASE_URL)('Customer 403 sweep (integration)', (
     const denied = await run('deleting');
     // Routes whose feature control is off in production answer 404 before any customer check (not a 403, and the same for every customer).
     const off = results.deleting!.filter((r) => r.status === 404).map((r) => r.route).sort();
-    expect(off).toEqual(['/business-support/cases', '/customer-support/cases', '/privacy-center']);
+    expect(off).toEqual(['/business-support/cases', '/customer-support/cases', '/privacy-center', '/tentaship-badges/me']);
     expect(denied).toHaveLength(ROUTES.length - off.length);
     expect(denied.every((r) => r.code === 'ACCOUNT_DELETION_PENDING')).toBe(true);
   });

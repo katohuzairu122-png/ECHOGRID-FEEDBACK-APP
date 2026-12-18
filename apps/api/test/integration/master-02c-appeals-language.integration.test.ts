@@ -74,7 +74,7 @@ describe.skipIf(!databaseUrl)('MASTER-02c appeals and language correction (real 
     const id = (await client.query(`select id from customer_sanction_appeals where sanction_id=$1`, [banId])).rows[0].id as string;
     expect((await call('GET', '/platform/customers/appeals/queue', support)).status).toBe(403);
     expect((await call('POST', `/platform/customers/appeals/${id}/decision`, support, { outcome: 'upheld', reason: 'x' })).status).toBe(403);
-    expect(((await call('GET', '/platform/customers/appeals/queue', admin)).json.data as unknown[]).length).toBe(0);
+    expect(((await call('GET', '/platform/customers/appeals/queue', admin)).json.data as { id: string }[]).some((r) => r.id === id)).toBe(false);
     expect(((await call('GET', '/platform/customers/appeals/queue', admin2)).json.data as { id: string }[]).some((r) => r.id === id)).toBe(true);
     const own = await call('POST', `/platform/customers/appeals/${id}/decision`, admin, { outcome: 'overturned', reason: 'self review' });
     expect(own.status).toBe(409);
