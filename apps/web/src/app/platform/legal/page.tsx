@@ -17,9 +17,10 @@ export default async function LegalAdministrationPage() {
     rethrowControlFlow(error);
     if (error instanceof ApiError && [401, 403, 404].includes(error.status)) notFound();
   }
-  let preview: { status: string; locale: string; version: string; documents: { slug: string; title: string; body: string }[] } | undefined;
+  type Preview = { status: string; locale: string; version: string; documents: { slug: string; title: string; body: string }[] };
+  let preview: Preview | undefined;
   try {
-    preview = await apiFetch<typeof preview>('/platform/legal/prelaunch-preview', { cache: 'no-store' });
+    preview = await apiFetch<Preview>('/platform/legal/prelaunch-preview', { cache: 'no-store' });
   } catch (error) {
     rethrowControlFlow(error);
     if (error instanceof ApiError && [401, 403].includes(error.status)) notFound();
