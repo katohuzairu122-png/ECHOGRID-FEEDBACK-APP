@@ -36,6 +36,8 @@ The Platform Console is organised into ten departments (`apps/web/src/lib/platfo
 
 The Owner's Master Development Override is recorded in `docs/architecture/builds/TENTASHIP/TENTASHIP_OD_MASTER_01_MASTER_DEVELOPMENT_OVERRIDE.md`. It supersedes intermediate approval requirements and development-stage activation holds (including "The Owner merges pull requests" below, for validated development pull requests) for the programme it describes. It does NOT authorize public customer onboarding, real financial activity or external publication: the only remaining general approval is the Owner's final public-release signature. Authentication, tenant isolation, privacy, financial integrity and auditability stay intact, and tests are never disabled to obtain green checks.
 
+Register reconciliation (every unresolved item classified with evidence; nothing removed): `docs/architecture/builds/TENTASHIP/MASTER_10_GOVERNANCE_RECONCILIATION.md`.
+
 ## Standing release rules
 
 - The Owner merges pull requests. Do not merge.
