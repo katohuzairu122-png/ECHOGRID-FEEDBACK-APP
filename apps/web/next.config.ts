@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { deriveAppVersion } from './src/lib/app-version';
 
 // LP-VISUAL-01: `next dev` needs script evaluation (React debug stacks, HMR) and a websocket. The strict policy blocked both, which surfaced
 // as the Next.js dev issue indicator (a Content-Security-Policy "unsafe-eval" violation). Relaxed ONLY outside production; the
@@ -10,6 +11,8 @@ const DEV_ONLY_WS = IS_PRODUCTION ? '' : ' ws://localhost:* ws://127.0.0.1:*';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // CL-01: stamped at build time from the commit being built (see src/lib/app-version.ts); read by the quality-report actions.
+  env: { APP_VERSION: deriveAppVersion(process.env) },
   // @echo-grid-feedback/shared-types ships raw .ts source (no build step -- see
   // its package.json), and Next.js doesn't transpile node_modules/symlinked
   // workspace packages by default. First needed now that apps/web actually
