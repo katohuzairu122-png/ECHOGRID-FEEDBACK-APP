@@ -5,7 +5,10 @@ import {
   HarnessRefusal, assertAllowedUrl, assertNoHostOverrides, guardTargets, isProductionHost, parseTargetsConfig, verifyStagingIdentity,
 } from './guard';
 
-const shipped = JSON.parse(readFileSync(path.join(__dirname, 'staging-targets.json'), 'utf8')) as unknown;
+const recorded = JSON.parse(readFileSync(path.join(__dirname, 'staging-targets.json'), 'utf8')) as Record<string, unknown>;
+// These tests pin the safe DEFAULT (nothing approved). The committed file now records the Owner's approvals, so the baseline is derived from it with every approval cleared.
+const unapproved = { ...recorded, approved: false, approvedBy: null, approvedAt: null, customerProvisioning: { approved: false, approvedBy: null }, liveExecution: { authorized: false, authorizedBy: null, reference: null } };
+const shipped = unapproved as unknown;
 const good = () => parseTargetsConfig(shipped);
 const approved = () => parseTargetsConfig({ ...(shipped as object), approved: true, approvedBy: 'owner', approvedAt: '2026-11-20' });
 const refusal = (fn: () => unknown, code: string) => {
@@ -130,5 +133,16 @@ describe('staging identity', () => {
     let init: RequestInit | undefined;
     await verifyStagingIdentity(async (_u, i) => { init = i; return new Response(JSON.stringify({ status: 'ok', service: 'echo-grid-feedback-api', environment: 'staging' })); }, t);
     expect(init?.redirect).toBe('error');
+  });
+});
+
+describe('recorded Owner approvals (MASTER-12)', () => {
+  it('the committed configuration parses, approves the three staging hosts, customer provisioning and live execution, and does NOT approve a mailbox', () => {
+    const c = parseTargetsConfig(recorded);
+    expect(c.approved).toBe(true);
+    expect(c.customerProvisioning.approved).toBe(true);
+    expect(c.liveExecution.authorized).toBe(true);
+    expect(c.mailbox.approved).toBe(false);
+    expect(Object.values(c.targets).every((t) => /-staging\./.test(t.host))).toBe(true);
   });
 });
