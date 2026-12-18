@@ -428,6 +428,13 @@ TENTASHIP_DROPS_ENABLED = "false"
 # operator publishes participation terms (none are seeded); business-wide owner authority with billing:manage is still required. Production stays off.
 # Rollback: remove this line and redeploy staging.
 PCA_CAPABILITY_ENROLLMENT_ENABLED = "true"
+# MASTER-06 (TENTASHIP-OD-MASTER-06): restricted staging activation of completed, non-regulated, fail-closed features. STAGING ONLY; production stays unchanged.
+# Order matters: apply migrations through 0189 to staging BEFORE deploying (the staging database was at 0185 when this was written). No prize, payment or settlement control is touched.
+# Rollback: remove these lines and redeploy staging.
+QUALITY_REPORTS_ENABLED = "true"
+TRANSLATION_GOVERNANCE_ENABLED = "true"
+CUSTOMER_APPEALS_ENABLED = "true"
+TENTASHIP_SHUFFLE_DISCOVERY_ENABLED = "true"
 # --- CUSTOMER EMAIL SIGN-UP: STAGING ONLY, ACTIVATED (CUSTOMER-EMAIL-AUTH-STAGING-ACTIVATION-01). -----------------------------
 # The feature is ON in STAGING only, owner-authorized 2026-11-16. It must be "true" on BOTH this Worker and the web Worker
 # (the drift guard enforces that). Production sets nothing and stays off. Rollback: set "false" on both and redeploy. Values below are the
