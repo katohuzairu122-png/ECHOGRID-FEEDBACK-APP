@@ -71,6 +71,11 @@ describe.skipIf(!databaseUrl)('PCC-OD04-D staff invitations', () => {
     expect(r.status).toBe(201);
     const token = r.data.token as string;
     expect(token).toMatch(/^psi_[A-Za-z0-9_-]{43}$/);
+    // CL-03: this harness configures no web base URL or provider, so delivery is skipped without affecting the invitation, and the outcome is audited without the token.
+    expect(r.data.delivery).toEqual({ status: 'skipped', attempts: 0 });
+    const mailAudit = (await client.query("select metadata::text m from audit_log where action='platform.staff_invitation_email_skipped' and entity_id=$1", [r.data.id])).rows as { m: string }[];
+    expect(mailAudit).toHaveLength(1);
+    expect(mailAudit[0]!.m).not.toContain(token);
     const row = (await client.query('select token_hash, role, email from platform_staff_invitations where id=$1', [r.data.id])).rows[0] as { token_hash: string; role: string; email: string };
     expect(row.token_hash).toMatch(/^[0-9a-f]{64}$/);
     expect(row.token_hash).not.toContain(token);
