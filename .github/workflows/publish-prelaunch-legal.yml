@@ -1,0 +1,94 @@
+name: Publish provisional Community terms (restricted)
+
+# CG-01J. Publishes the PROVISIONAL internal Community terms (labelled internal-cg01-*, approval reference "NOT LEGAL APPROVAL") into the Community
+# terms registry so internal accounts can join in a restricted pre-launch environment. It does not publish anything to the public Legal Center, never
+# replaces a non-provisional publication, and is idempotent. Governed like the migrate workflows: manual dispatch, full 40-character SHA equal to the
+# tip of main, confirmation phrase, GitHub environment approval by the Owner. The final public-release signature gate is unaffected.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Database to publish to (staging or production)
+        required: true
+        type: choice
+        options: [staging, production]
+      expected_commit:
+        description: Full main-branch commit SHA reviewed for this run
+        required: true
+        type: string
+      confirmation:
+        description: Type PUBLISH_PRELAUNCH_LEGAL_STAGING or PUBLISH_PRELAUNCH_LEGAL_PRODUCTION (must match the target)
+        required: true
+        type: string
+      material_change:
+        description: Mark the publication a material change (pauses new Community activity of members until they accept)
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prelaunch-legal-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish provisional Community terms
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ inputs.target }}
+    env:
+      DATABASE_URL: ${{ inputs.target == 'production' && secrets.PRODUCTION_DATABASE_URL || secrets.STAGING_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Verify reviewed commit, target and confirmation
+        shell: bash
+        env:
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          TARGET: ${{ inputs.target }}
+          DISPATCH_REF: ${{ github.ref }}
+          RUN_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          case "$TARGET" in
+            staging) test "$CONFIRMATION" = "PUBLISH_PRELAUNCH_LEGAL_STAGING" ;;
+            production) test "$CONFIRMATION" = "PUBLISH_PRELAUNCH_LEGAL_PRODUCTION" ;;
+            *) exit 1 ;;
+          esac
+          test "$DISPATCH_REF" = "refs/heads/main"
+          test "$RUN_SHA" = "$EXPECTED_COMMIT"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          test -n "${DATABASE_URL}"
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Publish (idempotent, provisional only)
+        working-directory: apps/api
+        shell: bash
+        env:
+          PRELAUNCH_PUBLISH_CONFIRM: PUBLISH_PRELAUNCH_COMMUNITY_TERMS
+          MATERIAL: ${{ inputs.material_change }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "$MATERIAL" = "true" ]; then args+=(--material); fi
+          npx tsx scripts/legal/publish-prelaunch-community-terms.ts "${args[@]}" | tee result.json
+          { echo "Target: ${{ inputs.target }}, commit ${{ inputs.expected_commit }}"; cat result.json; } >> "$GITHUB_STEP_SUMMARY"

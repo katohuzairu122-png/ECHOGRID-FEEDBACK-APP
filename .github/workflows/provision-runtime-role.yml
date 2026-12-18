@@ -1,0 +1,103 @@
+name: Provision runtime role (NOLOGIN)
+
+# MASTER-INFRA (CL-01). Applies the committed least-privilege grant list (apps/api/scripts/runtime-role/provision-runtime-role.sql, generated from the
+# reviewed manifest) to staging or production and then runs the committed verification (verify-runtime-role.sql), which must return ZERO rows.
+# It creates no login and no password and does not touch any Hyperdrive config or Worker binding: the group role stays NOLOGIN, so the running
+# application (which still connects as the owner) is unaffected. Idempotent: a second run changes nothing. Governed like the migrate workflows:
+# manual dispatch, full 40-character SHA equal to the tip of main, confirmation phrase, GitHub environment approval by the Owner.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Database to provision (staging or production)
+        required: true
+        type: choice
+        options: [staging, production]
+      expected_commit:
+        description: Full main-branch commit SHA reviewed for this run
+        required: true
+        type: string
+      confirmation:
+        description: Type PROVISION_RUNTIME_ROLE_STAGING or PROVISION_RUNTIME_ROLE_PRODUCTION (must match the target)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runtime-role-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  provision:
+    name: Provision and verify the runtime role
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ inputs.target }}
+    env:
+      DATABASE_URL: ${{ inputs.target == 'production' && secrets.PRODUCTION_DATABASE_URL || secrets.STAGING_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Verify reviewed commit, target and confirmation
+        shell: bash
+        env:
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          TARGET: ${{ inputs.target }}
+          DISPATCH_REF: ${{ github.ref }}
+          RUN_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          case "$TARGET" in
+            staging) test "$CONFIRMATION" = "PROVISION_RUNTIME_ROLE_STAGING" ;;
+            production) test "$CONFIRMATION" = "PROVISION_RUNTIME_ROLE_PRODUCTION" ;;
+            *) exit 1 ;;
+          esac
+          test "$DISPATCH_REF" = "refs/heads/main"
+          test "$RUN_SHA" = "$EXPECTED_COMMIT"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          test -n "${DATABASE_URL}"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Committed provisioning and verification SQL match the reviewed manifest
+        working-directory: apps/api
+        run: node scripts/runtime-role/generate.mjs --check
+
+      - name: Apply the grant list (single transaction, no login attached)
+        working-directory: apps/api
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The only login-specific statement is the final GRANT of the group to a login; this workflow creates no login, so that line is dropped.
+          grep -c "TO REPLACE_WITH_RUNTIME_LOGIN;" scripts/runtime-role/provision-runtime-role.sql | grep -qx 1
+          sed '/REPLACE_WITH_RUNTIME_LOGIN/d' scripts/runtime-role/provision-runtime-role.sql | psql "$DATABASE_URL" -X -q -v ON_ERROR_STOP=1 --single-transaction
+
+      - name: Verify least privilege (every check must return zero rows)
+        working-directory: apps/api
+        shell: bash
+        run: |
+          set -euo pipefail
+          # No login exists, so the login checks are run against the group role itself (it must satisfy every login rule too: no dangerous
+          # attributes, no memberships, no ownership). Rehearsed locally: zero rows when correct, and a deliberately added privilege is reported.
+          sed "s/:'runtime_login'/'echogrid_app_runtime'/g" scripts/runtime-role/verify-runtime-role.sql \
+            | psql "$DATABASE_URL" -X -A -t -v ON_ERROR_STOP=1 > violations.txt
+          if [ -s violations.txt ]; then echo "Runtime-role verification found violations (names only):"; cat violations.txt; exit 1; fi
+          echo "Runtime-role verification: zero violations."
+
+      - name: Record counts and digest (no secrets)
+        working-directory: apps/api
+        shell: bash
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -X -A -t -v ON_ERROR_STOP=1 -c "select 'role_can_login=' || rolcanlogin from pg_roles where rolname='echogrid_app_runtime'" | tee -a "$GITHUB_STEP_SUMMARY"
+          psql "$DATABASE_URL" -X -A -t -v ON_ERROR_STOP=1 -c "select 'table_grants=' || count(*) || ' md5=' || md5(coalesce(string_agg(table_name||':'||privilege_type, ',' order by table_name, privilege_type),'')) from information_schema.role_table_grants where grantee='echogrid_app_runtime' and table_schema='public'" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Target: ${{ inputs.target }}, commit ${{ inputs.expected_commit }}" >> "$GITHUB_STEP_SUMMARY"
