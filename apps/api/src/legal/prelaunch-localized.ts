@@ -1,6 +1,7 @@
 import { BATCH_2_DRAFT_LOCALES, INTENDED_UI_LOCALES, type InterfaceLocale } from '@echo-grid-feedback/shared-types';
 import type { LegalDocumentSlug } from '../db/schema/legal-documents';
 import { PRELAUNCH_LEGAL_PREVIEW } from './prelaunch-legal-preview';
+import { LOCALIZED_CATALOGUE_SOURCES } from './prelaunch-localized-catalogues';
 
 export type LocalizedLegalCatalogue = Readonly<Record<LegalDocumentSlug, { readonly title: string; readonly body: string }>>;
 
@@ -15,6 +16,8 @@ const REGISTERED: Partial<Record<InterfaceLocale, LocalizedLegalCatalogue>> = {}
 export function registerLocalizedLegalCatalogue(locale: InterfaceLocale, catalogue: LocalizedLegalCatalogue): void {
   REGISTERED[locale] = catalogue;
 }
+
+for (const [locale, catalogue] of LOCALIZED_CATALOGUE_SOURCES) registerLocalizedLegalCatalogue(locale, catalogue);
 
 export const LEGAL_PREVIEW_LOCALES: readonly InterfaceLocale[] = INTENDED_UI_LOCALES;
 export const RTL_LEGAL_LOCALES: readonly string[] = ['ar', 'ur'];
