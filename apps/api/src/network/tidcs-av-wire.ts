@@ -62,7 +62,7 @@ function mp4Duration(bytes:Uint8Array,profile:Profile):number {
   return Number(ticks*1000n/BigInt(scale));
 }
 function validateText(bytes:Uint8Array,part:'captions'|'transcript',duration:number) {
-  const value=decoder.decode(bytes);ensure(value.length>0 && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/u.test(value));
+  const value=decoder.decode(bytes);ensure(value.length>0 && !Array.from(value).some(c=>{const n=c.charCodeAt(0);return n<32&&n!==9&&n!==10&&n!==13;}));
   if(part==='transcript'){ensure(!/[<>]/.test(value));return;}
   const text=value.replace(/\r\n/g,'\n').trimEnd();ensure(text.startsWith('WEBVTT\n\n'));
   const cues=text.slice(8).split('\n\n');ensure(cues.length>0&&cues.length<=256);
