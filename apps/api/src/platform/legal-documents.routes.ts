@@ -11,7 +11,9 @@ import { AppError } from '../lib/errors';
 import { LEGAL_DOCUMENT_SLUGS, LEGAL_LOCALES, LEGAL_TRANSLATION_STATUSES, type LegalDocumentSlug } from '../db/schema/legal-documents';
 import { LegalDocumentService, LEGAL_JURISDICTION_PATTERN, LEGAL_MAX_BODY_CHARS } from '../legal/legal-document.service';
 import { requireLegalPlatformPermission } from './legal-permissions';
-import { PRELAUNCH_LEGAL_PREVIEW } from '../legal/prelaunch-legal-preview';
+import { INTENDED_UI_LOCALES } from '@echo-grid-feedback/shared-types';
+import { localizationProvenance, localizedLegalCatalogue, RTL_LEGAL_LOCALES } from '../legal/prelaunch-localized';
+import { compareVersions, compareQuerySchema, createTranslationReport, decideTranslationReport, legalAuditHistory, legalOverview, listTranslationReports, translationReportCreateSchema, translationReportDecisionSchema } from '../legal/legal-administration.service';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables & AuditVariables };
 
@@ -65,8 +67,41 @@ export function createLegalDocumentRoutes(options: { open?: (c: Context<Env>) =>
   // Preview is a separate administrative resource, never an effective legal version.
   routes.get('/prelaunch-preview', requireLegalPlatformPermission('legal:author'), async (c) => {
     c.header('Cache-Control', 'private, no-store');
-    return ok(c, { status: 'internal_preview', locale: 'en', version: 'cg-01-preview-1',
-      documents: LEGAL_DOCUMENT_SLUGS.map((slug) => ({ slug, ...PRELAUNCH_LEGAL_PREVIEW[slug] })) });
+    const parsed = z.enum(INTENDED_UI_LOCALES).default('en').safeParse(c.req.query('locale') ?? undefined);
+    if (!parsed.success) throw new AppError('Unknown language.', 400, 'VALIDATION_ERROR');
+    const catalogue = localizedLegalCatalogue(parsed.data);
+    if (!catalogue) throw new AppError('This language has no provisional localization yet.', 404, 'LEGAL_LOCALE_UNAVAILABLE');
+    return ok(c, { status: 'internal_preview', locale: parsed.data, direction: RTL_LEGAL_LOCALES.includes(parsed.data) ? 'rtl' : 'ltr', provenance: localizationProvenance(parsed.data),
+      professionallyCertified: false, version: 'master-03-preview-1',
+      documents: LEGAL_DOCUMENT_SLUGS.map((slug) => ({ slug, ...catalogue[slug] })) });
+  });
+
+  // MASTER-03D: administrative views and the translation-error work queue. None of these writes a legal document, acceptance or consent record.
+  const withDb = async <T,>(c: Context<Env>, work: (db: Database) => Promise<T>): Promise<T> => { const h = await open(c); try { return await work(h.db); } finally { h.release(); } };
+  routes.get('/overview', requireLegalPlatformPermission('legal:author'), async (c) => { c.header('Cache-Control', 'private, no-store'); return ok(c, await withDb(c, legalOverview)); });
+  routes.get('/compare', requireLegalPlatformPermission('legal:author'), async (c) => {
+    const parsed = compareQuerySchema.safeParse({ from: c.req.query('from'), to: c.req.query('to') });
+    if (!parsed.success) throw new AppError('Choose two versions to compare.', 400, 'VALIDATION_ERROR');
+    c.header('Cache-Control', 'private, no-store');
+    const result = await withDb(c, (db) => compareVersions(db, actor(c), parsed.data));
+    c.set('auditAlreadyRecorded', true);
+    return ok(c, result);
+  });
+  routes.get('/audit-history', requireLegalPlatformPermission('legal:approve'), async (c) => { c.header('Cache-Control', 'private, no-store'); return ok(c, await withDb(c, legalAuditHistory)); });
+  routes.get('/translation-reports', requireLegalPlatformPermission('legal:author'), async (c) => { c.header('Cache-Control', 'private, no-store'); return ok(c, await withDb(c, (db) => listTranslationReports(db, c.req.query('status') ?? undefined))); });
+  routes.post('/translation-reports', requireLegalPlatformPermission('legal:author'), async (c) => {
+    const body = await parseJsonBody(c.req.raw, translationReportCreateSchema);
+    const result = await withDb(c, (db) => createTranslationReport(db, actor(c), body));
+    c.set('auditAlreadyRecorded', true);
+    return ok(c, result, 201);
+  });
+  routes.post('/translation-reports/:id/decision', requireLegalPlatformPermission('legal:approve'), async (c) => {
+    const id = idParam.safeParse(c.req.param('id'));
+    if (!id.success) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    const body = await parseJsonBody(c.req.raw, translationReportDecisionSchema);
+    const result = await withDb(c, (db) => decideTranslationReport(db, id.data, actor(c), body));
+    c.set('auditAlreadyRecorded', true);
+    return ok(c, result);
   });
 
   routes.get('/documents', requireLegalPlatformPermission('legal:author'), async (c) => ok(c, await run(c, (s) => s.registry())));

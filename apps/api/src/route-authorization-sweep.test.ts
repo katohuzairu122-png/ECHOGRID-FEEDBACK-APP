@@ -36,6 +36,8 @@ const PUBLIC_BY_DESIGN: Readonly<Record<string, string>> = {
   'POST /api/v1/auth/cashier/switch-branch': 'cashier refresh token in the body',
   'POST /api/v1/customer-auth/otp/request': 'customer one-time code request',
   'POST /api/v1/customer-auth/otp/verify': 'customer one-time code verification',
+  'POST /api/v1/customer-appeal-access/otp/request': 'restricted appeals access: one-time code request (rate limited, generic outcome, flag-gated)',
+  'POST /api/v1/customer-appeal-access/otp/verify': 'restricted appeals access: one-time code verification (rate limited, generic failure, flag-gated)',
   'POST /api/v1/qr/:token/feedback': 'public feedback form identified by a QR token',
   'POST /api/v1/qr/:token/follow-up-question': 'public follow-up identified by a QR token',
   'POST /api/v1/qr/:token/scan': 'public QR scan identified by a QR token',

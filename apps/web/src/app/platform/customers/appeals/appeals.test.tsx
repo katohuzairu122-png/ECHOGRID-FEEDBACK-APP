@@ -8,6 +8,7 @@ vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('NOT_FOUND
 vi.mock('next/link', () => ({ default: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a> }));
 vi.mock('@/lib/platform', () => ({ getCurrentUser: async () => (m.role ? { platformRole: m.role } : null) }));
 vi.mock('./[appealId]/decision-form', () => ({ AppealDecisionForm: () => <div data-testid="decision-form" /> }));
+vi.mock('./[appealId]/reply-form', () => ({ AppealReplyForm: () => <div data-testid="reply-form" /> }));
 vi.mock('@/lib/api-client', () => {
   class ApiError extends Error { constructor(m: string, public status: number) { super(m); } }
   return { ApiError, apiFetch: async (path: string) => { if (m.status !== 200) throw new ApiError('x', m.status); return path.endsWith('/queue') ? m.queue : m.detail; } };
@@ -67,5 +68,15 @@ describe('MASTER-02c customer appeal administration', () => {
     expect(r).toContain('Overturned');
     expect(r).toContain('Evidence error');
     expect(r).toContain('lifted');
+  });
+  it('shows the appeal correspondence and a reply form to administrators', async () => {
+    m.detail = { ...base, messages: [{ id: 'a', author: 'customer', body: 'More context here.', createdAt: '2026-01-02T00:00:00Z' }, { id: 'b', author: 'staff', body: 'Please confirm the date.', createdAt: '2026-01-03T00:00:00Z' }] };
+    render(await DetailPage({ params: Promise.resolve({ appealId: ID }) }));
+    const box = screen.getByTestId('appeal-messages');
+    expect(box.textContent).toContain('More context here.');
+    expect(box.textContent).toContain('Please confirm the date.');
+    expect(box.textContent).toContain('Customer');
+    expect(box.textContent).toContain('Reviewer');
+    expect(screen.getByTestId('reply-form')).toBeTruthy();
   });
 });

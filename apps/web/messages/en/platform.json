@@ -322,6 +322,15 @@
         "submit": "Record decision",
         "saving": "Saving...",
         "success": "Decision recorded."
+      },
+      "messages": {
+        "heading": "Correspondence",
+        "none": "No messages yet.",
+        "customer": "Customer",
+        "reviewer": "Reviewer",
+        "replyLabel": "Reply to the customer",
+        "send": "Send reply",
+        "sent": "Reply sent."
       }
     }
   },

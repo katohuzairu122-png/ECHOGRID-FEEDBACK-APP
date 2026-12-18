@@ -322,6 +322,15 @@
         "submit": "Registrar decisión",
         "saving": "Guardando...",
         "success": "Decisión registrada."
+      },
+      "messages": {
+        "heading": "Correspondencia",
+        "none": "Aún no hay mensajes.",
+        "customer": "Cliente",
+        "reviewer": "Revisor",
+        "replyLabel": "Responder al cliente",
+        "send": "Enviar respuesta",
+        "sent": "Respuesta enviada."
       }
     }
   },

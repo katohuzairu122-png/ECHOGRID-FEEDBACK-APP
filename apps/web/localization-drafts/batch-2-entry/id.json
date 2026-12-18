@@ -253,6 +253,51 @@
       "missingTokenDescription": "Tautan ini tidak lengkap.",
       "missingTokenBody": "Token tidak ada pada tautan setel ulang kata sandi ini. Aplikasi surel Anda mungkin telah memotong tautannya. Minta tautan baru untuk mencoba lagi.",
       "requestNewLink": "Minta tautan baru"
+    },
+    "appealAccess": {
+      "title": "Ajukan banding atas pembatasan",
+      "intro": "Jika akun Anda ditangguhkan atau diblokir, verifikasi ponsel Anda di sini untuk mengajukan banding. Halaman ini hanya untuk banding.",
+      "limitedNotice": "Akun Anda dibatasi. Di sini Anda dapat melihat keputusan, mengajukan banding, dan menulis kepada peninjau. Komunitas, pesan, loyalitas, dan pembelian tetap tidak tersedia.",
+      "error": {
+        "invalid": "Kode tidak valid atau telah kedaluwarsa, atau akun ini tidak dapat menggunakan akses banding.",
+        "unavailable": "Akses banding sedang tidak tersedia.",
+        "rateLimited": "Terlalu banyak percobaan. Silakan coba lagi nanti.",
+        "alreadyAppealed": "Keputusan ini sudah dibanding.",
+        "decided": "Banding ini sudah diputuskan, sehingga pesan baru ditutup.",
+        "limit": "Batas jumlah pesan untuk banding ini telah tercapai."
+      },
+      "codeSent": "Kode telah dikirim jika nomor tersebut dapat menerimanya.",
+      "signedOut": "Anda telah keluar.",
+      "phoneLabel": "Nomor telepon pada akun",
+      "sendCode": "Kirim kode",
+      "codeLabel": "Kode verifikasi",
+      "verify": "Verifikasi",
+      "statusBanned": "Akun diblokir",
+      "statusSuspended": "Akun ditangguhkan",
+      "sanctionsHeading": "Keputusan atas akun Anda",
+      "noSanctions": "Tidak ada keputusan pada akun Anda yang dapat dibanding.",
+      "appealSent": "Banding Anda telah diajukan.",
+      "signOut": "Keluar",
+      "action": {
+        "warning": "Peringatan",
+        "limit": "Pembatasan",
+        "suspend": "Penangguhan",
+        "ban": "Pemblokiran"
+      },
+      "appealNone": "Belum ada banding diajukan",
+      "appealSubmitted": "Banding diajukan, menunggu tinjauan",
+      "appealUpheld": "Banding ditinjau: keputusan dipertahankan",
+      "appealOverturned": "Banding ditinjau: keputusan dibatalkan",
+      "reviewReasonLabel": "Catatan peninjau",
+      "statementLabel": "Mengapa Anda menilai keputusan ini keliru?",
+      "submitAppeal": "Ajukan banding",
+      "messagesHeading": "Pesan tentang banding Anda",
+      "showMessages": "Tampilkan pesan",
+      "noMessages": "Belum ada pesan.",
+      "fromYou": "Anda",
+      "fromReviewer": "Peninjau",
+      "messageLabel": "Pesan untuk peninjau",
+      "sendMessage": "Kirim pesan"
     }
   },
   "loyalty": {

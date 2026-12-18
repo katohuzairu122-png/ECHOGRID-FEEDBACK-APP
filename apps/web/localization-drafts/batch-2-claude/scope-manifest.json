@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2418,
+  "sourceKeysInNamespaces": 2425,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2350,
+  "inScope": 2357,
   "byBatch": {
     "b1-shared-ui": 328,
     "b2-dashboard": 642,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 676,
+    "b5-platform": 683,
     "b6-legal": 197
   },
   "keys": [
@@ -9757,6 +9757,41 @@
     },
     {
       "key": "platform.customers.appeals.liftApplied",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.customer",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.heading",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.none",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.replyLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.reviewer",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.send",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.sent",
       "namespace": "platform",
       "batch": "b5-platform"
     },

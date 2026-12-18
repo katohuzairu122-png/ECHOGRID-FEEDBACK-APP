@@ -253,6 +253,51 @@
       "missingTokenDescription": "Esta ligação está incompleta.",
       "missingTokenBody": "Falta o código de segurança na ligação de redefinição. A aplicação de e-mail pode ter cortado a ligação. Peça uma nova ligação para voltar a tentar.",
       "requestNewLink": "Pedir nova ligação"
+    },
+    "appealAccess": {
+      "title": "Recorrer de uma restrição",
+      "intro": "Se a sua conta estiver suspensa ou banida, verifique aqui o seu telefone para recorrer. Nesta página só estão disponíveis recursos.",
+      "limitedNotice": "A sua conta está restringida. Aqui pode consultar as decisões, apresentar um recurso e escrever ao revisor. Comunidade, mensagens, fidelidade e compras continuam indisponíveis.",
+      "error": {
+        "invalid": "O código é inválido ou expirou, ou esta conta não pode usar o acesso de recurso.",
+        "unavailable": "O acesso de recurso não está disponível neste momento.",
+        "rateLimited": "Demasiadas tentativas. Tente novamente mais tarde.",
+        "alreadyAppealed": "Esta decisão já foi objeto de recurso.",
+        "decided": "Este recurso já foi decidido, por isso as novas mensagens estão fechadas.",
+        "limit": "O limite de mensagens deste recurso foi atingido."
+      },
+      "codeSent": "Foi enviado um código se o número o puder receber.",
+      "signedOut": "Terminou a sessão.",
+      "phoneLabel": "Número de telefone da conta",
+      "sendCode": "Enviar código",
+      "codeLabel": "Código de verificação",
+      "verify": "Verificar",
+      "statusBanned": "Conta banida",
+      "statusSuspended": "Conta suspensa",
+      "sanctionsHeading": "Decisões sobre a sua conta",
+      "noSanctions": "Não há decisões na sua conta que possam ser objeto de recurso.",
+      "appealSent": "O seu recurso foi enviado.",
+      "signOut": "Terminar sessão",
+      "action": {
+        "warning": "Aviso",
+        "limit": "Limitação",
+        "suspend": "Suspensão",
+        "ban": "Banimento"
+      },
+      "appealNone": "Nenhum recurso apresentado",
+      "appealSubmitted": "Recurso apresentado, a aguardar análise",
+      "appealUpheld": "Recurso analisado: decisão mantida",
+      "appealOverturned": "Recurso analisado: decisão revogada",
+      "reviewReasonLabel": "Nota do revisor",
+      "statementLabel": "Por que acha que esta decisão está errada?",
+      "submitAppeal": "Enviar recurso",
+      "messagesHeading": "Mensagens sobre o seu recurso",
+      "showMessages": "Mostrar mensagens",
+      "noMessages": "Ainda sem mensagens.",
+      "fromYou": "Você",
+      "fromReviewer": "Revisor",
+      "messageLabel": "Mensagem ao revisor",
+      "sendMessage": "Enviar mensagem"
     }
   },
   "loyalty": {

@@ -253,6 +253,51 @@
       "missingTokenDescription": "Kiungo hiki hakijakamilika.",
       "missingTokenBody": "Kiungo hiki cha kuweka upya nenosiri hakina msimbo wake wa usalama. Huenda programu ya barua pepe ilikata sehemu yake. Omba kiungo kipya ili ujaribu tena.",
       "requestNewLink": "Omba kiungo kipya"
+    },
+    "appealAccess": {
+      "title": "Kata rufaa dhidi ya kizuizi",
+      "intro": "Ikiwa akaunti yako imesimamishwa au imezuiwa, thibitisha simu yako hapa ili kukata rufaa. Ukurasa huu una rufaa pekee.",
+      "limitedNotice": "Akaunti yako imewekewa vikwazo. Hapa unaweza kupitia maamuzi, kuwasilisha rufaa na kumwandikia mhakiki. Jumuiya, ujumbe, uaminifu na manunuzi havipatikani.",
+      "error": {
+        "invalid": "Msimbo si sahihi au umeisha muda, au akaunti hii haiwezi kutumia ufikiaji wa rufaa.",
+        "unavailable": "Ufikiaji wa rufaa haupatikani kwa sasa.",
+        "rateLimited": "Majaribio mengi mno. Tafadhali jaribu tena baadaye.",
+        "alreadyAppealed": "Uamuzi huu tayari umekatiwa rufaa.",
+        "decided": "Rufaa hii imeamuliwa, kwa hivyo ujumbe mpya umefungwa.",
+        "limit": "Kikomo cha ujumbe kwa rufaa hii kimefikiwa."
+      },
+      "codeSent": "Msimbo umetumwa ikiwa nambari inaweza kuupokea.",
+      "signedOut": "Umetoka kwenye akaunti.",
+      "phoneLabel": "Nambari ya simu kwenye akaunti",
+      "sendCode": "Tuma msimbo",
+      "codeLabel": "Msimbo wa uthibitisho",
+      "verify": "Thibitisha",
+      "statusBanned": "Akaunti imezuiwa",
+      "statusSuspended": "Akaunti imesimamishwa",
+      "sanctionsHeading": "Maamuzi kuhusu akaunti yako",
+      "noSanctions": "Hakuna maamuzi kwenye akaunti yako yanayoweza kukatiwa rufaa.",
+      "appealSent": "Rufaa yako imewasilishwa.",
+      "signOut": "Toka",
+      "action": {
+        "warning": "Onyo",
+        "limit": "Kikomo",
+        "suspend": "Kusimamishwa",
+        "ban": "Marufuku"
+      },
+      "appealNone": "Hakuna rufaa iliyowasilishwa",
+      "appealSubmitted": "Rufaa imewasilishwa, inasubiri mapitio",
+      "appealUpheld": "Rufaa imepitiwa: uamuzi umethibitishwa",
+      "appealOverturned": "Rufaa imepitiwa: uamuzi umebatilishwa",
+      "reviewReasonLabel": "Maelezo ya mhakiki",
+      "statementLabel": "Kwa nini unadhani uamuzi huu si sahihi?",
+      "submitAppeal": "Wasilisha rufaa",
+      "messagesHeading": "Ujumbe kuhusu rufaa yako",
+      "showMessages": "Onyesha ujumbe",
+      "noMessages": "Bado hakuna ujumbe.",
+      "fromYou": "Wewe",
+      "fromReviewer": "Mhakiki",
+      "messageLabel": "Ujumbe kwa mhakiki",
+      "sendMessage": "Tuma ujumbe"
     }
   },
   "loyalty": {

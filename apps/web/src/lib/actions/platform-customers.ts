@@ -111,3 +111,19 @@ export async function correctCustomerLanguageAction(customerId: string, _prev: L
   revalidatePath(`/platform/customers/${customerId}`);
   return { success: true };
 }
+
+export interface AppealReplyState { error?: string; success?: boolean }
+
+/** MASTER-03E: an administrator's reply on an appeal thread. The API enforces administrators only and audits it. */
+export async function replyToAppealAction(appealId: string, _prev: AppealReplyState, formData: FormData): Promise<AppealReplyState> {
+  const body = String(formData.get('body') ?? '').trim();
+  if (body.length < 1 || body.length > 1000) return { error: 'Enter a reply of up to 1000 characters.' };
+  try {
+    await apiFetch(`/platform/customers/appeals/${appealId}/messages`, { method: 'POST', body: JSON.stringify({ body }) });
+  } catch (err) {
+    if (err instanceof ApiError) return { error: err.message };
+    return { error: 'Something went wrong. Please try again.' };
+  }
+  revalidatePath(`/platform/customers/appeals/${appealId}`);
+  return { success: true };
+}

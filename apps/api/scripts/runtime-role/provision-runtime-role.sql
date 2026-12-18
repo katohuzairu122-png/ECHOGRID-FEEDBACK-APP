@@ -192,6 +192,7 @@ DECLARE
     ['legal_document_events', 'INSERT, SELECT'],
     ['legal_document_versions', 'INSERT, SELECT, UPDATE'],
     ['legal_documents', 'SELECT'],
+    ['legal_translation_reports', 'INSERT, SELECT, UPDATE'],
     ['loyalty_accounts', 'INSERT, SELECT, UPDATE'],
     ['loyalty_card_designs', 'INSERT, SELECT, UPDATE'],
     ['loyalty_program_entitlements', 'INSERT, SELECT, UPDATE'],

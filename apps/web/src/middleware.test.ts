@@ -67,6 +67,7 @@ describe('middleware — staff invitation acceptance (MASTER-01)', () => {
   it('serves the accept page to a signed-out invitee and keeps the platform workspace private', async () => {
     expect(redirectTarget(await middleware(request('/platform/staff/accept')))).toBeNull();
     expect(redirectTarget(await middleware(request('/staff-invitation')))).toBeNull();
+    expect(redirectTarget(await middleware(request('/appeal-access')))).toBeNull();
     expect(redirectTarget(await middleware(request('/platform/staff/accept/extra')))).toBe('/login');
     expect(redirectTarget(await middleware(request('/platform')))).toBe('/login');
   });

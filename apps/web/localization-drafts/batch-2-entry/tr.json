@@ -253,6 +253,51 @@
       "missingTokenDescription": "Bu bağlantı eksik.",
       "missingTokenBody": "Bu parola sıfırlama bağlantısında güvenlik belirteci eksik. E-posta uygulamanız bağlantıyı kısaltmış olabilir. Yeniden denemek için yeni bir bağlantı isteyin.",
       "requestNewLink": "Yeni bağlantı iste"
+    },
+    "appealAccess": {
+      "title": "Kısıtlamaya itiraz edin",
+      "intro": "Hesabınız askıya alındıysa veya yasaklandıysa itiraz etmek için telefonunuzu buradan doğrulayın. Bu sayfada yalnızca itirazlar yapılabilir.",
+      "limitedNotice": "Hesabınız kısıtlanmıştır. Burada kararları inceleyebilir, itiraz gönderebilir ve incelemeciye yazabilirsiniz. Topluluk, mesajlaşma, sadakat ve satın alma kullanılamaz kalır.",
+      "error": {
+        "invalid": "Kod geçersiz veya süresi dolmuş ya da bu hesap itiraz erişimini kullanamaz.",
+        "unavailable": "İtiraz erişimi şu anda kullanılamıyor.",
+        "rateLimited": "Çok fazla deneme. Lütfen daha sonra tekrar deneyin.",
+        "alreadyAppealed": "Bu karara zaten itiraz edildi.",
+        "decided": "Bu itiraz karara bağlandı, bu nedenle yeni mesajlar kapalıdır.",
+        "limit": "Bu itiraz için mesaj sınırına ulaşıldı."
+      },
+      "codeSent": "Numara kod alabiliyorsa bir kod gönderildi.",
+      "signedOut": "Oturumu kapattınız.",
+      "phoneLabel": "Hesaptaki telefon numarası",
+      "sendCode": "Kod gönder",
+      "codeLabel": "Doğrulama kodu",
+      "verify": "Doğrula",
+      "statusBanned": "Hesap yasaklandı",
+      "statusSuspended": "Hesap askıya alındı",
+      "sanctionsHeading": "Hesabınızla ilgili kararlar",
+      "noSanctions": "Hesabınızda itiraz edilebilecek bir karar yok.",
+      "appealSent": "İtirazınız gönderildi.",
+      "signOut": "Oturumu kapat",
+      "action": {
+        "warning": "Uyarı",
+        "limit": "Sınırlama",
+        "suspend": "Askıya alma",
+        "ban": "Yasak"
+      },
+      "appealNone": "İtiraz gönderilmedi",
+      "appealSubmitted": "İtiraz gönderildi, inceleme bekleniyor",
+      "appealUpheld": "İtiraz incelendi: karar onaylandı",
+      "appealOverturned": "İtiraz incelendi: karar iptal edildi",
+      "reviewReasonLabel": "İnceleyenin notu",
+      "statementLabel": "Bu kararın neden yanlış olduğunu düşünüyorsunuz?",
+      "submitAppeal": "İtirazı gönder",
+      "messagesHeading": "İtirazınızla ilgili mesajlar",
+      "showMessages": "Mesajları göster",
+      "noMessages": "Henüz mesaj yok.",
+      "fromYou": "Siz",
+      "fromReviewer": "İnceleyen",
+      "messageLabel": "İncelemeciye mesaj",
+      "sendMessage": "Mesajı gönder"
     }
   },
   "loyalty": {
