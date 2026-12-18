@@ -52,7 +52,13 @@ describe.skipIf(!url)('CG-01 internal publication and membership lifecycle (disp
         const service = new LegalDocumentService(tx as unknown as ReturnType<typeof buildDb>);
         const svc = new CommunityMembershipService(tx, SYNTHETIC_MEMBERSHIP_CONTROLS);
         const slug = 'community-participation-terms' as const;
-        const doc = bundle[slug]!;
+        const previewSlug = 'legal-contact-notices' as const;
+        const doc = { title: bundle[slug]!.title, body: 'SYNTHETIC CG01 TEST ONLY — ' + run };
+        const preview = await service.createDraft(author, { slug: previewSlug, locale: 'en', jurisdiction: 'GLOBAL', title: bundle[previewSlug]!.title, body: bundle[previewSlug]!.body });
+        await service.submit(preview.id, author);
+        await service.approve(preview.id, reviewer, 'CG01 internal test only');
+        await expect(service.publish(preview.id, reviewer, new Date().toISOString().slice(0,10))).rejects.toMatchObject({ code: 'LEGAL_STATE_CONFLICT' });
+        // Use a separate slug for the synthetic lifecycle; the preview remains unpublished.
         const draft = await service.createDraft(author, { slug, locale: 'en', jurisdiction: 'GLOBAL', title: doc.title, body: doc.body });
         await service.submit(draft.id, author);
         await service.approve(draft.id, reviewer, 'CG01 disposable synthetic test only');
