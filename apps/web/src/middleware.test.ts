@@ -63,6 +63,15 @@ describe('middleware — public business profile (A11)', () => {
   });
 });
 
+describe('middleware — staff invitation acceptance (MASTER-01)', () => {
+  it('serves the accept page to a signed-out invitee and keeps the platform workspace private', async () => {
+    expect(redirectTarget(await middleware(request('/platform/staff/accept')))).toBeNull();
+    expect(redirectTarget(await middleware(request('/staff-invitation')))).toBeNull();
+    expect(redirectTarget(await middleware(request('/platform/staff/accept/extra')))).toBe('/login');
+    expect(redirectTarget(await middleware(request('/platform')))).toBe('/login');
+  });
+});
+
 describe('middleware — public business directory (BP-02)', () => {
   it('serves /businesses to a signed-out visitor but keeps the business dashboard private', async () => {
     expect(redirectTarget(await middleware(request('/businesses')))).toBeNull();

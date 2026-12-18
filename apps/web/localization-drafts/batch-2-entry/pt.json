@@ -106,6 +106,21 @@
         "unavailable": "Não foi possível aceitar o convite. Tente novamente."
       }
     },
+    "staffInvitation": {
+      "title": "Junte-se à equipa da plataforma Tentaship",
+      "description": "Aceite o convite com a conta cujo e-mail verificado o recebeu. Ser-lhe-á atribuída a função indicada no convite.",
+      "missingToken": "Esta ligação de convite está incompleta. Abra novamente a ligação a partir do e-mail de convite.",
+      "login": "Iniciar sessão para aceitar",
+      "signup": "Criar uma conta",
+      "accept": "Aceitar convite",
+      "accepting": "A aceitar…",
+      "success": "Convite aceite. A abrir a consola da plataforma…",
+      "errors": {
+        "invalid": "Este convite é inválido, expirou ou foi emitido para outro endereço de e-mail.",
+        "alreadyStaff": "Esta conta já tem acesso à plataforma.",
+        "unavailable": "Não foi possível aceitar o convite. Tente novamente."
+      }
+    },
     "businessVerification": {
       "title": "Verifique o e-mail da sua empresa",
       "description": "Confirme o seu endereço de e-mail para ativar a conta da empresa.",

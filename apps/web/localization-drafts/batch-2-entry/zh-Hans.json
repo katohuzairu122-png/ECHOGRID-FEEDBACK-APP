@@ -106,6 +106,21 @@
         "unavailable": "无法接受邀请，请重试。"
       }
     },
+    "staffInvitation": {
+      "title": "加入 Tentaship 平台团队",
+      "description": "请使用收到此邀请的已验证邮箱所对应的账户接受邀请。您将获得邀请中指定的角色。",
+      "missingToken": "此邀请链接不完整。请重新从邀请邮件中打开链接。",
+      "login": "登录后接受",
+      "signup": "创建账户",
+      "accept": "接受邀请",
+      "accepting": "正在接受…",
+      "success": "邀请已接受。正在打开平台控制台…",
+      "errors": {
+        "invalid": "此邀请无效、已过期，或是发给另一个电子邮箱地址的。",
+        "alreadyStaff": "此账户已拥有平台访问权限。",
+        "unavailable": "无法接受邀请。请重试。"
+      }
+    },
     "businessVerification": {
       "title": "验证企业邮箱",
       "description": "确认您的电子邮件地址以激活企业账户。",

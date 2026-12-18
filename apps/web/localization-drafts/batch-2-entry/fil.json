@@ -106,6 +106,21 @@
         "unavailable": "Hindi matanggap ang imbitasyon. Subukang muli."
       }
     },
+    "staffInvitation": {
+      "title": "Sumali sa koponan ng platform ng Tentaship",
+      "description": "Tanggapin ang imbitasyon gamit ang account na ang na-verify na email address ang nakatanggap nito. Ibibigay sa iyo ang tungkuling nakasaad sa imbitasyon.",
+      "missingToken": "Hindi kumpleto ang link ng imbitasyong ito. Buksan muli ang link mula sa email ng imbitasyon.",
+      "login": "Mag-log in para tanggapin",
+      "signup": "Gumawa ng account",
+      "accept": "Tanggapin ang imbitasyon",
+      "accepting": "Tinatanggap…",
+      "success": "Tinanggap ang imbitasyon. Binubuksan ang console ng platform…",
+      "errors": {
+        "invalid": "Hindi wasto, nag-expire na, o ibinigay sa ibang email address ang imbitasyong ito.",
+        "alreadyStaff": "May access na sa platform ang account na ito.",
+        "unavailable": "Hindi matanggap ang imbitasyon. Pakisubukang muli."
+      }
+    },
     "businessVerification": {
       "title": "I-verify ang email ng negosyo",
       "description": "Kumpirmahin ang iyong email address para ma-activate ang account ng negosyo.",

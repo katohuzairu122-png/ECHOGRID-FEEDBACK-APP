@@ -106,6 +106,21 @@
         "unavailable": "Davet kabul edilemedi. Tekrar deneyin."
       }
     },
+    "staffInvitation": {
+      "title": "Tentaship platform ekibine katılın",
+      "description": "Daveti, doğrulanmış e-posta adresine gönderilen hesapla kabul edin. Davette belirtilen rol size verilecektir.",
+      "missingToken": "Bu davet bağlantısı eksik. Bağlantıyı davet e-postasından yeniden açın.",
+      "login": "Kabul etmek için giriş yapın",
+      "signup": "Hesap oluştur",
+      "accept": "Daveti kabul et",
+      "accepting": "Kabul ediliyor…",
+      "success": "Davet kabul edildi. Platform konsolu açılıyor…",
+      "errors": {
+        "invalid": "Bu davet geçersiz, süresi dolmuş veya başka bir e-posta adresi için verilmiş.",
+        "alreadyStaff": "Bu hesabın platforma erişimi zaten var.",
+        "unavailable": "Davet kabul edilemedi. Lütfen yeniden deneyin."
+      }
+    },
     "businessVerification": {
       "title": "İşletme e-postanızı doğrulayın",
       "description": "İşletme hesabınızı etkinleştirmek için e-posta adresinizi doğrulayın.",

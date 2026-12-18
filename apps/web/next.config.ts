@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
   // workspace packages by default. First needed now that apps/web actually
   // imports from it (Branch Mgmt Block 4's BusinessDto).
   transpilePackages: ['@echo-grid-feedback/shared-types'],
+  // MASTER-01: the staff invitation link is /platform/staff/accept#token=... Every page under /platform sits behind the platform layout, which
+  // refuses accounts that have no platform role yet (exactly the invitee), so the public path is served by a page outside it.
+  async rewrites() {
+    return [{ source: '/platform/staff/accept', destination: '/staff-invitation' }];
+  },
   async headers() {
     return [
       {
