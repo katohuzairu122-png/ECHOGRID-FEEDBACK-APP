@@ -212,8 +212,10 @@ describe('platform network moderation routes', () => {
     const enabled={...env('true'),ENVIRONMENT:'development' as const,TIDCS_PRIVATE_AV_PREVIEW_ENABLED:'true',TIDCS_PRIVATE_AV_BUCKET:bucket};
     const prefix=basePath+'/posts/'+handle+'/tidcs-av';
     expect((await app().request(prefix,{method:'GET'},enabled,ctx)).status).toBe(401);
-    state.authority={isOwner:false,delegation:null};
-    expect((await app().request(prefix,{method:'GET',headers:{authorization:`Bearer ${adminToken}`}},enabled,ctx)).status).toBe(403);
+    // An ordinary administrator keeps network:author (SEC-MEDIA-02), so the denial case is an account whose database-resolved authority has no author permission.
+    state.role='support';state.authority={isOwner:false,delegation:null};
+    const denied=await app().request(prefix,{method:'GET',headers:{authorization:`Bearer ${adminToken}`}},enabled,ctx);
+    expect(denied.status).toBe(403);expect(await denied.json()).toMatchObject({success:false,error:{code:'PLATFORM_PERMISSION_DENIED'}});
     expect(bucket.get).not.toHaveBeenCalled();expect(bucket.put).not.toHaveBeenCalled();
   });
 
