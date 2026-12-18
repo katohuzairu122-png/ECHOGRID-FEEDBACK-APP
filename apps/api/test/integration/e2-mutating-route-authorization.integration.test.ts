@@ -42,6 +42,8 @@ const VALIDATES_FIRST: Readonly<Record<string, string>> = {
   'POST /api/v1/staff-translation-notice': 'I18N-GOV-02C: any authenticated staff-plane account may acknowledge the translation notice for itself; the person is the verified session (never a body field) and the body is a closed schema checked first',
   'POST /api/v1/staff-quality-reports/:id/reopen': 'QUALITY-01 batch 2: a reporter reopens only their OWN report; the body is validated against a closed schema first, then ownership is checked under a row lock and a report that is not theirs is a generic 404',
   'POST /api/v1/staff-complaints': 'any staff member may file a complaint about governance (service resolves the reporter from the session)',
+  'POST /api/v1/customer-appeal-access/otp/request': 'MASTER-03E: public by design (a suspended or banned customer has no session yet); the body is a closed schema checked first, the feature control fails closed, the route is rate limited per phone and answers generically so no account state is revealed',
+  'POST /api/v1/customer-appeal-access/otp/verify': 'MASTER-03E: public by design (identity proof by phone code); the body is a closed schema checked first, rate limited per phone, a generic 401 for every failure, and only a suspended or banned customer receives the restricted appeal-only credential',
   'POST /api/v1/independent-governance/advance': 'grant checked in the service after validation (environment-configured reviewer grants); nothing runs without it',
   'POST /api/v1/independent-governance/assign': 'grant checked in the service after validation (environment-configured reviewer grants); nothing runs without it',
 };

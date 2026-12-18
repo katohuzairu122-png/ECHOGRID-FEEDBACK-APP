@@ -253,6 +253,51 @@
       "missingTokenDescription": "Akayungiro kano tekajjuvu.",
       "missingTokenBody": "Akayungiro kano ak'okukyusa ekigambo ky'ekyama tekalina koodi ya bukuumi. Pulogulaamu yo eya imeyiro eyinza okuba nga yasazeeko ekitundu kyako. Saba akayungiro akapya okugezaako nate.",
       "requestNewLink": "Saba akayungiro akapya"
+    },
+    "appealAccess": {
+      "title": "Okujulira ekkomo",
+      "intro": "Akawunti yo bwe eba nga ekwayiddwa oba ekugiddwa, kakasa essimu yo wano okujulira. Olupapula luno lulina okujulira kwokka.",
+      "limitedNotice": "Akawunti yo ekugiddwako ebiruubirirwa. Wano osobola okulaba ebyasalibwawo, okuwaayo okujulira n'okuwandiikira omulambuzi. Ekibiina, obubaka, obwesigwa n'okugula bijja kusigala nga tebiriwo.",
+      "error": {
+        "invalid": "Koodi si ntuufu oba esaliddwa, oba akawunti eno teyinza kukozesa kuyingira kw'okujulira.",
+        "unavailable": "Okuyingira kw'okujulira tekuliiwo kati.",
+        "rateLimited": "Okugezaako emirundi mingi nnyo. Gezaako nate oluvannyuma.",
+        "alreadyAppealed": "Okusalawo kuno kwajulirwa dda.",
+        "decided": "Okujulira kuno kusaliddwawo, n'olwekyo obubaka obuggya bukomekkedde.",
+        "limit": "Omuwendo gw'obubaka ogw'okujulira kuno gutuuse."
+      },
+      "codeSent": "Koodi etumiddwa singa ennamba esobola okugifuna.",
+      "signedOut": "Ofulumye.",
+      "phoneLabel": "Ennamba y'essimu ku akawunti",
+      "sendCode": "Weereza koodi",
+      "codeLabel": "Koodi ey'okukakasa",
+      "verify": "Kakasa",
+      "statusBanned": "Akawunti ekugiddwa",
+      "statusSuspended": "Akawunti ekwaiddwa",
+      "sanctionsHeading": "Ebyasalibwawo ku akawunti yo",
+      "noSanctions": "Tewali kusalawo ku akawunti yo okuyinza okujulirwa.",
+      "appealSent": "Okujulira kwo kuweereddwayo.",
+      "signOut": "Fuluma",
+      "action": {
+        "warning": "Okulabula",
+        "limit": "Ekkomo",
+        "suspend": "Okukwaiddwa",
+        "ban": "Okugoba"
+      },
+      "appealNone": "Tewali kujulira kuweereddwayo",
+      "appealSubmitted": "Okujulira kuweereddwayo, kulindiridde okulambulwa",
+      "appealUpheld": "Okujulira kulambuddwa: okusalawo kusigadde",
+      "appealOverturned": "Okujulira kulambuddwa: okusalawo kuggiddwawo",
+      "reviewReasonLabel": "Ebyawandiikibwa omulambuzi",
+      "statementLabel": "Lwaki olowooza okusalawo kuno kwa bubi?",
+      "submitAppeal": "Waayo okujulira",
+      "messagesHeading": "Obubaka ku kujulira kwo",
+      "showMessages": "Laga obubaka",
+      "noMessages": "Tewali bubaka bukyaliwo.",
+      "fromYou": "Ggwe",
+      "fromReviewer": "Omulambuzi",
+      "messageLabel": "Obubaka eri omulambuzi",
+      "sendMessage": "Weereza obubaka"
     }
   },
   "loyalty": {
@@ -4654,7 +4699,10 @@
         "kinds": {
           "business_registered": "Bizinesi empya ewandiisiddwa",
           "verification_submitted": "Okusaba okukakasa bizinesi kuweereddwayo",
-          "member_joined": "Mmemba omupya yeegasse ku nteekateeka y'obwesigwa"
+          "member_joined": "Mmemba omupya yeegasse ku nteekateeka y'obwesigwa",
+          "report_submitted": "Alipoota eri mu kulinda okwekebejjebwa",
+          "incident_reported": "Ekizibu mu mirimu kirippoota",
+          "appeal_submitted": "Okujulira ku bibonerezo kuweereddwa"
         }
       }
     },

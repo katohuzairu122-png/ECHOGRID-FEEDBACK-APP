@@ -253,6 +253,51 @@
       "missingTokenDescription": "此链接不完整。",
       "missingTokenBody": "此密码重置链接缺少安全令牌。您的电子邮件应用可能截断了链接。请申请新链接后重试。",
       "requestNewLink": "申请新链接"
+    },
+    "appealAccess": {
+      "title": "对限制提出申诉",
+      "intro": "如果您的账户被暂停或封禁，请在此验证手机号以提出申诉。此页面仅提供申诉功能。",
+      "limitedNotice": "您的账户受到限制。您可在此查看决定、提交申诉并联系审核人。社区、消息、会员积分和购买功能仍不可用。",
+      "error": {
+        "invalid": "验证码无效或已过期，或此账户无法使用申诉通道。",
+        "unavailable": "申诉通道暂时不可用。",
+        "rateLimited": "尝试次数过多，请稍后再试。",
+        "alreadyAppealed": "此决定已被申诉。",
+        "decided": "此申诉已有结论，新消息已关闭。",
+        "limit": "此申诉的消息数量已达上限。"
+      },
+      "codeSent": "如果该号码可接收验证码，验证码已发送。",
+      "signedOut": "您已退出登录。",
+      "phoneLabel": "账户上的手机号",
+      "sendCode": "发送验证码",
+      "codeLabel": "验证码",
+      "verify": "验证",
+      "statusBanned": "账户已被封禁",
+      "statusSuspended": "账户已暂停",
+      "sanctionsHeading": "关于您账户的决定",
+      "noSanctions": "您的账户没有可申诉的决定。",
+      "appealSent": "您的申诉已提交。",
+      "signOut": "退出登录",
+      "action": {
+        "warning": "警告",
+        "limit": "限制",
+        "suspend": "暂停",
+        "ban": "封禁"
+      },
+      "appealNone": "尚未提交申诉",
+      "appealSubmitted": "申诉已提交，等待审核",
+      "appealUpheld": "申诉已审核：维持原决定",
+      "appealOverturned": "申诉已审核：决定已撤销",
+      "reviewReasonLabel": "审核人备注",
+      "statementLabel": "您为什么认为这一决定有误？",
+      "submitAppeal": "提交申诉",
+      "messagesHeading": "关于您申诉的消息",
+      "showMessages": "显示消息",
+      "noMessages": "暂无消息。",
+      "fromYou": "您",
+      "fromReviewer": "审核人",
+      "messageLabel": "给审核人的消息",
+      "sendMessage": "发送消息"
     }
   },
   "loyalty": {
@@ -4654,7 +4699,10 @@
         "kinds": {
           "business_registered": "新商家已注册",
           "verification_submitted": "商家认证申请已提交",
-          "member_joined": "新会员已加入忠诚度计划"
+          "member_joined": "新会员已加入忠诚度计划",
+          "report_submitted": "待审核的报告",
+          "incident_reported": "已报告运营事件",
+          "appeal_submitted": "已提交处罚申诉"
         }
       }
     },

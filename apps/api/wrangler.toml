@@ -86,9 +86,9 @@ NETWORK_BUSINESS_DISTRIBUTION_ENABLED = "true"
 NETWORK_BUSINESS_PUBLISHING_ENABLED = "true"
 NETWORK_FEED_ENABLED = "true"
 NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED = "true"
-TENTASHIP_BADGES_ENABLED = "true"
-TENTASHIP_DROPS_ENABLED = "true"
-TENTASHIP_SHUFFLE_ENABLED = "true"
+TENTASHIP_BADGES_ENABLED = "false"
+TENTASHIP_DROPS_ENABLED = "false"
+TENTASHIP_SHUFFLE_ENABLED = "false"
 VERIFICATION_EVIDENCE_ENABLED = "true"
 CUSTOMER_PASSWORD_MIN_LENGTH = "8"
 CUSTOMER_SESSION_ACCESS_TTL_SECONDS = "900"
@@ -421,13 +421,20 @@ CUSTOMER_LEGACY_UPGRADE_ENABLED = "true"
 CUSTOMER_DELETION_ENABLED = "true"
 ENTITLEMENT_ENFORCEMENT_ENABLED = "true"
 B2B_RESEARCH_PUBLICATION_ENABLED = "true"
-TENTASHIP_BADGES_ENABLED = "true"
-TENTASHIP_SHUFFLE_ENABLED = "true"
-TENTASHIP_DROPS_ENABLED = "true"
+TENTASHIP_BADGES_ENABLED = "false"
+TENTASHIP_SHUFFLE_ENABLED = "false"
+TENTASHIP_DROPS_ENABLED = "false"
 # CL-02 MASTER-ACTIVATION: Partner capability enrollment (PCA-03), STAGING ONLY, for restricted internal testing (Owner assignment 2026-12-18). Inert until an
 # operator publishes participation terms (none are seeded); business-wide owner authority with billing:manage is still required. Production stays off.
 # Rollback: remove this line and redeploy staging.
 PCA_CAPABILITY_ENROLLMENT_ENABLED = "true"
+# MASTER-06 (TENTASHIP-OD-MASTER-06): restricted staging activation of completed, non-regulated, fail-closed features. STAGING ONLY; production stays unchanged.
+# Order matters: apply migrations through 0189 to staging BEFORE deploying (the staging database was at 0185 when this was written). No prize, payment or settlement control is touched.
+# Rollback: remove these lines and redeploy staging.
+QUALITY_REPORTS_ENABLED = "true"
+TRANSLATION_GOVERNANCE_ENABLED = "true"
+CUSTOMER_APPEALS_ENABLED = "true"
+TENTASHIP_SHUFFLE_DISCOVERY_ENABLED = "true"
 # --- CUSTOMER EMAIL SIGN-UP: STAGING ONLY, ACTIVATED (CUSTOMER-EMAIL-AUTH-STAGING-ACTIVATION-01). -----------------------------
 # The feature is ON in STAGING only, owner-authorized 2026-11-16. It must be "true" on BOTH this Worker and the web Worker
 # (the drift guard enforces that). Production sets nothing and stays off. Rollback: set "false" on both and redeploy. Values below are the

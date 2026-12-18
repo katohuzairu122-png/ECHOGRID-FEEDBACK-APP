@@ -2,8 +2,8 @@ import 'server-only';
 import { apiFetch } from './api-client';
 import { getActiveBusinessQuiet } from './business';
 
-export type InboxKind = 'business_registered' | 'verification_submitted' | 'member_joined';
-export type InboxItem = { kind: InboxKind; sourceId: string; businessId: string; name: string | null; occurredAt: string; read: boolean; accountId: string | null };
+export type InboxKind = 'business_registered' | 'verification_submitted' | 'member_joined' | 'report_submitted' | 'incident_reported' | 'appeal_submitted';
+export type InboxItem = { kind: InboxKind; sourceId: string; businessId: string | null; name: string | null; occurredAt: string; read: boolean; accountId: string | null };
 export type InboxData = { items: InboxItem[]; unread: number; more: boolean; preferences: { kind: InboxKind; enabled: boolean }[] };
 export const platformInboxPath = '/platform/notifications';
 export const businessInboxPath = '/dashboard/notifications/inbox';

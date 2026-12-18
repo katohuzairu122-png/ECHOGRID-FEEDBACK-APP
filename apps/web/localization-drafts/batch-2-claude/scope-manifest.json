@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2418,
+  "sourceKeysInNamespaces": 2461,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2350,
+  "inScope": 2393,
   "byBatch": {
-    "b1-shared-ui": 328,
+    "b1-shared-ui": 336,
     "b2-dashboard": 642,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 676,
+    "b5-platform": 711,
     "b6-legal": 197
   },
   "keys": [
@@ -611,12 +611,32 @@
       "batch": "b1-shared-ui"
     },
     {
+      "key": "common.reportIssue.categories.ACCOUNT_PROBLEM",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.BUSINESS_COMPLAINT",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.CUSTOMER_COMPLAINT",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
       "key": "common.reportIssue.categories.DISPLAY_PROBLEM",
       "namespace": "common",
       "batch": "b1-shared-ui"
     },
     {
       "key": "common.reportIssue.categories.FEATURE_NOT_WORKING",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.OPERATIONAL_INCIDENT",
       "namespace": "common",
       "batch": "b1-shared-ui"
     },
@@ -772,6 +792,26 @@
     },
     {
       "key": "common.reportIssue.limit",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.screenshotHint",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.screenshotInvalid",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.screenshotLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.screenshotNotSaved",
       "namespace": "common",
       "batch": "b1-shared-ui"
     },
@@ -9186,7 +9226,72 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.quality.attachments.download",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.none",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.rescan",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.rescanFailed",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.scan.CLEAN",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.scan.INFECTED",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.scan.PENDING",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.scan.SCAN_UNAVAILABLE",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.scanning",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.title",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.quality.back",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.classEVIDENCE",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.classEXTENDED",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.classSTANDARD",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -9231,6 +9336,11 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.quality.errAssignee",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.quality.errConflict",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -9246,12 +9356,22 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.quality.errIrreversible",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.quality.errUnavailable",
       "namespace": "platform",
       "batch": "b5-platform"
     },
     {
       "key": "platform.console.quality.errVerifier",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.escalatedBadge",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -9306,6 +9426,46 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.quality.handlingAssignee",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingEscalate",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingLegalHold",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingPriority",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingReason",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingRetention",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingSubmit",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.quality.historyTitle",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -9332,6 +9492,26 @@
     },
     {
       "key": "platform.console.quality.pageLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.priorityHIGH",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.priorityLOW",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.priorityNORMAL",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.priorityURGENT",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -9757,6 +9937,41 @@
     },
     {
       "key": "platform.customers.appeals.liftApplied",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.customer",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.heading",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.none",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.replyLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.reviewer",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.send",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.customers.appeals.messages.sent",
       "namespace": "platform",
       "batch": "b5-platform"
     },

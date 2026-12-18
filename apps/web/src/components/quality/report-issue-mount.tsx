@@ -1,6 +1,6 @@
 import { hasCustomerSession } from '@/lib/customer-session';
 import { hasSession } from '@/lib/session';
-import { isQualityReportsPanelEnabled } from '@/lib/quality-report';
+import { isQualityAttachmentsPanelEnabled, isQualityReportsPanelEnabled } from '@/lib/quality-report';
 import { ReportIssuePanel } from './report-issue-panel';
 
 /**
@@ -10,5 +10,5 @@ import { ReportIssuePanel } from './report-issue-panel';
 export async function ReportIssueMount() {
   if (!isQualityReportsPanelEnabled()) return null;
   const signedIn = (await hasCustomerSession()) || (await hasSession());
-  return <ReportIssuePanel anonymous={!signedIn} />;
+  return <ReportIssuePanel anonymous={!signedIn} attachments={signedIn && isQualityAttachmentsPanelEnabled()} />;
 }

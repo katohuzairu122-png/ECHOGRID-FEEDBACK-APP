@@ -21,6 +21,11 @@ export const QUALITY_REPORT_CATEGORIES = [
   'ACCESSIBILITY_PROBLEM',
   'SECURITY_VULNERABILITY',
   'SUGGESTION',
+  // MASTER-05 unified intake: complaints, account problems and operational incidents share this foundation (community violations keep their own governed content-report workflow).
+  'CUSTOMER_COMPLAINT',
+  'BUSINESS_COMPLAINT',
+  'ACCOUNT_PROBLEM',
+  'OPERATIONAL_INCIDENT',
   'OTHER',
 ] as const;
 export type QualityReportCategory = (typeof QUALITY_REPORT_CATEGORIES)[number];
@@ -158,6 +163,28 @@ export const qualityTransitionInputSchema = z.object({
   if (v.to === 'REJECTED' && !v.note) ctx.addIssue({ code: 'custom', path: ['note'], message: 'A rejection needs an internal reason.' });
 });
 export type QualityTransitionInput = z.infer<typeof qualityTransitionInputSchema>;
+
+/** MASTER-05: staff handling of a report (assignment, priority, escalation, retention classification, legal hold). Never changes report content. */
+export const QUALITY_PRIORITIES = ['LOW', 'NORMAL', 'HIGH', 'URGENT'] as const;
+export type QualityPriority = (typeof QUALITY_PRIORITIES)[number];
+export const QUALITY_RETENTION_CLASSES = ['STANDARD', 'EXTENDED', 'EVIDENCE'] as const;
+export type QualityRetentionClass = (typeof QUALITY_RETENTION_CLASSES)[number];
+/** Provisional retention (days) per class; configurable Owner policy, not final. EVIDENCE is never purged automatically. */
+export const QUALITY_RETENTION_DAYS_PROVISIONAL: Readonly<Record<QualityRetentionClass, number | null>> = { STANDARD: 730, EXTENDED: 1825, EVIDENCE: null };
+const reason = z.string().transform(cleanReportText).pipe(z.string().min(5).max(QUALITY_NOTE_MAX));
+export const qualityHandlingInputSchema = z.object({
+  assigneeUserId: uuid.nullable().optional(),
+  priority: z.enum(QUALITY_PRIORITIES).optional(),
+  escalate: z.boolean().optional(),
+  retentionClass: z.enum(QUALITY_RETENTION_CLASSES).optional(),
+  legalHold: z.boolean().optional(),
+  reason: reason.optional(),
+}).strict().superRefine((v, ctx) => {
+  const keys = ['assigneeUserId', 'priority', 'escalate', 'retentionClass', 'legalHold'] as const;
+  if (!keys.some((k) => v[k] !== undefined)) ctx.addIssue({ code: 'custom', message: 'Nothing to change.' });
+  if ((v.escalate === true || v.legalHold !== undefined || v.retentionClass === 'EVIDENCE') && !v.reason) ctx.addIssue({ code: 'custom', path: ['reason'], message: 'Escalation, legal hold and evidence classification need a reason.' });
+});
+export type QualityHandlingInput = z.infer<typeof qualityHandlingInputSchema>;
 
 /** The reporter's own reopen. The text is visible to staff only. */
 export const qualityReopenInputSchema = z.object({

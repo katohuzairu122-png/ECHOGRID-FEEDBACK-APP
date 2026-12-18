@@ -1,0 +1,58 @@
+{
+  "common.reportIssue.categories.CUSTOMER_COMPLAINT": [
+    "ग्राहक शिकायत",
+    "کسٹمر کی شکایت",
+    "Reklamo ng customer",
+    "গ্রাহকের অভিযোগ",
+    "Malalamiko ya mteja",
+    "Okwemulugunya kw'omuguzi",
+    "Müşteri şikâyeti",
+    "Kundenbeschwerde",
+    "Reclamação de cliente",
+    "Жалоба клиента",
+    "Keluhan pelanggan",
+    "客户投诉"
+  ],
+  "common.reportIssue.categories.BUSINESS_COMPLAINT": [
+    "व्यवसाय शिकायत",
+    "کاروبار کی شکایت",
+    "Reklamo ng negosyo",
+    "ব্যবসার অভিযোগ",
+    "Malalamiko ya biashara",
+    "Okwemulugunya kw'ebizinensi",
+    "İşletme şikâyeti",
+    "Beschwerde eines Unternehmens",
+    "Reclamação de empresa",
+    "Жалоба бизнеса",
+    "Keluhan bisnis",
+    "商家投诉"
+  ],
+  "common.reportIssue.categories.ACCOUNT_PROBLEM": [
+    "खाते की समस्या",
+    "اکاؤنٹ کا مسئلہ",
+    "Problema sa account",
+    "অ্যাকাউন্ট সমস্যা",
+    "Tatizo la akaunti",
+    "Obuzibu ku akawunti",
+    "Hesap sorunu",
+    "Kontoproblem",
+    "Problema de conta",
+    "Проблема с аккаунтом",
+    "Masalah akun",
+    "账户问题"
+  ],
+  "common.reportIssue.categories.OPERATIONAL_INCIDENT": [
+    "संचालन संबंधी घटना",
+    "آپریشنل واقعہ",
+    "Insidente sa operasyon",
+    "পরিচালনাগত ঘটনা",
+    "Tukio la kiutendaji",
+    "Ekizibu mu mirimu",
+    "Operasyonel olay",
+    "Betriebsstörung",
+    "Incidente operacional",
+    "Операционный инцидент",
+    "Insiden operasional",
+    "运营事件"
+  ]
+}

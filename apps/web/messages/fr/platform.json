@@ -322,6 +322,15 @@
         "submit": "Enregistrer la décision",
         "saving": "Enregistrement...",
         "success": "Décision enregistrée."
+      },
+      "messages": {
+        "heading": "Correspondance",
+        "none": "Aucun message pour le moment.",
+        "customer": "Client",
+        "reviewer": "Réviseur",
+        "replyLabel": "Répondre au client",
+        "send": "Envoyer la réponse",
+        "sent": "Réponse envoyée."
       }
     }
   },
@@ -749,7 +758,39 @@
         "anonymous": "Visiteur anonyme"
       },
       "revisionLabel": "Version de la langue",
-      "appVersionLabel": "Version de l’application"
+      "appVersionLabel": "Version de l’application",
+      "handlingTitle": "Traitement",
+      "handlingPriority": "Priorité",
+      "handlingAssignee": "Assigner à (ID utilisateur, vide pour conserver)",
+      "handlingEscalate": "Escalader (irréversible)",
+      "handlingRetention": "Classe de conservation",
+      "handlingLegalHold": "Blocage juridique (empêche la suppression automatique)",
+      "handlingReason": "Motif (obligatoire pour l'escalade, le blocage juridique et les preuves)",
+      "handlingSubmit": "Enregistrer le traitement",
+      "escalatedBadge": "Escaladé",
+      "priorityLOW": "Basse",
+      "priorityNORMAL": "Normale",
+      "priorityHIGH": "Haute",
+      "priorityURGENT": "Urgente",
+      "classSTANDARD": "Standard",
+      "classEXTENDED": "Prolongée",
+      "classEVIDENCE": "Preuve (jamais supprimée automatiquement)",
+      "errAssignee": "La personne assignée doit être un utilisateur actif du support ou administrateur.",
+      "errIrreversible": "L'escalade et la classification comme preuve sont irréversibles.",
+      "attachments": {
+        "title": "Captures d'écran",
+        "none": "Aucune capture d'écran n'a été jointe.",
+        "download": "Télécharger",
+        "rescan": "Analyser à nouveau",
+        "scanning": "Analyse en cours...",
+        "rescanFailed": "L'analyse n'a pas pu être lancée. Réessayez plus tard.",
+        "scan": {
+          "CLEAN": "Analysée : saine",
+          "PENDING": "Analyse en attente",
+          "INFECTED": "Bloquée : logiciel malveillant détecté",
+          "SCAN_UNAVAILABLE": "Analyse indisponible"
+        }
+      }
     },
     "translation": {
       "description": "Classe de publication et preuves de chaque langue rédigée, et corrections proposées pour ses textes. Une langue n’est présentée comme relue par des humains que si un enregistrement l’atteste.",

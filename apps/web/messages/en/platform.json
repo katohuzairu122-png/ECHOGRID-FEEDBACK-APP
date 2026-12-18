@@ -322,6 +322,15 @@
         "submit": "Record decision",
         "saving": "Saving...",
         "success": "Decision recorded."
+      },
+      "messages": {
+        "heading": "Correspondence",
+        "none": "No messages yet.",
+        "customer": "Customer",
+        "reviewer": "Reviewer",
+        "replyLabel": "Reply to the customer",
+        "send": "Send reply",
+        "sent": "Reply sent."
       }
     }
   },
@@ -749,7 +758,39 @@
         "anonymous": "Anonymous visitor"
       },
       "revisionLabel": "Language version",
-      "appVersionLabel": "App version"
+      "appVersionLabel": "App version",
+      "handlingTitle": "Handling",
+      "handlingPriority": "Priority",
+      "handlingAssignee": "Assign to (user ID, leave empty to keep)",
+      "handlingEscalate": "Escalate (cannot be withdrawn)",
+      "handlingRetention": "Retention class",
+      "handlingLegalHold": "Legal hold (prevents automatic deletion)",
+      "handlingReason": "Reason (required for escalation, legal hold and evidence)",
+      "handlingSubmit": "Save handling",
+      "escalatedBadge": "Escalated",
+      "priorityLOW": "Low",
+      "priorityNORMAL": "Normal",
+      "priorityHIGH": "High",
+      "priorityURGENT": "Urgent",
+      "classSTANDARD": "Standard",
+      "classEXTENDED": "Extended",
+      "classEVIDENCE": "Evidence (never auto-deleted)",
+      "errAssignee": "The assignee must be an active support or admin user.",
+      "errIrreversible": "Escalation and evidence classification cannot be undone.",
+      "attachments": {
+        "title": "Screenshots",
+        "none": "No screenshots were attached.",
+        "download": "Download",
+        "rescan": "Scan again",
+        "scanning": "Scanning...",
+        "rescanFailed": "The scan could not be run. Try again later.",
+        "scan": {
+          "CLEAN": "Scanned: clean",
+          "PENDING": "Scan pending",
+          "INFECTED": "Blocked: malware found",
+          "SCAN_UNAVAILABLE": "Scan unavailable"
+        }
+      }
     },
     "translation": {
       "description": "Release class and evidence of each drafted language, and corrections proposed for its text. A language is shown as human-reviewed only when a record says so.",

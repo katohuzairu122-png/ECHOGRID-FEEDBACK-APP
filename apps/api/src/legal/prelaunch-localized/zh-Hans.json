@@ -1,0 +1,58 @@
+{
+  "terms-of-service": {
+    "title": "平台服务条款",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n运营方：INFINICUS LLC（法定所有者和运营方），品牌为 Tentaship。本草案仅适用于 Tentaship 的受邀限定测试。\n\n1. 范围与资格\n本条款适用于使用客户、员工或商家账户的受邀测试参与者。参与需要您自己控制的账户。最低年龄及合格国家：[PENDING VERIFIED AGE AND JURISDICTION RULES]。\n\n2. 账户与安全\n请保密凭据，每人使用一个账户，并通过批准的支持渠道报告任何疑似泄露。员工和商家角色仅限于被授予的权限；不得共享角色或凭据。\n\n3. 可接受的使用\n不得将服务用于违法行为、欺诈、骚扰、冒充、自动化抓取数据或规避安全控制，也不得未经授权处理第三方数据。不得尝试访问其他租户的数据。\n\n4. 测试积分、奖励与资金\n测试期间，积分和奖励没有货币价值，也不产生财务义务。不允许真实购买、付款、结算或定价。\n\n5. 功能与变更\n测试期间功能可能随时被更改、停用或撤回。新功能仅在独立控制开关之后发布，您的环境中可能不可用。\n\n6. 暂停与申诉\n账户可能因违反本条款、安全风险或法律义务而受到限制。每项限制均被记录；符合条件的参与者可按《审核与申诉政策》申请复核。\n\n7. 隐私、通信与数据\n个人数据按《隐私政策》和《消息政策》处理。账户删除遵循其中的保留规则。\n\n8. 免责声明与责任\n测试按现状提供。责任限制、保证与赔偿：[PENDING COUNSEL-VERIFIED TERMS]。法定消费者权利不受影响。\n\n9. 本条款的变更\n重大变更需要您在继续受影响的活动前重新接受当前版本。无实质影响的排版更正无需如此。\n\n10. 适用法律与联系\n适用法律和管辖：[PENDING JURISDICTION]。通知遵循《法律联系与通知》文件。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "privacy-policy": {
+    "title": "隐私政策",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n控制者（临时）：INFINICUS LLC（法定所有者和运营方），品牌为 Tentaship。限定测试中应尽可能使用合成数据。\n\n1. 我们处理的数据\n账户标识符、认证与安全事件、手机验证状态、成员资格、积分活动、举报与审核记录、支持消息、语言和通知偏好，以及可选的发现偏好。\n\n2. 目的\n运营、保护和评估服务，防止滥用，尊重同意选择，履行法律义务，并支持参与者。营销需要单独许可。\n\n3. 法律依据\n[PENDING VERIFIED LEGAL BASIS PER PURPOSE AND JURISDICTION]。\n\n4. 访问边界\n访问按角色和目的限制。平台员工只看到已遮蔽的标识符和计数，看不到姓名、联系方式、私信、凭据或商家控制的余额。商家只能看到自己的客户和计划。\n\n5. 共享与处理者\n基础设施、消息和电子邮件提供商依书面条款作为处理者：[PENDING VERIFIED PROCESSOR LIST AND TRANSFER MECHANISMS]。个人数据不会出售。\n\n6. 您的权利\n您可通过批准的支持或产品工具请求访问、更正、删除或限制，并可随时撤回同意。法定投诉权利不受限制。\n\n7. 保留\n同意证据、积分历史以及审核或暂停记录在必要时保留，并尽可能去标识化；其他数据在法律和技术核查的前提下删除。举报附件遵循举报保留类别。期限：[PENDING LEGALLY VERIFIED PERIODS]；任何临时数值均可配置。已记录的法律保全会暂停删除。\n\n8. 安全\n适用访问控制、租户隔离、审计日志和传输加密。事件处理与通知义务：[PENDING VERIFIED PROCEDURE]。\n\n9. 儿童\n不面向低于最低年龄者：[PENDING VERIFIED AGE]。\n\n10. 联系\n参见《法律联系与通知》。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "cookie-notice": {
+    "title": "Cookie 通知",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n说明限定测试中使用的浏览器存储。\n\n1. 必要存储\n会话和安全偏好（CSRF、续期）、语言和显示主题对所请求的服务必不可少，无需同意。\n\n2. 可选存储\n分析或广告存储已关闭，仅在单独授权及任何必要同意后启用。您可拒绝或撤回，而不会失去基本功能。\n\n3. 清单\nCookie、本地存储键、提供商和期限的最终清单：[PENDING VERIFIED INVENTORY]。\n\n4. 您的选择\n浏览器设置可能阻止存储，部分功能将无法工作。同意选择连同向您展示的版本一并记录。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "loyalty-rewards-terms": {
+    "title": "忠诚度与奖励条款",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n参与商家通过 Tentaship 管理的积分和奖励规则。\n\n1. 计划\n每个参与商家自行确定其计划、资格、积分规则和奖励。Tentaship 提供工具，不保证任何商家的优惠。\n\n2. 获取与兑换\n积分仅可由授权人员通过商家规定的途径添加、调整或兑换，并附有记录的理由和可审计的账本条目。更正通过冲销条目进行；历史记录绝不删除。\n\n3. 无货币价值\n测试积分和奖励不是货币，不可兑现，也不产生真实的财务义务。本草案不允许过期、没收、退款或结算：[PENDING POLICY]。\n\n4. 成员资格\n加入、退出、重新加入和恢复遵循《社区参与条款》。已关闭积分账户的存储余额予以保留，并在重新加入时恢复。\n\n5. 争议\n请通过产品内举报或支持报告积分差异；商家和平台可复核账本。测试期间不承诺响应时间。\n\n6. 随机奖励与促销\n不提供抽奖、奖品或付费参与。未来任何随机或赞助奖励需要单独的条款和接受。\n\n7. 变更\n积分处理方式的重大变更需要重新接受。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "community-participation-terms": {
+    "title": "社区参与条款",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n适用于可选的社区参与（网络动态、发现及相关功能）。参与是自愿的。\n\n1. 加入、重新加入与恢复\n加入、重新加入和恢复各自都需要您明确接受当前版本。接受连同向您展示的版本和内容哈希一并记录。\n\n2. 退出\n成员可随时退出。其积分账户关闭，存储余额在重新加入时恢复。\n\n3. 重大变更\n重大变更需要重新接受；在您接受之前，新的社区活动将暂停，成员资格和积分保持不变。成员可接受或退出。资格、义务、积分处理、隐私目的和参与限制的变更属于重大变更；无实质影响的排版更正不是。\n\n4. 行为\n适用《社区准则》和《消息政策》。违规时参与可被限制，并附有记录的理由和复核途径。\n\n5. 支持复核\n支持复核是非正式的，不承诺期限。\n\n6. 记录与保留\n同意证据、积分历史以及审核或暂停记录在必要时保留，并尽可能去标识化；其他数据在适用法律和技术核查的前提下删除。法律保全需要所有者记录理由和日期。保留期限和法律依据：[PENDING]。\n\n7. 资格\n动态和关注需要已验证的手机。年龄和国家规则：[PENDING]。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "community-standards": {
+    "title": "社区准则",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n对所有使用社区功能者的预期行为。\n\n1. 尊重\n请尊重参与者。禁止骚扰、威胁、仇恨和歧视。\n\n2. 诚实\n不得欺诈、欺骗、冒充、虚假评价或误导性优惠。\n\n3. 隐私\n不得披露他人的私人信息或发布非法内容。\n\n4. 发布\n仅使用您的角色被授予的发布能力。官方发布仅属于经验证的平台所有者和所有者委托的发布者；内容须经自动筛查和审核。\n\n5. 举报\n请在产品内举报疑似违规。授权审核员审查举报；举报人不会获知其他账户的私人细节。\n\n6. 执行\n授权审核可警告、限制内容或活动、暂停或封禁。每项行动均记录理由，并可应请求复核。测试审核不允许对无关人员实施真实执行。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "business-services-agreement": {
+    "title": "商家服务协议",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n在接受本协议的商家所有者与 INFINICUS LLC（法定所有者和运营方，品牌为 Tentaship）之间，用于限定测试。\n\n1. 服务\n用于分店、员工、忠诚度计划、目录和客户互动的工具。服务以合成记录提供，仅用于测试。\n\n2. 所有者责任\n所有者负责授权员工的访问、输入的准确性、与客户的法律沟通以及其受托人的行为。每次接受均以所有者名义连同版本和哈希记录。\n\n3. 客户数据\n商家只能为运营其计划而使用客户数据。适用客户隐私规则和《数据处理协议》。平台员工看不到商家控制的余额。\n\n4. 费用与计费\n不允许真实计费、结算或商业履行：[PENDING PRICING AND PAYMENT TERMS]。\n\n5. 暂停与终止\n任何一方均可终止其参与；平台可因安全、违规或法律原因暂停。数据导出和删除遵循保留规则。\n\n6. 责任与适用法律\n责任、保证、赔偿和适用法律：[PENDING COUNSEL-VERIFIED TERMS]。\n\n7. 变更\n重大变更需要所有者重新接受，方可继续受影响的功能。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "b2b-participation-terms": {
+    "title": "商家间参与条款",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n适用于商家之间可选的发现与合作。\n\n1. 自愿参与\n发现与合作是自愿的，并受角色权限和商家验证约束。\n\n2. 信息共享\n仅共享经授权的商业信息。不得披露客户记录或发送未经请求的消息。\n\n3. 合作\n测试合作不是具有约束力的商业合同。任何一方可通过现有控制撤回或终止请求。\n\n4. 财务\n财务义务不在本协议范围内：[PENDING]。\n\n5. 行为与执行\n适用《社区准则》和《消息政策》；违规可限制商家间访问，并记录理由。\n\n6. 接受\n由商家所有者接受，连同所展示的版本一并记录。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "survey-research-terms": {
+    "title": "调查与研究条款",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n通过平台开展的调查和意见研究的规则。\n\n1. 自愿\n参与是自愿的，可随时停止。\n\n2. 目的与最小化\n收集前说明目的，仅收集必要信息。敏感或可识别信息需要单独批准的依据。\n\n3. 测试\n测试期间请使用合成答案。\n\n4. 汇总结果\n结果仅在高于隐私阈值并有访问控制的情况下汇总显示。\n\n5. 权利\n撤回和删除权利遵循《隐私政策》。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "messaging-policy": {
+    "title": "消息政策",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n通过平台或由平台发送的消息、通知和电子邮件的规则。\n\n1. 允许的消息\n消息限于经授权的关系和正当的服务目的。\n\n2. 禁止事项\n禁止骚扰、垃圾信息、冒充和披露私人信息。\n\n3. 营销\n营销需要单独许可和有效的退订。服务和安全消息可在无营销许可的情况下发送。\n\n4. 语言与偏好\n消息在可用时使用您选择的语言；您可管理渠道和类别。\n\n5. 测试\n测试通信仅使用指定的收件人。\n\n6. 记录\n投递和审核记录受访问控制和保留约束；平台员工看不到消息内容。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "data-processing-agreement": {
+    "title": "数据处理协议 — 测试草案",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n使用平台处理客户数据的商家的处理条款草案。\n\n1. 角色\n商家：其客户数据的控制者。平台：为计划运营的处理者，[PENDING FINAL ROLE DETERMINATION FOR PLATFORM-LEVEL PROCESSING]。\n\n2. 指示与目的\n仅按有记录的指示并为有记录的测试目的进行处理。\n\n3. 保密与安全\n访问控制、租户隔离、审计日志和人员保密。事件通知：[PENDING TIMEFRAME]。\n\n4. 子处理者与传输\n[PENDING VERIFIED SUBPROCESSOR LIST AND TRANSFER MECHANISMS]。\n\n5. 协助与权利\n必要时协助处理数据主体请求和影响评估。\n\n6. 删除与返还\n服务结束时按保留时间表删除或返还：[PENDING]。\n\n7. 审计\n审计条款：[PENDING]。\n\n8. 测试\n开发中请使用合成数据。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "moderation-appeals-policy": {
+    "title": "审核与申诉政策",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n限制如何施行、记录和复核。\n\n1. 决定\n一项决定在仅追加的记录中登记行为者、理由、类别、时间和影响。警告、暂停和封禁是不同的。\n\n2. 举报\n授权审核员审查账户和内容举报，且不向被举报账户披露举报人。\n\n3. 申诉\n符合条件的参与者可用简短陈述对处罚提出申诉。由与实施者不同的复核人决定：维持或撤销，并说明理由。被撤销的限制予以解除，解除被记录。无法登录的账户的申诉：[PENDING OWNER-APPROVED INTAKE]。\n\n4. 法定权利\n法定投诉权利不受限制；测试期间不承诺响应时间。\n\n5. 证据与隐私\n必要的证据予以保留，无关人员受到保护；截图为私密且访问受限。\n\n6. 法律保全\n所有者作出的、记录了理由和日期的法律保全会暂停相关记录的删除。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "international-addenda": {
+    "title": "国际附录",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n各国特定条款的占位。\n\n1. 无授权运营\n限定测试不允许在任何司法辖区进行商业运营。\n\n2. 各国条款\n各国特定的权利、年龄规则、通知、税务、语言要求和争议解决：[PENDING VERIFICATION PER COUNTRY]。\n\n3. 适用法律\n本草案不选择适用法律。\n\n4. 语言\n除非另有说明，翻译均为机器辅助草案；在有审阅过的译文之前，以英文文本为准。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  },
+  "legal-contact-notices": {
+    "title": "法律联系与通知",
+    "body": "临时内部测试文件 — 并非最终公开条款 / PROVISIONAL INTERNAL TEST DOCUMENT — NOT FINAL PUBLIC TERMS\n\n运营方：INFINICUS LLC。品牌：Tentaship。\n\n1. 运营方\nINFINICUS LLC。注册地址：[PENDING VERIFIED ADDRESS]。\n\n2. 法律联系人\n[PENDING VERIFIED CONTACT]。\n\n3. 适用法律\n[PENDING JURISDICTION]。\n\n4. 通知\n经核实后，法律通知在法律联系人处接收；在此之前，请使用批准的测试支持渠道提交开发反馈。\n\n5. 公开生效日期\n[PENDING FINAL RELEASE]。\n\n待核实事实以方括号显示，须在任何公开发布前核实。本草案不构成法律意见、法律结论或所有者的最终批准。\n\n临时 AI 辅助翻译。未经专业认证，也未经法律审阅。以英文文本为准。\nVersion: master-03-preview-1 (zh-Hans). Public effective date: pending final release."
+  }
+}

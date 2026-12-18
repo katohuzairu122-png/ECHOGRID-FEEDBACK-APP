@@ -253,6 +253,51 @@
       "missingTokenDescription": "Hindi kumpleto ang link na ito.",
       "missingTokenBody": "Wala ang security token sa link na ito para sa pag-reset. Maaaring naputol ang link sa email app mo. Humiling ng bagong link para subukan ulit.",
       "requestNewLink": "Humiling ng bagong link"
+    },
+    "appealAccess": {
+      "title": "Mag-apela sa paghihigpit",
+      "intro": "Kung suspendido o pinagbawalan ang iyong account, i-verify dito ang iyong telepono para mag-apela. Mga apela lamang ang available sa pahinang ito.",
+      "limitedNotice": "Pinaghihigpitan ang iyong account. Dito mo maaaring suriin ang mga desisyon, magsumite ng apela at sumulat sa tagasuri. Mananatiling hindi available ang komunidad, pagmemensahe, loyalty at pagbili.",
+      "error": {
+        "invalid": "Hindi wasto o nag-expire na ang code, o hindi magagamit ng account na ito ang access sa apela.",
+        "unavailable": "Hindi available ngayon ang access sa apela.",
+        "rateLimited": "Masyadong maraming pagtatangka. Subukan muli mamaya.",
+        "alreadyAppealed": "Naapela na ang desisyong ito.",
+        "decided": "Napagpasyahan na ang apelang ito, kaya sarado na ang mga bagong mensahe.",
+        "limit": "Naabot na ang limitasyon ng mensahe para sa apelang ito."
+      },
+      "codeSent": "May ipinadalang code kung kayang tumanggap nito ang numero.",
+      "signedOut": "Nakapag-sign out ka na.",
+      "phoneLabel": "Numero ng telepono sa account",
+      "sendCode": "Ipadala ang code",
+      "codeLabel": "Code ng pag-verify",
+      "verify": "I-verify",
+      "statusBanned": "Pinagbawalan ang account",
+      "statusSuspended": "Suspendido ang account",
+      "sanctionsHeading": "Mga desisyon sa iyong account",
+      "noSanctions": "Walang desisyon sa iyong account na maaaring iapela.",
+      "appealSent": "Naisumite ang iyong apela.",
+      "signOut": "Mag-sign out",
+      "action": {
+        "warning": "Babala",
+        "limit": "Limitasyon",
+        "suspend": "Suspensyon",
+        "ban": "Pagbabawal"
+      },
+      "appealNone": "Walang isinumiteng apela",
+      "appealSubmitted": "Naisumite ang apela, hinihintay ang pagsusuri",
+      "appealUpheld": "Nasuri ang apela: pinagtibay ang desisyon",
+      "appealOverturned": "Nasuri ang apela: binawi ang desisyon",
+      "reviewReasonLabel": "Tala ng tagasuri",
+      "statementLabel": "Bakit sa palagay mo ay mali ang desisyong ito?",
+      "submitAppeal": "Isumite ang apela",
+      "messagesHeading": "Mga mensahe tungkol sa iyong apela",
+      "showMessages": "Ipakita ang mga mensahe",
+      "noMessages": "Wala pang mensahe.",
+      "fromYou": "Ikaw",
+      "fromReviewer": "Tagasuri",
+      "messageLabel": "Mensahe sa tagasuri",
+      "sendMessage": "Ipadala ang mensahe"
     }
   },
   "loyalty": {
@@ -4654,7 +4699,10 @@
         "kinds": {
           "business_registered": "May bagong negosyong nakarehistro",
           "verification_submitted": "Naisumite ang kahilingan sa pagpapatunay ng negosyo",
-          "member_joined": "May bagong miyembro ng loyalty program"
+          "member_joined": "May bagong miyembro ng loyalty program",
+          "report_submitted": "Ulat na naghihintay ng pagsusuri",
+          "incident_reported": "Naiulat ang insidente sa operasyon",
+          "appeal_submitted": "Naisumite ang apela sa parusa"
         }
       }
     },

@@ -13,7 +13,7 @@ it('is an inline card (no dialog, no floating trigger) and never offers the conf
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(screen.getByRole('heading', { name: 'Report an issue' })).toBeVisible();
   const options = screen.getAllByRole('option').map((o) => o.textContent);
-  expect(options).toHaveLength(10);
+  expect(options).toHaveLength(14);
   expect(options.join('|')).not.toMatch(/security/i);
 });
 

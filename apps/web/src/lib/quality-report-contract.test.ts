@@ -4,8 +4,8 @@ import { isAnonymousReportRoute, isReportPanelExcludedRoute } from './quality-re
 
 const ctx = { route: '/dashboard', locale: 'en' };
 describe('QUALITY-01 shared contract', () => {
-  it('has the ten categories and the full lifecycle', () => {
-    expect(QUALITY_REPORT_CATEGORIES).toHaveLength(10);
+  it('has the fourteen categories and the full lifecycle', () => {
+    expect(QUALITY_REPORT_CATEGORIES).toHaveLength(14);
     expect(QUALITY_REPORT_CATEGORIES[0]).toBe('SPELLING_ERROR');
     expect(QUALITY_REPORT_CATEGORIES.at(-1)).toBe('OTHER');
     expect(QUALITY_REPORT_STATUSES).toEqual(['SUBMITTED', 'TRIAGED', 'UNDER_REVIEW', 'IN_PROGRESS', 'RESOLVED', 'VERIFIED', 'CLOSED', 'DUPLICATE', 'REJECTED', 'REOPENED']);

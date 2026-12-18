@@ -322,6 +322,15 @@
         "submit": "تسجيل القرار",
         "saving": "جارٍ الحفظ...",
         "success": "تم تسجيل القرار."
+      },
+      "messages": {
+        "heading": "المراسلات",
+        "none": "لا توجد رسائل بعد.",
+        "customer": "العميل",
+        "reviewer": "المراجع",
+        "replyLabel": "الرد على العميل",
+        "send": "إرسال الرد",
+        "sent": "تم إرسال الرد."
       }
     }
   },
@@ -749,7 +758,39 @@
         "anonymous": "زائر مجهول"
       },
       "revisionLabel": "إصدار اللغة",
-      "appVersionLabel": "إصدار التطبيق"
+      "appVersionLabel": "إصدار التطبيق",
+      "handlingTitle": "المعالجة",
+      "handlingPriority": "الأولوية",
+      "handlingAssignee": "تعيين إلى (معرّف المستخدم، اتركه فارغًا للإبقاء)",
+      "handlingEscalate": "تصعيد (لا يمكن التراجع عنه)",
+      "handlingRetention": "فئة الاحتفاظ",
+      "handlingLegalHold": "حجز قانوني (يمنع الحذف التلقائي)",
+      "handlingReason": "السبب (مطلوب للتصعيد والحجز القانوني والأدلة)",
+      "handlingSubmit": "حفظ المعالجة",
+      "escalatedBadge": "مُصعَّد",
+      "priorityLOW": "منخفضة",
+      "priorityNORMAL": "عادية",
+      "priorityHIGH": "مرتفعة",
+      "priorityURGENT": "عاجلة",
+      "classSTANDARD": "قياسية",
+      "classEXTENDED": "ممتدة",
+      "classEVIDENCE": "أدلة (لا تُحذف تلقائيًا)",
+      "errAssignee": "يجب أن يكون المُسنَد إليه مستخدم دعم أو مشرفًا نشطًا.",
+      "errIrreversible": "لا يمكن التراجع عن التصعيد وتصنيف الأدلة.",
+      "attachments": {
+        "title": "لقطات الشاشة",
+        "none": "لم تُرفق أي لقطات شاشة.",
+        "download": "تنزيل",
+        "rescan": "افحص مرة أخرى",
+        "scanning": "جارٍ الفحص...",
+        "rescanFailed": "تعذّر إجراء الفحص. حاول مرة أخرى لاحقًا.",
+        "scan": {
+          "CLEAN": "تم الفحص: سليمة",
+          "PENDING": "الفحص قيد الانتظار",
+          "INFECTED": "محظورة: عُثر على برمجية خبيثة",
+          "SCAN_UNAVAILABLE": "الفحص غير متاح"
+        }
+      }
     },
     "translation": {
       "description": "فئة الإصدار وأدلة كل لغة مُعدّة، والتصحيحات المقترحة لنصوصها. لا تُعرض اللغة على أنها مراجَعة بشريًا إلا إذا ذكر ذلك سجل.",

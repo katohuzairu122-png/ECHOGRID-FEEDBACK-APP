@@ -47,3 +47,35 @@ export async function verifyCustomerAccessToken(
   if (payload.type !== 'customer_access') throw new Error('Not a customer access token');
   return payload;
 }
+
+/**
+ * MASTER-03E: a restricted, appeal-only credential for a suspended or banned customer. It is a different token type, signed with a key derived from
+ * (but different to) the customer secret, so the ordinary customer verifier rejects it twice over and it can never open an ordinary customer route.
+ * Short-lived and issued only after proof of phone ownership.
+ */
+export type CustomerAppealAccessTokenPayload = {
+  sub: string;
+  type: 'customer_appeal_access';
+  iat: number;
+  exp: number;
+};
+
+export const CUSTOMER_APPEAL_ACCESS_TOKEN_TTL_SECONDS = 30 * 60;
+
+const appealKey = (secret: string): string => `${secret}:appeal-access:v1`;
+
+export async function signCustomerAppealAccessToken(customerId: string, secret: string): Promise<string> {
+  const payload: CustomerAppealAccessTokenPayload = {
+    sub: customerId,
+    type: 'customer_appeal_access',
+    iat: now(),
+    exp: now() + CUSTOMER_APPEAL_ACCESS_TOKEN_TTL_SECONDS,
+  };
+  return sign(payload, appealKey(secret), 'HS256');
+}
+
+export async function verifyCustomerAppealAccessToken(token: string, secret: string): Promise<CustomerAppealAccessTokenPayload> {
+  const payload = (await verify(token, appealKey(secret), 'HS256')) as CustomerAppealAccessTokenPayload;
+  if (payload.type !== 'customer_appeal_access') throw new Error('Not an appeal access token');
+  return payload;
+}

@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, timestamp, index, uniqueIndex, check, type AnyPgColumn } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, text, timestamp, boolean, integer, index, uniqueIndex, check, type AnyPgColumn } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import { customers } from './customers';
 import { users } from './users';
@@ -94,3 +94,59 @@ export const qualityReportEvents = pgTable(
     index('quality_events_report_idx').on(t.reportId, t.createdAt),
   ],
 );
+
+/**
+ * MASTER-05: staff handling state, one optional row per report (created on first handling action; absence means NORMAL priority, unassigned, STANDARD
+ * retention, no hold). Kept apart from the frozen report row. A legal hold or EVIDENCE class exempts the report from the retention purge.
+ */
+export const qualityReportHandling = pgTable(
+  'quality_report_handling',
+  {
+    reportId: uuid('report_id').primaryKey().references(() => qualityReports.id, { onDelete: 'cascade' }),
+    priority: text('priority').notNull().default('NORMAL'),
+    assigneeUserId: uuid('assignee_user_id').references(() => users.id, { onDelete: 'set null' }),
+    escalatedAt: timestamp('escalated_at', { withTimezone: true }),
+    retentionClass: text('retention_class').notNull().default('STANDARD'),
+    legalHold: boolean('legal_hold').notNull().default(false),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('qrh_priority_valid', sql`${t.priority} IN ('LOW','NORMAL','HIGH','URGENT')`),
+    check('qrh_class_valid', sql`${t.retentionClass} IN ('STANDARD','EXTENDED','EVIDENCE')`),
+    index('qrh_assignee_idx').on(t.assigneeUserId),
+  ],
+);
+
+/**
+ * MASTER-05: private screenshot attachments of a report. The object lives in the private EVIDENCE_BUCKET under `quality-reports/<report>/<attachment>` (random
+ * ids, no client file name, metadata stripped before hashing). It is served ONLY when the malware scan verdict is CLEAN. Deleting a row (report purge, account
+ * erasure cascade) leaves a tombstone through a database trigger, so the object is removed by the sweep and never orphaned.
+ */
+export const qualityReportAttachments = pgTable(
+  'quality_report_attachments',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    reportId: uuid('report_id').notNull().references(() => qualityReports.id, { onDelete: 'cascade' }),
+    objectKey: text('object_key').notNull(),
+    contentType: text('content_type').notNull(),
+    sizeBytes: integer('size_bytes').notNull(),
+    sha256: text('sha256').notNull(),
+    scanStatus: text('scan_status').notNull().default('PENDING'),
+    scannedAt: timestamp('scanned_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('qra_type_valid', sql`${t.contentType} IN ('image/png','image/jpeg')`),
+    check('qra_size_valid', sql`${t.sizeBytes} BETWEEN 1 AND 2097152`),
+    check('qra_sha_shape', sql`${t.sha256} ~ '^[0-9a-f]{64}$'`),
+    check('qra_scan_valid', sql`${t.scanStatus} IN ('PENDING','CLEAN','INFECTED','SCAN_UNAVAILABLE')`),
+    uniqueIndex('qra_key_uq').on(t.objectKey),
+    index('qra_report_idx').on(t.reportId, t.createdAt),
+  ],
+);
+
+/** Object keys whose attachment row no longer exists; the platform sweep deletes the R2 object, then the tombstone. */
+export const qualityAttachmentTombstones = pgTable('quality_attachment_tombstones', {
+  objectKey: text('object_key').primaryKey(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});

@@ -253,6 +253,51 @@
       "missingTokenDescription": "This link is incomplete.",
       "missingTokenBody": "This password reset link is missing its token. It may have been truncated by your email client. Request a new link to try again.",
       "requestNewLink": "Request a new link"
+    },
+    "appealAccess": {
+      "title": "Appeal a restriction",
+      "intro": "If your account is suspended or banned, verify your phone here to appeal. Only appeals are available on this page.",
+      "limitedNotice": "Your account is restricted. You can review the decisions, submit an appeal and write to the reviewer here. Community, messaging, loyalty and purchases stay unavailable.",
+      "error": {
+        "invalid": "The code is invalid or has expired, or this account cannot use appeal access.",
+        "unavailable": "Appeal access is not available right now.",
+        "rateLimited": "Too many attempts. Please try again later.",
+        "alreadyAppealed": "This decision has already been appealed.",
+        "decided": "This appeal has been decided, so new messages are closed.",
+        "limit": "The message limit for this appeal has been reached."
+      },
+      "codeSent": "A code has been sent if the number can receive one.",
+      "signedOut": "You have signed out.",
+      "phoneLabel": "Phone number on the account",
+      "sendCode": "Send code",
+      "codeLabel": "Verification code",
+      "verify": "Verify",
+      "statusBanned": "Account banned",
+      "statusSuspended": "Account suspended",
+      "sanctionsHeading": "Decisions on your account",
+      "noSanctions": "There are no decisions on your account that can be appealed.",
+      "appealSent": "Your appeal was submitted.",
+      "signOut": "Sign out",
+      "action": {
+        "warning": "Warning",
+        "limit": "Limit",
+        "suspend": "Suspension",
+        "ban": "Ban"
+      },
+      "appealNone": "No appeal submitted",
+      "appealSubmitted": "Appeal submitted, awaiting review",
+      "appealUpheld": "Appeal reviewed: decision upheld",
+      "appealOverturned": "Appeal reviewed: decision overturned",
+      "reviewReasonLabel": "Reviewer's note",
+      "statementLabel": "Why do you think this decision is wrong?",
+      "submitAppeal": "Submit appeal",
+      "messagesHeading": "Messages about your appeal",
+      "showMessages": "Show messages",
+      "noMessages": "No messages yet.",
+      "fromYou": "You",
+      "fromReviewer": "Reviewer",
+      "messageLabel": "Message to the reviewer",
+      "sendMessage": "Send message"
     }
   },
   "loyalty": {
@@ -4654,7 +4699,10 @@
         "kinds": {
           "business_registered": "New business registered",
           "verification_submitted": "Business verification submitted",
-          "member_joined": "New loyalty member joined"
+          "member_joined": "New loyalty member joined",
+          "report_submitted": "Report awaiting review",
+          "incident_reported": "Operational incident reported",
+          "appeal_submitted": "Sanction appeal submitted"
         }
       }
     },

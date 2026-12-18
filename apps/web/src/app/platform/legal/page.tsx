@@ -36,6 +36,7 @@ export default async function LegalAdministrationPage() {
       </header>
       <section aria-labelledby="prelaunch-heading" className="space-y-3 rounded-xl border border-neutral-300 p-4">
         <h2 id="prelaunch-heading" className="text-lg font-semibold">Internal legal preview</h2>
+        <p className="text-sm"><Link className="underline" href={`${LEGAL_ADMIN_PATH}/localization`}>Language selection, translation-error reports, version comparison status, acceptance monitoring and audit history</Link></p>
         <p className="text-sm">Provisional English development documents. Not public terms, not effective agreements, and not a record of legal approval.</p>
         {preview?.status !== 'internal_preview' || !Array.isArray(preview.documents) ? <p role="status">Internal preview unavailable.</p> : (
           <>

@@ -322,6 +322,15 @@
         "submit": "Registrar decisión",
         "saving": "Guardando...",
         "success": "Decisión registrada."
+      },
+      "messages": {
+        "heading": "Correspondencia",
+        "none": "Aún no hay mensajes.",
+        "customer": "Cliente",
+        "reviewer": "Revisor",
+        "replyLabel": "Responder al cliente",
+        "send": "Enviar respuesta",
+        "sent": "Respuesta enviada."
       }
     }
   },
@@ -749,7 +758,39 @@
         "anonymous": "Visitante anónimo"
       },
       "revisionLabel": "Versión del idioma",
-      "appVersionLabel": "Versión de la aplicación"
+      "appVersionLabel": "Versión de la aplicación",
+      "handlingTitle": "Gestión",
+      "handlingPriority": "Prioridad",
+      "handlingAssignee": "Asignar a (ID de usuario, vacío para mantener)",
+      "handlingEscalate": "Escalar (no se puede retirar)",
+      "handlingRetention": "Clase de retención",
+      "handlingLegalHold": "Retención legal (impide la eliminación automática)",
+      "handlingReason": "Motivo (obligatorio para escalada, retención legal y evidencia)",
+      "handlingSubmit": "Guardar gestión",
+      "escalatedBadge": "Escalado",
+      "priorityLOW": "Baja",
+      "priorityNORMAL": "Normal",
+      "priorityHIGH": "Alta",
+      "priorityURGENT": "Urgente",
+      "classSTANDARD": "Estándar",
+      "classEXTENDED": "Ampliada",
+      "classEVIDENCE": "Evidencia (nunca se elimina automáticamente)",
+      "errAssignee": "La persona asignada debe ser un usuario de soporte o administrador activo.",
+      "errIrreversible": "La escalada y la clasificación como evidencia no se pueden deshacer.",
+      "attachments": {
+        "title": "Capturas de pantalla",
+        "none": "No se adjuntaron capturas de pantalla.",
+        "download": "Descargar",
+        "rescan": "Analizar de nuevo",
+        "scanning": "Analizando...",
+        "rescanFailed": "No se pudo realizar el análisis. Inténtalo de nuevo más tarde.",
+        "scan": {
+          "CLEAN": "Analizada: limpia",
+          "PENDING": "Análisis pendiente",
+          "INFECTED": "Bloqueada: se encontró malware",
+          "SCAN_UNAVAILABLE": "Análisis no disponible"
+        }
+      }
     },
     "translation": {
       "description": "Clase de publicación y pruebas de cada idioma redactado, y correcciones propuestas para sus textos. Un idioma solo aparece como revisado por personas si un registro lo indica.",

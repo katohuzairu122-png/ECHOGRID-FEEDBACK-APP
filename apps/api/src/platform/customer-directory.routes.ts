@@ -22,6 +22,7 @@ import { AppError } from '../lib/errors';
 import { maskPhone } from '../lib/mask';
 import { isCustomerLimited } from '../lib/customer-limits';
 import { loadCustomerIntelligence } from './customer-intelligence';
+import { appealMessageSchema, listAppealMessagesForStaff, postStaffAppealMessage } from './customer-appeal-access.service';
 import { decideSanctionAppeal, decideSanctionAppealSchema, getAppealForReview, listAppealQueue } from './customer-appeals.service';
 import { localeSchema } from '@echo-grid-feedback/shared-types';
 
@@ -173,7 +174,21 @@ platformCustomerRoutes.get('/appeals/:appealId', requirePlatformRole(['admin']),
   const id = z.uuid().parse(c.req.param('appealId'));
   c.header('Cache-Control', 'private, no-store');
   const { db, close } = await createDb(c.env.HYPERDRIVE);
-  try { return ok(c, await getAppealForReview(db, id, c.get('userId'))); } finally { c.executionCtx.waitUntil(close()); }
+  try {
+    const appeal = await getAppealForReview(db, id, c.get('userId'));
+    return ok(c, { ...appeal, messages: await listAppealMessagesForStaff(db, id) });
+  } finally { c.executionCtx.waitUntil(close()); }
+});
+platformCustomerRoutes.post('/appeals/:appealId/messages', requirePlatformRole(['admin']), async (c) => {
+  appealsGate(c.env);
+  const id = z.uuid().parse(c.req.param('appealId'));
+  const body = await parseJsonBody(c.req.raw, appealMessageSchema);
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const result = await postStaffAppealMessage(db, id, c.get('userId'), body);
+    c.set('auditAlreadyRecorded', true);
+    return ok(c, result, 201);
+  } finally { c.executionCtx.waitUntil(close()); }
 });
 platformCustomerRoutes.post('/appeals/:appealId/decision', requirePlatformRole(['admin']), async (c) => {
   appealsGate(c.env);

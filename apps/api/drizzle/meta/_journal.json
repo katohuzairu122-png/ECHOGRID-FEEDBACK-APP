@@ -1310,6 +1310,55 @@
       "when": 1797593319650,
       "tag": "0186_customer_sanction_appeals",
       "breakpoints": true
+    },
+    {
+      "idx": 187,
+      "version": "7",
+      "when": 1797598881715,
+      "tag": "0187_appeal_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 188,
+      "version": "7",
+      "when": 1797599405110,
+      "tag": "0188_legal_translation_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 189,
+      "version": "7",
+      "when": 1797604342601,
+      "tag": "0189_quality_report_handling",
+      "breakpoints": true
+    },
+    {
+      "idx": 190,
+      "version": "7",
+      "when": 1797607475090,
+      "tag": "0190_quality_report_attachments",
+      "breakpoints": true
+    },
+    {
+      "idx": 191,
+      "version": "7",
+      "when": 1797607705316,
+      "tag": "0191_quality_unified_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 192,
+      "version": "7",
+      "when": 1797608504269,
+      "tag": "0192_operational_inbox_review_kinds",
+      "breakpoints": true
+    },
+    {
+      "idx": 193,
+      "version": "7",
+      "when": 1797613043746,
+      "tag": "0193_quality_attachment_truncate",
+      "breakpoints": true
     }
   ]
 }

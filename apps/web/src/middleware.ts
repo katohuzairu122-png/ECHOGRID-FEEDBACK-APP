@@ -99,6 +99,9 @@ const ROOT_PATH = '/';
 // accepts only through the authenticated API call, so the path is public, matched exactly (never as a /platform prefix).
 const STAFF_INVITATION_PATHS = new Set(['/platform/staff/accept', '/staff-invitation']);
 
+// MASTER-03E: restricted appeals access for suspended and banned customers (exact path; it has its own appeal-only credential).
+const APPEAL_ACCESS_PATHS = new Set(['/appeal-access']);
+
 // Exact public information/asset paths: never make all /landing or all '/' public.
 const PUBLIC_INFORMATION_PATHS = new Set([
   '/support',
@@ -130,6 +133,7 @@ export async function middleware(request: NextRequest) {
   const isPublicPath =
     pathname === ROOT_PATH ||
     STAFF_INVITATION_PATHS.has(pathname) ||
+    APPEAL_ACCESS_PATHS.has(pathname) ||
     PUBLIC_INFORMATION_PATHS.has(pathname) ||
     // LEGAL-CENTER-01B: the public Legal Center (exactly /legal and /legal/...), never a bare prefix such as /legalfoo.
     pathname === '/legal' ||

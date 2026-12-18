@@ -17,6 +17,14 @@
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "appeal_messages": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "MASTER-03E appeal correspondence between the appealing customer and a platform administrator; append-only (no UPDATE or DELETE grant)"
+    },
     "audit_log": {
       "class": "RUNTIME",
       "verbs": [
@@ -1432,6 +1440,15 @@
       "verbs": [],
       "reason": "privacy-operator only (0086); the application runtime must never read or write the privacy workflow, holds or retention registry"
     },
+    "legal_translation_reports": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "MASTER-03B/D legal translation-error reports: staff create, administrators decide (UPDATE of the handling columns); no DELETE"
+    },
     "loyalty_account_reports": {
       "class": "NO_ACCESS",
       "verbs": [],
@@ -2023,6 +2040,43 @@
         "UPDATE"
       ],
       "reason": "TSH-02: shared qualification rules; immutable content, UPDATE is the approval/retirement move only (database guard); no route approves a rule in this block; no DELETE/TRUNCATE"
+    },
+    "quality_report_handling": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "MASTER-05: staff handling state of a product-problem report (assignment, priority, escalation, retention class, legal hold); written only by the audited platform handling route; deleted only by the report's cascade; no DELETE grant",
+      "updateColumns": [
+        "assignee_user_id",
+        "escalated_at",
+        "legal_hold",
+        "priority",
+        "retention_class",
+        "updated_at"
+      ]
+    },
+    "quality_report_attachments": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "MASTER-05: private screenshot attachment metadata; content columns are frozen by a trigger, only the malware-scan verdict may change; no DELETE (rows go with the report; a trigger leaves a tombstone)",
+      "updateColumns": [
+        "scan_status",
+        "scanned_at"
+      ]
+    },
+    "quality_attachment_tombstones": {
+      "class": "RUNTIME",
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "MASTER-05: object keys awaiting removal from private storage; inserted by the attachment delete trigger, removed by the audited admin sweep"
     },
     "quality_report_events": {
       "class": "RUNTIME",

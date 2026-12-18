@@ -26,6 +26,8 @@ export * from './fraud-signals';
 export * from './customers';
 export * from './customer-sanctions';
 export * from './customer-sanction-appeals';
+export * from './customer-sanction-appeal-messages';
+export * from './legal-translation-reports';
 export * from './platform-staff-grants';
 export * from './platform-staff-invitations';
 export * from './quality-reports';

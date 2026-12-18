@@ -253,6 +253,51 @@
       "missingTokenDescription": "Dieser Link ist unvollständig.",
       "missingTokenBody": "Im Link zum Zurücksetzen fehlt das Sicherheitstoken. Ihr E-Mail-Programm hat den Link möglicherweise gekürzt. Fordern Sie einen neuen Link an.",
       "requestNewLink": "Neuen Link anfordern"
+    },
+    "appealAccess": {
+      "title": "Einer Einschränkung widersprechen",
+      "intro": "Wenn Ihr Konto gesperrt oder verbannt ist, bestätigen Sie hier Ihr Telefon, um Widerspruch einzulegen. Auf dieser Seite sind nur Widersprüche möglich.",
+      "limitedNotice": "Ihr Konto ist eingeschränkt. Hier können Sie die Entscheidungen einsehen, Widerspruch einlegen und der prüfenden Person schreiben. Community, Nachrichten, Treueprogramm und Käufe bleiben nicht verfügbar.",
+      "error": {
+        "invalid": "Der Code ist ungültig oder abgelaufen, oder dieses Konto kann den Widerspruchszugang nicht nutzen.",
+        "unavailable": "Der Widerspruchszugang ist derzeit nicht verfügbar.",
+        "rateLimited": "Zu viele Versuche. Bitte versuchen Sie es später erneut.",
+        "alreadyAppealed": "Gegen diese Entscheidung wurde bereits Widerspruch eingelegt.",
+        "decided": "Über diesen Widerspruch wurde entschieden; neue Nachrichten sind geschlossen.",
+        "limit": "Das Nachrichtenlimit für diesen Widerspruch ist erreicht."
+      },
+      "codeSent": "Ein Code wurde gesendet, sofern die Nummer einen empfangen kann.",
+      "signedOut": "Sie wurden abgemeldet.",
+      "phoneLabel": "Telefonnummer des Kontos",
+      "sendCode": "Code senden",
+      "codeLabel": "Bestätigungscode",
+      "verify": "Bestätigen",
+      "statusBanned": "Konto verbannt",
+      "statusSuspended": "Konto gesperrt",
+      "sanctionsHeading": "Entscheidungen zu Ihrem Konto",
+      "noSanctions": "Zu Ihrem Konto gibt es keine Entscheidungen, gegen die Widerspruch möglich ist.",
+      "appealSent": "Ihr Widerspruch wurde eingereicht.",
+      "signOut": "Abmelden",
+      "action": {
+        "warning": "Verwarnung",
+        "limit": "Einschränkung",
+        "suspend": "Sperrung",
+        "ban": "Verbannung"
+      },
+      "appealNone": "Kein Widerspruch eingereicht",
+      "appealSubmitted": "Widerspruch eingereicht, Prüfung steht aus",
+      "appealUpheld": "Widerspruch geprüft: Entscheidung bestätigt",
+      "appealOverturned": "Widerspruch geprüft: Entscheidung aufgehoben",
+      "reviewReasonLabel": "Hinweis der prüfenden Person",
+      "statementLabel": "Warum halten Sie diese Entscheidung für falsch?",
+      "submitAppeal": "Widerspruch einreichen",
+      "messagesHeading": "Nachrichten zu Ihrem Widerspruch",
+      "showMessages": "Nachrichten anzeigen",
+      "noMessages": "Noch keine Nachrichten.",
+      "fromYou": "Sie",
+      "fromReviewer": "Prüfende Person",
+      "messageLabel": "Nachricht an die prüfende Person",
+      "sendMessage": "Nachricht senden"
     }
   },
   "loyalty": {
@@ -4654,7 +4699,10 @@
         "kinds": {
           "business_registered": "Neues Unternehmen registriert",
           "verification_submitted": "Antrag auf Unternehmensverifizierung eingereicht",
-          "member_joined": "Neues Mitglied im Treueprogramm"
+          "member_joined": "Neues Mitglied im Treueprogramm",
+          "report_submitted": "Meldung wartet auf Prüfung",
+          "incident_reported": "Betriebsstörung gemeldet",
+          "appeal_submitted": "Einspruch gegen Sanktion eingereicht"
         }
       }
     },

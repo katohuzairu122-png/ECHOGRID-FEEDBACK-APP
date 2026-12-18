@@ -16,7 +16,7 @@ import { OperationalInboxService, type InboxScope } from './operational-inbox.se
 
 type PlatformEnv = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables };
 type BusinessEnv = { Bindings: Bindings; Variables: AuthVariables & TenantVariables };
-const kind = z.enum(['business_registered','verification_submitted','member_joined']);
+const kind = z.enum(['business_registered','verification_submitted','member_joined','report_submitted','incident_reported','appeal_submitted']);
 const markBody = z.strictObject({ kind, sourceId: z.uuid(), read: z.boolean() });
 const prefBody = z.strictObject({ kind, enabled: z.boolean() });
 const query = z.strictObject({

@@ -46,6 +46,7 @@ import { customerDeletionComposition } from './customer-account/customer-deletio
 import { customerMembershipRoutes } from './customer-relationships/customer-membership.routes';
 import { customerLanguageRoutes } from './customer-language/customer-language.routes';
 import { customerSanctionAppealRoutes } from './platform/customer-appeal.routes';
+import { customerAppealAccessRoutes } from './platform/customer-appeal-access.routes';
 import { customerDiscoveryRoutes, businessDiscoveryRoutes } from './shuffle-discovery/discovery.routes';
 import { customerQualityReportRoutes, publicQualityReportRoutes, staffQualityReportRoutes, platformQualityReportRoutes } from './quality/quality-report.routes';
 import { customerTranslationNoticeRoutes, staffTranslationNoticeRoutes, platformTranslationGovernanceRoutes } from './translation/translation-governance.routes';
@@ -269,6 +270,7 @@ api.route('/customer-recovery', customerRecoveryRoutes);
 api.route('/customer-memberships', customerMembershipRoutes);
 api.route('/customer-language', customerLanguageRoutes);
 api.route('/customer-sanction-appeals', customerSanctionAppealRoutes);
+api.route('/customer-appeal-access', customerAppealAccessRoutes);
 // TSH-OD-02: redesigned Tentaship Shuffle (non-prize discovery). DISABLED BY DEFAULT: generic 404 unless TENTASHIP_SHUFFLE_DISCOVERY_ENABLED is exactly "true".
 api.route('/customer-discovery', customerDiscoveryRoutes);
 api.route('/business-discovery', businessDiscoveryRoutes);

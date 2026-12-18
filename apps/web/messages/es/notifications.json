@@ -90,7 +90,10 @@
       "kinds": {
         "business_registered": "Nuevo negocio registrado",
         "verification_submitted": "Solicitud de verificación de negocio enviada",
-        "member_joined": "Nuevo miembro del programa de fidelización"
+        "member_joined": "Nuevo miembro del programa de fidelización",
+        "report_submitted": "Informe pendiente de revisión",
+        "incident_reported": "Incidente operativo notificado",
+        "appeal_submitted": "Apelación de sanción enviada"
       }
     }
   },

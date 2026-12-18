@@ -5,10 +5,11 @@ import { apiFetch, ApiError } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
 import { shortRef } from '@/lib/account-reports';
 import { AppealDecisionForm } from './decision-form';
+import { AppealReplyForm } from './reply-form';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
-type Detail = { id: string; customerId: string; statement: string; status: 'submitted' | 'upheld' | 'overturned'; submittedAt: string; reviewedAt: string | null; reviewReason: string | null; liftApplied: boolean; sanctionAction: 'warning' | 'limit' | 'suspend' | 'ban'; sanctionReason: string; sanctionCreatedAt: string };
+type Detail = { id: string; customerId: string; statement: string; status: 'submitted' | 'upheld' | 'overturned'; submittedAt: string; reviewedAt: string | null; reviewReason: string | null; liftApplied: boolean; messages?: { id: string; author: 'customer' | 'staff'; body: string; createdAt: string }[]; sanctionAction: 'warning' | 'limit' | 'suspend' | 'ban'; sanctionReason: string; sanctionCreatedAt: string };
 
 /** MASTER-02c: one appeal with the sanction it challenges, its resolution history and (while submitted) the decision form. Administrators only. */
 export default async function SanctionAppealDetailPage({ params }: { params: Promise<{ appealId: string }> }) {
@@ -61,6 +62,21 @@ export default async function SanctionAppealDetailPage({ params }: { params: Pro
               <p className="text-xs text-neutral-500">{a.liftApplied ? t('liftApplied') : t('noLift')}</p>
             </div>
           )}
+        </CardContent>
+      </Card>
+      <Card data-testid="appeal-messages">
+        <CardHeader><CardTitle>{t('messages.heading')}</CardTitle></CardHeader>
+        <CardContent className="flex flex-col gap-3 text-sm">
+          {(a.messages ?? []).length === 0 && <p className="text-neutral-600">{t('messages.none')}</p>}
+          <ul className="flex flex-col gap-2">
+            {(a.messages ?? []).map((msg) => (
+              <li key={msg.id}>
+                <p className="text-xs font-medium text-neutral-500">{t(msg.author === 'customer' ? 'messages.customer' : 'messages.reviewer')} · {when(msg.createdAt)}</p>
+                <p className="whitespace-pre-wrap text-neutral-900">{msg.body}</p>
+              </li>
+            ))}
+          </ul>
+          <AppealReplyForm appealId={a.id} />
         </CardContent>
       </Card>
     </div>
