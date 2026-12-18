@@ -1418,6 +1418,34 @@
         "loadErrorTitle": "Hindi na-load ang mga abiso",
         "loadErrorDescription": "Pansamantalang problema ito. Subukan ulit mamaya.",
         "retry": "Subukan ulit"
+      },
+      "appeals": {
+        "title": "Mga desisyon sa account at mga apela",
+        "intro": "Dito mo makikita ang mga desisyong ginawa sa iyong account at maaari kang umapela kung sa palagay mo ay mali ito. Isang beses ka lang makakaapela sa bawat desisyon.",
+        "disabled": "Hindi pa available ang mga apela.",
+        "empty": "Walang desisyon sa iyong account.",
+        "statementLabel": "Bakit sa tingin mo ay mali ito?",
+        "submit": "Ipadala ang apela",
+        "sending": "Ipinapadala...",
+        "submitted": "Naipadala ang iyong apela.",
+        "pending": "Naghihintay ng desisyon ang iyong apela.",
+        "decisionNote": "Tala ng desisyon",
+        "errors": {
+          "invalid": "Sumulat ng 10 hanggang 1000 character.",
+          "duplicate": "Naapela na ang desisyong ito.",
+          "unavailable": "May nangyaring mali. Pakisubukan muli."
+        },
+        "action": {
+          "warning": "Babala",
+          "limit": "Limitasyon sa ilang feature",
+          "suspend": "Suspensyon",
+          "ban": "Pagbabawal"
+        },
+        "status": {
+          "submitted": "Naipadala ang apela",
+          "upheld": "Pinanatili ang desisyon",
+          "overturned": "Binawi ang desisyon"
+        }
       }
     },
     "staff": {

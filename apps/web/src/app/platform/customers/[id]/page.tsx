@@ -5,6 +5,7 @@ import type { CustomerHistoryIntegrityDto, PlatformCustomerDetailDto } from '@ec
 import { apiFetch, ApiError } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
 import { SanctionForm } from './sanction-form';
+import { LanguageCorrectionForm } from './language-form';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 
 const STATUS_VARIANT: Record<
@@ -65,6 +66,32 @@ export default async function PlatformCustomerDetailPage({
         </Card>
       ) : null}
 
+      {customer.intelligence ? (
+        <Card data-testid="customer-intelligence">
+          <CardHeader>
+            <CardTitle>{tc('customer.intel.title')}</CardTitle>
+            <CardDescription>{tc('customer.intel.desc')}</CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-3 text-sm sm:grid-cols-2">
+            <p>{customer.intelligence.phoneVerifiedAt ? tc('customer.intel.verifiedOn', { date: when(customer.intelligence.phoneVerifiedAt) }) : tc('customer.intel.unverified')}</p>
+            <p>{tc('customer.intel.joined', { date: when(customer.joinedAt) })}</p>
+            <div>
+              <p>{tc('customer.intel.memberships', { count: customer.intelligence.memberships.total })}</p>
+              <p className="text-neutral-600">{Object.entries(customer.intelligence.memberships.byStatus).map(([k, n]) => `${tc(`customer.intel.st.${k}`)}: ${n}`).join(' · ') || tc('customer.intel.none')}</p>
+            </div>
+            <div>
+              <p>{tc('customer.intel.community', { status: tc(`customer.intel.st.${customer.intelligence.community.status}`) })}</p>
+              <p className="text-neutral-600">{customer.intelligence.community.pilotEligible ? tc('customer.intel.pilotYes') : tc('customer.intel.pilotNo')}{customer.intelligence.community.joinedAt ? ` · ${tc('customer.intel.communityJoined', { date: when(customer.intelligence.community.joinedAt) })}` : ''}</p>
+            </div>
+            <div>
+              <p>{tc('customer.intel.referrals', { count: customer.intelligence.referrals.referredAccounts })}</p>
+              {customer.intelligence.referrals.referredByAnotherCustomer && <p className="text-neutral-600">{tc('customer.intel.referredBy')}</p>}
+            </div>
+            {customer.intelligence.lastVisitAt ? <p>{tc('customer.intel.lastVisit', { date: when(customer.intelligence.lastVisitAt) })}</p> : null}
+          </CardContent>
+        </Card>
+      ) : null}
+
       <Card>
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -106,6 +133,18 @@ export default async function PlatformCustomerDetailPage({
           </CardHeader>
           <CardContent>
             <SanctionForm customerId={customer.id} />
+          </CardContent>
+        </Card>
+      )}
+
+      {user?.platformRole === 'admin' && (
+        <Card data-testid="customer-language-correction">
+          <CardHeader>
+            <CardTitle>{tc('customer.languageForm.title')}</CardTitle>
+            <CardDescription>{tc('customer.languageForm.description')}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <LanguageCorrectionForm customerId={customer.id} current={customer.management?.preferredLocale ?? null} />
           </CardContent>
         </Card>
       )}

@@ -238,6 +238,91 @@
         "limit": "Limit some features for a period"
       },
       "limitedUntil": "Limited until {date}"
+    },
+    "reports": {
+      "queueTitle": "Account reports",
+      "privacyNote": "Case evidence only. A review records an outcome and changes no membership, balance, consent or customer account.",
+      "queueListTitle": "Open reports",
+      "queueListDescription": "Oldest first. You cannot review a report you filed or one from a business you belong to.",
+      "queueEmpty": "No open account reports.",
+      "disabled": "Account reports are not enabled in this environment.",
+      "back": "Back to customers",
+      "backToQueue": "Back to the queue",
+      "businessRef": "Business {ref}",
+      "open": "Review",
+      "detailTitle": "Account report",
+      "submitted": "Submitted {date}",
+      "reporterNote": "Reporter's note",
+      "businessLabel": "Reporting business",
+      "accountLabel": "Reported account",
+      "purchaseLabel": "Related purchase",
+      "resolutionTitle": "Resolution",
+      "resolutionOpen": "Record the outcome of your review. It is kept as audited evidence.",
+      "closedNote": "This report is closed. Its outcome cannot be changed.",
+      "reason": {
+        "fraud_or_scam": "Fraud or scam",
+        "hate_or_harassment": "Hate or harassment",
+        "threats": "Threats",
+        "impersonation": "Impersonation",
+        "personal_data": "Personal data",
+        "spam_or_duplicate": "Spam or duplicate"
+      },
+      "status": {
+        "open": "Open",
+        "dismissed": "Dismissed",
+        "reviewed": "Reviewed"
+      },
+      "form": {
+        "outcomeLabel": "Outcome",
+        "reviewed": "Reviewed",
+        "dismissed": "Dismissed",
+        "reasonLabel": "Reason",
+        "evidenceOnly": "This records evidence only. Use customer sanctions separately if action is needed.",
+        "submit": "Record outcome",
+        "saving": "Saving...",
+        "success": "Outcome recorded."
+      }
+    },
+    "appeals": {
+      "queueTitle": "Customer appeals",
+      "privacyNote": "An appeal is evidence and a decision record. An overturn lifts a restriction in force through the audited sanction history.",
+      "queueListTitle": "Appeals awaiting a decision",
+      "queueListDescription": "Oldest first. Appeals of a sanction you applied are not shown to you.",
+      "queueEmpty": "No appeals are waiting.",
+      "disabled": "Customer appeals are not enabled in this environment.",
+      "back": "Back to customers",
+      "backToQueue": "Back to the queue",
+      "customerRef": "Customer {ref}",
+      "open": "Review",
+      "detailTitle": "Customer appeal",
+      "sanctionDate": "Sanction recorded {date}",
+      "sanctionReason": "Reason for the sanction",
+      "customerStatement": "Customer's statement ({date})",
+      "resolutionTitle": "Resolution",
+      "resolutionOpen": "Record your decision. It cannot be changed afterwards.",
+      "liftApplied": "The restriction was lifted through the sanction history.",
+      "noLift": "No restriction was changed.",
+      "action": {
+        "warning": "Warning",
+        "limit": "Limit",
+        "suspend": "Suspension",
+        "ban": "Ban"
+      },
+      "status": {
+        "submitted": "Awaiting decision",
+        "upheld": "Upheld",
+        "overturned": "Overturned"
+      },
+      "form": {
+        "outcomeLabel": "Decision",
+        "upheld": "Uphold the sanction",
+        "overturned": "Overturn the sanction",
+        "reasonLabel": "Reason",
+        "overturnNote": "Overturning lifts the restriction only if this sanction is the one in force. A warning has nothing to lift.",
+        "submit": "Record decision",
+        "saving": "Saving...",
+        "success": "Decision recorded."
+      }
     }
   },
   "verification": {
@@ -420,7 +505,9 @@
       "configuration": "Configuration overview",
       "operations": "Operations overview",
       "quality": "Quality & Feedback",
-      "translation": "Translation governance"
+      "translation": "Translation governance",
+      "accountReports": "Account reports",
+      "sanctionAppeals": "Customer appeals"
     },
     "status": {
       "available": "Available",
@@ -456,7 +543,42 @@
       "integrityVerified": "Verified: the history chain is intact. Entries: {count}.",
       "integrityBroken": "The history chain breaks at entry {sequence}. Treat this record as altered and escalate to the platform owner.",
       "integrityTail": "More actions were audited than the history holds. The newest entry may have been removed. Escalate to the platform owner.",
-      "integrityUnavailable": "Integrity check unavailable."
+      "integrityUnavailable": "Integrity check unavailable.",
+      "intel": {
+        "title": "Account intelligence",
+        "desc": "Counts, statuses and dates only. No names, contact details, messages, credentials or business balances.",
+        "verifiedOn": "Phone verified on {date}",
+        "unverified": "Phone not verified",
+        "joined": "Account created {date}",
+        "memberships": "Business memberships: {count}",
+        "none": "None",
+        "community": "Community: {status}",
+        "pilotYes": "Community pilot: eligible",
+        "pilotNo": "Community pilot: not eligible",
+        "communityJoined": "Community joined {date}",
+        "referrals": "Accounts referred by this customer: {count}",
+        "referredBy": "This customer was referred by another customer",
+        "lastVisit": "Last visit {date}",
+        "st": {
+          "pending": "Pending",
+          "active": "Active",
+          "suspended": "Suspended",
+          "left": "Left",
+          "business_exited": "Business exited",
+          "closed": "Closed",
+          "inactive": "Inactive",
+          "none": "Not a member"
+        }
+      },
+      "languageForm": {
+        "title": "Correct language",
+        "description": "An audited correction of the saved interface language. The customer can still change it themselves.",
+        "localeLabel": "Language",
+        "reasonLabel": "Reason for the correction",
+        "submit": "Save correction",
+        "saving": "Saving...",
+        "success": "Language corrected."
+      }
     },
     "business": {
       "title": "Participation overview",

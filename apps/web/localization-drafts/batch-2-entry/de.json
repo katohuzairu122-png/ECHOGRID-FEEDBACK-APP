@@ -1418,6 +1418,34 @@
         "loadErrorTitle": "Benachrichtigungen konnten nicht geladen werden",
         "loadErrorDescription": "Das ist ein vorübergehendes Problem. Versuchen Sie es gleich noch einmal.",
         "retry": "Erneut versuchen"
+      },
+      "appeals": {
+        "title": "Kontoentscheidungen und Widersprüche",
+        "intro": "Hier sehen Sie die Entscheidungen zu Ihrem Konto und können Widerspruch einlegen, wenn Sie einen Fehler vermuten. Gegen jede Entscheidung können Sie einmal Widerspruch einlegen.",
+        "disabled": "Widersprüche sind noch nicht verfügbar.",
+        "empty": "Zu Ihrem Konto gibt es keine Entscheidungen.",
+        "statementLabel": "Warum halten Sie dies für einen Fehler?",
+        "submit": "Widerspruch senden",
+        "sending": "Wird gesendet...",
+        "submitted": "Ihr Widerspruch wurde gesendet.",
+        "pending": "Ihr Widerspruch wartet auf eine Entscheidung.",
+        "decisionNote": "Hinweis zur Entscheidung",
+        "errors": {
+          "invalid": "Schreiben Sie zwischen 10 und 1000 Zeichen.",
+          "duplicate": "Gegen diese Entscheidung wurde bereits Widerspruch eingelegt.",
+          "unavailable": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+        },
+        "action": {
+          "warning": "Verwarnung",
+          "limit": "Einschränkung einiger Funktionen",
+          "suspend": "Sperrung auf Zeit",
+          "ban": "Ausschluss"
+        },
+        "status": {
+          "submitted": "Widerspruch gesendet",
+          "upheld": "Entscheidung bestätigt",
+          "overturned": "Entscheidung aufgehoben"
+        }
       }
     },
     "staff": {

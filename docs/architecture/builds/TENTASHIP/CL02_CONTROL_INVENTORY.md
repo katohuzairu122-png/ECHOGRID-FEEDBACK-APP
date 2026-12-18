@@ -1,8 +1,8 @@
 # CL-02 MASTER-ACTIVATION: runtime control inventory (2026-12-18)
 
-Source: every `*_ENABLED` name read by `apps/api/src` (66 controls) against the committed `apps/api/wrangler.toml` (`[vars]` = production, `[env.staging.vars]` = staging). Values are the committed configuration, not a live Cloudflare readback. Every control is fail-closed: it is active only when exactly `"true"`.
+Source: every `*_ENABLED` name read by `apps/api/src` (67 controls) against the committed `apps/api/wrangler.toml` (`[vars]` = production, `[env.staging.vars]` = staging). Values are the committed configuration, not a live Cloudflare readback. Every control is fail-closed: it is active only when exactly `"true"`.
 
-- On in production: **29**. On in staging only: **4**. Off in both (absent from config): **33**.
+- On in production: **29**. On in staging only: **4**. Off in both (absent from config): **34**.
 
 ## Completed but disabled (absent from both environments)
 
@@ -39,6 +39,7 @@ These stay off: each needs a precondition outside engineering (approved legal te
 | `COMMUNITY_REVIEWS_ENABLED` | off | off |  |
 | `COMMUNITY_SCREENING_ENABLED` | off | on |  |
 | `CRM_DIRECTORY_ENABLED` | on | on |  |
+| `CUSTOMER_APPEALS_ENABLED` | off | off | MASTER-02c (added after this inventory was taken; absent from config, off by default) |
 | `CUSTOMER_DELETION_ENABLED` | on | on |  |
 | `CUSTOMER_EMAIL_AUTH_ENABLED` | on | on |  |
 | `CUSTOMER_INTELLIGENCE_ENABLED` | on | on |  |

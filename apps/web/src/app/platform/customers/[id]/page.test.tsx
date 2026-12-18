@@ -3,7 +3,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import platform from '../../../../../messages/en/platform.json';
 
 vi.mock('server-only', () => ({}));
-const m = vi.hoisted(() => ({ integrity: null as unknown, fail: false }));
+const m = vi.hoisted(() => ({ integrity: null as unknown, fail: false, intelligence: undefined as unknown }));
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('NOT_FOUND'); } }));
 vi.mock('next/link', () => ({ default: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a> }));
 vi.mock('@/lib/platform', () => ({ getCurrentUser: async () => ({ platformRole: 'support' }) }));
@@ -14,7 +14,7 @@ vi.mock('@/lib/api-client', () => {
     ApiError,
     apiFetch: async (path: string) => {
       if (path.endsWith('/history-integrity')) { if (m.fail) throw new ApiError('down'); return m.integrity; }
-      return { id: 'c1', maskedPhone: '+1 ***', status: 'active', limitedUntil: null, suspendedUntil: null, businessCount: 1, warningCount: 1, joinedAt: '2026-01-01T00:00:00Z', history: [], management: null };
+      return { id: 'c1', maskedPhone: '+1 ***', status: 'active', limitedUntil: null, suspendedUntil: null, businessCount: 1, warningCount: 1, joinedAt: '2026-01-01T00:00:00Z', history: [], management: null, intelligence: m.intelligence };
     },
   };
 });
@@ -56,5 +56,34 @@ describe('PCC-18 customer history integrity indicator', () => {
     const el = screen.getByTestId('customer-history-integrity');
     expect(el.textContent).toContain('Integrity check unavailable');
     expect(el.textContent).not.toMatch(/Verified/);
+  });
+});
+
+describe('MASTER-02b account intelligence card', () => {
+  it('renders statuses, counts and dates without any business identifiers or balances', async () => {
+    m.integrity = { valid: true, entries: 0, firstBrokenSequence: null, auditedEntries: 0, tailTruncationSuspected: false };
+    m.intelligence = {
+      phoneVerifiedAt: '2026-01-02T00:00:00Z',
+      memberships: { total: 3, byStatus: { active: 2, left: 1 } },
+      community: { status: 'active', joinedAt: '2026-01-03T00:00:00Z', pilotEligible: true },
+      referrals: { referredAccounts: 4, byStatus: { active: 4 }, referredByAnotherCustomer: true },
+      lastVisitAt: '2026-02-03T10:00:00Z',
+    };
+    await show();
+    const text = screen.getByTestId('customer-intelligence').textContent ?? '';
+    expect(text).toContain('Business memberships: 3');
+    expect(text).toContain('Active: 2 · Left: 1');
+    expect(text).toContain('Community: Active');
+    expect(text).toContain('Accounts referred by this customer: 4');
+    expect(text).toContain('referred by another customer');
+    expect(text).toContain('Last visit');
+  });
+  it('omits the last visit for support (the API does not send it) and the card when absent', async () => {
+    m.intelligence = { phoneVerifiedAt: null, memberships: { total: 0, byStatus: {} }, community: { status: 'none', joinedAt: null, pilotEligible: false }, referrals: { referredAccounts: 0, byStatus: {}, referredByAnotherCustomer: false } };
+    await show();
+    expect(screen.getByTestId('customer-intelligence').textContent).not.toContain('Last visit');
+    cleanup(); m.intelligence = undefined;
+    await show();
+    expect(screen.queryByTestId('customer-intelligence')).toBeNull();
   });
 });

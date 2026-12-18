@@ -1466,6 +1466,34 @@
       "loadErrorTitle": "No se pudieron cargar las notificaciones",
       "loadErrorDescription": "Es un problema temporal. Inténtalo de nuevo en un momento.",
       "retry": "Reintentar"
+    },
+    "appeals": {
+      "title": "Decisiones sobre su cuenta y apelaciones",
+      "intro": "Aquí puede ver las decisiones tomadas sobre su cuenta y apelar una si cree que fue un error. Puede apelar cada decisión una vez.",
+      "disabled": "Las apelaciones aún no están disponibles.",
+      "empty": "No hay decisiones sobre su cuenta.",
+      "statementLabel": "¿Por qué cree que fue un error?",
+      "submit": "Enviar apelación",
+      "sending": "Enviando...",
+      "submitted": "Su apelación fue enviada.",
+      "pending": "Su apelación está pendiente de decisión.",
+      "decisionNote": "Nota de la decisión",
+      "errors": {
+        "invalid": "Escriba entre 10 y 1000 caracteres.",
+        "duplicate": "Esta decisión ya fue apelada.",
+        "unavailable": "Algo salió mal. Inténtelo de nuevo."
+      },
+      "action": {
+        "warning": "Advertencia",
+        "limit": "Límite en algunas funciones",
+        "suspend": "Suspensión",
+        "ban": "Expulsión"
+      },
+      "status": {
+        "submitted": "Apelación enviada",
+        "upheld": "Decisión mantenida",
+        "overturned": "Decisión anulada"
+      }
     }
   },
   "programmes": {
