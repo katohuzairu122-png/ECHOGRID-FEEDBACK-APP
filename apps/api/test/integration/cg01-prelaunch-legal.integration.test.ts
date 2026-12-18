@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { URL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { Client } from 'pg';
 import { sql } from 'drizzle-orm';
@@ -9,7 +10,7 @@ import { PRELAUNCH_LEGAL_PREVIEW } from '../../src/legal/prelaunch-legal-preview
 import { LegalDocumentService } from '../../src/legal/legal-document.service';
 import { LEGAL_DOCUMENT_SLUGS } from '../../src/db/schema/legal-documents';
 import { CommunityMembershipService } from '../../src/community/community-membership.service';
-import { hashCommunityTermsContent, hashCommunityTermsManifest } from '../../src/community/community-terms-authority';
+import { publishPrelaunchCommunityTerms } from '../helpers/prelaunch-community-publication';
 import { communityActivityPaused } from '../../src/community/community-terms-pause';
 import { SYNTHETIC_MEMBERSHIP_CONTROLS } from '../helpers/community-consent-fixtures';
 
@@ -68,19 +69,12 @@ describe.skipIf(!url)('CG-01 internal publication and membership lifecycle (disp
         expect((await service.getPublished(slug, 'en'))?.body).toBe(doc.body);
         // Pointer writes use the same transaction connection; no shared deployment or publication.
         const customer = await createRepositories(tx).customers.create({ phone: '+1557' + Math.floor(Math.random()*9e8), phoneVerifiedAt: new Date() });
-        const publish = async (materialChange: boolean) => {
-          const now = new Date().toISOString();
-          const content = doc.body + (materialChange ? '\nSynthetic material revision.' : '');
-          const p = { id: randomUUID(), purpose: 'community_membership' as const, version: 'synthetic-cg01-' + randomUUID(),
-            approval: { status: 'approved' as const, reference: 'CG01 disposable synthetic test only', approvedAt: now },
-            publishedAt: now, effectiveAt: now, materialChange,
-            artifacts: [{ locale: 'en' as const, content, contentHash: await hashCommunityTermsContent(content) }], manifestHash: '' };
-          p.manifestHash = await hashCommunityTermsManifest(p);
-          // Use transaction-bound Drizzle SQL, never the production runtime role.
-          await tx.execute(sql`insert into community_terms_publications(id,version,publication) values(${p.id},${p.version},${JSON.stringify(p)}::jsonb)`);
-          await tx.execute(sql`update community_terms_current set publication_id=${p.id} where purpose='community_membership'`);
-          return p;
-        };
+        // Clear only inside this rollback-only disposable transaction.
+        await tx.execute(sql`update community_terms_current set publication_id=null where purpose='community_membership'`);
+        const publish = (materialChange: boolean) => publishPrelaunchCommunityTerms(tx, {
+          version: 'internal-cg01-' + randomUUID(), materialChange,
+          content: bundle[slug]!.body + (materialChange ? '\nSynthetic material revision.' : ''),
+        });
         const accept = async () => {
           const offer = await svc.getOffer(customer.id, 'en');
           if (!offer) throw new Error('missing offer');
@@ -89,6 +83,7 @@ describe.skipIf(!url)('CG-01 internal publication and membership lifecycle (disp
             displayedLocale: 'en', expectedTransitionId: offer.transitionId, idempotencyKey: randomUUID() });
         };
         await publish(false);
+        expect((await svc.getOffer(customer.id, 'en'))?.terms.content).toBe(bundle[slug]!.body);
         const joined = await accept();
         expect(joined.created).toBe(true);
         await tx.execute(sql`update community_point_accounts set points_balance=7 where customer_id=${customer.id}`);
