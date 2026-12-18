@@ -73,6 +73,8 @@ describe.skipIf(!url)('CG-01 internal publication and membership lifecycle (disp
         await tx.execute(sql`update community_terms_current set publication_id=null where purpose='community_membership'`);
         const publish = (materialChange: boolean) => publishPrelaunchCommunityTerms(tx, {
           version: 'internal-cg01-' + randomUUID(), materialChange,
+          // One rollback-only transaction freezes now() at its start, so a material revision must be effective before it to take effect here.
+          effectiveAt: new Date(Date.now() - 3_600_000).toISOString(),
           content: bundle[slug]!.body + (materialChange ? '\nSynthetic material revision.' : ''),
         });
         const accept = async () => {
