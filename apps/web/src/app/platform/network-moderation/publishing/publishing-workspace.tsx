@@ -11,6 +11,7 @@ import { manageAction, publishingAction, type PublishingState } from './actions'
 import { PublisherIdentity } from '@/components/rich-content/publisher-identity';
 import { FormatToolbar } from '@/components/rich-content/format-toolbar';
 import { describeFinding, describePublish } from './status';
+import { TidcsAvPanel } from './tidcs-av-panel';
 import { OfficialAttachmentPanel } from './official-attachment-panel';
 import { MediaPreflightPanel } from './media-preflight-panel';
 
@@ -18,7 +19,7 @@ export interface PublicationItem {
   handle: string; title: string | null; excerpt: string; contentLocale: string; state: string; displayStatus: string; pinned: boolean;
   revisionNo: number; latestRevisionStatus: string; approvals: number; reasonCode: string | null; publishedAt: string | null; expiresAt: string | null; createdAt: string;
 }
-export interface PublishingCapabilities { canPublish: boolean; directEnabled: boolean; mediaPreflightEnabled?: boolean; mediaAttachmentsEnabled?: boolean }
+export interface PublishingCapabilities { canPublish: boolean; directEnabled: boolean; mediaPreflightEnabled?: boolean; mediaAttachmentsEnabled?: boolean; tidcsAvPreviewEnabled?: boolean }
 export interface EditorInitial { handle: string; title: string; body: string; locale: string; basedOn: string }
 
 const TABS: Array<[string, string]> = [['all', 'All'], ['drafts', 'Drafts'], ['published', 'Published'], ['pending', 'Pending review'], ['restricted', 'Restricted'], ['rejected', 'Rejected'], ['archived', 'Archived / expired'], ['withdrawn', 'Withdrawn']];
@@ -103,6 +104,7 @@ function Composer({ initial, defaultLocale, capabilities }: { initial: EditorIni
         </div>
       </form>
       {capabilities.mediaAttachmentsEnabled && <OfficialAttachmentPanel key={handle} handle={handle} refreshKey={state.at ?? ''} />}
+      {capabilities.tidcsAvPreviewEnabled && handle && <TidcsAvPanel key={handle} handle={handle} refreshKey={state.at ?? ''} />}
       {capabilities.mediaPreflightEnabled && !capabilities.mediaAttachmentsEnabled && <MediaPreflightPanel />}
       <div role="status" aria-live="polite" className="space-y-2 text-sm">
         {state.error && <p role="alert" className="text-red-600">{state.error}</p>}
