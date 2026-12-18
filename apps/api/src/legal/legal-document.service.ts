@@ -148,6 +148,8 @@ export class LegalDocumentService {
     return this.db.transaction(async (tx) => {
       const v = await this.lock(tx, versionId);
       if (v.status !== 'approved') throw conflict('Only an approved version can be published.');
+      // Internal preview documents must never be promoted through the public publication endpoint.
+      if (v.body.includes('PROVISIONAL INTERNAL TEST DOCUMENT')) throw conflict('Internal preview text cannot be publicly published. Replace it with final release text.');
       if (v.authorUserId === actorId) throw separation('The author cannot publish their own version.');
       if (v.locale !== 'en' && v.translationStatus !== 'approved') throw conflict('A translation needs its own approval before publication.');
       const now = new Date();
