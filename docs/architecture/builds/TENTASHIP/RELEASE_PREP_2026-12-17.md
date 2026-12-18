@@ -1,14 +1,14 @@
 # Release preparation: everything merged since the last deployment
 
-Status words (strict): **prepared**, not yet migrated, not yet deployed. Nothing in this document has been run.
+Status words (strict): **prepared**. Staging migrations 0183-0185 were applied by the governed run `50197937313` at `1eb2b011` (186 repository migrations applied). Staging code is not yet deployed, production is untouched, and no production snapshot has been taken at the time of this re-pin.
 
 ## 1. Baseline and candidate
 
 | Item | Value |
 |---|---|
 | Last deployed (staging and production) | `2803a034` (migrations through 0182 applied on both) |
-| Candidate (re-pinned) | `fd98e992bf2bbd267af3d4f4e9ddb54fdc18e174` is the tip of main at this re-pin (the full 40-character SHA must still be read from `git rev-parse origin/main` at dispatch time). It contains everything in section 2 plus #967 (this document), #968 (PCA-02-FINAL), #969 (PCA-03-FINAL), #970 (D5-PAUSE-01) and #971 (D5-SCREEN-01). Earlier pins (`ddd1e124`, `126e9d90`, `3eac5bb3`) were each superseded by later merges. |
-| CI on the candidate | **The CI/CD run on `fd98e992` was pending when this was written; no main commit since `0083c967` (#968) has a completed green run (`12167d86` was cancelled by the next merge, `dff79425` was in progress).** Do nothing until the CI/CD run on the exact commit you will dispatch is green. |
+| Candidate (re-pinned 2026-12-18) | `90fca3dfba346a173e3a357b655d44a5c8da6804` (tip of main at this re-pin; read `git rev-parse origin/main` at dispatch time). Adds to the earlier list: #972 (runbook), #973 (release hold record), #976 (CL-02: partner capability enrollment control on in staging only), #977 (CL-03: staff invitation email), #974 (CG-01: provisional legal content, governed provisional publication workflow), #975 (CL-01: automatic `APP_VERSION`, governed runtime-role provisioning workflow), #978 (CL-04: customer mutating-route sweep), #979 (Master Development Override record), #980 (CL-04: hono 4.13.27 and semver overrides). No further migration. |
+| CI on the candidate | CI/CD run `50242554721` on `90fca3df` completed with success (read 2026-12-18). Re-check the run on the exact commit you dispatch. |
 | Re-pin rule | If any further pull request merges, the candidate changes. Use the newest main commit whose CI is green and re-read section 3. |
 
 The workflows below pin a full 40-character commit and require the same commit as the run's HEAD (production deployment also requires it to be the current tip of main), so a stale value fails safely. Re-pin again if #970 or #971 (below) or any other pull request merges before the run.
@@ -36,7 +36,7 @@ Added since the first pin (all merged, none deployed): #959 (terms decisions, do
 
 ## 3. Migration
 
-Re-checked at this re-pin (`git diff 2803a034 fd98e992 -- apps/api/drizzle`): **three** new migrations, all additive (only `CREATE TABLE`, indexes, foreign keys, functions and triggers; no column change, no data change, no `INSERT`/`UPDATE`/`DELETE`):
+Re-checked at this re-pin (`git diff 2803a034 90fca3df -- apps/api/drizzle`: still only `0183`, `0185`, `0184` and their snapshots and journal entry): **three** new migrations, all additive (only `CREATE TABLE`, indexes, foreign keys, functions and triggers; no column change, no data change, no `INSERT`/`UPDATE`/`DELETE`):
 
 | Migration | Adds | Notes |
 |---|---|---|
@@ -74,9 +74,17 @@ Migration before deploy on each environment, because the new API reads the new t
 
 ## 6. Risks and open items
 
-- CI on the re-pinned candidate `fd98e992` was pending when this was written; no later main commit has a completed green run yet. Re-pin once more if anything else merges.
+- CI on the re-pinned candidate `90fca3df` is green (run `50242554721`). Re-pin once more if anything else merges.
 - Browser verification of the new screens on deployed environments is not done.
 - `wrangler.toml` still sets the old prize-era Shuffle, Badges and Drops controls to "true" (unchanged by this release; Owner decision pending).
 - `api.infini-cus.com` returned 525 at last check; the workers.dev API host was healthy.
 - The 12 machine-drafted locales are unreviewed; nothing here activates them.
 - Statuses in the register for these items are at most **merged**; none is deployed.
+
+## 6. Sequence under TENTASHIP-OD-MASTER-01 (CL-05)
+
+1. Staging: migrations 0183-0185 already applied (run `50197937313`). Deploy `90fca3df` with `deploy-staging.yml` (`DEPLOY_STAGING`).
+2. Staging: runtime-role provisioning with `provision-runtime-role.yml` (`PROVISION_RUNTIME_ROLE_STAGING`), then smoke tests.
+3. Staging: optional provisional Community terms with `publish-prelaunch-legal.yml` (`PUBLISH_PRELAUNCH_LEGAL_STAGING`).
+4. Production: create and verify a recoverable Neon snapshot BEFORE any production migration. Preserve branch `br-shy-queen-aueufksu`.
+5. Production: `migrate-production.yml` (`MIGRATE_PRODUCTION`), `provision-runtime-role.yml` (`PROVISION_RUNTIME_ROLE_PRODUCTION`), `deploy-production.yml` (`DEPLOY_PRODUCTION_RELEASE`), restricted smoke tests with designated test accounts. No public onboarding.
