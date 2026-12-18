@@ -7,6 +7,9 @@ import { readFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
+// Browser-only structural types avoid introducing DOM globals into Worker typechecking.
+type BrowserVideo = { readyState:number; duration:number; currentTime:number; seeking:boolean; muted:boolean; videoWidth:number; videoHeight:number; textTracks:ArrayLike<{mode:string;cues:ArrayLike<unknown>|null}>; play():Promise<void> };
+
 async function main() {
   const [origin,handle,bundle,ownerState,foreignState,mode='store',...extra]=process.argv.slice(2);
   assert.ok(!extra.length&&origin&&handle&&bundle&&ownerState&&foreignState&&['store','denied'].includes(mode),'INVALID_ARGUMENTS');
@@ -40,12 +43,12 @@ async function main() {
     assert.equal(response.status(),200);const {data}=await response.json();
     assert.equal(data.sha256,sha);assert.equal(data.publicationBlocked,true);assert.equal(data.actualAVAttachment,false);assert.equal(data.sourceAuthorityVerified,false);assert.equal(data.providerAuthorized,false);
     await ownerPage.reload();await panel.locator('video').waitFor({timeout:30000});
-    await ownerPage.waitForFunction(()=>{const v=document.querySelector<HTMLVideoElement>('section[aria-label="Private audiovisual candidate"] video');return v&&v.readyState>=1&&Number.isFinite(v.duration);},{},{timeout:30000});
-    const details=await panel.locator('video').evaluate(async v=>{const media=v as HTMLVideoElement;media.muted=true;media.textTracks[0]!.mode='showing';await media.play();return {duration:media.duration,width:media.videoWidth,height:media.videoHeight};});
+    await ownerPage.waitForFunction(()=>{const v=(globalThis as unknown as {document:{querySelector<T>(selector:string):T|null}}).document.querySelector<BrowserVideo>('section[aria-label="Private audiovisual candidate"] video');return v&&v.readyState>=1&&Number.isFinite(v.duration);},{},{timeout:30000});
+    const details=await panel.locator('video').evaluate(async v=>{const media=v as unknown as BrowserVideo;media.muted=true;media.textTracks[0]!.mode='showing';await media.play();return {duration:media.duration,width:media.videoWidth,height:media.videoHeight};});
     assert.equal(Math.round(details.duration*1000),data.durationMs);
-    await ownerPage.waitForFunction(()=>document.querySelector<HTMLVideoElement>('section[aria-label="Private audiovisual candidate"] video')!.currentTime>0.1,{},{timeout:30000});
-    await panel.locator('video').evaluate(v=>{const media=v as HTMLVideoElement;media.currentTime=media.duration/2;});
-    await ownerPage.waitForFunction(()=>{const v=document.querySelector<HTMLVideoElement>('section[aria-label="Private audiovisual candidate"] video')!;return !v.seeking&&v.currentTime>=v.duration/2&&v.readyState>=2&&!!v.textTracks[0]?.cues?.length;},{},{timeout:30000});
+    await ownerPage.waitForFunction(()=>(globalThis as unknown as {document:{querySelector<T>(selector:string):T|null}}).document.querySelector<BrowserVideo>('section[aria-label="Private audiovisual candidate"] video')!.currentTime>0.1,{},{timeout:30000});
+    await panel.locator('video').evaluate(v=>{const media=v as unknown as BrowserVideo;media.currentTime=media.duration/2;});
+    await ownerPage.waitForFunction(()=>{const v=(globalThis as unknown as {document:{querySelector<T>(selector:string):T|null}}).document.querySelector<BrowserVideo>('section[aria-label="Private audiovisual candidate"] video')!;return !v.seeking&&v.currentTime>=v.duration/2&&v.readyState>=2&&!!v.textTracks[0]?.cues?.length;},{},{timeout:30000});
     const range=await owner.request.get(route+'/'+sha+'/video',{headers:{Range:'bytes=0-63'},maxRedirects:0});assert.equal(range.status(),206);assert.equal((await range.body()).length,64);
     for(const part of ['video','captions','transcript']){
       const authorized=await owner.request.get(route+'/'+sha+'/'+part,{maxRedirects:0});assert.equal(authorized.status(),200);
