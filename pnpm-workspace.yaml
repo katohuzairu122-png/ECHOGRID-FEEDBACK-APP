@@ -24,7 +24,7 @@ overrides:
   "proxy-addr@>=1.1.0 <2.0.8": ">=2.0.8"
   "tinypool@<2.1.2": ">=2.1.2"
   "cross-spawn@>=7.0.0 <7.1.0": ">=7.1.0"
-  "vite@>=7.0.0 <7.3.8": ">=7.3.8"
+  "vite@>=7.0.0 <7.3.8": "~7.3.8"
 
 # TEMPORARY audit exemption (owner-approved scope: this one advisory only; everything else still fails the gate at --audit-level high).
 # GHSA-fc5q-39xc-vjpf: picomatch ReDoS (patched in >=4.0.8, which is not yet published; npm latest is 4.0.7).
