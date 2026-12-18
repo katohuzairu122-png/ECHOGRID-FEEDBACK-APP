@@ -1,12 +1,18 @@
 {
   "version": 1,
-  "approved": false,
-  "approvedBy": null,
-  "approvedAt": null,
+  "approved": true,
+  "approvedBy": "Owner (written directive in session, 2026-12-18)",
+  "approvedAt": "2026-12-18T20:40:00Z",
   "targets": {
-    "api": { "host": "echo-grid-feedback-api-staging.katohuzairu122.workers.dev" },
-    "web": { "host": "echo-grid-feedback-web-staging.katohuzairu122.workers.dev" },
-    "cashier": { "host": "echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev" }
+    "api": {
+      "host": "echo-grid-feedback-api-staging.katohuzairu122.workers.dev"
+    },
+    "web": {
+      "host": "echo-grid-feedback-web-staging.katohuzairu122.workers.dev"
+    },
+    "cashier": {
+      "host": "echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev"
+    }
   },
   "mailbox": {
     "approved": false,
@@ -16,12 +22,12 @@
     "allowedRecipientDomains": []
   },
   "customerProvisioning": {
-    "approved": false,
-    "approvedBy": null
+    "approved": true,
+    "approvedBy": "Owner (written directive in session, 2026-12-18)"
   },
   "liveExecution": {
-    "authorized": false,
-    "authorizedBy": null,
-    "reference": null
+    "authorized": true,
+    "authorizedBy": "Owner (written directive in session, 2026-12-18)",
+    "reference": "MASTER-12 staging acceptance journeys"
   }
 }
