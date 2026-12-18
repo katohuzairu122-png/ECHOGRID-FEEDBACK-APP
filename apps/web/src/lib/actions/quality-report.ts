@@ -10,9 +10,11 @@ import { customerApiFetch } from '@/lib/customer-api-client';
 import { hasCustomerSession } from '@/lib/customer-session';
 import { hasSession } from '@/lib/session';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
-import { isQualityReportsPanelEnabled } from '@/lib/quality-report';
+import { isQualityAttachmentsPanelEnabled, isQualityReportsPanelEnabled } from '@/lib/quality-report';
 
-export type QualityReportState = { ok?: 'sent' | 'duplicate'; error?: 'invalid' | 'unavailable' | 'limit' | 'confidential' };
+export type QualityReportState = { ok?: 'sent' | 'duplicate'; error?: 'invalid' | 'unavailable' | 'limit' | 'confidential'; screenshot?: 'not_saved' };
+const SHOT_MAX_BYTES = 2 * 1024 * 1024;
+const SHOT_TYPES = ['image/png', 'image/jpeg'];
 type Sent = { id: string; duplicate: boolean };
 
 /**
@@ -51,6 +53,12 @@ export async function submitQualityReportAction(_previous: QualityReportState, f
       ? await customerApiFetch<Sent>('/customer-quality-reports', init, route || undefined)
       : (await hasSession()) ? await apiFetch<Sent>('/staff-quality-reports', init) : null;
     if (!sent) return { error: 'unavailable' };
+    // The optional screenshot is sent only after the report exists. Whatever happens to it, the report itself stays sent: the person is told only that the image was not saved.
+    const shot = form.get('screenshot');
+    if (isQualityAttachmentsPanelEnabled() && !sent.duplicate && shot instanceof File && shot.size > 0) {
+      const saved = await uploadScreenshot(asCustomer, sent.id, shot, route);
+      if (!saved) return { ok: 'sent', screenshot: 'not_saved' };
+    }
     return { ok: sent.duplicate ? 'duplicate' : 'sent' };
   } catch (error) {
     rethrowControlFlow(error);
@@ -61,4 +69,15 @@ export async function submitQualityReportAction(_previous: QualityReportState, f
     }
     return { error: 'unavailable' };
   }
+}
+
+/** Validates the type and size before sending (the API validates again from the bytes); never throws control-flow away and never fails the report. */
+async function uploadScreenshot(asCustomer: boolean, reportId: string, file: File, route: string): Promise<boolean> {
+  if (!SHOT_TYPES.includes(file.type) || file.size > SHOT_MAX_BYTES) return false;
+  try {
+    const init = { method: 'POST', body: new Uint8Array(await file.arrayBuffer()), headers: { 'Content-Type': file.type } } satisfies RequestInit;
+    if (asCustomer) await customerApiFetch(`/customer-quality-reports/${reportId}/attachments`, init, route || undefined);
+    else await apiFetch(`/staff-quality-reports/${reportId}/attachments`, init);
+    return true;
+  } catch (error) { rethrowControlFlow(error); return false; }
 }

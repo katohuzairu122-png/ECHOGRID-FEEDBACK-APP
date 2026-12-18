@@ -410,7 +410,11 @@
     "translationKeyLabel": "Text identifier (optional)",
     "translationKeyHint": "Only for staff and reviewers who were given a text identifier. Leave it empty otherwise.",
     "contextVersions": "The app version and the language version are also sent when they are known.",
-    "anonymousNote": "You are not signed in, so we cannot reply to this report. Please do not include your name, contact details or other personal information."
+    "anonymousNote": "You are not signed in, so we cannot reply to this report. Please do not include your name, contact details or other personal information.",
+    "screenshotLabel": "Screenshot (optional)",
+    "screenshotHint": "PNG or JPEG, up to 2 MB. It is checked and stored privately, and only the review team can open it.",
+    "screenshotInvalid": "Choose a PNG or JPEG image of 2 MB or less.",
+    "screenshotNotSaved": "The screenshot could not be saved."
   },
   "translationNotice": {
     "title": "Automatic translation",

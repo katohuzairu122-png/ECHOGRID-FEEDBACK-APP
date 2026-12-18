@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2447,
+  "sourceKeysInNamespaces": 2461,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2379,
+  "inScope": 2393,
   "byBatch": {
-    "b1-shared-ui": 332,
+    "b1-shared-ui": 336,
     "b2-dashboard": 642,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 701,
+    "b5-platform": 711,
     "b6-legal": 197
   },
   "keys": [
@@ -792,6 +792,26 @@
     },
     {
       "key": "common.reportIssue.limit",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.screenshotHint",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.screenshotInvalid",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.screenshotLabel",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.screenshotNotSaved",
       "namespace": "common",
       "batch": "b1-shared-ui"
     },
@@ -9202,6 +9222,56 @@
     },
     {
       "key": "platform.console.quality.apply",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.download",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.none",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.rescan",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.rescanFailed",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.scan.CLEAN",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.scan.INFECTED",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.scan.PENDING",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.scan.SCAN_UNAVAILABLE",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.scanning",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.attachments.title",
       "namespace": "platform",
       "batch": "b5-platform"
     },

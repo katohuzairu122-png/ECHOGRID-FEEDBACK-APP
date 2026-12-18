@@ -5,7 +5,7 @@ import { qualityTransitionInputSchema, qualityReopenInputSchema, qualityHandling
 import { apiFetch, ApiError } from '@/lib/api-client';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
-import { isQualityReportsWebEnabled } from '@/lib/quality-workspace';
+import { isQualityAttachmentsWebEnabled, isQualityReportsWebEnabled } from '@/lib/quality-workspace';
 
 export type QualityActionState = { ok?: 'saved' | 'reopened'; error?: 'invalid' | 'illegal' | 'verifier' | 'conflict' | 'assignee' | 'irreversible' | 'unavailable' };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -61,6 +61,18 @@ export async function handleQualityReportAction(_previous: QualityActionState, f
   try {
     await apiFetch(`/platform/quality-reports/${id}/handling`, { method: 'POST', body: JSON.stringify(parsed.data) });
     revalidatePath(`/platform/quality/${id}`); revalidatePath('/platform/quality');
+    return { ok: 'saved' };
+  } catch (error) { rethrowControlFlow(error); return mapError(error); }
+}
+
+/** MASTER-05: re-runs the malware scan for a screenshot that was pending or unscanned. The API refuses an already-scanned file. */
+export async function rescanQualityAttachmentAction(_previous: QualityActionState, form: FormData): Promise<QualityActionState> {
+  if (!isQualityAttachmentsWebEnabled()) return { error: 'unavailable' };
+  const id = String(form.get('id') ?? ''); const aid = String(form.get('attachmentId') ?? '');
+  if (!UUID.test(id) || !UUID.test(aid)) return { error: 'invalid' };
+  try {
+    await apiFetch(`/platform/quality-reports/${id}/attachments/${aid}/rescan`, { method: 'POST' });
+    revalidatePath(`/platform/quality/${id}`);
     return { ok: 'saved' };
   } catch (error) { rethrowControlFlow(error); return mapError(error); }
 }

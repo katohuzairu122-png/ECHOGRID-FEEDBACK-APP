@@ -776,7 +776,21 @@
       "classEXTENDED": "Extended",
       "classEVIDENCE": "Evidence (never auto-deleted)",
       "errAssignee": "The assignee must be an active support or admin user.",
-      "errIrreversible": "Escalation and evidence classification cannot be undone."
+      "errIrreversible": "Escalation and evidence classification cannot be undone.",
+      "attachments": {
+        "title": "Screenshots",
+        "none": "No screenshots were attached.",
+        "download": "Download",
+        "rescan": "Scan again",
+        "scanning": "Scanning...",
+        "rescanFailed": "The scan could not be run. Try again later.",
+        "scan": {
+          "CLEAN": "Scanned: clean",
+          "PENDING": "Scan pending",
+          "INFECTED": "Blocked: malware found",
+          "SCAN_UNAVAILABLE": "Scan unavailable"
+        }
+      }
     },
     "translation": {
       "description": "Release class and evidence of each drafted language, and corrections proposed for its text. A language is shown as human-reviewed only when a record says so.",

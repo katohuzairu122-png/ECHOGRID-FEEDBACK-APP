@@ -3,9 +3,12 @@ import { notFound } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { QUALITY_TRANSITIONS, type QualityReportStatus } from '@echo-grid-feedback/shared-types';
 import { Badge } from '@/components/ui';
-import { loadQuality, requireQualityReportsEnabled, type QualityDetail } from '@/lib/quality-workspace';
+import { apiFetch } from '@/lib/api-client';
+import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
+import { loadQuality, isQualityAttachmentsWebEnabled, requireQualityReportsEnabled, type QualityAttachmentItem, type QualityDetail } from '@/lib/quality-workspace';
 import { TransitionForm } from '../transition-form';
 import { HandlingForm } from '../handling-form';
+import { AttachmentsSection } from '../attachments-section';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -17,6 +20,8 @@ export default async function PlatformQualityDetailPage({ params }: { params: Pr
   const [t, ts, tc, format] = await Promise.all([getTranslations('platform.console.quality'), getTranslations('common.reportIssue.statuses'), getTranslations('common.reportIssue.categories'), getFormatter()]);
   const r = await loadQuality<QualityDetail>(`/platform/quality-reports/${id}`);
   if (r === null) return <p role="status" className="text-sm text-neutral-700">{t('errUnavailable')}</p>;
+  // Screenshots are optional and tolerant: an unavailable list never hides the report itself.
+  const attachments = isQualityAttachmentsWebEnabled() ? await loadAttachments(id) : null;
   const when = (v: string) => format.dateTime(new Date(v), { dateStyle: 'medium', timeStyle: 'short' });
   const roleLabel = (x: string) => (['customer', 'business_staff', 'cashier', 'platform_staff', 'anonymous'].includes(x) ? t(`roles.${x}` as 'roles.customer') : x);
   const options = QUALITY_TRANSITIONS[r.status as QualityReportStatus].filter((s) => s !== 'REOPENED');
@@ -56,8 +61,13 @@ export default async function PlatformQualityDetailPage({ params }: { params: Pr
           </ol>
         )}
       </section>
+      {attachments && <AttachmentsSection id={r.id} items={attachments} />}
       <HandlingForm id={r.id} handling={r.handling} />
       <TransitionForm id={r.id} options={options} />
     </div>
   );
+}
+
+async function loadAttachments(id: string): Promise<QualityAttachmentItem[] | null> {
+  try { return await apiFetch<QualityAttachmentItem[]>(`/platform/quality-reports/${id}/attachments`, { cache: 'no-store' }); } catch (error) { rethrowControlFlow(error); return []; }
 }

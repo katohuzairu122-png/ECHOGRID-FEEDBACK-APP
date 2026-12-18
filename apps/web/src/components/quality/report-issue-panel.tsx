@@ -24,7 +24,7 @@ function detectDevice(): QualityDeviceCategory {
  * is doing: it opens only when asked and the page stays usable. Fields are controlled and the form remounts after each completed action (React 19 resets
  * uncontrolled fields after an action, which would lose what the person typed after a failure). The panel only shows what will be sent.
  */
-export function ReportIssuePanel({ anonymous = false }: { anonymous?: boolean } = {}) {
+export function ReportIssuePanel({ anonymous = false, attachments = false }: { anonymous?: boolean; attachments?: boolean } = {}) {
   const t = useTranslations('common.reportIssue');
   const pathname = usePathname() ?? '/';
   const [open, setOpen] = useState(false);
@@ -33,6 +33,7 @@ export function ReportIssuePanel({ anonymous = false }: { anonymous?: boolean } 
   const [textKey, setTextKey] = useState('');
   const [device, setDevice] = useState<QualityDeviceCategory>('unknown');
   const [epoch, setEpoch] = useState(0);
+  const [shotError, setShotError] = useState(false);
   const [state, action, pending] = useActionState(submitQualityReportAction, INITIAL);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -50,7 +51,7 @@ export function ReportIssuePanel({ anonymous = false }: { anonymous?: boolean } 
   if (isReportPanelExcludedRoute(pathname) || (anonymous && !isAnonymousReportRoute(pathname))) return null;
   const maxChars = anonymous ? QUALITY_ANONYMOUS_DESCRIPTION_MAX : QUALITY_DESCRIPTION_MAX;
   const confidential = category === QUALITY_CONFIDENTIAL_CATEGORY || state.error === 'confidential';
-  const message = state.ok === 'sent' ? t('success') : state.ok === 'duplicate' ? t('duplicate')
+  const message = state.ok === 'sent' ? (state.screenshot === 'not_saved' ? `${t('success')} ${t('screenshotNotSaved')}` : t('success')) : state.ok === 'duplicate' ? t('duplicate')
     : state.error === 'invalid' ? t('invalid') : state.error === 'limit' ? t('limit') : state.error === 'unavailable' ? t('unavailable') : null;
   const close = () => setOpen(false);
 
@@ -109,6 +110,16 @@ export function ReportIssuePanel({ anonymous = false }: { anonymous?: boolean } 
                       onChange={(e) => setTextKey(e.target.value)} aria-describedby={`${id}-key-hint`}
                       className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600" />
                     <p id={`${id}-key-hint`} className="mt-1 text-xs text-neutral-700">{t('translationKeyHint')}</p>
+                  </div>
+                )}
+                {attachments && !anonymous && (
+                  <div>
+                    <label htmlFor={`${id}-shot`} className="mb-1 block text-sm font-medium">{t('screenshotLabel')}</label>
+                    <input id={`${id}-shot`} name="screenshot" type="file" accept="image/png,image/jpeg" aria-describedby={`${id}-shot-hint`}
+                      onChange={(e) => { const f = e.target.files?.[0]; const bad = !!f && (f.size > 2 * 1024 * 1024 || !['image/png', 'image/jpeg'].includes(f.type)); setShotError(bad); if (bad) e.target.value = ''; }}
+                      className="block w-full text-sm text-neutral-900 file:me-3 file:rounded-md file:border file:border-neutral-300 file:bg-white file:px-3 file:py-1.5 file:text-sm" />
+                    <p id={`${id}-shot-hint`} className="mt-1 text-xs text-neutral-700">{t('screenshotHint')}</p>
+                    {shotError && <p role="alert" className="mt-1 text-xs text-red-700">{t('screenshotInvalid')}</p>}
                   </div>
                 )}
                 <div className="rounded-md bg-neutral-50 p-3 text-xs text-neutral-800">

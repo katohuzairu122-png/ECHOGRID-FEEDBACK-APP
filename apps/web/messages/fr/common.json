@@ -410,7 +410,11 @@
     "translationKeyLabel": "Identifiant du texte (facultatif)",
     "translationKeyHint": "Réservé au personnel et aux relecteurs à qui un identifiant de texte a été communiqué. Sinon, laissez vide.",
     "contextVersions": "La version de l’application et celle de la langue sont aussi envoyées lorsqu’elles sont connues.",
-    "anonymousNote": "Vous n’êtes pas connecté ; nous ne pouvons donc pas répondre à ce signalement. N’indiquez pas votre nom, vos coordonnées ni d’autres informations personnelles."
+    "anonymousNote": "Vous n’êtes pas connecté ; nous ne pouvons donc pas répondre à ce signalement. N’indiquez pas votre nom, vos coordonnées ni d’autres informations personnelles.",
+    "screenshotLabel": "Capture d'écran (facultatif)",
+    "screenshotHint": "PNG ou JPEG, jusqu'à 2 Mo. Elle est vérifiée et stockée de manière privée, et seule l'équipe de révision peut l'ouvrir.",
+    "screenshotInvalid": "Choisissez une image PNG ou JPEG de 2 Mo maximum.",
+    "screenshotNotSaved": "La capture d'écran n'a pas pu être enregistrée."
   },
   "translationNotice": {
     "title": "Traduction automatique",
