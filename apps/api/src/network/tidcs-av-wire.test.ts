@@ -12,7 +12,7 @@ function video(seconds=60,width=1920,height=1080){
   // Structural fixture only, intentionally not claimed to be a decodable video.
   return cat(box('ftyp',ascii('isom0000')),box('moov',box('mvhd',full(u32(0),u32(0),u32(1000),u32(seconds*1000))),track('vide',box('avc1',sample)),track('soun',box('mp4a',new Uint8Array(28)))),box('mdat',ascii('fixture')));
 }
-async function bundle({seconds=60,width=1920,height=1080,caption='WEBVTT\n\n1\n00:00:01.000 --> 00:00:02.000\nCandidate\n',transcript='Candidate\n',duration=seconds*1000,extra={}}={}){
+async function bundle({seconds=60,width=1920,height=1080,caption='WEBVTT\n\n1\n00:00:01.000 --> 00:00:02.000\nCandidate\n',transcript='Candidate\n',duration=seconds*1000,extra={}}: {seconds?:number;width?:number;height?:number;caption?:string;transcript?:string;duration?:number;extra?:Record<string,unknown>}={}){
   const parts={video:video(seconds,width,height),captions:ascii(caption),transcript:ascii(transcript)};
   const entries=Object.fromEntries(await Promise.all(Object.entries(parts).map(async ([k,b])=>[k,{bytes:b.length,sha256:Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',Uint8Array.from(b).buffer)),x=>x.toString(16).padStart(2,'0')).join('')}])));
   const h=ascii(JSON.stringify({format:'tidcs-native-preview-v1',profile:'landscape',locale:'en',durationMs:duration,sourceReceiptSha256:'a'.repeat(64),parts:entries,...extra}));
