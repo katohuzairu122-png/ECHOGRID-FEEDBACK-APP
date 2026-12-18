@@ -362,6 +362,10 @@
       "ACCESSIBILITY_PROBLEM": "Problème d’accessibilité",
       "SECURITY_VULNERABILITY": "Problème de sécurité",
       "SUGGESTION": "Suggestion d’amélioration",
+      "CUSTOMER_COMPLAINT": "Plainte d'un client",
+      "BUSINESS_COMPLAINT": "Plainte d'une entreprise",
+      "ACCOUNT_PROBLEM": "Problème de compte",
+      "OPERATIONAL_INCIDENT": "Incident opérationnel",
       "OTHER": "Autre chose"
     },
     "descriptionLabel": "Décrivez le problème",

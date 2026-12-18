@@ -21,6 +21,11 @@ export const QUALITY_REPORT_CATEGORIES = [
   'ACCESSIBILITY_PROBLEM',
   'SECURITY_VULNERABILITY',
   'SUGGESTION',
+  // MASTER-05 unified intake: complaints, account problems and operational incidents share this foundation (community violations keep their own governed content-report workflow).
+  'CUSTOMER_COMPLAINT',
+  'BUSINESS_COMPLAINT',
+  'ACCOUNT_PROBLEM',
+  'OPERATIONAL_INCIDENT',
   'OTHER',
 ] as const;
 export type QualityReportCategory = (typeof QUALITY_REPORT_CATEGORIES)[number];

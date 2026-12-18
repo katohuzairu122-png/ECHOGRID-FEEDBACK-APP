@@ -77,8 +77,8 @@ export async function getQualityReport(db: Q, id: string) {
   };
 }
 
-type Locked = { status: QualityReportStatus; reporter_customer_id: string | null; reporter_user_id: string | null; category: string; updated_at: string };
-async function lock(tx: Tx, id: string): Promise<Locked> {
+export type Locked = { status: QualityReportStatus; reporter_customer_id: string | null; reporter_user_id: string | null; category: string; updated_at: string };
+export async function lock(tx: Tx, id: string): Promise<Locked> {
   const r = await tx.execute(sql`select status, reporter_customer_id, reporter_user_id, category, updated_at from quality_reports where id = ${id}::uuid for update`);
   if (!r.rows[0]) throw notFound();
   return r.rows[0] as unknown as Locked;

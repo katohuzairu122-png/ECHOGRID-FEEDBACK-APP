@@ -1331,6 +1331,20 @@
       "when": 1797604342601,
       "tag": "0189_quality_report_handling",
       "breakpoints": true
+    },
+    {
+      "idx": 190,
+      "version": "7",
+      "when": 1797607475090,
+      "tag": "0190_quality_report_attachments",
+      "breakpoints": true
+    },
+    {
+      "idx": 191,
+      "version": "7",
+      "when": 1797607705316,
+      "tag": "0191_quality_unified_categories",
+      "breakpoints": true
     }
   ]
 }

@@ -352,6 +352,11 @@ export interface Bindings {
   TENTASHIP_SHUFFLE_DISCOVERY_ENABLED?: string | undefined;
   /** QUALITY-01: platform "Report an issue". Off unless exactly "true"; the Owner activates it. */
   QUALITY_REPORTS_ENABLED?: string | undefined;
+  /** MASTER-05: report screenshot attachments. Exact "true" enables; default off. Needs EVIDENCE_BUCKET and migration 0190. */
+  QUALITY_ATTACHMENTS_ENABLED?: string | undefined;
+  /** MASTER-05: HTTPS endpoint of the malware scanner service (POST bytes, JSON {verdict}); absent means every attachment stays unserved. */
+  ATTACHMENT_SCANNER_URL?: string | undefined;
+  ATTACHMENT_SCANNER_TOKEN?: string | undefined;
   /** I18N-GOV-02C: the translation acknowledgement notice. Off unless exactly "true"; the Owner approves the wording and activates it. */
   TRANSLATION_NOTICE_ENABLED?: string | undefined;
   /** I18N-GOV-02E/02F: translation correction workflow and workspace. Off unless exactly "true"; the Owner activates it. */

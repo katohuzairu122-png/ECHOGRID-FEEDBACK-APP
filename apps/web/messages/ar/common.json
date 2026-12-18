@@ -362,6 +362,10 @@
       "ACCESSIBILITY_PROBLEM": "مشكلة في إمكانية الوصول",
       "SECURITY_VULNERABILITY": "مشكلة أمنية",
       "SUGGESTION": "اقتراح",
+      "CUSTOMER_COMPLAINT": "شكوى عميل",
+      "BUSINESS_COMPLAINT": "شكوى نشاط تجاري",
+      "ACCOUNT_PROBLEM": "مشكلة في الحساب",
+      "OPERATIONAL_INCIDENT": "حادث تشغيلي",
       "OTHER": "شيء آخر"
     },
     "descriptionLabel": "صف المشكلة",

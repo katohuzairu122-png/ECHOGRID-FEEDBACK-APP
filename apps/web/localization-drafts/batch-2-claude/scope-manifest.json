@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2443,
+  "sourceKeysInNamespaces": 2447,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,9 +35,9 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2375,
+  "inScope": 2379,
   "byBatch": {
-    "b1-shared-ui": 328,
+    "b1-shared-ui": 332,
     "b2-dashboard": 642,
     "b3-branches": 187,
     "b4-landing": 320,
@@ -611,12 +611,32 @@
       "batch": "b1-shared-ui"
     },
     {
+      "key": "common.reportIssue.categories.ACCOUNT_PROBLEM",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.BUSINESS_COMPLAINT",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.CUSTOMER_COMPLAINT",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
       "key": "common.reportIssue.categories.DISPLAY_PROBLEM",
       "namespace": "common",
       "batch": "b1-shared-ui"
     },
     {
       "key": "common.reportIssue.categories.FEATURE_NOT_WORKING",
+      "namespace": "common",
+      "batch": "b1-shared-ui"
+    },
+    {
+      "key": "common.reportIssue.categories.OPERATIONAL_INCIDENT",
       "namespace": "common",
       "batch": "b1-shared-ui"
     },

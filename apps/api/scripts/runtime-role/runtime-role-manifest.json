@@ -2057,6 +2057,27 @@
         "updated_at"
       ]
     },
+    "quality_report_attachments": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "MASTER-05: private screenshot attachment metadata; content columns are frozen by a trigger, only the malware-scan verdict may change; no DELETE (rows go with the report; a trigger leaves a tombstone)",
+      "updateColumns": [
+        "scan_status",
+        "scanned_at"
+      ]
+    },
+    "quality_attachment_tombstones": {
+      "class": "RUNTIME",
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "MASTER-05: object keys awaiting removal from private storage; inserted by the attachment delete trigger, removed by the audited admin sweep"
+    },
     "quality_report_events": {
       "class": "RUNTIME",
       "verbs": [

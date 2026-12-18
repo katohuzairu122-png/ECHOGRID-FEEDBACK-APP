@@ -22,10 +22,14 @@ it('is closed until asked, is not modal, and shows exactly what is sent with the
   expect(screen.getByText(/Do not include passwords/)).toBeVisible();
 });
 
-it('offers the ten categories, localized', async () => {
+it('offers the fourteen categories (MASTER-05 unified intake), localized', async () => {
   await open();
   const options = screen.getAllByRole('option').map((o) => o.textContent);
-  expect(options).toHaveLength(11);
+  expect(options).toHaveLength(15);
+  expect(options).toContain('Customer complaint');
+  expect(options).toContain('Business complaint');
+  expect(options).toContain('Account problem');
+  expect(options).toContain('Operational incident');
   expect(options).toContain('Spelling error');
   expect(options).toContain('Something else');
 });

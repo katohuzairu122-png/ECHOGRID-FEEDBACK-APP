@@ -21,12 +21,16 @@ overrides:
   "source-map-js@>=1.0.0 <1.2.2": ">=1.2.2"
   "semver@>=6.0.0 <6.3.2": ">=6.3.2"
   "semver@7.8.5": "7.8.6"
+  "proxy-addr@>=1.1.0 <2.0.8": ">=2.0.8"
+  "tinypool@<2.1.2": ">=2.1.2"
+  "cross-spawn@>=7.0.0 <7.1.0": ">=7.1.0"
+  "vite@>=7.0.0 <7.3.8": ">=7.3.8"
 
 # TEMPORARY audit exemption (owner-approved scope: this one advisory only; everything else still fails the gate at --audit-level high).
 # GHSA-fc5q-39xc-vjpf: picomatch ReDoS (patched in >=4.0.8, which is not yet published; npm latest is 4.0.7).
 # Reachable only as picomatch@4.0.5 via next-intl > @parcel/watcher (a dev/build-time source-file watcher). Verified 2026-11-17:
 # not present in the production web server trace (.next) nor the API Worker dry-run bundle.
-# REMOVE this block and add the override "picomatch@<4.0.8": ">=4.0.8" once picomatch 4.0.8 is published. Review by 2026-12-17.
+# REMOVE this block and add the override "picomatch@<4.0.8": ">=4.0.8" once picomatch 4.0.8 is published. Review by 2027-01-18 (re-checked 2026-12-18: npm latest is still 4.0.7, so the exemption is still required).
 auditConfig:
   ignoreGhsas:
     - GHSA-fc5q-39xc-vjpf
