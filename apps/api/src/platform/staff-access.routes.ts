@@ -9,6 +9,7 @@ import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { resolveNetworkAuthority } from './network-authority';
+import { deliverStaffInvitationEmail } from './staff-invitation-email';
 import { PLATFORM_PERMISSIONS, isPlatformPermission, roleMayHoldGrant } from './platform-permissions';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables };
@@ -237,7 +238,7 @@ platformStaffAccessRoutes.post('/grants/:grantId/revoke', requirePlatformRole(['
 /**
  * PCC-OD04-D: staff invitations. An invitation is issued ONLY by the verified platform owner, binds one email to one explicit role (support or billing:
  * never admin, never the owner designation, so an invitation can never create an owner) and lives at most 72 hours. Only the SHA-256 hash of the single-use
- * token is stored; the raw token is returned once to the owner and delivered out of band (no email provider is configured or used here). Acceptance needs an
+ * token is stored; the raw token is returned once to the owner and ALSO emailed to the invited address (CL-03, staff-invitation-email.ts; delivery failure never blocks the invitation). Acceptance needs an
  * authenticated, active account whose VERIFIED email equals the invited email; every refusal for a bad token is the same generic 404. Revocation is the
  * owner's. Everything is audited; rows are never deleted.
  */
@@ -297,8 +298,11 @@ platformStaffAccessRoutes.post('/invitations', requirePlatformRole(['admin']), a
       await auditInvitation(tx, actor, 'platform.staff_invitation_issued', row.id, { role: body.role, ttlHours: ttl, reason: body.reason });
       return { id: row.id, role: body.role, expiresAt: row.expires_at, token };
     });
+    // CL-03: deliver the link by email AFTER the invitation is committed. A delivery failure never undoes or blocks the invitation: the token is still returned once.
+    const delivery = await deliverStaffInvitationEmail(c.env, { to: body.email, role: result.role, token: result.token, expiresAt: String(result.expiresAt) });
+    await db.execute(sql`insert into audit_log(actor_user_id, action, entity_type, entity_id, metadata) values (${actor}::uuid, ${'platform.staff_invitation_email_' + delivery.status}, 'platform_staff_invitation', ${result.id}::uuid, ${JSON.stringify({ attempts: delivery.attempts })}::jsonb)`);
     c.header('Cache-Control', 'no-store');
-    return ok(c, result, 201);
+    return ok(c, { ...result, delivery }, 201);
   } finally { c.executionCtx.waitUntil(close()); }
 });
 
