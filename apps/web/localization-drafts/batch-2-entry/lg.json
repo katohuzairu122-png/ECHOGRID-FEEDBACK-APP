@@ -106,6 +106,21 @@
         "unavailable": "Okuyitibwa tekukkiriziddwa. Gezaako nate."
       }
     },
+    "staffInvitation": {
+      "title": "Beegatta ku kibinja ky'omutimbagano gwa Tentaship",
+      "description": "Kkiriza okuyitibwa ng'okozesa akawunti eyafuna obubaka mu email yaayo eyakakasibwa. Onoweebwa omulimu ogwogerwako mu kuyitibwa.",
+      "missingToken": "Lukusa luno olw'okuyitibwa terujjuvu. Ddamu oggulewo lukusa luno okuva mu email y'okuyitibwa.",
+      "login": "Yingira okukkiriza",
+      "signup": "Tondawo akawunti",
+      "accept": "Kkiriza okuyitibwa",
+      "accepting": "Kikkirizibwa…",
+      "success": "Okuyitibwa kukkirizibbwa. Kiggulawo ekifo ky'okufuga omutimbagano…",
+      "errors": {
+        "invalid": "Okuyitibwa kuno si kutuufu, kuweddeko oba kwaweebwa email endala.",
+        "alreadyStaff": "Akawunti eno yaakafuna dda obuyinza okuyingira omutimbagano.",
+        "unavailable": "Tekisobose kukkiriza kuyitibwa. Gezaako nate."
+      }
+    },
     "businessVerification": {
       "title": "Kakasa imeyili ya bizinensi yo",
       "description": "Kakasa endagiriro ya imeyili yo akawunti ya bizinensi esobole okukola.",

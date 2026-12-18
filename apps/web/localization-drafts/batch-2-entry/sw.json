@@ -106,6 +106,21 @@
         "unavailable": "Imeshindikana kukubali mwaliko. Jaribu tena."
       }
     },
+    "staffInvitation": {
+      "title": "Jiunge na timu ya jukwaa la Tentaship",
+      "description": "Kubali mwaliko kwa akaunti ambayo anwani yake ya barua pepe iliyothibitishwa ilipokea mwaliko huu. Utapewa jukumu lililotajwa kwenye mwaliko.",
+      "missingToken": "Kiungo hiki cha mwaliko hakijakamilika. Fungua tena kiungo kutoka kwenye barua pepe ya mwaliko.",
+      "login": "Ingia ili ukubali",
+      "signup": "Fungua akaunti",
+      "accept": "Kubali mwaliko",
+      "accepting": "Inakubali…",
+      "success": "Mwaliko umekubaliwa. Inafungua kiweko cha jukwaa…",
+      "errors": {
+        "invalid": "Mwaliko huu si halali, umeisha muda au ulitolewa kwa anwani nyingine ya barua pepe.",
+        "alreadyStaff": "Akaunti hii tayari ina ufikiaji wa jukwaa.",
+        "unavailable": "Imeshindwa kukubali mwaliko. Tafadhali jaribu tena."
+      }
+    },
     "businessVerification": {
       "title": "Thibitisha barua pepe ya biashara yako",
       "description": "Thibitisha anwani yako ya barua pepe ili kuwezesha akaunti yako ya biashara.",

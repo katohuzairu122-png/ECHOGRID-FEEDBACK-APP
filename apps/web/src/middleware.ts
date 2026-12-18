@@ -95,6 +95,10 @@ const PUBLIC_PATHS = [
 // visitor away from it.
 const ROOT_PATH = '/';
 
+// MASTER-01: the emailed staff invitation link. The invitee has no platform role (and may have no session) yet; the page itself handles sign-in and
+// accepts only through the authenticated API call, so the path is public, matched exactly (never as a /platform prefix).
+const STAFF_INVITATION_PATHS = new Set(['/platform/staff/accept', '/staff-invitation']);
+
 // Exact public information/asset paths: never make all /landing or all '/' public.
 const PUBLIC_INFORMATION_PATHS = new Set([
   '/support',
@@ -125,6 +129,7 @@ export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const isPublicPath =
     pathname === ROOT_PATH ||
+    STAFF_INVITATION_PATHS.has(pathname) ||
     PUBLIC_INFORMATION_PATHS.has(pathname) ||
     // LEGAL-CENTER-01B: the public Legal Center (exactly /legal and /legal/...), never a bare prefix such as /legalfoo.
     pathname === '/legal' ||

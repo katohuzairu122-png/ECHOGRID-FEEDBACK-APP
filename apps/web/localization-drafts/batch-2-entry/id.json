@@ -106,6 +106,21 @@
         "unavailable": "Undangan tidak dapat diterima. Coba lagi."
       }
     },
+    "staffInvitation": {
+      "title": "Bergabung dengan tim platform Tentaship",
+      "description": "Terima undangan dengan akun yang alamat email terverifikasinya menerima undangan ini. Anda akan diberi peran yang disebutkan dalam undangan.",
+      "missingToken": "Tautan undangan ini tidak lengkap. Buka kembali tautan dari email undangan.",
+      "login": "Masuk untuk menerima",
+      "signup": "Buat akun",
+      "accept": "Terima undangan",
+      "accepting": "Menerima…",
+      "success": "Undangan diterima. Membuka konsol platform…",
+      "errors": {
+        "invalid": "Undangan ini tidak valid, sudah kedaluwarsa, atau diterbitkan untuk alamat email lain.",
+        "alreadyStaff": "Akun ini sudah memiliki akses ke platform.",
+        "unavailable": "Undangan tidak dapat diterima. Silakan coba lagi."
+      }
+    },
     "businessVerification": {
       "title": "Verifikasikan email bisnis Anda",
       "description": "Konfirmasikan alamat email Anda untuk mengaktifkan akun bisnis.",

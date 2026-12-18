@@ -106,6 +106,21 @@
         "unavailable": "Die Einladung konnte nicht angenommen werden. Versuchen Sie es erneut."
       }
     },
+    "staffInvitation": {
+      "title": "Dem Tentaship-Plattformteam beitreten",
+      "description": "Nehmen Sie die Einladung mit dem Konto an, dessen bestätigte E-Mail-Adresse sie erhalten hat. Sie erhalten die in der Einladung genannte Rolle.",
+      "missingToken": "Dieser Einladungslink ist unvollständig. Öffnen Sie den Link aus der Einladungs-E-Mail erneut.",
+      "login": "Zum Annehmen anmelden",
+      "signup": "Konto erstellen",
+      "accept": "Einladung annehmen",
+      "accepting": "Wird angenommen…",
+      "success": "Einladung angenommen. Die Plattformkonsole wird geöffnet…",
+      "errors": {
+        "invalid": "Diese Einladung ist ungültig, abgelaufen oder wurde für eine andere E-Mail-Adresse ausgestellt.",
+        "alreadyStaff": "Dieses Konto hat bereits Plattformzugriff.",
+        "unavailable": "Die Einladung konnte nicht angenommen werden. Bitte versuchen Sie es erneut."
+      }
+    },
     "businessVerification": {
       "title": "Geschäftliche E-Mail-Adresse bestätigen",
       "description": "Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Geschäftskonto zu aktivieren.",
