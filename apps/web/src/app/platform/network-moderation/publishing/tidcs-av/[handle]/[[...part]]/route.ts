@@ -2,6 +2,7 @@ import { apiFetchResponse } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
 import { canUsePlatform, moderationPath } from '../../../../moderation';
 
+// redirect:'manual', never 'error': the Workers runtime throws a TypeError for redirect:'error'. A 3xx is not ok, so it is refused below and never followed.
 const CAP=12*1024*1024;
 const PRIVATE={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox",'Referrer-Policy':'no-referrer'};
 const refused=(status=404)=>new Response(null,{status,headers:PRIVATE});
@@ -23,7 +24,7 @@ export async function POST(request:Request,{params}:Params){
     for(;;){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>CAP){await reader.cancel().catch(()=>{});return refused(413);}chunks.push(value);}
     if(!total||(declared!==null&&Number(declared)!==total))return refused(422);
     const bytes=new Uint8Array(total);let i=0;for(const b of chunks){bytes.set(b,i);i+=b.length;}
-    const r=await apiFetchResponse(base(handle),{method:'POST',body:bytes,headers:{'Content-Type':'application/vnd.tidcs.av-preview'},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(30000)});
+    const r=await apiFetchResponse(base(handle),{method:'POST',body:bytes,headers:{'Content-Type':'application/vnd.tidcs.av-preview'},redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(30000)});
     if(!r.ok)return refused([401,403,404,409,413,415,422].includes(r.status)?r.status:503);
     return new Response(r.body,{status:201,headers:{...PRIVATE,'Content-Type':'application/json'}});
   }catch{return refused(503);}finally{reader.releaseLock();}
@@ -34,7 +35,7 @@ export async function GET(request:Request,{params}:Params){
   const range=request.headers.get('range');
   if(range&&(part[1]!=='video'||!/^bytes=\d{1,9}-\d{0,9}$/.test(range)))return refused(416);
   try{
-    const r=await apiFetchResponse(base(handle)+(part.length?'/'+part.join('/'):''),{headers:range?{Range:range}:{},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(30000)});
+    const r=await apiFetchResponse(base(handle)+(part.length?'/'+part.join('/'):''),{headers:range?{Range:range}:{},redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(30000)});
     if(r.status===416){const contentRange=r.headers.get('content-range');if(!contentRange||!/^bytes \*\/\d{1,9}$/.test(contentRange))return refused(416);return new Response(null,{status:416,headers:{...PRIVATE,'Content-Range':contentRange}});}
     if(!r.ok)return refused(r.status===503?503:404);
     const type=r.headers.get('content-type')??'';
