@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_VIDEO_PREFLIGHT_BYTES, preflightVideo } from './video-preflight';
+import { MAX_VIDEO_PREFLIGHT_BYTES, preflightStudioVideo, preflightVideo } from './video-preflight';
 
 const u32 = (n: number) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
 const ascii = (s: string) => [...s].map((x) => x.charCodeAt(0));
@@ -35,5 +35,20 @@ describe('MEDIA-04D: MP4 container preflight (synthetic header fixtures only)', 
     expect(preflightVideo(new Uint8Array(MAX_VIDEO_PREFLIGHT_BYTES + 1), 'video/mp4')).toMatchObject({ problem: 'too_large' });
     expect(preflightVideo(make(), 'video/webm')).toMatchObject({ problem: 'unsupported_type' });
     expect(preflightVideo(new Uint8Array([1, 2, 3]), 'video/mp4')).toMatchObject({ problem: 'invalid_container' });
+  });
+});
+
+describe('P4E.09A: isolated Studio duration policy', () => {
+  it.each([10001, 30000, 60000])('accepts Studio candidate %i ms without widening standard policy', duration => {
+    expect(preflightStudioVideo(make(duration), 'video/mp4')).toMatchObject({ok:true,durationMs:duration,requiresTrustedDecode:true});
+    expect(preflightVideo(make(duration), 'video/mp4')).toEqual({ok:false,problem:'duration_exceeded'});
+  });
+  it.each([make(60001),make(60000,60001),make(60000,60000,60001),make(60000,60000,60000,60001)])('rejects excess at every Studio timing layer', file => {
+    expect(preflightStudioVideo(file,'video/mp4')).toEqual({ok:false,problem:'duration_exceeded'});
+  });
+  it('preserves size, type and container restrictions', () => {
+    expect(preflightStudioVideo(new Uint8Array(MAX_VIDEO_PREFLIGHT_BYTES+1),'video/mp4')).toMatchObject({problem:'too_large'});
+    expect(preflightStudioVideo(make(60000),'video/webm')).toMatchObject({problem:'unsupported_type'});
+    expect(preflightStudioVideo(make(60000).slice(0,-1),'video/mp4')).toMatchObject({problem:'invalid_container'});
   });
 });
