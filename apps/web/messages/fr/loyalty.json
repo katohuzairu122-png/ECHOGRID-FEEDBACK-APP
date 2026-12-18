@@ -1466,6 +1466,34 @@
       "loadErrorTitle": "Impossible de charger les notifications",
       "loadErrorDescription": "Problème temporaire. Réessayez dans un instant.",
       "retry": "Réessayer"
+    },
+    "appeals": {
+      "title": "Décisions sur votre compte et recours",
+      "intro": "Vous pouvez voir ici les décisions prises sur votre compte et faire appel de l'une d'elles si vous pensez qu'elle est erronée. Vous pouvez faire appel de chaque décision une fois.",
+      "disabled": "Les recours ne sont pas encore disponibles.",
+      "empty": "Aucune décision n'a été prise sur votre compte.",
+      "statementLabel": "Pourquoi pensez-vous qu'il s'agit d'une erreur ?",
+      "submit": "Envoyer le recours",
+      "sending": "Envoi...",
+      "submitted": "Votre recours a été envoyé.",
+      "pending": "Votre recours attend une décision.",
+      "decisionNote": "Note de décision",
+      "errors": {
+        "invalid": "Écrivez entre 10 et 1000 caractères.",
+        "duplicate": "Cette décision a déjà fait l'objet d'un recours.",
+        "unavailable": "Une erreur est survenue. Veuillez réessayer."
+      },
+      "action": {
+        "warning": "Avertissement",
+        "limit": "Limite sur certaines fonctions",
+        "suspend": "Suspension",
+        "ban": "Bannissement"
+      },
+      "status": {
+        "submitted": "Recours envoyé",
+        "upheld": "Décision maintenue",
+        "overturned": "Décision annulée"
+      }
     }
   },
   "programmes": {

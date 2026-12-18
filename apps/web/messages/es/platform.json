@@ -238,6 +238,91 @@
         "limit": "Limitar algunas funciones por un periodo"
       },
       "limitedUntil": "Limitado hasta {date}"
+    },
+    "reports": {
+      "queueTitle": "Denuncias de cuentas",
+      "privacyNote": "Solo pruebas del caso. Una revisión registra un resultado y no cambia membresías, saldos, consentimientos ni cuentas de clientes.",
+      "queueListTitle": "Denuncias abiertas",
+      "queueListDescription": "Las más antiguas primero. No puede revisar una denuncia que presentó ni una de un negocio al que pertenece.",
+      "queueEmpty": "No hay denuncias de cuentas abiertas.",
+      "disabled": "Las denuncias de cuentas no están activadas en este entorno.",
+      "back": "Volver a clientes",
+      "backToQueue": "Volver a la cola",
+      "businessRef": "Negocio {ref}",
+      "open": "Revisar",
+      "detailTitle": "Denuncia de cuenta",
+      "submitted": "Enviada {date}",
+      "reporterNote": "Nota de quien denuncia",
+      "businessLabel": "Negocio denunciante",
+      "accountLabel": "Cuenta denunciada",
+      "purchaseLabel": "Compra relacionada",
+      "resolutionTitle": "Resolución",
+      "resolutionOpen": "Registre el resultado de su revisión. Se conserva como prueba auditada.",
+      "closedNote": "Esta denuncia está cerrada. Su resultado no se puede cambiar.",
+      "reason": {
+        "fraud_or_scam": "Fraude o estafa",
+        "hate_or_harassment": "Odio o acoso",
+        "threats": "Amenazas",
+        "impersonation": "Suplantación de identidad",
+        "personal_data": "Datos personales",
+        "spam_or_duplicate": "Spam o duplicado"
+      },
+      "status": {
+        "open": "Abierta",
+        "dismissed": "Desestimada",
+        "reviewed": "Revisada"
+      },
+      "form": {
+        "outcomeLabel": "Resultado",
+        "reviewed": "Revisada",
+        "dismissed": "Desestimada",
+        "reasonLabel": "Motivo",
+        "evidenceOnly": "Esto solo registra pruebas. Use las sanciones a clientes por separado si hace falta actuar.",
+        "submit": "Registrar resultado",
+        "saving": "Guardando...",
+        "success": "Resultado registrado."
+      }
+    },
+    "appeals": {
+      "queueTitle": "Apelaciones de clientes",
+      "privacyNote": "Una apelación es una prueba y un registro de decisión. Anular levanta una restricción vigente mediante el historial de sanciones auditado.",
+      "queueListTitle": "Apelaciones pendientes de decisión",
+      "queueListDescription": "Las más antiguas primero. No se le muestran apelaciones de una sanción que usted aplicó.",
+      "queueEmpty": "No hay apelaciones pendientes.",
+      "disabled": "Las apelaciones de clientes no están activadas en este entorno.",
+      "back": "Volver a clientes",
+      "backToQueue": "Volver a la cola",
+      "customerRef": "Cliente {ref}",
+      "open": "Revisar",
+      "detailTitle": "Apelación de cliente",
+      "sanctionDate": "Sanción registrada el {date}",
+      "sanctionReason": "Motivo de la sanción",
+      "customerStatement": "Declaración del cliente ({date})",
+      "resolutionTitle": "Resolución",
+      "resolutionOpen": "Registre su decisión. No se podrá cambiar después.",
+      "liftApplied": "La restricción se levantó mediante el historial de sanciones.",
+      "noLift": "No se modificó ninguna restricción.",
+      "action": {
+        "warning": "Advertencia",
+        "limit": "Limitación",
+        "suspend": "Suspensión",
+        "ban": "Expulsión"
+      },
+      "status": {
+        "submitted": "Pendiente de decisión",
+        "upheld": "Confirmada",
+        "overturned": "Anulada"
+      },
+      "form": {
+        "outcomeLabel": "Decisión",
+        "upheld": "Confirmar la sanción",
+        "overturned": "Anular la sanción",
+        "reasonLabel": "Motivo",
+        "overturnNote": "Anular levanta la restricción solo si esta sanción es la vigente. Una advertencia no tiene nada que levantar.",
+        "submit": "Registrar decisión",
+        "saving": "Guardando...",
+        "success": "Decisión registrada."
+      }
     }
   },
   "verification": {
@@ -420,7 +505,9 @@
       "configuration": "Resumen de configuración",
       "operations": "Resumen de operaciones",
       "quality": "Calidad y comentarios",
-      "translation": "Gobernanza de traducciones"
+      "translation": "Gobernanza de traducciones",
+      "accountReports": "Denuncias de cuentas",
+      "sanctionAppeals": "Apelaciones de clientes"
     },
     "status": {
       "available": "Disponible",
@@ -456,7 +543,42 @@
       "integrityVerified": "Verificado: la cadena del historial está intacta. Entradas: {count}.",
       "integrityBroken": "La cadena del historial se rompe en la entrada {sequence}. Considere este registro como alterado y escale al propietario de la plataforma.",
       "integrityTail": "Se auditaron más acciones de las que contiene el historial. La entrada más reciente pudo haberse eliminado. Escale al propietario de la plataforma.",
-      "integrityUnavailable": "Verificación de integridad no disponible."
+      "integrityUnavailable": "Verificación de integridad no disponible.",
+      "intel": {
+        "title": "Información de la cuenta",
+        "desc": "Solo recuentos, estados y fechas. Sin nombres, datos de contacto, mensajes, credenciales ni saldos de negocios.",
+        "verifiedOn": "Teléfono verificado el {date}",
+        "unverified": "Teléfono no verificado",
+        "joined": "Cuenta creada el {date}",
+        "memberships": "Membresías de negocios: {count}",
+        "none": "Ninguna",
+        "community": "Comunidad: {status}",
+        "pilotYes": "Piloto de Comunidad: elegible",
+        "pilotNo": "Piloto de Comunidad: no elegible",
+        "communityJoined": "Se unió a la Comunidad el {date}",
+        "referrals": "Cuentas recomendadas por este cliente: {count}",
+        "referredBy": "Este cliente fue recomendado por otro cliente",
+        "lastVisit": "Última visita el {date}",
+        "st": {
+          "pending": "Pendiente",
+          "active": "Activa",
+          "suspended": "Suspendida",
+          "left": "Se fue",
+          "business_exited": "El negocio salió",
+          "closed": "Cerrada",
+          "inactive": "Inactiva",
+          "none": "No es miembro"
+        }
+      },
+      "languageForm": {
+        "title": "Corregir el idioma",
+        "description": "Una corrección auditada del idioma de interfaz guardado. El cliente aún puede cambiarlo por sí mismo.",
+        "localeLabel": "Idioma",
+        "reasonLabel": "Motivo de la corrección",
+        "submit": "Guardar corrección",
+        "saving": "Guardando...",
+        "success": "Idioma corregido."
+      }
     },
     "business": {
       "title": "Resumen de participación",

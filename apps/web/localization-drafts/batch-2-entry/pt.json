@@ -1418,6 +1418,34 @@
         "loadErrorTitle": "Não foi possível carregar as notificações",
         "loadErrorDescription": "É um problema temporário. Tente novamente em instantes.",
         "retry": "Tentar novamente"
+      },
+      "appeals": {
+        "title": "Decisões sobre a conta e recursos",
+        "intro": "Aqui pode ver as decisões tomadas sobre a sua conta e recorrer se achar que houve um erro. Pode recorrer uma vez de cada decisão.",
+        "disabled": "Os recursos ainda não estão disponíveis.",
+        "empty": "Não há decisões sobre a sua conta.",
+        "statementLabel": "Porque acha que foi um erro?",
+        "submit": "Enviar recurso",
+        "sending": "A enviar...",
+        "submitted": "O seu recurso foi enviado.",
+        "pending": "O seu recurso aguarda decisão.",
+        "decisionNote": "Nota da decisão",
+        "errors": {
+          "invalid": "Escreva entre 10 e 1000 caracteres.",
+          "duplicate": "Esta decisão já foi alvo de recurso.",
+          "unavailable": "Algo correu mal. Tente novamente."
+        },
+        "action": {
+          "warning": "Aviso",
+          "limit": "Limite em algumas funcionalidades",
+          "suspend": "Suspensão",
+          "ban": "Banimento"
+        },
+        "status": {
+          "submitted": "Recurso enviado",
+          "upheld": "Decisão mantida",
+          "overturned": "Decisão revogada"
+        }
       }
     },
     "staff": {

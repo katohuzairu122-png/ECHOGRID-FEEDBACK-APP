@@ -1418,6 +1418,34 @@
         "loadErrorTitle": "Notifikasi tidak dapat dimuat",
         "loadErrorDescription": "Ini masalah sementara. Coba lagi sebentar lagi.",
         "retry": "Coba lagi"
+      },
+      "appeals": {
+        "title": "Keputusan akun dan banding",
+        "intro": "Di sini Anda dapat melihat keputusan atas akun Anda dan mengajukan banding jika menurut Anda itu keliru. Anda dapat mengajukan banding satu kali untuk setiap keputusan.",
+        "disabled": "Banding belum tersedia.",
+        "empty": "Tidak ada keputusan atas akun Anda.",
+        "statementLabel": "Mengapa Anda menganggap ini sebuah kesalahan?",
+        "submit": "Kirim banding",
+        "sending": "Mengirim...",
+        "submitted": "Banding Anda telah dikirim.",
+        "pending": "Banding Anda menunggu keputusan.",
+        "decisionNote": "Catatan keputusan",
+        "errors": {
+          "invalid": "Tulis antara 10 dan 1000 karakter.",
+          "duplicate": "Keputusan ini sudah pernah dibanding.",
+          "unavailable": "Terjadi kesalahan. Silakan coba lagi."
+        },
+        "action": {
+          "warning": "Peringatan",
+          "limit": "Pembatasan pada beberapa fitur",
+          "suspend": "Penangguhan",
+          "ban": "Pemblokiran"
+        },
+        "status": {
+          "submitted": "Banding terkirim",
+          "upheld": "Keputusan dipertahankan",
+          "overturned": "Keputusan dibatalkan"
+        }
       }
     },
     "staff": {

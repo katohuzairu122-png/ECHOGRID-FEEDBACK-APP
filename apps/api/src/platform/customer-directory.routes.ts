@@ -21,6 +21,9 @@ import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { maskPhone } from '../lib/mask';
 import { isCustomerLimited } from '../lib/customer-limits';
+import { loadCustomerIntelligence } from './customer-intelligence';
+import { decideSanctionAppeal, decideSanctionAppealSchema, getAppealForReview, listAppealQueue } from './customer-appeals.service';
+import { localeSchema } from '@echo-grid-feedback/shared-types';
 
 type Env = {
   Bindings: Bindings;
@@ -157,6 +160,50 @@ platformCustomerRoutes.post('/reports/:reportId/review', requirePlatformRole(['a
   } finally { c.executionCtx.waitUntil(close()); }
 });
 
+// MASTER-02c: sanction appeals. Administrators only; the customer side lives at /customer-sanction-appeals. Fail-closed 404 while CUSTOMER_APPEALS_ENABLED is off.
+const appealsGate = (env: Bindings) => { if (env.CUSTOMER_APPEALS_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND'); };
+platformCustomerRoutes.get('/appeals/queue', requirePlatformRole(['admin']), async (c) => {
+  appealsGate(c.env);
+  c.header('Cache-Control', 'private, no-store');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try { return ok(c, await listAppealQueue(db, c.get('userId'))); } finally { c.executionCtx.waitUntil(close()); }
+});
+platformCustomerRoutes.get('/appeals/:appealId', requirePlatformRole(['admin']), async (c) => {
+  appealsGate(c.env);
+  const id = z.uuid().parse(c.req.param('appealId'));
+  c.header('Cache-Control', 'private, no-store');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try { return ok(c, await getAppealForReview(db, id, c.get('userId'))); } finally { c.executionCtx.waitUntil(close()); }
+});
+platformCustomerRoutes.post('/appeals/:appealId/decision', requirePlatformRole(['admin']), async (c) => {
+  appealsGate(c.env);
+  const id = z.uuid().parse(c.req.param('appealId'));
+  const body = await parseJsonBody(c.req.raw, decideSanctionAppealSchema);
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const result = await decideSanctionAppeal(db, id, c.get('userId'), body);
+    c.set('auditAlreadyRecorded', true);
+    return ok(c, result);
+  } finally { c.executionCtx.waitUntil(close()); }
+});
+
+/** MASTER-02c: an audited administrative correction of a customer's saved interface language. Admin only, reason required; the customer can still change it themselves. */
+const correctLanguageSchema = z.strictObject({ locale: localeSchema, reason: z.string().trim().min(5).max(300) });
+platformCustomerRoutes.put('/:id/language', requirePlatformRole(['admin']), async (c) => {
+  const id = c.req.param('id');
+  if (!UUID_RE.test(id)) throw new AppError('Customer not found.', 404, 'CUSTOMER_NOT_FOUND');
+  const body = await parseJsonBody(c.req.raw, correctLanguageSchema);
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const repos = createRepositories(db);
+    const before = await repos.customers.findById(id);
+    if (!before) throw new AppError('Customer not found.', 404, 'CUSTOMER_NOT_FOUND');
+    const row = await repos.customers.setPreferredLocale(id, body.locale);
+    c.set('auditMetadata', { action: 'customer.language_corrected_by_platform', entityType: 'customer', entityId: id, details: { from: before.preferredLocale ?? null, to: body.locale, reason: body.reason } });
+    return ok(c, { locale: row?.preferredLocale ?? body.locale });
+  } finally { c.executionCtx.waitUntil(close()); }
+});
+
 platformCustomerRoutes.get('/:id', requirePlatformRole(['support', 'admin']), async (c) => {
   const id = c.req.param('id');
   if (!UUID_RE.test(id)) throw new AppError('Customer not found.', 404, 'CUSTOMER_NOT_FOUND');
@@ -180,8 +227,10 @@ platformCustomerRoutes.get('/:id', requirePlatformRole(['support', 'admin']), as
     });
     const reports = (await db.execute(sql`select count(*)::int as total, count(*) filter (where r.status = 'open')::int as open
       from loyalty_account_reports r join loyalty_accounts a on a.id = r.account_id where a.customer_id = ${id}::uuid`)).rows[0] as { total: number; open: number } | undefined;
+    const intelligence = await loadCustomerIntelligence(db, id, { includeActivity: c.get('platformRole') === 'admin' });
     const detail: PlatformCustomerDetailDto = {
       ...toDto(customer, businessCount),
+      intelligence,
       warningCount,
       history: history.map(toEntry),
       management: { phoneVerified: customer.phoneVerifiedAt != null, preferredLocale: customer.preferredLocale ?? null, reportsOpen: Number(reports?.open ?? 0), reportsTotal: Number(reports?.total ?? 0) },

@@ -1418,6 +1418,34 @@
         "loadErrorTitle": "Arifa hazikuweza kupakiwa",
         "loadErrorDescription": "Hili ni tatizo la muda. Jaribu tena baada ya muda mfupi.",
         "retry": "Jaribu tena"
+      },
+      "appeals": {
+        "title": "Maamuzi kuhusu akaunti na rufaa",
+        "intro": "Hapa unaweza kuona maamuzi yaliyofanywa kuhusu akaunti yako na kukata rufaa ukiona kuna kosa. Unaweza kukata rufaa mara moja kwa kila uamuzi.",
+        "disabled": "Rufaa bado hazipatikani.",
+        "empty": "Hakuna maamuzi kuhusu akaunti yako.",
+        "statementLabel": "Kwa nini unadhani huu ulikuwa mkosa?",
+        "submit": "Tuma rufaa",
+        "sending": "Inatuma...",
+        "submitted": "Rufaa yako imetumwa.",
+        "pending": "Rufaa yako inasubiri uamuzi.",
+        "decisionNote": "Maelezo ya uamuzi",
+        "errors": {
+          "invalid": "Andika herufi 10 hadi 1000.",
+          "duplicate": "Rufaa tayari imekatwa kwa uamuzi huu.",
+          "unavailable": "Hitilafu imetokea. Tafadhali jaribu tena."
+        },
+        "action": {
+          "warning": "Onyo",
+          "limit": "Kikomo kwenye baadhi ya vipengele",
+          "suspend": "Kusimamishwa",
+          "ban": "Marufuku"
+        },
+        "status": {
+          "submitted": "Rufaa imetumwa",
+          "upheld": "Uamuzi umedumishwa",
+          "overturned": "Uamuzi umebatilishwa"
+        }
       }
     },
     "staff": {

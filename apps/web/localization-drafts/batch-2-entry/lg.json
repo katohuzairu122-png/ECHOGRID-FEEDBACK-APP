@@ -1418,6 +1418,34 @@
         "loadErrorTitle": "Okutegeezebwa tekusobodde kuggyibwa",
         "loadErrorDescription": "Kino kizibu kya kaseera buseera. Ddamu ogezeeko mu kaseera katono.",
         "retry": "Gezaako nate"
+      },
+      "appeals": {
+        "title": "Ebiwandiikiddwa ku akawunti n'okuwakanya",
+        "intro": "Wano osobola okulaba ebiteeseddwawo ku akawunti yo n'owaaba okuwakanya bw'olowooza nti waliwo ensobi. Osobola okuwakanya buli kiteeso omulundi gumu.",
+        "disabled": "Okuwakanya tekunnabaawo.",
+        "empty": "Tewali kiteeso ku akawunti yo.",
+        "statementLabel": "Lwaki olowooza nti eno yali nsobi?",
+        "submit": "Weereza okuwakanya",
+        "sending": "Kiweerezebwa...",
+        "submitted": "Okuwakanya kwo kuweereddwa.",
+        "pending": "Okuwakanya kwo kulindiridde kusalibwawo.",
+        "decisionNote": "Ekiwandiiko ky'okusalawo",
+        "errors": {
+          "invalid": "Wandiika obubonero 10 okutuuka ku 1000.",
+          "duplicate": "Ekiteeso kino kiwakanyiziddwa dda.",
+          "unavailable": "Waliwo ekyagaanyi. Gezaako nate."
+        },
+        "action": {
+          "warning": "Okulabula",
+          "limit": "Okukomya ku bimu ku bikozesebwa",
+          "suspend": "Okuyimiriza",
+          "ban": "Okugaana"
+        },
+        "status": {
+          "submitted": "Okuwakanya kuweereddwa",
+          "upheld": "Okusalawo kuyimiridde",
+          "overturned": "Okusalawo kuggyiddwawo"
+        }
       }
     },
     "staff": {

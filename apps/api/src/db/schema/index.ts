@@ -25,6 +25,7 @@ export * from './critical-incidents';
 export * from './fraud-signals';
 export * from './customers';
 export * from './customer-sanctions';
+export * from './customer-sanction-appeals';
 export * from './platform-staff-grants';
 export * from './platform-staff-invitations';
 export * from './quality-reports';

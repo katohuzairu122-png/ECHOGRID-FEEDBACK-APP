@@ -1466,6 +1466,34 @@
       "loadErrorTitle": "Notifications could not be loaded",
       "loadErrorDescription": "This is a temporary problem. Try again in a moment.",
       "retry": "Try again"
+    },
+    "appeals": {
+      "title": "Account decisions and appeals",
+      "intro": "Here you can see decisions made on your account and appeal one if you think it was a mistake. You can appeal each decision once.",
+      "disabled": "Appeals are not available yet.",
+      "empty": "There are no decisions on your account.",
+      "statementLabel": "Why do you think this was a mistake?",
+      "submit": "Send appeal",
+      "sending": "Sending...",
+      "submitted": "Your appeal was sent.",
+      "pending": "Your appeal is waiting for a decision.",
+      "decisionNote": "Decision note",
+      "errors": {
+        "invalid": "Write between 10 and 1000 characters.",
+        "duplicate": "This decision has already been appealed.",
+        "unavailable": "Something went wrong. Please try again."
+      },
+      "action": {
+        "warning": "Warning",
+        "limit": "Limit on some features",
+        "suspend": "Suspension",
+        "ban": "Ban"
+      },
+      "status": {
+        "submitted": "Appeal sent",
+        "upheld": "Decision kept",
+        "overturned": "Decision overturned"
+      }
     }
   },
   "programmes": {
