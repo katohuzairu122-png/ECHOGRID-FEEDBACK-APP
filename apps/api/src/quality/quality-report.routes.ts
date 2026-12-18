@@ -7,9 +7,9 @@ import { anonymousReportRateLimit, rateLimit, rateLimitByCustomer } from '../mid
 import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
-import { qualityAnonymousReportInputSchema, qualityReportInputSchema, qualityReopenInputSchema, qualityTransitionInputSchema, qualityQueueQuerySchema } from '@echo-grid-feedback/shared-types';
+import { qualityAnonymousReportInputSchema, qualityReportInputSchema, qualityReopenInputSchema, qualityTransitionInputSchema, qualityHandlingInputSchema, qualityQueueQuerySchema } from '@echo-grid-feedback/shared-types';
 import { requirePlatformRole, type PlatformVariables } from '../middleware/require-platform-role';
-import { getQualityReport, listOwnQualityReports, listQualityQueue, qualitySummary, reopenOwnQualityReport, transitionQualityReport } from './quality-lifecycle.service';
+import { handleQualityReport, getQualityReport, listOwnQualityReports, listQualityQueue, qualitySummary, reopenOwnQualityReport, transitionQualityReport } from './quality-lifecycle.service';
 import { z } from 'zod';
 import { qualityReportsGate } from './quality-flag';
 import { resolveStaffReporterRole, submitAnonymousQualityReport, submitQualityReport } from './quality-report.service';
@@ -109,4 +109,10 @@ platformQualityReportRoutes.post('/:id/transition', async (c) => {
   const input = await parseJsonBody(c.req.raw, qualityTransitionInputSchema);
   c.header('Cache-Control', 'private, no-store');
   return ok(c, await withDb(c, (db) => transitionQualityReport(db, c.get('userId'), id, input)));
+});
+platformQualityReportRoutes.post('/:id/handling', async (c) => {
+  const id = reportId(c.req.param('id'));
+  const input = await parseJsonBody(c.req.raw, qualityHandlingInputSchema);
+  c.header('Cache-Control', 'private, no-store');
+  return ok(c, await withDb(c, (db) => handleQualityReport(db, c.get('userId'), id, input)));
 });

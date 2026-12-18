@@ -1324,6 +1324,13 @@
       "when": 1797599405110,
       "tag": "0188_legal_translation_reports",
       "breakpoints": true
+    },
+    {
+      "idx": 189,
+      "version": "7",
+      "when": 1797604342601,
+      "tag": "0189_quality_report_handling",
+      "breakpoints": true
     }
   ]
 }

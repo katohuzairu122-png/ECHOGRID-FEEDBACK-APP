@@ -1,4 +1,4 @@
-import { pgTable, uuid, text, timestamp, index, uniqueIndex, check, type AnyPgColumn } from 'drizzle-orm/pg-core';
+import { pgTable, uuid, text, timestamp, boolean, index, uniqueIndex, check, type AnyPgColumn } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import { customers } from './customers';
 import { users } from './users';
@@ -92,5 +92,27 @@ export const qualityReportEvents = pgTable(
     check('quality_events_note_length', sql`${t.note} IS NULL OR char_length(${t.note}) BETWEEN 1 AND ${sql.raw(String(QUALITY_NOTE_MAX))}`),
     check('quality_events_public_length', sql`${t.publicMessage} IS NULL OR char_length(${t.publicMessage}) BETWEEN 1 AND ${sql.raw(String(QUALITY_PUBLIC_MESSAGE_MAX))}`),
     index('quality_events_report_idx').on(t.reportId, t.createdAt),
+  ],
+);
+
+/**
+ * MASTER-05: staff handling state, one optional row per report (created on first handling action; absence means NORMAL priority, unassigned, STANDARD
+ * retention, no hold). Kept apart from the frozen report row. A legal hold or EVIDENCE class exempts the report from the retention purge.
+ */
+export const qualityReportHandling = pgTable(
+  'quality_report_handling',
+  {
+    reportId: uuid('report_id').primaryKey().references(() => qualityReports.id, { onDelete: 'cascade' }),
+    priority: text('priority').notNull().default('NORMAL'),
+    assigneeUserId: uuid('assignee_user_id').references(() => users.id, { onDelete: 'set null' }),
+    escalatedAt: timestamp('escalated_at', { withTimezone: true }),
+    retentionClass: text('retention_class').notNull().default('STANDARD'),
+    legalHold: boolean('legal_hold').notNull().default(false),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('qrh_priority_valid', sql`${t.priority} IN ('LOW','NORMAL','HIGH','URGENT')`),
+    check('qrh_class_valid', sql`${t.retentionClass} IN ('STANDARD','EXTENDED','EVIDENCE')`),
+    index('qrh_assignee_idx').on(t.assigneeUserId),
   ],
 );

@@ -758,7 +758,25 @@
         "anonymous": "زائر مجهول"
       },
       "revisionLabel": "إصدار اللغة",
-      "appVersionLabel": "إصدار التطبيق"
+      "appVersionLabel": "إصدار التطبيق",
+      "handlingTitle": "المعالجة",
+      "handlingPriority": "الأولوية",
+      "handlingAssignee": "تعيين إلى (معرّف المستخدم، اتركه فارغًا للإبقاء)",
+      "handlingEscalate": "تصعيد (لا يمكن التراجع عنه)",
+      "handlingRetention": "فئة الاحتفاظ",
+      "handlingLegalHold": "حجز قانوني (يمنع الحذف التلقائي)",
+      "handlingReason": "السبب (مطلوب للتصعيد والحجز القانوني والأدلة)",
+      "handlingSubmit": "حفظ المعالجة",
+      "escalatedBadge": "مُصعَّد",
+      "priorityLOW": "منخفضة",
+      "priorityNORMAL": "عادية",
+      "priorityHIGH": "مرتفعة",
+      "priorityURGENT": "عاجلة",
+      "classSTANDARD": "قياسية",
+      "classEXTENDED": "ممتدة",
+      "classEVIDENCE": "أدلة (لا تُحذف تلقائيًا)",
+      "errAssignee": "يجب أن يكون المُسنَد إليه مستخدم دعم أو مشرفًا نشطًا.",
+      "errIrreversible": "لا يمكن التراجع عن التصعيد وتصنيف الأدلة."
     },
     "translation": {
       "description": "فئة الإصدار وأدلة كل لغة مُعدّة، والتصحيحات المقترحة لنصوصها. لا تُعرض اللغة على أنها مراجَعة بشريًا إلا إذا ذكر ذلك سجل.",

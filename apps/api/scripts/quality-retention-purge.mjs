@@ -28,7 +28,7 @@ function assertInputs(now, batch) {
 /** Counts what a purge would remove (no change). `client` is a connected pg Client. */
 export async function countExpired(client, now) {
   assertInputs(now, 1);
-  const r = await client.query('SELECT count(*)::int AS n FROM quality_reports WHERE expires_at <= $1 AND status <> ALL($2::text[])', [now, OPEN_STATUSES]);
+  const r = await client.query('SELECT count(*)::int AS n FROM quality_reports q WHERE q.expires_at <= $1 AND q.status <> ALL($2::text[]) AND NOT EXISTS (SELECT 1 FROM quality_report_handling h WHERE h.report_id = q.id AND (h.legal_hold OR h.retention_class = \'EVIDENCE\' OR (h.retention_class = \'EXTENDED\' AND q.expires_at + interval \'1095 days\' > $1)))', [now, OPEN_STATUSES]);
   return r.rows[0].n;
 }
 
@@ -37,9 +37,10 @@ export async function purgeExpired(client, now, batch) {
   assertInputs(now, batch);
   const r = await client.query(
     `WITH expired AS (
-       SELECT id FROM quality_reports
-        WHERE expires_at <= $1 AND status <> ALL($2::text[])
-        ORDER BY expires_at, id LIMIT $3 FOR UPDATE SKIP LOCKED)
+       SELECT q.id FROM quality_reports q
+        WHERE q.expires_at <= $1 AND q.status <> ALL($2::text[])
+          AND NOT EXISTS (SELECT 1 FROM quality_report_handling h WHERE h.report_id = q.id AND (h.legal_hold OR h.retention_class = 'EVIDENCE' OR (h.retention_class = 'EXTENDED' AND q.expires_at + interval '1095 days' > $1)))
+        ORDER BY q.expires_at, q.id LIMIT $3 FOR UPDATE OF q SKIP LOCKED)
      DELETE FROM quality_reports q USING expired WHERE q.id = expired.id RETURNING q.id`,
     [now, OPEN_STATUSES, batch]);
   return r.rowCount ?? 0;

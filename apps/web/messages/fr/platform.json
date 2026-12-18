@@ -758,7 +758,25 @@
         "anonymous": "Visiteur anonyme"
       },
       "revisionLabel": "Version de la langue",
-      "appVersionLabel": "Version de l’application"
+      "appVersionLabel": "Version de l’application",
+      "handlingTitle": "Traitement",
+      "handlingPriority": "Priorité",
+      "handlingAssignee": "Assigner à (ID utilisateur, vide pour conserver)",
+      "handlingEscalate": "Escalader (irréversible)",
+      "handlingRetention": "Classe de conservation",
+      "handlingLegalHold": "Blocage juridique (empêche la suppression automatique)",
+      "handlingReason": "Motif (obligatoire pour l'escalade, le blocage juridique et les preuves)",
+      "handlingSubmit": "Enregistrer le traitement",
+      "escalatedBadge": "Escaladé",
+      "priorityLOW": "Basse",
+      "priorityNORMAL": "Normale",
+      "priorityHIGH": "Haute",
+      "priorityURGENT": "Urgente",
+      "classSTANDARD": "Standard",
+      "classEXTENDED": "Prolongée",
+      "classEVIDENCE": "Preuve (jamais supprimée automatiquement)",
+      "errAssignee": "La personne assignée doit être un utilisateur actif du support ou administrateur.",
+      "errIrreversible": "L'escalade et la classification comme preuve sont irréversibles."
     },
     "translation": {
       "description": "Classe de publication et preuves de chaque langue rédigée, et corrections proposées pour ses textes. Une langue n’est présentée comme relue par des humains que si un enregistrement l’atteste.",

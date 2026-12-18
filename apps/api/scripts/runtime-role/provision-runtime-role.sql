@@ -256,6 +256,7 @@ DECLARE
     ['qualification_evidence_consumptions', 'INSERT, SELECT'],
     ['qualification_rule_versions', 'INSERT, SELECT, UPDATE'],
     ['quality_report_events', 'INSERT, SELECT'],
+    ['quality_report_handling', 'INSERT, SELECT'],
     ['quality_reports', 'INSERT, SELECT'],
     ['refresh_tokens', 'DELETE, INSERT, SELECT, UPDATE'],
     ['role_permissions', 'DELETE, INSERT, SELECT'],
@@ -327,6 +328,7 @@ DECLARE
     ['partner_capability_applications', 'status, updated_at, updated_by'],
     ['platform_staff_grants', 'revoke_reason, revoked_at, revoked_by_user_id'],
     ['platform_staff_invitations', 'accepted_at, accepted_by_user_id, revoke_reason, revoked_at, revoked_by_user_id'],
+    ['quality_report_handling', 'assignee_user_id, escalated_at, legal_hold, priority, retention_class, updated_at'],
     ['quality_reports', 'duplicate_of_id, public_message, status, updated_at'],
     ['translation_corrections', 'approved_by_user_id, release_reference, status, updated_at']
   ];

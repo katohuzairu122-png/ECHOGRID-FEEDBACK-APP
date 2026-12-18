@@ -2041,6 +2041,22 @@
       ],
       "reason": "TSH-02: shared qualification rules; immutable content, UPDATE is the approval/retirement move only (database guard); no route approves a rule in this block; no DELETE/TRUNCATE"
     },
+    "quality_report_handling": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "MASTER-05: staff handling state of a product-problem report (assignment, priority, escalation, retention class, legal hold); written only by the audited platform handling route; deleted only by the report's cascade; no DELETE grant",
+      "updateColumns": [
+        "assignee_user_id",
+        "escalated_at",
+        "legal_hold",
+        "priority",
+        "retention_class",
+        "updated_at"
+      ]
+    },
     "quality_report_events": {
       "class": "RUNTIME",
       "verbs": [

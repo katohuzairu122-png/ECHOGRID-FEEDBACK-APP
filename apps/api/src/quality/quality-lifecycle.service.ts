@@ -3,7 +3,7 @@ import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
 import {
   QUALITY_OPEN_STATUSES, QUALITY_REPORTER_REOPEN_FROM, QUALITY_REPORTER_REOPEN_WINDOW_DAYS, isLegalQualityTransition,
-  type QualityReportStatus, type QualityTransitionInput,
+  type QualityReportStatus, type QualityTransitionInput, type QualityHandlingInput,
 } from '@echo-grid-feedback/shared-types';
 
 type Q = Pick<Database, 'execute'>;
@@ -17,18 +17,20 @@ export type QueueQuery = { status?: string | undefined; category?: string | unde
 /** Staff queue. The reporter is NEVER identified: only the role. The text is cut to an excerpt; the full text is on the detail view. */
 export async function listQualityQueue(db: Q, q: QueueQuery) {
   const r = await db.execute(sql`
-    select id, category, status, reporter_role, locale, route, translation_key, left(description, 240) as excerpt, device_category,
-           created_at, updated_at, duplicate_of_id
-      from quality_reports
-     where (${q.status ?? null}::text is null or status = ${q.status ?? null})
-       and (${q.category ?? null}::text is null or category = ${q.category ?? null})
-       and (${q.locale ?? null}::text is null or locale = ${q.locale ?? null})
-     order by created_at desc, id
+    select r.id, r.category, r.status, r.reporter_role, r.locale, r.route, r.translation_key, left(r.description, 240) as excerpt, r.device_category,
+           r.created_at, r.updated_at, r.duplicate_of_id,
+           coalesce(h.priority, 'NORMAL') as priority, h.assignee_user_id, (h.escalated_at is not null) as escalated, coalesce(h.legal_hold, false) as legal_hold
+      from quality_reports r left join quality_report_handling h on h.report_id = r.id
+     where (${q.status ?? null}::text is null or r.status = ${q.status ?? null})
+       and (${q.category ?? null}::text is null or r.category = ${q.category ?? null})
+       and (${q.locale ?? null}::text is null or r.locale = ${q.locale ?? null})
+     order by (h.escalated_at is not null) desc, case coalesce(h.priority,'NORMAL') when 'URGENT' then 0 when 'HIGH' then 1 when 'NORMAL' then 2 else 3 end, r.created_at desc, r.id
      limit ${q.limit + 1} offset ${q.offset}`);
   const rows = (r.rows as Array<Record<string, unknown>>).slice(0, q.limit).map((x) => ({
     id: x.id as string, category: x.category as string, status: x.status as string, reporterRole: x.reporter_role as string, locale: x.locale as string,
     route: x.route as string, translationKey: (x.translation_key as string | null) ?? null, excerpt: x.excerpt as string, deviceCategory: x.device_category as string,
     createdAt: iso(x.created_at), updatedAt: iso(x.updated_at), duplicateOfId: (x.duplicate_of_id as string | null) ?? null,
+    priority: x.priority as string, assigneeUserId: (x.assignee_user_id as string | null) ?? null, escalated: x.escalated === true, legalHold: x.legal_hold === true,
   }));
   return { items: rows, hasMore: r.rows.length > q.limit };
 }
@@ -55,7 +57,15 @@ export async function getQualityReport(db: Q, id: string) {
   const ev = await db.execute(sql`
     select id, from_status, to_status, actor_kind, actor_user_id, note, public_message, created_at
       from quality_report_events where report_id = ${id}::uuid order by created_at, id`);
+  const hr = await db.execute(sql`select priority, assignee_user_id, escalated_at, retention_class, legal_hold from quality_report_handling where report_id = ${id}::uuid`);
+  const h = hr.rows[0] as Record<string, unknown> | undefined;
+  const au = await db.execute(sql`select actor_user_id, action, metadata, created_at from audit_log where entity_type = 'quality_report' and entity_id = ${id}::uuid and action = 'quality.report_handled' order by created_at, id`);
   return {
+    handling: {
+      priority: (h?.priority as string | undefined) ?? 'NORMAL', assigneeUserId: (h?.assignee_user_id as string | null | undefined) ?? null,
+      escalatedAt: h?.escalated_at ? iso(h.escalated_at) : null, retentionClass: (h?.retention_class as string | undefined) ?? 'STANDARD', legalHold: h?.legal_hold === true,
+      history: (au.rows as Array<Record<string, unknown>>).map((a) => ({ actorUserId: (a.actor_user_id as string | null) ?? null, changes: a.metadata, at: iso(a.created_at) })),
+    },
     id: x.id as string, category: x.category as string, status: x.status as string, reporterRole: x.reporter_role as string, description: x.description as string,
     route: x.route as string, locale: x.locale as string, appVersion: (x.app_version as string | null) ?? null, catalogueRevision: (x.catalogue_revision as string | null) ?? null,
     translationKey: (x.translation_key as string | null) ?? null, deviceCategory: x.device_category as string, createdAt: iso(x.created_at), updatedAt: iso(x.updated_at),
@@ -153,4 +163,45 @@ export async function reopenOwnQualityReport(db: Database, who: Reporter, id: st
     if (isUniqueViolation(e)) throw new AppError('You already have an identical open report.', 409, 'REOPEN_CONFLICT');
     throw e;
   }
+}
+
+/**
+ * MASTER-05: assignment, priority, escalation, retention class and legal hold, atomically under the report's row lock, with an audit row that names the
+ * changed fields and the internal reason, never the report text or the reporter. The assignee must be an active support or admin user. Escalation is
+ * one-way (it cannot be withdrawn here); a legal hold may be released but only with a reason, and the release is audited.
+ */
+export async function handleQualityReport(db: Database, actorUserId: string, id: string, input: QualityHandlingInput) {
+  return db.transaction(async (tx) => {
+    const cur = await lock(tx, id);
+    if (input.assigneeUserId) {
+      const a = await tx.execute(sql`select 1 from users where id = ${input.assigneeUserId}::uuid and status = 'active' and platform_role in ('support','admin')`);
+      if (!a.rows[0]) throw new AppError('The assignee must be an active support or admin user.', 422, 'ASSIGNEE_INVALID');
+    }
+    await tx.execute(sql`insert into quality_report_handling (report_id) values (${id}::uuid) on conflict (report_id) do nothing`);
+    const before = (await tx.execute(sql`select priority, assignee_user_id, escalated_at, retention_class, legal_hold from quality_report_handling where report_id = ${id}::uuid for update`)).rows[0] as Record<string, unknown>;
+    const next = {
+      priority: input.priority ?? (before.priority as string),
+      assignee: input.assigneeUserId === undefined ? ((before.assignee_user_id as string | null) ?? null) : input.assigneeUserId,
+      escalated: before.escalated_at !== null || input.escalate === true,
+      cls: input.retentionClass ?? (before.retention_class as string),
+      hold: input.legalHold ?? (before.legal_hold === true),
+    };
+    if (input.escalate === false) throw new AppError('Escalation cannot be withdrawn.', 409, 'ESCALATION_IRREVERSIBLE');
+    if (before.retention_class === 'EVIDENCE' && next.cls !== 'EVIDENCE') throw new AppError('Evidence classification cannot be lowered.', 409, 'EVIDENCE_IRREVERSIBLE');
+    await tx.execute(sql`
+      update quality_report_handling set priority = ${next.priority}, assignee_user_id = ${next.assignee}::uuid,
+             escalated_at = case when ${next.escalated} then coalesce(escalated_at, now()) else null end,
+             retention_class = ${next.cls}, legal_hold = ${next.hold}, updated_at = now()
+       where report_id = ${id}::uuid`);
+    const changed = [
+      next.priority !== before.priority && 'priority', next.assignee !== ((before.assignee_user_id as string | null) ?? null) && 'assignee',
+      next.escalated !== (before.escalated_at !== null) && 'escalation', next.cls !== before.retention_class && 'retentionClass', next.hold !== (before.legal_hold === true) && 'legalHold',
+    ].filter(Boolean);
+    if (changed.length === 0) return { id, changed: [] as string[] };
+    await tx.execute(sql`
+      insert into audit_log (actor_user_id, action, entity_type, entity_id, metadata)
+      values (${actorUserId}::uuid, 'quality.report_handled', 'quality_report', ${id}::uuid,
+              ${JSON.stringify({ changed, priority: next.priority, assigneeUserId: next.assignee, escalated: next.escalated, retentionClass: next.cls, legalHold: next.hold, category: cur.category, reason: input.reason ?? null })}::jsonb)`);
+    return { id, changed: changed as string[] };
+  });
 }

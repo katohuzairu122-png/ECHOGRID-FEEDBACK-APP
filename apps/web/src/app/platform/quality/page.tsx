@@ -55,6 +55,8 @@ export default async function PlatformQualityPage({ searchParams }: PageProps) {
                       <p className="flex flex-wrap items-center gap-2">
                         <Link href={`/platform/quality/${r.id}`} className="font-medium underline">{tc(r.category as 'OTHER')}</Link>
                         <Badge variant="brand">{ts(r.status as 'SUBMITTED')}</Badge>
+                        {r.priority !== 'NORMAL' && <Badge variant="brand">{t(`priority${r.priority}` as 'priorityLOW')}</Badge>}
+                        {r.escalated && <Badge variant="brand">{t('escalatedBadge')}</Badge>}
                         <span className="text-neutral-700">{roleLabel(r.reporterRole)} · <span dir="ltr">{r.locale}</span> · <span dir="ltr">{r.route}</span></span>
                       </p>
                       <p className="text-neutral-800">{r.excerpt}</p>

@@ -5,6 +5,7 @@ import { QUALITY_TRANSITIONS, type QualityReportStatus } from '@echo-grid-feedba
 import { Badge } from '@/components/ui';
 import { loadQuality, requireQualityReportsEnabled, type QualityDetail } from '@/lib/quality-workspace';
 import { TransitionForm } from '../transition-form';
+import { HandlingForm } from '../handling-form';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -55,6 +56,7 @@ export default async function PlatformQualityDetailPage({ params }: { params: Pr
           </ol>
         )}
       </section>
+      <HandlingForm id={r.id} handling={r.handling} />
       <TransitionForm id={r.id} options={options} />
     </div>
   );

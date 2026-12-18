@@ -758,7 +758,25 @@
         "anonymous": "Anonymous visitor"
       },
       "revisionLabel": "Language version",
-      "appVersionLabel": "App version"
+      "appVersionLabel": "App version",
+      "handlingTitle": "Handling",
+      "handlingPriority": "Priority",
+      "handlingAssignee": "Assign to (user ID, leave empty to keep)",
+      "handlingEscalate": "Escalate (cannot be withdrawn)",
+      "handlingRetention": "Retention class",
+      "handlingLegalHold": "Legal hold (prevents automatic deletion)",
+      "handlingReason": "Reason (required for escalation, legal hold and evidence)",
+      "handlingSubmit": "Save handling",
+      "escalatedBadge": "Escalated",
+      "priorityLOW": "Low",
+      "priorityNORMAL": "Normal",
+      "priorityHIGH": "High",
+      "priorityURGENT": "Urgent",
+      "classSTANDARD": "Standard",
+      "classEXTENDED": "Extended",
+      "classEVIDENCE": "Evidence (never auto-deleted)",
+      "errAssignee": "The assignee must be an active support or admin user.",
+      "errIrreversible": "Escalation and evidence classification cannot be undone."
     },
     "translation": {
       "description": "Release class and evidence of each drafted language, and corrections proposed for its text. A language is shown as human-reviewed only when a record says so.",

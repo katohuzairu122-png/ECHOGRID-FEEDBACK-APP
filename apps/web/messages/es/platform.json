@@ -758,7 +758,25 @@
         "anonymous": "Visitante anónimo"
       },
       "revisionLabel": "Versión del idioma",
-      "appVersionLabel": "Versión de la aplicación"
+      "appVersionLabel": "Versión de la aplicación",
+      "handlingTitle": "Gestión",
+      "handlingPriority": "Prioridad",
+      "handlingAssignee": "Asignar a (ID de usuario, vacío para mantener)",
+      "handlingEscalate": "Escalar (no se puede retirar)",
+      "handlingRetention": "Clase de retención",
+      "handlingLegalHold": "Retención legal (impide la eliminación automática)",
+      "handlingReason": "Motivo (obligatorio para escalada, retención legal y evidencia)",
+      "handlingSubmit": "Guardar gestión",
+      "escalatedBadge": "Escalado",
+      "priorityLOW": "Baja",
+      "priorityNORMAL": "Normal",
+      "priorityHIGH": "Alta",
+      "priorityURGENT": "Urgente",
+      "classSTANDARD": "Estándar",
+      "classEXTENDED": "Ampliada",
+      "classEVIDENCE": "Evidencia (nunca se elimina automáticamente)",
+      "errAssignee": "La persona asignada debe ser un usuario de soporte o administrador activo.",
+      "errIrreversible": "La escalada y la clasificación como evidencia no se pueden deshacer."
     },
     "translation": {
       "description": "Clase de publicación y pruebas de cada idioma redactado, y correcciones propuestas para sus textos. Un idioma solo aparece como revisado por personas si un registro lo indica.",

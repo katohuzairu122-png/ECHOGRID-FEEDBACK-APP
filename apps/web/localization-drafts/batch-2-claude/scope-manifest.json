@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2425,
+  "sourceKeysInNamespaces": 2443,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2357,
+  "inScope": 2375,
   "byBatch": {
     "b1-shared-ui": 328,
     "b2-dashboard": 642,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 683,
+    "b5-platform": 701,
     "b6-legal": 197
   },
   "keys": [
@@ -9191,6 +9191,21 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.quality.classEVIDENCE",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.classEXTENDED",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.classSTANDARD",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.quality.colReceived",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -9231,6 +9246,11 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.quality.errAssignee",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.quality.errConflict",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -9246,12 +9266,22 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.quality.errIrreversible",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.quality.errUnavailable",
       "namespace": "platform",
       "batch": "b5-platform"
     },
     {
       "key": "platform.console.quality.errVerifier",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.escalatedBadge",
       "namespace": "platform",
       "batch": "b5-platform"
     },
@@ -9306,6 +9336,46 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.quality.handlingAssignee",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingEscalate",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingLegalHold",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingPriority",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingReason",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingRetention",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingSubmit",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.handlingTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.quality.historyTitle",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -9332,6 +9402,26 @@
     },
     {
       "key": "platform.console.quality.pageLabel",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.priorityHIGH",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.priorityLOW",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.priorityNORMAL",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.quality.priorityURGENT",
       "namespace": "platform",
       "batch": "b5-platform"
     },

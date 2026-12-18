@@ -1,13 +1,13 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { qualityTransitionInputSchema, qualityReopenInputSchema } from '@echo-grid-feedback/shared-types';
+import { qualityTransitionInputSchema, qualityReopenInputSchema, qualityHandlingInputSchema } from '@echo-grid-feedback/shared-types';
 import { apiFetch, ApiError } from '@/lib/api-client';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { isQualityReportsWebEnabled } from '@/lib/quality-workspace';
 
-export type QualityActionState = { ok?: 'saved' | 'reopened'; error?: 'invalid' | 'illegal' | 'verifier' | 'conflict' | 'unavailable' };
+export type QualityActionState = { ok?: 'saved' | 'reopened'; error?: 'invalid' | 'illegal' | 'verifier' | 'conflict' | 'assignee' | 'irreversible' | 'unavailable' };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function mapError(error: unknown): QualityActionState {
@@ -15,6 +15,8 @@ function mapError(error: unknown): QualityActionState {
     if (error.code === 'VERIFIER_MUST_DIFFER') return { error: 'verifier' };
     if (error.code === 'ILLEGAL_TRANSITION' || error.code === 'REOPEN_WINDOW_ENDED' || error.code === 'DUPLICATE_CHAIN') return { error: 'illegal' };
     if (error.code === 'REOPEN_CONFLICT') return { error: 'conflict' };
+    if (error.code === 'ASSIGNEE_INVALID') return { error: 'assignee' };
+    if (error.code === 'ESCALATION_IRREVERSIBLE' || error.code === 'EVIDENCE_IRREVERSIBLE') return { error: 'irreversible' };
     if (error.status === 400 || error.status === 404) return { error: 'invalid' };
   }
   return { error: 'unavailable' };
@@ -34,6 +36,30 @@ export async function transitionQualityReportAction(_previous: QualityActionStat
   if (!parsed.success) return { error: 'invalid' };
   try {
     await apiFetch(`/platform/quality-reports/${id}/transition`, { method: 'POST', body: JSON.stringify(parsed.data) });
+    revalidatePath(`/platform/quality/${id}`); revalidatePath('/platform/quality');
+    return { ok: 'saved' };
+  } catch (error) { rethrowControlFlow(error); return mapError(error); }
+}
+
+/** MASTER-05 staff handling. Only fields the person changed are sent; the API enforces the role, the assignee rule and the one-way rules. */
+export async function handleQualityReportAction(_previous: QualityActionState, form: FormData): Promise<QualityActionState> {
+  if (!isQualityReportsWebEnabled()) return { error: 'unavailable' };
+  const id = String(form.get('id') ?? '');
+  if (!UUID.test(id)) return { error: 'invalid' };
+  const assignee = String(form.get('assigneeUserId') ?? '').trim();
+  const reason = String(form.get('reason') ?? '').trim();
+  const flag = (name: string, current: string) => (String(form.get(name) ?? '') === 'on') !== (current === 'true');
+  const draft: Record<string, unknown> = {};
+  if (assignee) draft.assigneeUserId = assignee;
+  if (String(form.get('priority') ?? '') !== String(form.get('priorityCurrent') ?? '')) draft.priority = String(form.get('priority') ?? '');
+  if (String(form.get('retentionClass') ?? '') !== String(form.get('retentionCurrent') ?? '')) draft.retentionClass = String(form.get('retentionClass') ?? '');
+  if (String(form.get('escalated') ?? '') === 'on' && String(form.get('escalatedCurrent') ?? '') !== 'true') draft.escalate = true;
+  if (flag('legalHold', String(form.get('legalHoldCurrent') ?? ''))) draft.legalHold = String(form.get('legalHold') ?? '') === 'on';
+  if (reason) draft.reason = reason;
+  const parsed = qualityHandlingInputSchema.safeParse(draft);
+  if (!parsed.success) return { error: 'invalid' };
+  try {
+    await apiFetch(`/platform/quality-reports/${id}/handling`, { method: 'POST', body: JSON.stringify(parsed.data) });
     revalidatePath(`/platform/quality/${id}`); revalidatePath('/platform/quality');
     return { ok: 'saved' };
   } catch (error) { rethrowControlFlow(error); return mapError(error); }
