@@ -26,7 +26,7 @@ export interface CandidateBucket {
   get(key:string):Promise<CandidateObject|null>;
 }
 const wireType='application/vnd.tidcs.av-preview';
-const decoder=new TextDecoder('utf-8',{fatal:true});
+const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:false});
 function exact(value:unknown,keys:readonly string[]):value is Record<string,unknown> {
   return !!value && typeof value==='object' && !Array.isArray(value) && Object.keys(value).length===keys.length && keys.every(k=>Object.hasOwn(value,k));
 }
