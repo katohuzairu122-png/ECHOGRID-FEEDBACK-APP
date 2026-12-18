@@ -1352,6 +1352,13 @@
       "when": 1797608504269,
       "tag": "0192_operational_inbox_review_kinds",
       "breakpoints": true
+    },
+    {
+      "idx": 193,
+      "version": "7",
+      "when": 1797613043746,
+      "tag": "0193_quality_attachment_truncate",
+      "breakpoints": true
     }
   ]
 }
