@@ -35,6 +35,7 @@ DECLARE
   rec record;
   grants text[][] := ARRAY[
     ['ai_usage_log', 'INSERT, SELECT, UPDATE'],
+    ['appeal_messages', 'INSERT, SELECT'],
     ['audit_log', 'INSERT, SELECT'],
     ['automation_ingest_checkpoints', 'INSERT, SELECT, UPDATE'],
     ['automation_run_steps', 'INSERT, SELECT'],

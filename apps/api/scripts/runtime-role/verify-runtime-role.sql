@@ -36,6 +36,8 @@ SELECT c.relname AS name, v.verb, 'PRIVILEGE_OUTSIDE_MANIFEST' AS violation
        ('ai_usage_log', 'INSERT'),
        ('ai_usage_log', 'SELECT'),
        ('ai_usage_log', 'UPDATE'),
+       ('appeal_messages', 'INSERT'),
+       ('appeal_messages', 'SELECT'),
        ('audit_log', 'INSERT'),
        ('audit_log', 'SELECT'),
        ('automation_ingest_checkpoints', 'INSERT'),
@@ -707,6 +709,7 @@ SELECT c.relname AS name, a.attname || ':' || v.verb AS verb, 'COLUMN_PRIVILEGE_
    AND NOT EXISTS (SELECT 1 FROM (VALUES
        ('ai_usage_log', 'INSERT', ''),
        ('ai_usage_log', 'UPDATE', ''),
+       ('appeal_messages', 'INSERT', ''),
        ('audit_log', 'INSERT', ''),
        ('automation_ingest_checkpoints', 'INSERT', ''),
        ('automation_ingest_checkpoints', 'UPDATE', ''),

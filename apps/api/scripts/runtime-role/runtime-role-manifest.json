@@ -17,6 +17,14 @@
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "appeal_messages": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "MASTER-03E appeal correspondence between the appealing customer and a platform administrator; append-only (no UPDATE or DELETE grant)"
+    },
     "audit_log": {
       "class": "RUNTIME",
       "verbs": [
