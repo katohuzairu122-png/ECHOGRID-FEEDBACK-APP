@@ -17,3 +17,6 @@ Community membership controls (`COMMUNITY_MEMBERSHIP_CLEARANCE/JOIN/REJOIN/RESTO
 - `cg01-prelaunch-publication.integration.test.ts` (3): publish, idempotent re-run, label and join by an internal account, refusal to replace a non-provisional publication, refusal of unlabelled content.
 - `cg01-prelaunch-legal.integration.test.ts` (2): bundle coverage plus lifecycle (join, material change pause, re-acceptance, points retained, leave). Fixed a harness artefact: one rollback-only transaction freezes `now()`, so the material revision is made effective before it.
 - Script run against a disposable copy: refused without confirmation, published, second run `unchanged`.
+
+## MASTER-03 content revision
+The provisional bundle was expanded (version label `master-03-preview-1`). Its Community terms body hash changed, so a publish run creates a new `internal-cg01-<hash>` publication; use `material_change` to require fresh member acceptance. Nothing is republished until the governed workflow is run.

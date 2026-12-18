@@ -65,7 +65,7 @@ export function createLegalDocumentRoutes(options: { open?: (c: Context<Env>) =>
   // Preview is a separate administrative resource, never an effective legal version.
   routes.get('/prelaunch-preview', requireLegalPlatformPermission('legal:author'), async (c) => {
     c.header('Cache-Control', 'private, no-store');
-    return ok(c, { status: 'internal_preview', locale: 'en', version: 'cg-01-preview-1',
+    return ok(c, { status: 'internal_preview', locale: 'en', version: 'master-03-preview-1',
       documents: LEGAL_DOCUMENT_SLUGS.map((slug) => ({ slug, ...PRELAUNCH_LEGAL_PREVIEW[slug] })) });
   });
 
