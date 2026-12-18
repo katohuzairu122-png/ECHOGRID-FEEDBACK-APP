@@ -5,6 +5,8 @@ import { MAX_ASSET_BYTES } from './image-validation';
  * review and separately authorised storage before it can be published. Never trust client duration.
  */
 export const MAX_VIDEO_SECONDS = 10;
+export const MAX_STUDIO_VIDEO_SECONDS = 60;
+export type VideoProcessingProfile = 'standard' | 'studio-official';
 export const MAX_VIDEO_PREFLIGHT_BYTES = MAX_ASSET_BYTES;
 type Problem = 'empty' | 'too_large' | 'unsupported_type' | 'invalid_container' | 'duration_exceeded';
 export type VideoPreflight = { ok: false; problem: Problem } | { ok: true; durationMs: number; byteSize: number; contentType: 'video/mp4'; requiresTrustedDecode: true };
@@ -15,6 +17,15 @@ class TooLong extends Error {}
 function check(test: unknown): asserts test { if (!test) throw new Invalid(); }
 
 export function preflightVideo(bytes: Uint8Array, declaredType: string): VideoPreflight {
+  return preflightProfile(bytes, declaredType, MAX_VIDEO_SECONDS);
+}
+
+/** Server-only Studio candidate preflight. This is not publication authorization. */
+export function preflightStudioVideo(bytes: Uint8Array, declaredType: string): VideoPreflight {
+  return preflightProfile(bytes, declaredType, MAX_STUDIO_VIDEO_SECONDS);
+}
+
+function preflightProfile(bytes: Uint8Array, declaredType: string, maxSeconds: number): VideoPreflight {
   if (!bytes.byteLength) return { ok: false, problem: 'empty' };
   if (bytes.byteLength > MAX_VIDEO_PREFLIGHT_BYTES) return { ok: false, problem: 'too_large' };
   if (declaredType !== 'video/mp4') return { ok: false, problem: 'unsupported_type' };
@@ -62,7 +73,7 @@ export function preflightVideo(bytes: Uint8Array, declaredType: string): VideoPr
   }
   function boundedMs(ticks: bigint, scale: number): number {
     check(scale > 0 && ticks > 0n);
-    if (ticks > BigInt(scale * MAX_VIDEO_SECONDS)) throw new TooLong();
+    if (ticks > BigInt(scale * maxSeconds)) throw new TooLong();
     return Number((ticks * 1000n + BigInt(scale) - 1n) / BigInt(scale));
   }
   try {
