@@ -32,6 +32,10 @@ Official, business and customer publishing share one content, screening and mode
 
 The Platform Console is organised into ten departments (`apps/web/src/lib/platform-console.ts`), a presentation layer over the existing platform API. The registry never grants access: every workspace keeps its own server-side role check. Only real backend data is shown. Capability matrix and dependencies: `docs/architecture/builds/TENTASHIP/PCC_01_CAPABILITY_MATRIX.md`. OPS-COR-01D (customer management) is delivered as PCC-05. The overview routes under `/platform/command-centre/*` are read-only, counts only, with an explicit role row in the authorization matrix test; validation record: `docs/architecture/builds/TENTASHIP/PCC_16_RELEASE_VALIDATION.md`.
 
+## Master Development Override (TENTASHIP-OD-MASTER-01)
+
+The Owner's Master Development Override is recorded in `docs/architecture/builds/TENTASHIP/TENTASHIP_OD_MASTER_01_MASTER_DEVELOPMENT_OVERRIDE.md`. It supersedes intermediate approval requirements and development-stage activation holds (including "The Owner merges pull requests" below, for validated development pull requests) for the programme it describes. It does NOT authorize public customer onboarding, real financial activity or external publication: the only remaining general approval is the Owner's final public-release signature. Authentication, tenant isolation, privacy, financial integrity and auditability stay intact, and tests are never disabled to obtain green checks.
+
 ## Standing release rules
 
 - The Owner merges pull requests. Do not merge.
