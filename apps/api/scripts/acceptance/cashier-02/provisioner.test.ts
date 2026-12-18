@@ -9,7 +9,7 @@ import { FixtureMessageSource, RestrictedVerificationMailbox, NullVerificationMa
 const recorded = JSON.parse(readFileSync(path.join(__dirname, 'staging-targets.json'), 'utf8')) as Record<string, unknown>;
 // These tests pin the safe DEFAULT (nothing approved). The committed file now records the Owner's approvals, so the baseline is derived from it with every approval cleared.
 const unapproved = { ...recorded, approved: false, approvedBy: null, approvedAt: null, customerProvisioning: { approved: false, approvedBy: null }, liveExecution: { authorized: false, authorizedBy: null, reference: null } };
-const shipped = unapproved;
+const shipped = unapproved as Record<string, unknown>;
 const WEB = (shipped.targets as { web: { host: string } }).web.host;
 const approvedConfig = (over: Record<string, unknown> = {}): TargetsConfig =>
   parseTargetsConfig({
