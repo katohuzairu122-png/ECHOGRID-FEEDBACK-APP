@@ -5,6 +5,7 @@ import { sql } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildDb } from '../../src/db/client';
 import { createRepositories } from '../../src/repositories';
+import { PRELAUNCH_LEGAL_PREVIEW } from '../../src/legal/prelaunch-legal-preview';
 import { LegalDocumentService } from '../../src/legal/legal-document.service';
 import { LEGAL_DOCUMENT_SLUGS } from '../../src/db/schema/legal-documents';
 import { CommunityMembershipService } from '../../src/community/community-membership.service';
@@ -17,6 +18,7 @@ const bundle = JSON.parse(readFileSync(new URL('../../../../docs/legal/prelaunch
 
 describe('CG-01 provisional bundle', () => {
   it('covers exactly the governed document catalogue and labels every draft', () => {
+    expect(PRELAUNCH_LEGAL_PREVIEW).toEqual(bundle);
     expect(Object.keys(bundle).sort()).toEqual([...LEGAL_DOCUMENT_SLUGS].sort());
     for (const doc of Object.values(bundle)) {
       expect(doc.title.length).toBeGreaterThan(0);
