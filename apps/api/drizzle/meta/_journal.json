@@ -1345,6 +1345,13 @@
       "when": 1797607705316,
       "tag": "0191_quality_unified_categories",
       "breakpoints": true
+    },
+    {
+      "idx": 192,
+      "version": "7",
+      "when": 1797608504269,
+      "tag": "0192_operational_inbox_review_kinds",
+      "breakpoints": true
     }
   ]
 }

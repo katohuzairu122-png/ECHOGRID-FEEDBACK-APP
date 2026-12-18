@@ -4699,7 +4699,10 @@
         "kinds": {
           "business_registered": "नया व्यवसाय पंजीकृत हुआ",
           "verification_submitted": "व्यवसाय सत्यापन अनुरोध जमा हुआ",
-          "member_joined": "नया लॉयल्टी सदस्य जुड़ा"
+          "member_joined": "नया लॉयल्टी सदस्य जुड़ा",
+          "report_submitted": "समीक्षा की प्रतीक्षा में रिपोर्ट",
+          "incident_reported": "संचालन संबंधी घटना की सूचना दी गई",
+          "appeal_submitted": "प्रतिबंध की अपील जमा की गई"
         }
       }
     },

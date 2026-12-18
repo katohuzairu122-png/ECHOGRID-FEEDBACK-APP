@@ -4699,7 +4699,10 @@
         "kinds": {
           "business_registered": "نیا کاروبار رجسٹر ہوا",
           "verification_submitted": "کاروبار کی تصدیق کی درخواست جمع ہوئی",
-          "member_joined": "وفاداری پروگرام میں نیا رکن شامل ہوا"
+          "member_joined": "وفاداری پروگرام میں نیا رکن شامل ہوا",
+          "report_submitted": "جائزے کا منتظر رپورٹ",
+          "incident_reported": "آپریشنل واقعے کی اطلاع دی گئی",
+          "appeal_submitted": "پابندی کی اپیل جمع کرائی گئی"
         }
       }
     },

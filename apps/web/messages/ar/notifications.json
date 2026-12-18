@@ -90,7 +90,10 @@
       "kinds": {
         "business_registered": "تم تسجيل نشاط تجاري جديد",
         "verification_submitted": "تم إرسال طلب التحقق من النشاط التجاري",
-        "member_joined": "انضم عضو جديد إلى برنامج الولاء"
+        "member_joined": "انضم عضو جديد إلى برنامج الولاء",
+        "report_submitted": "بلاغ بانتظار المراجعة",
+        "incident_reported": "تم الإبلاغ عن حادث تشغيلي",
+        "appeal_submitted": "تم تقديم استئناف على عقوبة"
       }
     }
   },

@@ -4699,7 +4699,10 @@
         "kinds": {
           "business_registered": "新商家已注册",
           "verification_submitted": "商家认证申请已提交",
-          "member_joined": "新会员已加入忠诚度计划"
+          "member_joined": "新会员已加入忠诚度计划",
+          "report_submitted": "待审核的报告",
+          "incident_reported": "已报告运营事件",
+          "appeal_submitted": "已提交处罚申诉"
         }
       }
     },

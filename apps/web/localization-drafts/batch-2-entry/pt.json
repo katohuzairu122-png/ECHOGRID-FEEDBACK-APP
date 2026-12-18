@@ -4699,7 +4699,10 @@
         "kinds": {
           "business_registered": "Novo negócio registado",
           "verification_submitted": "Pedido de verificação do negócio enviado",
-          "member_joined": "Novo membro aderiu ao programa de fidelização"
+          "member_joined": "Novo membro aderiu ao programa de fidelização",
+          "report_submitted": "Relatório aguardando revisão",
+          "incident_reported": "Incidente operacional reportado",
+          "appeal_submitted": "Recurso de sanção enviado"
         }
       }
     },

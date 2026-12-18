@@ -2,7 +2,7 @@ import { sql } from 'drizzle-orm';
 import type { Db } from '../db/client';
 import { AppError } from '../lib/errors';
 
-export const PLATFORM_INBOX_KINDS = ['business_registered','verification_submitted'] as const;
+export const PLATFORM_INBOX_KINDS = ['business_registered','verification_submitted','report_submitted','incident_reported','appeal_submitted'] as const;
 export const BUSINESS_INBOX_KINDS = ['member_joined'] as const;
 export type OperationalKind = typeof PLATFORM_INBOX_KINDS[number] | typeof BUSINESS_INBOX_KINDS[number];
 export type InboxScope = { userId: string; businessId?: string };
@@ -31,7 +31,14 @@ function source(scope: InboxScope) {
     UNION ALL
     SELECT 'verification_submitted'::text, e.id, e.business_id, b.name, e.created_at, NULL::uuid
       FROM business_verification_events e JOIN businesses b ON b.id=e.business_id
-     WHERE e.decision='submit' AND e.actor_kind='business' AND NOT b.is_deleted AND e.created_at<=now()`;
+     WHERE e.decision='submit' AND e.actor_kind='business' AND NOT b.is_deleted AND e.created_at<=now()
+    UNION ALL
+    -- MASTER-08: reports and appeals awaiting administrative review. Never the reporter or the report text: only the category (reports) or the appeal id.
+    SELECT CASE WHEN q.category='OPERATIONAL_INCIDENT' THEN 'incident_reported' ELSE 'report_submitted' END, q.id, NULL::uuid, q.category, q.created_at, NULL::uuid
+      FROM quality_reports q WHERE q.status IN ('SUBMITTED','REOPENED') AND q.created_at<=now()
+    UNION ALL
+    SELECT 'appeal_submitted'::text, a.id, NULL::uuid, NULL::text, a.submitted_at, NULL::uuid
+      FROM customer_sanction_appeals a WHERE a.status='submitted' AND a.submitted_at<=now()`;
 }
 function visible(scope: InboxScope) {
   return sql`WITH source AS (${source(scope)}), visible AS (

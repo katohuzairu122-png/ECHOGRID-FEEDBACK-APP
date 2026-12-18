@@ -12,7 +12,7 @@ export const operationalInboxReads = pgTable('operational_inbox_reads', {
   readAt: timestamp('read_at', { withTimezone: true }),
 }, (t) => [
   primaryKey({ columns: [t.userId, t.scopeKey, t.kind, t.sourceId] }),
-  check('operational_inbox_reads_scope_check', sql`(${t.scopeKey} = 'platform' AND ${t.kind} IN ('business_registered','verification_submitted')) OR (${t.scopeKey} ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' AND ${t.kind} = 'member_joined')`),
+  check('operational_inbox_reads_scope_check', sql`(${t.scopeKey} = 'platform' AND ${t.kind} IN ('business_registered','verification_submitted','report_submitted','incident_reported','appeal_submitted')) OR (${t.scopeKey} ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' AND ${t.kind} = 'member_joined')`),
 ]);
 
 export const operationalInboxPreferences = pgTable('operational_inbox_preferences', {
@@ -22,5 +22,5 @@ export const operationalInboxPreferences = pgTable('operational_inbox_preference
   enabled: boolean('enabled').notNull().default(true),
 }, (t) => [
   primaryKey({ columns: [t.userId, t.scopeKey, t.kind] }),
-  check('operational_inbox_preferences_scope_check', sql`(${t.scopeKey} = 'platform' AND ${t.kind} IN ('business_registered','verification_submitted')) OR (${t.scopeKey} ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' AND ${t.kind} = 'member_joined')`),
+  check('operational_inbox_preferences_scope_check', sql`(${t.scopeKey} = 'platform' AND ${t.kind} IN ('business_registered','verification_submitted','report_submitted','incident_reported','appeal_submitted')) OR (${t.scopeKey} ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' AND ${t.kind} = 'member_joined')`),
 ]);

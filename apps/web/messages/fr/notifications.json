@@ -90,7 +90,10 @@
       "kinds": {
         "business_registered": "Nouvelle entreprise enregistrée",
         "verification_submitted": "Demande de vérification d’entreprise envoyée",
-        "member_joined": "Nouvelle adhésion au programme de fidélité"
+        "member_joined": "Nouvelle adhésion au programme de fidélité",
+        "report_submitted": "Signalement en attente d'examen",
+        "incident_reported": "Incident opérationnel signalé",
+        "appeal_submitted": "Appel de sanction soumis"
       }
     }
   },

@@ -4699,7 +4699,10 @@
         "kinds": {
           "business_registered": "Yeni işletme kaydedildi",
           "verification_submitted": "İşletme doğrulama başvurusu gönderildi",
-          "member_joined": "Yeni sadakat üyesi katıldı"
+          "member_joined": "Yeni sadakat üyesi katıldı",
+          "report_submitted": "İncelenmeyi bekleyen bildirim",
+          "incident_reported": "Operasyonel olay bildirildi",
+          "appeal_submitted": "Yaptırım itirazı gönderildi"
         }
       }
     },

@@ -4699,7 +4699,10 @@
         "kinds": {
           "business_registered": "Bizinesi empya ewandiisiddwa",
           "verification_submitted": "Okusaba okukakasa bizinesi kuweereddwayo",
-          "member_joined": "Mmemba omupya yeegasse ku nteekateeka y'obwesigwa"
+          "member_joined": "Mmemba omupya yeegasse ku nteekateeka y'obwesigwa",
+          "report_submitted": "Alipoota eri mu kulinda okwekebejjebwa",
+          "incident_reported": "Ekizibu mu mirimu kirippoota",
+          "appeal_submitted": "Okujulira ku bibonerezo kuweereddwa"
         }
       }
     },

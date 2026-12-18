@@ -4699,7 +4699,10 @@
         "kinds": {
           "business_registered": "Biashara mpya imesajiliwa",
           "verification_submitted": "Ombi la uthibitishaji wa biashara limewasilishwa",
-          "member_joined": "Mwanachama mpya amejiunga na mpango wa uaminifu"
+          "member_joined": "Mwanachama mpya amejiunga na mpango wa uaminifu",
+          "report_submitted": "Ripoti inasubiri mapitio",
+          "incident_reported": "Tukio la kiutendaji limeripotiwa",
+          "appeal_submitted": "Rufaa ya adhabu imewasilishwa"
         }
       }
     },
