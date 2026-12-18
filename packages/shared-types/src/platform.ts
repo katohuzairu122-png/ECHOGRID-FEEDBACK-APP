@@ -282,10 +282,32 @@ export const platformCustomerManagementSchema = z.object({
 });
 export type PlatformCustomerManagementDto = z.infer<typeof platformCustomerManagementSchema>;
 
+/**
+ * MASTER-02b: account intelligence for one customer. Counts, statuses and dates only. Never names, contact details, private messages, credentials,
+ * business-controlled balances or points; business identifiers are not listed. `lastVisitAt` is admin-only.
+ */
+export const platformCustomerIntelligenceSchema = z.object({
+  phoneVerifiedAt: z.iso.datetime().nullable(),
+  memberships: z.object({ total: z.number().int().nonnegative(), byStatus: z.record(z.string(), z.number().int().nonnegative()) }),
+  community: z.object({
+    status: z.enum(['none', 'active', 'left', 'suspended', 'inactive']),
+    joinedAt: z.iso.datetime().nullable(),
+    pilotEligible: z.boolean(),
+  }),
+  referrals: z.object({
+    referredAccounts: z.number().int().nonnegative(),
+    byStatus: z.record(z.string(), z.number().int().nonnegative()),
+    referredByAnotherCustomer: z.boolean(),
+  }),
+  lastVisitAt: z.iso.datetime().nullable().optional(),
+});
+export type PlatformCustomerIntelligenceDto = z.infer<typeof platformCustomerIntelligenceSchema>;
+
 export const platformCustomerDetailSchema = platformCustomerSchema.extend({
   warningCount: z.number().int().nonnegative(),
   history: z.array(customerSanctionEntrySchema),
   management: platformCustomerManagementSchema.optional(),
+  intelligence: platformCustomerIntelligenceSchema.optional(),
 });
 
 export type PlatformCustomerDetailDto = z.infer<typeof platformCustomerDetailSchema>;

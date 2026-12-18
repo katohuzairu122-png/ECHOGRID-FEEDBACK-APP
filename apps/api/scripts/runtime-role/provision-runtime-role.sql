@@ -151,6 +151,7 @@ DECLARE
     ['customer_referrals', 'INSERT, SELECT'],
     ['customer_refresh_tokens', 'DELETE, INSERT, SELECT, UPDATE'],
     ['customer_reward_notifications', 'INSERT, SELECT, UPDATE'],
+    ['customer_sanction_appeals', 'INSERT, SELECT, UPDATE'],
     ['customer_sanctions', 'INSERT, SELECT'],
     ['customer_sessions', 'DELETE, INSERT, SELECT, UPDATE'],
     ['customers', 'INSERT, SELECT, UPDATE'],

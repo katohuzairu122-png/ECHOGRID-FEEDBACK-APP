@@ -1418,6 +1418,34 @@
         "loadErrorTitle": "无法加载通知",
         "loadErrorDescription": "这是暂时的问题，请稍后再试。",
         "retry": "重试"
+      },
+      "appeals": {
+        "title": "账户决定与申诉",
+        "intro": "您可以在这里查看针对您账户做出的决定，如果认为有误可以提出申诉。每项决定只能申诉一次。",
+        "disabled": "申诉功能暂不可用。",
+        "empty": "您的账户没有任何决定。",
+        "statementLabel": "您为什么认为这是一个错误？",
+        "submit": "提交申诉",
+        "sending": "正在发送……",
+        "submitted": "您的申诉已提交。",
+        "pending": "您的申诉正在等待决定。",
+        "decisionNote": "决定说明",
+        "errors": {
+          "invalid": "请输入 10 到 1000 个字符。",
+          "duplicate": "此决定已被申诉过。",
+          "unavailable": "出了点问题，请重试。"
+        },
+        "action": {
+          "warning": "警告",
+          "limit": "部分功能受限",
+          "suspend": "暂停",
+          "ban": "封禁"
+        },
+        "status": {
+          "submitted": "申诉已提交",
+          "upheld": "维持原决定",
+          "overturned": "决定已撤销"
+        }
       }
     },
     "staff": {

@@ -1303,6 +1303,13 @@
       "when": 1797520000001,
       "tag": "0185_partner_capability_enrollment",
       "breakpoints": true
+    },
+    {
+      "idx": 186,
+      "version": "7",
+      "when": 1797593319650,
+      "tag": "0186_customer_sanction_appeals",
+      "breakpoints": true
     }
   ]
 }

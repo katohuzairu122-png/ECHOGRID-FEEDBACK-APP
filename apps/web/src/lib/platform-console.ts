@@ -34,6 +34,8 @@ export const DEPARTMENTS: Record<DepartmentId, readonly PlatformWorkspace[]> = {
   participants: [
     { href: '/platform/businesses', label: 'directory', icon: 'store', roles: ALL, status: 'available' },
     { href: '/platform/customers', label: 'customers', icon: 'users', roles: SUPPORT_UP, status: 'available' },
+    { href: '/platform/customers/reports', label: 'console:accountReports', icon: 'shield', roles: ADMIN, status: 'available' },
+    { href: '/platform/customers/appeals', label: 'console:sanctionAppeals', icon: 'shield', roles: ADMIN, status: 'available' },
     { href: '/platform/business-verifications', label: 'verification', icon: 'shield', roles: ADMIN, status: 'available' },
   ],
   network: [

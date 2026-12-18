@@ -48,3 +48,66 @@ export async function applyCustomerSanctionAction(
   revalidatePath(`/platform/customers/${customerId}`);
   return { success: true };
 }
+
+export interface AccountReportReviewState {
+  error?: string;
+  success?: boolean;
+}
+
+/** Records a review outcome only. The API (admin only, never the reporter, never a member of the reporting business) enforces the rules; a review changes no membership, balance, consent or customer. */
+export async function reviewAccountReportAction(
+  reportId: string,
+  _prev: AccountReportReviewState,
+  formData: FormData,
+): Promise<AccountReportReviewState> {
+  const outcome = String(formData.get('outcome') ?? '');
+  const reason = String(formData.get('reason') ?? '').trim();
+  if (outcome !== 'dismissed' && outcome !== 'reviewed') return { error: 'Choose an outcome.' };
+  if (reason.length < 1 || reason.length > 300) return { error: 'Enter a reason of up to 300 characters.' };
+  try {
+    await apiFetch(`/platform/customers/reports/${reportId}/review`, { method: 'POST', body: JSON.stringify({ outcome, reason }) });
+  } catch (err) {
+    if (err instanceof ApiError) return { error: err.message };
+    return { error: 'Something went wrong. Please try again.' };
+  }
+  revalidatePath(`/platform/customers/reports/${reportId}`);
+  revalidatePath('/platform/customers/reports');
+  return { success: true };
+}
+
+export interface AppealDecisionState { error?: string; success?: boolean }
+
+/** The API enforces: administrators only, never the administrator who imposed the sanction, one decision per appeal. An overturn lifts a restriction in force through the audited history. */
+export async function decideSanctionAppealAction(appealId: string, _prev: AppealDecisionState, formData: FormData): Promise<AppealDecisionState> {
+  const outcome = String(formData.get('outcome') ?? '');
+  const reason = String(formData.get('reason') ?? '').trim();
+  if (outcome !== 'upheld' && outcome !== 'overturned') return { error: 'Choose an outcome.' };
+  if (reason.length < 1 || reason.length > 500) return { error: 'Enter a reason of up to 500 characters.' };
+  try {
+    await apiFetch(`/platform/customers/appeals/${appealId}/decision`, { method: 'POST', body: JSON.stringify({ outcome, reason }) });
+  } catch (err) {
+    if (err instanceof ApiError) return { error: err.message };
+    return { error: 'Something went wrong. Please try again.' };
+  }
+  revalidatePath(`/platform/customers/appeals/${appealId}`);
+  revalidatePath('/platform/customers/appeals');
+  return { success: true };
+}
+
+export interface LanguageCorrectionState { error?: string; success?: boolean }
+
+/** An audited administrative correction. The customer remains free to change their own language. */
+export async function correctCustomerLanguageAction(customerId: string, _prev: LanguageCorrectionState, formData: FormData): Promise<LanguageCorrectionState> {
+  const locale = String(formData.get('locale') ?? '');
+  const reason = String(formData.get('reason') ?? '').trim();
+  if (!locale) return { error: 'Choose a language.' };
+  if (reason.length < 5 || reason.length > 300) return { error: 'Enter a reason of 5 to 300 characters.' };
+  try {
+    await apiFetch(`/platform/customers/${customerId}/language`, { method: 'PUT', body: JSON.stringify({ locale, reason }) });
+  } catch (err) {
+    if (err instanceof ApiError) return { error: err.message };
+    return { error: 'Something went wrong. Please try again.' };
+  }
+  revalidatePath(`/platform/customers/${customerId}`);
+  return { success: true };
+}

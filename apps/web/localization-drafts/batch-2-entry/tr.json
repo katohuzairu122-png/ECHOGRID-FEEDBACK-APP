@@ -1418,6 +1418,34 @@
         "loadErrorTitle": "Bildirimler yüklenemedi",
         "loadErrorDescription": "Bu geçici bir sorun. Birazdan tekrar deneyin.",
         "retry": "Tekrar dene"
+      },
+      "appeals": {
+        "title": "Hesap kararları ve itirazlar",
+        "intro": "Burada hesabınız hakkında alınan kararları görebilir, hatalı olduğunu düşündüğünüz bir karara itiraz edebilirsiniz. Her karara yalnızca bir kez itiraz edebilirsiniz.",
+        "disabled": "İtirazlar henüz kullanılamıyor.",
+        "empty": "Hesabınız hakkında bir karar yok.",
+        "statementLabel": "Bunun neden bir hata olduğunu düşünüyorsunuz?",
+        "submit": "İtirazı gönder",
+        "sending": "Gönderiliyor...",
+        "submitted": "İtirazınız gönderildi.",
+        "pending": "İtirazınız karar bekliyor.",
+        "decisionNote": "Karar notu",
+        "errors": {
+          "invalid": "10 ile 1000 karakter arasında yazın.",
+          "duplicate": "Bu karara zaten itiraz edildi.",
+          "unavailable": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+        },
+        "action": {
+          "warning": "Uyarı",
+          "limit": "Bazı özelliklerde sınırlama",
+          "suspend": "Askıya alma",
+          "ban": "Yasaklama"
+        },
+        "status": {
+          "submitted": "İtiraz gönderildi",
+          "upheld": "Karar korundu",
+          "overturned": "Karar iptal edildi"
+        }
       }
     },
     "staff": {

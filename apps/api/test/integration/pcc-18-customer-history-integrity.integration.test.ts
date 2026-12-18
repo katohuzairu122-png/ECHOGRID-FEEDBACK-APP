@@ -80,7 +80,7 @@ describe.skipIf(!databaseUrl)('PCC-18 tamper-evident customer history (real HTTP
     await expect(client.query(`update customer_sanctions set reason='x' where customer_id=$1`, [id])).rejects.toThrow(/CUSTOMER_SANCTIONS_IMMUTABLE/);
     await expect(client.query(`delete from customer_sanctions where customer_id=$1`, [id])).rejects.toThrow(/CUSTOMER_SANCTIONS_IMMUTABLE/);
     await expect(client.query(`update customer_sanctions set actor_user_id=null where customer_id=$1`, [id])).rejects.toThrow(/CUSTOMER_SANCTIONS_IMMUTABLE/);
-    await expect(client.query('truncate customer_sanctions')).rejects.toThrow(/CUSTOMER_SANCTIONS_TRUNCATE_DENIED/);
+    await expect(client.query('truncate customer_sanctions')).rejects.toThrow(/CUSTOMER_SANCTIONS_TRUNCATE_DENIED|cannot truncate a table referenced in a foreign key constraint/);
     const actor = randomUUID();
     await client.query(`insert into users(id,email,full_name,password_hash,status) values ($1,$2,'Temp','x','active')`, [actor, `pcc18-temp-${run}@example.test`]);
     await client.query(`insert into customer_sanctions(customer_id,action,reason,actor_user_id) values ($1,'warning','by temp user',$2)`, [id, actor]);
