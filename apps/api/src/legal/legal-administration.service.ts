@@ -29,7 +29,7 @@ const MATERIAL_HINTS = /eligib|obligation|points|privacy|purpose|restriction|ret
 
 export async function legalOverview(db: Database) {
   const docs = await db.execute(sql`select d.slug,
-      coalesce(json_agg(json_build_object('locale', v.locale, 'jurisdiction', v.jurisdiction, 'versionNo', v.version_no, 'status', v.status,
+      coalesce(json_agg(json_build_object('id', v.id, 'locale', v.locale, 'jurisdiction', v.jurisdiction, 'versionNo', v.version_no, 'status', v.status,
         'translationStatus', v.translation_status, 'publishedAt', v.published_at) order by v.locale, v.version_no desc) filter (where v.id is not null), '[]'::json) as versions
     from legal_documents d left join legal_document_versions v on v.document_id = d.id group by d.slug order by d.slug`);
   const reports = await db.execute(sql`select slug, locale, status, count(*)::int as n from legal_translation_reports group by slug, locale, status`);
