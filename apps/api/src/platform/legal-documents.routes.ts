@@ -11,6 +11,7 @@ import { AppError } from '../lib/errors';
 import { LEGAL_DOCUMENT_SLUGS, LEGAL_LOCALES, LEGAL_TRANSLATION_STATUSES, type LegalDocumentSlug } from '../db/schema/legal-documents';
 import { LegalDocumentService, LEGAL_JURISDICTION_PATTERN, LEGAL_MAX_BODY_CHARS } from '../legal/legal-document.service';
 import { requireLegalPlatformPermission } from './legal-permissions';
+import { PRELAUNCH_LEGAL_PREVIEW } from '../legal/prelaunch-legal-preview';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables & AuditVariables };
 
@@ -60,6 +61,13 @@ export function createLegalDocumentRoutes(options: { open?: (c: Context<Env>) =>
     if (!parsed.success) throw new AppError('Not found.', 404, 'LEGAL_NOT_FOUND');
     return parsed.data;
   };
+
+  // Preview is a separate administrative resource, never an effective legal version.
+  routes.get('/prelaunch-preview', requireLegalPlatformPermission('legal:author'), async (c) => {
+    c.header('Cache-Control', 'private, no-store');
+    return ok(c, { status: 'internal_preview', locale: 'en', version: 'cg-01-preview-1',
+      documents: LEGAL_DOCUMENT_SLUGS.map((slug) => ({ slug, ...PRELAUNCH_LEGAL_PREVIEW[slug] })) });
+  });
 
   routes.get('/documents', requireLegalPlatformPermission('legal:author'), async (c) => ok(c, await run(c, (s) => s.registry())));
   routes.get('/documents/:slug/versions', requireLegalPlatformPermission('legal:author'), async (c) => {
