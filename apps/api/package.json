@@ -34,7 +34,7 @@
     "test:workers:local": "vitest run --config vitest.workers-local.config.ts"
   },
   "dependencies": {
-    "hono": "^4.7.0",
+    "hono": "^4.13.27",
     "zod": "^4.6.6",
     "drizzle-orm": "^0.45.2",
     "pg": "^8.16.3",
