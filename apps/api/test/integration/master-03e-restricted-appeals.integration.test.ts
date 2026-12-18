@@ -95,7 +95,7 @@ describe.skipIf(!databaseUrl)('MASTER-03E restricted appeals access (real HTTP, 
     expect((await call('POST', '/customer-appeal-access/appeals', appealToken, { sanctionId: banId, statement: 'short' })).status).toBe(400);
     const first = await call('POST', '/customer-appeal-access/appeals', appealToken, { sanctionId: banId, statement });
     expect(first.status).toBe(201);
-    appealId = (first.json.data as { id: string }).id;
+    appealId = (first.json.data as unknown as { id: string }).id;
     expect((await call('POST', '/customer-appeal-access/appeals', appealToken, { sanctionId: banId, statement })).status).toBe(409);
 
     expect((await call('POST', `/customer-appeal-access/appeals/${appealId}/messages`, appealToken, { body: '' })).status).toBe(400);
@@ -127,7 +127,7 @@ describe.skipIf(!databaseUrl)('MASTER-03E restricted appeals access (real HTTP, 
     await client.query(`update customers set status='suspended' where id=$1`, [c2]);
     const t = await signCustomerAppealAccessToken(c2, CSECRET);
     const ap = await call('POST', '/customer-appeal-access/appeals', t, { sanctionId: sid, statement });
-    const id = (ap.json.data as { id: string }).id;
+    const id = (ap.json.data as unknown as { id: string }).id;
     for (let i = 0; i < 10; i++) expect((await call('POST', `/customer-appeal-access/appeals/${id}/messages`, t, { body: `m${i}` })).status).toBe(201);
     const over = await call('POST', `/customer-appeal-access/appeals/${id}/messages`, t, { body: 'one too many' });
     expect(over.status).toBe(429);
