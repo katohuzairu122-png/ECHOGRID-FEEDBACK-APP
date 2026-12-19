@@ -2394,6 +2394,7 @@
   "platform.console.quality.roles.anonymous": "Anonymous na bisita",
   "dashboard.publicProfile.errors.REVIEW_PENDING": "Nai-save bilang draft ang iyong mga pagbabago, pero naghihintay pa ng pagsusuri ang naunang bersyon. Maipapadala mo ito kapag tapos na ang pagsusuring iyon.",
   "dashboard.publicProfile.errors.STATE_CONFLICT": "Hindi mababago ang listing sa kasalukuyan nitong kalagayan. Tingnan ang status nito bago subukang muli.",
+  "platform.console.cc.attentionTitle": "Nangangailangan ng pansin",
   "common.reportIssue.screenshotLabel": "Screenshot (opsyonal)",
   "common.reportIssue.screenshotHint": "PNG o JPEG, hanggang 2 MB. Sinusuri at pribadong iniimbak ito, at ang review team lang ang makakabukas nito.",
   "common.reportIssue.screenshotInvalid": "Pumili ng PNG o JPEG na larawang hindi hihigit sa 2 MB.",

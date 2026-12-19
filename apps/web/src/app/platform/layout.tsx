@@ -59,6 +59,7 @@ export default async function PlatformLayout({ children }: { children: React.Rea
   return (
     <WorkspaceShell
       density="compact"
+      home={{ href: '/platform', label: (await getTranslations('common'))('homeLink') }}
       navigation={<PlatformNav role={user.platformRole} />}
       skipLabel={shell('skip')}
       back={{ home: '/platform', label: shell('back') }}

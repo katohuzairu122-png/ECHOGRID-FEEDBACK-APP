@@ -540,7 +540,8 @@
       "verifications": "Vérifications à examiner",
       "postsAwaiting": "Publications en attente de revue",
       "contentReports": "Signalements de contenu ouverts",
-      "unavailable": "Les chiffres en direct sont indisponibles pour le moment."
+      "unavailable": "Les chiffres en direct sont indisponibles pour le moment.",
+      "attentionTitle": "À traiter"
     },
     "customer": {
       "title": "Aperçu du compte",

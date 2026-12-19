@@ -40,7 +40,7 @@ describe('ADMIN-UX-01D business workspace tabs', () => {
   afterEach(() => { cleanup(); m.role = 'admin'; });
   it('lists the six sections as deep links and opens on the overview', async () => {
     await show();
-    const hrefs = [...screen.getByTestId('workspace-tabs').querySelectorAll('a')].map((a) => a.getAttribute('href'));
+    const hrefs = [...screen.getByTestId('workspace-tabs').querySelectorAll('ul.hidden a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toEqual(['overview', 'verification', 'subscription', 'network', 'actions', 'history'].map((t) => `/platform/businesses/b1?tab=${t}`));
     expect(screen.queryByText('status-form')).toBeNull();
     expect(screen.getByTestId('selector').textContent).toBe('1');

@@ -1,0 +1,32 @@
+# GLOBAL-UX-02 — Tentaship design system (authoritative standard)
+
+Purpose: one reusable interface foundation, adopted per operational purpose. Scope: presentation only; no business logic, permission, tenant rule, route or data change. Depends on ADMIN-UX-01 (`ADMIN_UX_01_UNIFIED_ADMINISTRATION_WORKSPACE.md`).
+
+## 1. Tokens (GLOBAL-UX-02B)
+- Colour, typography, themes: unchanged, owned by `apps/web/src/app/globals.css` (`@theme`, brand/accent/neutral scales) and the workspace Day/Night theme. Logo, palette and typography are protected brand assets.
+- Sizing vocabulary: `apps/web/src/components/ds/tokens.css` (`--ds-header-h` 52, `--ds-bottomnav-h` 56, `--ds-page-pad` 14, `--ds-gap` 10, `--ds-card-pad` 10, `--ds-control` 44, `--ds-radius`, `--ds-icon`, `--ds-text-body` 14, `--ds-text-secondary` 12.5, `--ds-h1`, `--ds-h2`, `--ds-focus`, breakpoints 640/1024). Components use `var(--ds-*)`; do not hardcode page-specific sizes.
+- Scoped density for existing consoles: `WorkspaceShell density="compact"` (CSS in `workspace.module.css`).
+
+## 2. Components (GLOBAL-UX-02C) — the single implementation of each
+| Need | Component |
+|---|---|
+| Application shell, header, sidebar, bottom navigation | `WorkspaceShell` + `WorkspaceNavigation` (compact toolbar, logo, theme) |
+| Responsive toolbar | `PlatformToolbar` pattern (inline controls from 640 px, account menu below); `wrapToolbar` for consoles with many variable controls |
+| Responsive tabs / dropdown navigation | `ds/ResponsiveNav` (dropdown below 640 px, tabs from it); used by `WorkspaceTabs` and `CategoryTabs` |
+| Searchable selector | `workspace/EntitySelector` |
+| Metric panel and item | `ds/MetricPanel` (one shared border, equal heights, links) |
+| Data states | `ds/state`: `DataState` (value / loading / unavailable / disabled / unauthorized), `FigureText`, `StateNotice` (empty, disabled, unauthorized, unavailable, loading) |
+| Error state | existing `components/error-state.tsx` |
+| Cards, buttons, badges, forms, dialogs | existing `components/ui` |
+| Compact legal footer | `workspace/CompactLegalFooter` (keeps every legal link) |
+| Accordion / drawer | native `<details>` disclosure; no competing implementation exists, add to `ds/` only when first needed |
+| Data table, compact list | existing page tables and lists; a shared `ds` table is follow-up and must wrap, not replace, them |
+
+## 3. Data-state rules
+A confirmed zero is a value. A failed or partial read is `unavailable` (a dash with an accessible name), never zero. `disabled` (feature control off) and `unauthorized` (role may not see it) are distinct and are not shown as figures. Source of the platform zeros investigated in GLOBAL-UX-02A: the summary endpoint returns SQL aggregates (`count(*)`) over the authoritative tables, so a displayed zero is a confirmed zero; a failed summary read yields no figures and the dashboard shows every figure as unavailable.
+
+## 4. Responsive navigation rules (GLOBAL-UX-02D)
+Navigation labels never overlap: tab sets collapse to a dropdown below 640 px (CSS-switched, server-rendered links, so deep links, history and refresh work). Desktop keeps the persistent sidebar; below 1024 px the bottom navigation (Overview, Businesses, Customers, Reports, More for administration) and the toolbar logo are used. Toolbars that cannot fit move secondary controls into one menu.
+
+## 5. Governance (GLOBAL-UX-02K)
+New UI must reuse the components above and the `--ds-*` tokens; no page-specific design systems, no second navigation architecture, no oversized layouts without a recorded justification; must pass responsive acceptance (no horizontal overflow, no overlapping controls at 320–1920 px, light and dark), keyboard and screen-reader access, and compose by role (the interface shows only what the role may use; server-side checks remain authoritative). Intentional exceptions are recorded in the route adoption register (`GLOBAL_UX_02_ROUTE_ADOPTION_REGISTER.md`).

@@ -2394,6 +2394,7 @@
   "platform.console.quality.roles.anonymous": "Mgeni asiyejulikana",
   "dashboard.publicProfile.errors.REVIEW_PENDING": "Mabadiliko yako yamehifadhiwa kama rasimu, lakini toleo la awali bado linasubiri ukaguzi. Utaweza kutuma hili baada ya ukaguzi huo kukamilika.",
   "dashboard.publicProfile.errors.STATE_CONFLICT": "Orodha haiwezi kubadilishwa katika hali yake ya sasa. Angalia hali yake kabla ya kujaribu tena.",
+  "platform.console.cc.attentionTitle": "Inahitaji uangalifu",
   "common.reportIssue.screenshotLabel": "Picha ya skrini (hiari)",
   "common.reportIssue.screenshotHint": "PNG au JPEG, hadi MB 2. Hukaguliwa na kuhifadhiwa kwa faragha, na ni timu ya ukaguzi pekee inayoweza kuifungua.",
   "common.reportIssue.screenshotInvalid": "Chagua picha ya PNG au JPEG isiyozidi MB 2.",

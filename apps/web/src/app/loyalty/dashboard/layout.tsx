@@ -39,6 +39,9 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
 
   return (
     <WorkspaceShell
+      density="compact"
+      wrapToolbar
+      home={{ href: '/loyalty/dashboard', label: shell('customer') }}
       footer={null}
       skipLabel={shell('skip')}
       context={

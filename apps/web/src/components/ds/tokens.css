@@ -1,0 +1,23 @@
+/*
+ * GLOBAL-UX-02B: the Tentaship layout tokens. Colours, typography and the light/dark themes stay where they were defined (globals.css @theme and the
+ * workspace theme); this file adds the SIZING vocabulary every shared component uses, so density is changed in one place. Values follow the
+ * Owner's density targets (header 48-56, bottom nav 52-60, page padding 12-16, spacing 8-12, controls >= 44).
+ */
+:root {
+  --ds-header-h: 52px;
+  --ds-bottomnav-h: 56px;
+  --ds-page-pad: 14px;
+  --ds-gap: 10px;
+  --ds-card-pad: 10px;
+  --ds-control: 44px;
+  --ds-radius: 10px;
+  --ds-radius-pill: 999px;
+  --ds-icon: 18px;
+  --ds-text-body: 14px;
+  --ds-text-secondary: 12.5px;
+  --ds-h1: clamp(20px, 2vw, 24px);
+  --ds-h2: 16px;
+  --ds-focus: 2px solid var(--color-brand-600);
+  --ds-bp-sm: 640px;
+  --ds-bp-lg: 1024px;
+}

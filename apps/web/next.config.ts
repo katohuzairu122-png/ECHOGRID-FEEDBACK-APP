@@ -11,6 +11,8 @@ const DEV_ONLY_WS = IS_PRODUCTION ? '' : ' ws://localhost:* ws://127.0.0.1:*';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // GLOBAL-UX-02A: the dev-only floating indicator must not appear in acceptance screenshots. No effect on production builds.
+  devIndicators: false,
   // CL-01: stamped at build time from the commit being built (see src/lib/app-version.ts); read by the quality-report actions.
   env: { APP_VERSION: deriveAppVersion(process.env) },
   // @echo-grid-feedback/shared-types ships raw .ts source (no build step -- see

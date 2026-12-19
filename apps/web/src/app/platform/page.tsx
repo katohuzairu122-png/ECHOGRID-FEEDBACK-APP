@@ -51,27 +51,13 @@ export default async function PlatformHomePage() {
       {role ? (
         <section aria-labelledby="departments-title" data-testid="departments">
           <h2 id="departments-title" className="text-base font-semibold text-neutral-900">{tc('adminWorkspacesTitle')}</h2>
-          <ul className="mt-2 flex flex-col gap-2">
+          <ul className="mt-2 grid grid-cols-2 gap-[var(--ds-gap)] md:grid-cols-3 xl:grid-cols-4" data-testid="workspace-grid">
             {adminCategoriesFor(role, consoleControls()).map((category) => (
               <li key={category.id}>
-                <details data-testid={`admin-category-${category.id}`} className="group rounded-lg border border-neutral-200">
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold text-neutral-900">{tc(`adminCategories.${category.id}`)}</span>
-                      <span className="block truncate text-xs text-neutral-600">{category.workspaces.map((w) => label(w.label)).join(' · ')}</span>
-                    </span>
-                    <span aria-hidden="true" className="text-neutral-500 transition-transform group-open:rotate-90">›</span>
-                  </summary>
-                  <ul className="border-t border-neutral-100">
-                    {category.workspaces.map((w) => (
-                      <li key={w.href}>
-                        <Link href={w.href} className="flex min-h-11 items-center px-3 py-2 text-sm text-neutral-900 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600">
-                          {label(w.label)}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
+                <Link href={category.workspaces[0]!.href} data-testid={`admin-category-${category.id}`} className="flex h-full min-h-[var(--ds-control)] flex-col gap-0.5 rounded-[var(--ds-radius)] bg-current/5 p-[var(--ds-card-pad)] hover:bg-current/10 focus-visible:outline-[length:2px] focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+                  <span className="text-[length:var(--ds-text-body)] font-semibold leading-tight">{tc(`adminCategories.${category.id}`)}</span>
+                  <span className="line-clamp-2 text-[length:var(--ds-text-secondary)] leading-snug opacity-75">{category.workspaces.map((w) => label(w.label)).join(' · ')}</span>
+                </Link>
               </li>
             ))}
           </ul>
