@@ -26,3 +26,18 @@ export async function gotoSettled(page: Page, route: string) {
   }
   return response;
 }
+
+/** Measures after any in-flight redirect (a route the account may not open redirects client-side) has settled. */
+export async function measureSettled<T>(page: Page, run: () => Promise<T>): Promise<T> {
+  let lastError: unknown;
+  for (let i = 0; i < 4; i++) {
+    await page.waitForLoadState('load').catch(() => undefined);
+    await page.waitForTimeout(600);
+    try {
+      return await run();
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
