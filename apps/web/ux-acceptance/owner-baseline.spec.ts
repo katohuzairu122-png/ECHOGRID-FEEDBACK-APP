@@ -31,7 +31,7 @@ test('business owner routes: measurements and screenshots', async ({ page }) => 
         all.push(m);
         if (process.env.UX_ASSERT === '1') {
           expect(m.overflow, `${route} ${width} ${theme} overflow`).toBeLessThanOrEqual(1);
-          expect(m.overlaps, `${route} ${width} ${theme} overlaps`).toBe(0);
+          expect(m.overlaps, `${route} ${width} ${theme} overlaps ${m.overlapDetail.join(' | ')}`).toBe(0);
           expect(m.rawKeys, `${route} ${width} ${theme} unresolved translation keys`).toEqual([]);
           if (width < 1024) expect(m.headerHeight, `${route} ${width} header height`).toBeLessThanOrEqual(64);
         }

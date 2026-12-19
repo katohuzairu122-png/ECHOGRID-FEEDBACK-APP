@@ -15,7 +15,7 @@ for (const theme of ['light', 'dark'] as const) {
       await page.goto(`${pathToFileURL(path.join(DIR, 'nav-en.html')).href}?theme=${theme}&view=console`);
       await page.waitForSelector('[data-testid="metrics"] article');
       const r = await page.evaluate(() => {
-        const vis = (e: Element) => e.getClientRects().length > 0;
+        const vis = (e: Element) => e.getClientRects().length > 0 && !(e.closest('details:not([open])') && !e.closest('summary'));
         const cells = [...document.querySelectorAll('[data-testid="metrics"] article')].map((e) => e.getBoundingClientRect());
         const controls = [...document.querySelectorAll('header a, header button, header select')].filter(vis).map((e) => e.getBoundingClientRect());
         let overlaps = 0;
