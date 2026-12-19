@@ -7,7 +7,9 @@ import { resolveTargets } from '../../e2e/acceptance/targets';
  * CASHIER-AUTH-02E E2-C: the browser acceptance tier may run only on the local stack, or on the harness's staging hosts once the owner has
  * approved them. No override exists.
  */
-const shipped = JSON.parse(readFileSync(path.join(__dirname, '../../../api/scripts/acceptance/cashier-02/staging-targets.json'), 'utf8')) as Record<string, unknown>;
+// The committed file now records the Owner's approvals (MASTER-12-02); the unapproved baseline is derived with them cleared.
+const committed = JSON.parse(readFileSync(path.join(__dirname, '../../../api/scripts/acceptance/cashier-02/staging-targets.json'), 'utf8')) as Record<string, unknown>;
+const shipped: Record<string, unknown> = { ...committed, approved: false, approvedBy: null, approvedAt: null };
 const approved = { ...shipped, approved: true, approvedBy: 'owner', approvedAt: '2026-11-20' };
 
 describe('browser acceptance targets', () => {

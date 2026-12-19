@@ -10,7 +10,10 @@ import { DELIVERY_KEY_ENV } from './adapters/spool-envelope';
 import { chmod } from 'node:fs/promises';
 import { runPreflight, type PreflightDeps } from './preflight';
 
-const shippedJson = JSON.parse(readFileSync(path.join(__dirname, 'staging-targets.json'), 'utf8')) as Record<string, unknown>;
+const recorded = JSON.parse(readFileSync(path.join(__dirname, 'staging-targets.json'), 'utf8')) as Record<string, unknown>;
+// These tests pin the safe DEFAULT (nothing approved). The committed file now records the Owner's approvals, so the baseline is derived from it with every approval cleared.
+const unapproved = { ...recorded, approved: false, approvedBy: null, approvedAt: null, customerProvisioning: { approved: false, approvedBy: null }, liveExecution: { authorized: false, authorizedBy: null, reference: null } };
+const shippedJson = unapproved;
 const shipped = parseTargetsConfig(shippedJson);
 const apiToml = readFileSync(path.join(__dirname, '../../../wrangler.toml'), 'utf8');
 const webToml = readFileSync(path.join(__dirname, '../../../../web/wrangler.toml'), 'utf8');

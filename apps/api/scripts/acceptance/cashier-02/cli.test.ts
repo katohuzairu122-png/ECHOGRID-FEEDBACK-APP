@@ -3,7 +3,10 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { runCli, type CliIo } from './cli';
 
-const shipped = JSON.parse(readFileSync(path.join(__dirname, 'staging-targets.json'), 'utf8')) as Record<string, unknown>;
+const recorded = JSON.parse(readFileSync(path.join(__dirname, 'staging-targets.json'), 'utf8')) as Record<string, unknown>;
+// These tests pin the safe DEFAULT (nothing approved). The committed file now records the Owner's approvals, so the baseline is derived from it with every approval cleared.
+const unapproved = { ...recorded, approved: false, approvedBy: null, approvedAt: null, customerProvisioning: { approved: false, approvedBy: null }, liveExecution: { authorized: false, authorizedBy: null, reference: null } };
+const shipped = unapproved as Record<string, unknown>;
 const io = (config: unknown = shipped, fetchFn?: CliIo['fetch']) => {
   const lines: string[] = [];
   const requests: string[] = [];
