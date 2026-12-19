@@ -57,7 +57,7 @@ export default async function NotificationsPage() {
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
-        <p className="text-sm text-neutral-500">{business.name}</p>
+        <p data-business-eyebrow="" className="text-sm text-neutral-500">{business.name}</p>
       </div>
 
       {access.permissions.has('notifications:view') && access.permissions.has('loyalty:accounts:view') && <Link href="/dashboard/notifications/inbox" className="text-sm underline">{t('operationalInbox.title')}</Link>}

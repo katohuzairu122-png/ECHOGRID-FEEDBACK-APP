@@ -23,12 +23,14 @@ export function WorkspaceThemeRoot({
   theme: explicitTheme,
   className,
   density,
+  wrapToolbar,
   children,
 }: {
   theme?: WorkspaceTheme;
   className?: string | undefined;
   /** ADMIN-UX-01I: `compact` applies the information-dense administration scale (see workspace.module.css). Presentation only. */
   density?: 'compact' | undefined;
+  wrapToolbar?: boolean | undefined;
   children: ReactNode;
 }) {
   // CX-20: follow the app-wide Day/Night choice unless a theme is passed explicitly.
@@ -36,7 +38,7 @@ export function WorkspaceThemeRoot({
   const theme = explicitTheme ?? appTheme ?? DEFAULT_WORKSPACE_THEME;
   return (
     <ThemeContext.Provider value={theme}>
-      <div data-ws-root="" data-ws-theme={theme} {...(density ? { 'data-density': density } : {})} className={className}>
+      <div data-ws-root="" data-ws-theme={theme} {...(density ? { 'data-density': density } : {})} {...(wrapToolbar ? { 'data-wrap': '' } : {})} className={className}>
         {children}
       </div>
     </ThemeContext.Provider>

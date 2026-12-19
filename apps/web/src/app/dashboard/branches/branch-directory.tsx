@@ -58,8 +58,8 @@ export function BranchDirectory({ branches, businessName, complete, canManage, c
 
   return <>
     {!complete && <p role="status" className="rounded-md border p-3 text-sm">{t('partial')}</p>}
-    <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {stats.map(({ label, value }) => <div key={label} className="rounded-xl border border-neutral-200 bg-white p-4"><dt className="text-sm text-neutral-600">{t(`summary.${label}`)}</dt><dd className="mt-1 text-2xl font-semibold text-neutral-900">{fmt.number(value)}</dd></div>)}
+    <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3 lg:grid-cols-4">
+      {stats.map(({ label, value }) => <div key={label} className="min-w-0 rounded-xl border border-neutral-200 bg-white p-4"><dt className="break-words text-sm text-neutral-600">{t(`summary.${label}`)}</dt><dd className="mt-1 break-words text-2xl font-semibold text-neutral-900">{fmt.number(value)}</dd></div>)}
     </dl>
     <p className="text-xs text-neutral-600">{t('attentionHint')}</p>
     {branches.length ? <>

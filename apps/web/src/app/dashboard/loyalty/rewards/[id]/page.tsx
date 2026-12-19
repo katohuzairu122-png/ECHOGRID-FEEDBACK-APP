@@ -101,7 +101,7 @@ export default async function CampaignDashboardPage({ params }: CampaignDashboar
         <Link href="/dashboard/loyalty/rewards" className={styles.backLink}>
           {t('campaignDashboard.backLink')}
         </Link>
-        <p className={styles.eyebrow}>{business.name}</p>
+        <p data-business-eyebrow="" className={styles.eyebrow}>{business.name}</p>
         <div className={styles.titleRow}>
           <h1>{reward.name}</h1>
           <Badge variant={statusVariant}>{statusLabel}</Badge>

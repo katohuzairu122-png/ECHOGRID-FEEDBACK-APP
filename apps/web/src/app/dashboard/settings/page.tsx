@@ -1,6 +1,7 @@
+import { getCurrencyOptions } from '@/lib/currencies';
 import { redirect } from 'next/navigation';
 import type { BusinessCategoryDto, CurrentUserDto } from '@echo-grid-feedback/shared-types';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api-client';
@@ -40,7 +41,7 @@ export default async function BusinessSettingsPage() {
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
-        <p className="text-sm text-neutral-500">{business.name}</p>
+        <p data-business-eyebrow="" className="text-sm text-neutral-500">{business.name}</p>
       </div>
 
       <nav aria-label={t('title')} className="flex flex-wrap gap-2 rounded-xl border border-neutral-200 p-3">
@@ -58,7 +59,7 @@ export default async function BusinessSettingsPage() {
           <CardDescription>{t('generalDescription')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <SettingsForm business={business} {...(categories === undefined ? {} : { categories })} />
+          <SettingsForm business={business} currencies={getCurrencyOptions(await getLocale(), business.defaultCurrency)} {...(categories === undefined ? {} : { categories })} />
         </CardContent>
       </Card>
       </section>

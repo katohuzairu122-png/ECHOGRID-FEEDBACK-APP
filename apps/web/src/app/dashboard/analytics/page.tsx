@@ -56,7 +56,7 @@ export default async function AnalyticsPage({ searchParams }: AnalyticsPageProps
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
-          <p className="text-sm text-neutral-500">{business.name}</p>
+          <p data-business-eyebrow="" className="text-sm text-neutral-500">{business.name}</p>
         </div>
         <div className="flex items-center gap-4">
           <Link

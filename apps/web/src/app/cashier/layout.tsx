@@ -1,4 +1,3 @@
-import { PreviewLanguageSelector } from '@/components/preview-language-selector';
 import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
@@ -29,7 +28,6 @@ export default async function CashierLayout({ children }: { children: React.Reac
     // touches a scan, a session or a transaction.
     <div data-ws-root="" className="min-h-dvh bg-neutral-50 text-neutral-900">
       <InstallCapture />
-      <PreviewLanguageSelector />
       {children}
     </div>
   );

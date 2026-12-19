@@ -33,7 +33,7 @@ export default async function LoyaltyDashboardPage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <p className={styles.eyebrow}>{business.name}</p>
+        <p data-business-eyebrow="" className={styles.eyebrow}>{business.name}</p>
         <h1 className="text-2xl font-semibold">{t('title')}</h1>
         <p className={styles.muted}>{t('accounts.description')}</p>
       </header>

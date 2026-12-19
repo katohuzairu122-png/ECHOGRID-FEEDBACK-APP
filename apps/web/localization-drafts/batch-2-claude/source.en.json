@@ -1938,6 +1938,7 @@
   "platform.console.cc.postsAwaiting": "Posts awaiting review",
   "platform.console.cc.contentReports": "Open content reports",
   "platform.console.cc.unavailable": "Live figures are unavailable right now.",
+  "platform.console.cc.attentionTitle": "Requires attention",
   "platform.console.customer.title": "Account overview",
   "platform.console.customer.phoneVerified": "Phone verified",
   "platform.console.customer.phoneUnverified": "Phone not verified",

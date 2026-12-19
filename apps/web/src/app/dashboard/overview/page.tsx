@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
+import { authorizedBusinessItems } from '../dashboard-nav';
+import { ShortcutGrid } from '@/components/ds/shortcut-grid';
 import { getActiveBusiness } from '@/lib/business';
 import { managementGate } from '@/lib/workspace-guard';
 import { getCurrentUser } from '@/lib/platform';
@@ -11,7 +13,7 @@ import {
   WorkspaceState,
 } from '@/components/workspace/overview-components';
 import { LandingIcon } from '@/components/landing/landing-icon';
-import { Button, Select, SentimentTrendChart, buttonVariants } from '@/components/ui';
+import { Button, Select, SentimentTrendChart } from '@/components/ui';
 import styles from '@/components/workspace/workspace.module.css';
 import { SentimentBreakdown } from '@/components/workspace/sentiment-breakdown';
 
@@ -35,6 +37,8 @@ export default async function BusinessOverviewPage({
     getCurrentUser(),
     getBusinessOverview(business.id, requestedBranch),
   ]);
+  const { items: authorized } = await authorizedBusinessItems();
+  const shortcuts = authorized.filter((i) => i.href !== '/dashboard/overview' && i.href !== '/support' && i.href !== '/legal' && i.href !== '/dashboard/profile');
   const chart = await getTranslations('analytics.page.chart');
   const listing = await getTranslations('dashboard.publicProfile');
   const totals = data.trend.status === 'ready' ? trendTotals(data.trend.data) : null;
@@ -47,16 +51,7 @@ export default async function BusinessOverviewPage({
       : undefined;
   return (
     <div className={styles.overview}>
-      <header className={styles.pageHeading}>
-        <div>
-          <p className={styles.eyebrow}>{business.name}</p>
-          <h1>{t('title')}</h1>
-          <p className={styles.muted}>{t('description')}</p>
-        </div>
-        <Link href="/dashboard/branches" className={buttonVariants({ variant: 'primary' })}>
-          {t('viewBranches')}
-        </Link>
-      </header>
+      <h1>{t('title')}</h1>
       {branchList.length > 1 && (
         <form method="get" className={styles.filterBar} aria-describedby="branch-filter-note">
           <label htmlFor="branch-filter">{t('branchFilterLabel')}</label>
@@ -118,6 +113,7 @@ export default async function BusinessOverviewPage({
           }
         />
       </div>
+      <ShortcutGrid title={t('workspace')} shortcuts={shortcuts} />
       <div className={styles.overviewGrid}>
         <OverviewPanel
           title={t('trend')}

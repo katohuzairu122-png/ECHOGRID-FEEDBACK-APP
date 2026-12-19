@@ -22,12 +22,13 @@ import PlatformHomePage from './page';
 
 describe('ADMIN-UX-01C unified administration dashboard', () => {
   afterEach(cleanup);
-  it('shows the eight categories as expandable rows and links every workspace the role may open', async () => {
+  it('shows the eight categories as a responsive grid of links to their first workspace', async () => {
     render(await PlatformHomePage());
     const ids = ['business', 'customers', 'moderation', 'billing', 'network', 'publishing', 'legal', 'operations'];
-    for (const id of ids) expect(screen.getByTestId(`admin-category-${id}`).tagName).toBe('DETAILS');
-    expect(within(screen.getByTestId('admin-category-moderation')).getByRole('link', { name: 'Account reports' })).toHaveAttribute('href', '/platform/customers/reports');
-    expect(within(screen.getByTestId('admin-category-operations')).getAllByRole('link').length).toBeGreaterThan(2);
+    const grid = within(screen.getByTestId('workspace-grid'));
+    expect(grid.getAllByRole('link')).toHaveLength(ids.length);
+    for (const id of ids) expect(screen.getByTestId(`admin-category-${id}`).getAttribute('href')).toMatch(/^\/platform\//);
+    expect(screen.getByTestId('admin-category-moderation').textContent).toContain('Account reports');
   });
   it('never widens access: a billing role sees only the categories the registry lists for it', async () => {
     m.role = 'billing';

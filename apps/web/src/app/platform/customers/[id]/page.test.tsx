@@ -94,7 +94,7 @@ describe('ADMIN-UX-01E customer workspace tabs', () => {
   it('offers the six sections as deep-linkable links and defaults to the overview for an unknown tab', async () => {
     await show('nope');
     const nav = screen.getByTestId('workspace-tabs');
-    expect([...nav.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['overview', 'intelligence', 'reports', 'restrictions', 'history', 'actions'].map((t) => `/platform/customers/c1?tab=${t}`));
+    expect([...nav.querySelectorAll('ul.hidden a')].map((a) => a.getAttribute('href'))).toEqual(['overview', 'intelligence', 'reports', 'restrictions', 'history', 'actions'].map((t) => `/platform/customers/c1?tab=${t}`));
     expect(screen.queryByTestId('customer-history-integrity')).toBeNull();
   });
   it('shows only the selected section, and keeps the phone masked everywhere', async () => {

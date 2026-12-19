@@ -76,7 +76,7 @@ export function VerificationAttention({ label, unavailableLabel, compact = false
   if (compact) {
     return (
       <Link href="/platform/business-verifications" aria-label={label} title={label}
-        className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full border border-current/20 px-2 text-sm font-medium hover:bg-current/5"
+        className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1 rounded-full border border-current/20 px-2 text-sm font-medium hover:bg-current/5"
         data-testid="verification-attention">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
         <span role="status" className="tabular-nums">

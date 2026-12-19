@@ -21,11 +21,11 @@ export function workspaceParentPath(pathname: string, home: string): string | nu
  * Top-of-page back navigation. Uses real history when the previous entry is on this site, otherwise the parent
  * route. The arrow is mirrored in right-to-left languages. Presentation only.
  */
-export function BackButton({ home, label }: { home: string; label: string }) {
+export function BackButton({ home, label, compact = false, roots = [] }: { home: string; label: string; compact?: boolean; /** Root-level destinations (the primary navigation): no backward arrow is shown on them. */ roots?: string[] }) {
   const pathname = usePathname();
   const router = useRouter();
   const fallback = workspaceParentPath(pathname, home);
-  if (!fallback) return null;
+  if (!fallback || roots.includes(pathname.replace(/\/+$/, ''))) return null;
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
@@ -49,7 +49,7 @@ export function BackButton({ home, label }: { home: string; label: string }) {
       href={fallback}
       onClick={onClick}
       data-testid="back-button"
-      className="mb-4 inline-flex min-h-11 items-center gap-2 rounded-md px-1 text-sm font-medium text-current underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+      className={compact ? 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600' : "mb-4 inline-flex min-h-11 items-center gap-2 rounded-md px-1 text-sm font-medium text-current underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"}
     >
       <svg
         aria-hidden="true"
@@ -65,7 +65,7 @@ export function BackButton({ home, label }: { home: string; label: string }) {
       >
         <path d="M15 18l-6-6 6-6" />
       </svg>
-      <span>{label}</span>
+      <span className={compact ? 'sr-only' : undefined}>{label}</span>
     </Link>
   );
 }

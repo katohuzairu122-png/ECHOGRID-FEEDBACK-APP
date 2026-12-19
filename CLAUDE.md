@@ -38,6 +38,14 @@ The Owner's Master Development Override is recorded in `docs/architecture/builds
 
 Register reconciliation (every unresolved item classified with evidence; nothing removed): `docs/architecture/builds/TENTASHIP/MASTER_10_GOVERNANCE_RECONCILIATION.md`.
 
+## Interface design system (GLOBAL-UX-02)
+
+The shared design system in `docs/architecture/builds/TENTASHIP/GLOBAL_UX_02_DESIGN_SYSTEM.md` is the authoritative interface standard. New or changed UI must reuse the shared components (`components/ds`, `components/workspace`, `components/ui`) and the `--ds-*` tokens; must not add page-specific design systems, a second navigation architecture or oversized layouts without a recorded justification; must meet responsive acceptance (no overflow or overlapping controls at 320-1920 px, light and dark, long labels, RTL), accessibility and role-specific composition (server-side authorization stays authoritative). A figure that cannot be read is shown as unavailable, never as zero. Intentional exceptions are recorded in `GLOBAL_UX_02_ROUTE_ADOPTION_REGISTER.md`.
+
+## Contextual navigation (GLOBAL-UX-02-OD-03)
+
+Permanent requirement: the standard header contains only an icon-only back arrow (non-root pages), the route-derived page or workspace title and contextual action icons. Business names, identity eyebrows, Business Console buttons, standalone language/theme selectors, text Back rows and logo repetition do not belong there; identity, secondary destinations, language, theme, Legal Center, Support and sign-out live in the permission-filtered Menu (same registry, no unauthorized or duplicate destinations). Role-specific bottom navigation is preserved. Details: `GLOBAL_UX_02_DESIGN_SYSTEM.md` section 6.3.
+
 ## Standing release rules
 
 - The Owner merges pull requests. Do not merge.
