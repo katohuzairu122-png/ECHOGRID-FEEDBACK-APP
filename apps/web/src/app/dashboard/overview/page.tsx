@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { authorizedBusinessItems } from '../dashboard-nav';
+import { OverviewBranchSelect } from './overview-branch-select';
 import { ShortcutGrid } from '@/components/ds/shortcut-grid';
 import { getActiveBusiness } from '@/lib/business';
 import { managementGate } from '@/lib/workspace-guard';
@@ -13,7 +14,7 @@ import {
   WorkspaceState,
 } from '@/components/workspace/overview-components';
 import { LandingIcon } from '@/components/landing/landing-icon';
-import { Button, Select, SentimentTrendChart } from '@/components/ui';
+import { Button, SentimentTrendChart } from '@/components/ui';
 import styles from '@/components/workspace/workspace.module.css';
 import { SentimentBreakdown } from '@/components/workspace/sentiment-breakdown';
 
@@ -40,6 +41,7 @@ export default async function BusinessOverviewPage({
   const { items: authorized } = await authorizedBusinessItems();
   const shortcuts = authorized.filter((i) => i.href !== '/dashboard/overview' && i.href !== '/support' && i.href !== '/legal' && i.href !== '/dashboard/profile');
   const chart = await getTranslations('analytics.page.chart');
+  const branchesT = await getTranslations('branches');
   const listing = await getTranslations('dashboard.publicProfile');
   const totals = data.trend.status === 'ready' ? trendTotals(data.trend.data) : null;
   const unavailable = (status: string) => t(status === 'forbidden' ? 'forbidden' : 'unavailable');
@@ -54,16 +56,14 @@ export default async function BusinessOverviewPage({
       <h1>{t('title')}</h1>
       {branchList.length > 1 && (
         <form method="get" className={styles.filterBar} aria-describedby="branch-filter-note">
-          <label htmlFor="branch-filter">{t('branchFilterLabel')}</label>
-          <Select id="branch-filter" name="branch" defaultValue={activeBranch?.id ?? ''}>
-            <option value="">{t('allBranches')}</option>
-            {branchList.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.name}
-              </option>
-            ))}
-          </Select>
-          <Button type="submit" variant="secondary">
+          <OverviewBranchSelect
+            label={t('branchFilterLabel')}
+            allLabel={t('allBranches')}
+            emptyLabel={branchesT('workspace.noMatches')}
+            branches={branchList.map((b) => ({ value: b.id, label: b.name }))}
+            initial={activeBranch?.id ?? ''}
+          />
+          <Button type="submit" variant="secondary" className="min-h-11">
             {t('applyFilter')}
           </Button>
           <p id="branch-filter-note" className={styles.muted}>
