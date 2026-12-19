@@ -1,6 +1,6 @@
 # ADMIN-UX-01 — Unified Administration Workspace and Interface Compaction
 
-Status: Batches 1–2 (01A–01F and the contextual switching of 01H) implemented and tested locally. Batches 3–4 follow in this document.
+Status: all four batches implemented; verified locally in Chromium (see Verification). Awaiting Owner acceptance. Not merged, not deployed.
 
 ## Scope and guardrails
 Presentation layer only. No route, API, permission, tenant rule, audit record or release gate is added, removed or widened. Every workspace keeps its own server-side `requirePlatformRole`. The registry (`apps/web/src/lib/platform-console.ts`) stays the single source of workspaces; the logo, palette, typography and light/dark themes are unchanged. Only real backend data is shown (counts via `/platform/command-centre/summary`; an unavailable value is shown as unavailable, never as zero).
@@ -42,8 +42,17 @@ The account report queue gains a report-type filter (GET form, drawn from the ro
 ## 01H Contextual switching
 `CategoryTabs` (client, `usePathname`) shows the sibling workspaces of the current category as one scrollable row, built by the server layout from the registry for the signed-in role. Tabs, selector and category row are plain links: deep links, history, refresh and bookmarks work.
 
+## 01G Remaining workspaces, 01I density, 01J navigation
+Business network, billing, publishing and communications, legal and governance and platform operations keep their pages and routes unchanged (no feature, route or permission was removed, so no compatibility redirect is needed; the registry test proves every route is still listed once). They gain, through the shared shell and layout only: the compact sticky toolbar, scoped density (h1 20–24 px, h2 16 px, card padding 8–12 px, page padding 12–16 px), the contextual `CategoryTabs` row of sibling workspaces, the bottom navigation (Overview, Businesses, Customers, Reports, More; entries a role may not open are filtered out) and the compact legal footer. Per-page row-level compaction of legacy pages beyond the shared density rules (for example the customer list, which still has small row controls) is recorded as follow-up, not claimed.
+
 ## i18n
 38 new keys (Batch 1: 8 categories, `platform.nav.overview`, `platform.nav.reports`, `platform.console.adminWorkspacesTitle`; Batch 2: 27 under `platform.console.ws`) in en/ar/es/fr and AI-drafted for the 12 other locales (`batches/admin-ux-01.json`; AI_TRANSLATED, no human review claimed).
 
-## Verification (Batch 1)
-Component and unit tests, eslint and tsc pass locally. Browser measurements and screenshots are recorded in Batch 4.
+## Verification
+Local, disposable PCC fixture, Chromium (`apps/web/e2e/admin-ux-01.spec.ts`, `playwright.admin-ux.config.ts`, same disposable-database guards as the PCC config):
+- Existing PCC browser spec (`platform-console.spec.ts`): 5 of 5 pass, including the axe WCAG AA scan in Day and Night, keyboard/skip link, every language, RTL, and 320–1920 px overflow.
+- Measurement run: 72 page loads (6 workspaces x 6 widths 320/360/390/768/1024/1440 x light and dark): horizontal overflow 0 on every one.
+- Toolbar height 53 px at every width (target 48–56; the previous context bar had a minimum of 80 px). h1 20 px up to 1023 px, 20.5 at 1024, 24 at 1440. One h1 per page.
+- Dashboard first screen: toolbar, metric grid and the first category rows at 390x800; full dashboard height 1359 px at 390, 986 px at 1440.
+- Unit/component: workspace registry mapping, dashboard, toolbar-dependent layout, category tabs, business and customer tabs, report filter, compact legal footer links; eslint and tsc clean.
+Not measured or not done: before screenshots (the previous interface was not captured; its CSS minimums are the baseline), Firefox/WebKit for the new spec (CI runs those for the PCC spec), a screen-reader pass with real assistive technology, real production data (the fixture has no businesses). Known open: some legacy pages (the customer list) still have rows with controls under 44 px.
