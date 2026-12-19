@@ -1,0 +1,64 @@
+name: UX authenticated browser acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/ux-acceptance-browser.yml'
+      - 'apps/web/playwright.ux-acceptance.config.ts'
+      - 'apps/web/ux-acceptance/**'
+      - 'apps/web/src/components/workspace/**'
+      - 'apps/web/src/components/ds/**'
+      - 'apps/web/src/app/dashboard/**'
+      - 'apps/web/src/app/loyalty/dashboard/**'
+      - 'apps/web/src/app/platform/**'
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: public.ecr.aws/docker/library/postgres:16
+        env:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_ux_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      CI: 'true'
+      DATABASE_URL: postgresql://echogrid:echogrid@localhost:5432/echogrid_ux_test
+      CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgresql://echogrid:echogrid@localhost:5432/echogrid_ux_test
+      UX_ASSERT: '1'
+      UX_WIDTHS: '360,390,768,1280,1920'
+      UX_OUT: ${{ github.workspace }}/ux-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Record exact revision
+        run: git rev-parse HEAD
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @echo-grid-feedback/api db:migrate
+      - run: pnpm --filter @echo-grid-feedback/api db:seed
+      - run: cp apps/api/.dev.vars.example apps/api/.dev.vars
+      - run: pnpm --filter @echo-grid-feedback/web exec playwright install --with-deps chromium
+      - name: Authenticated business-owner routes (real sign-up, real sign-in, synthetic data only)
+        run: pnpm --filter @echo-grid-feedback/web exec playwright test --config playwright.ux-acceptance.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux-acceptance-evidence
+          path: ux-evidence/
+          if-no-files-found: ignore

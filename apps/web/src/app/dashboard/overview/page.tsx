@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
+import { authorizedBusinessItems } from '../dashboard-nav';
+import { ShortcutGrid } from '@/components/ds/shortcut-grid';
 import { getActiveBusiness } from '@/lib/business';
 import { managementGate } from '@/lib/workspace-guard';
 import { getCurrentUser } from '@/lib/platform';
@@ -35,6 +37,8 @@ export default async function BusinessOverviewPage({
     getCurrentUser(),
     getBusinessOverview(business.id, requestedBranch),
   ]);
+  const { items: authorized } = await authorizedBusinessItems();
+  const shortcuts = authorized.filter((i) => i.href !== '/dashboard/overview' && i.href !== '/support' && i.href !== '/dashboard/profile');
   const chart = await getTranslations('analytics.page.chart');
   const listing = await getTranslations('dashboard.publicProfile');
   const totals = data.trend.status === 'ready' ? trendTotals(data.trend.data) : null;
@@ -47,15 +51,13 @@ export default async function BusinessOverviewPage({
       : undefined;
   return (
     <div className={styles.overview}>
-      <header className={styles.pageHeading}>
-        <div>
-          <p className={styles.eyebrow}>{business.name}</p>
-          <h1>{t('title')}</h1>
-          <p className={styles.muted}>{t('description')}</p>
-        </div>
-        <Link href="/dashboard/branches" className={buttonVariants({ variant: 'primary' })}>
-          {t('viewBranches')}
-        </Link>
+      <header className="flex items-center justify-between gap-2">
+        <h1 className="min-w-0 truncate">{t('title')}</h1>
+        {authorized.some((i) => i.href === '/dashboard/branches') && (
+          <Link href="/dashboard/branches" className={buttonVariants({ variant: 'secondary' })}>
+            {t('viewBranches')}
+          </Link>
+        )}
       </header>
       {branchList.length > 1 && (
         <form method="get" className={styles.filterBar} aria-describedby="branch-filter-note">
@@ -118,6 +120,7 @@ export default async function BusinessOverviewPage({
           }
         />
       </div>
+      <ShortcutGrid title={t('workspace')} shortcuts={shortcuts} />
       <div className={styles.overviewGrid}>
         <OverviewPanel
           title={t('trend')}

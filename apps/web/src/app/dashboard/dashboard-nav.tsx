@@ -28,7 +28,8 @@ const REQUIRED: Record<string, string | undefined> = {
   '/dashboard/network': 'b2b:view',
 };
 
-export async function DashboardNav({ platformConsole = false, businessName }: { platformConsole?: boolean; businessName?: string } = {}) {
+/** The destinations the current account may use (OD-02 C): the SAME authorized list drives the navigation and the overview shortcuts. Presentation only: the API enforces each one. */
+export async function authorizedBusinessItems(platformConsole = false) {
   const t = await getTranslations('dashboard');
   const access = await getMyAccess();
   const kind = classifyWorkspace(access);
@@ -83,6 +84,12 @@ export async function DashboardNav({ platformConsole = false, businessName }: { 
             return !need || access.permissions.has(need);
           });
 
+  return { items, kind, access };
+}
+
+export async function DashboardNav({ platformConsole = false, businessName }: { platformConsole?: boolean; businessName?: string } = {}) {
+  const t = await getTranslations('dashboard');
+  const { items, kind, access } = await authorizedBusinessItems(platformConsole);
   const groups: WorkspaceNavGroup[] = [
     { id: 'community', label: t('nav.community'), hrefs: [COMMUNITY_HOME, '/dashboard/network', '/dashboard/messages', '/dashboard/notifications'] },
     { id: 'business', label: t('overview.workspace'), hrefs: [OVERVIEW_HOME, '/dashboard/profile', '/dashboard/branches', '/dashboard/settings/team'] },

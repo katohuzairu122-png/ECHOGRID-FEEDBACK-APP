@@ -19,6 +19,9 @@ describe('render the workspace navigation browser fixtures', () => {
     for (const locale of INTENDED_UI_LOCALES) {
       const all = (await loadMessages(locale, true)) as {
         common: { workspace: Record<string, string>; language: Record<string, string> };
+        dashboard: { nav: Record<string, string> };
+        landing: { marketing: { footer: Record<string, string> } };
+        legal: { footer: Record<string, string> };
         loyalty: { customer: { shell: Record<string, string>; messages: Record<string, string>; rewardNotifications: Record<string, string> } };
       };
       const w = all.common.workspace;
@@ -29,7 +32,7 @@ describe('render the workspace navigation browser fixtures', () => {
       };
       for (const [k, v] of Object.entries(labels)) expect(typeof v, `${locale} label ${k}`).toBe('string');
       const dir = LOCALE_REGISTRY[locale].direction;
-      writeFileSync(path.join(DIR, `nav-messages-${locale}.js`), `window.__MESSAGES__=${JSON.stringify({ common: all.common }).replace(/</g, '\\u003c')};window.__NAV_LABELS__=${JSON.stringify(labels).replace(/</g, '\\u003c')};`);
+      writeFileSync(path.join(DIR, `nav-messages-${locale}.js`), `window.__MESSAGES__=${JSON.stringify({ common: all.common, landing: { marketing: { footer: all.landing.marketing.footer } }, legal: { footer: all.legal.footer } }).replace(/</g, '\\u003c')};window.__NAV_LABELS__=${JSON.stringify({ ...labels, bizCommunity: all.dashboard.nav.community, bizLoyalty: all.dashboard.nav.loyalty, bizMessages: all.dashboard.nav.messages, bizMenu: all.dashboard.nav.menu }).replace(/</g, '\\u003c')};`);
       writeFileSync(
         path.join(DIR, `nav-${locale}.html`),
         `<!doctype html><html lang="${locale}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Navigation fixture</title><style>${css}</style><link rel="stylesheet" href="nav/web.css"></head><body><div id="root"></div><script src="nav-messages-${locale}.js"></script><script src="nav/nav-entry.js"></script></body></html>`,

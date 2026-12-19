@@ -15,7 +15,7 @@ export function MetricCard({
   icon: LandingIconName;
 }) {
   return (
-    <article className={styles.metric} aria-label={label}>
+    <article className={styles.metric} aria-label={label} data-state={value === '—' ? 'unavailable' : 'ready'}>
       <span className={styles.metricIcon}>
         <LandingIcon name={icon} width={23} height={23} />
       </span>

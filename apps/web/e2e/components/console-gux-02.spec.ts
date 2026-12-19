@@ -26,8 +26,13 @@ for (const theme of ['light', 'dark'] as const) {
         const rows = new Map<number, Set<number>>();
         for (const c of cells) { const k = Math.round(c.top); rows.set(k, (rows.get(k) ?? new Set()).add(Math.round(c.height))); }
         const hs = [...rows.values()].filter((v) => v.size > 1);
-        return { overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, overlaps, heights: hs, header: document.querySelector('header')!.getBoundingClientRect().height, small: controls.filter((c) => c.height < 43).length };
+        const text = document.body.innerText;
+        const rawKeys = (text.match(/\b[a-z][A-Za-z0-9]*(?:\.[a-zA-Z][A-Za-z0-9]*){2,}\b/g) ?? []).filter((k) => !/\.(com|org|net|test)$/.test(k));
+        const nav = [...document.querySelectorAll('nav[class*="bottomNav"] a, aside nav a')].filter((e) => e.getClientRects().length > 0).map((e) => e.getAttribute('href') ?? '');
+        return { rawKeys, nav, overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth, overlaps, heights: hs, header: document.querySelector('header')!.getBoundingClientRect().height, small: controls.filter((c) => c.height < 43).length };
       });
+      expect(r.rawKeys, 'no unresolved translation key is shown').toEqual([]);
+      expect(r.nav.every((h) => h.startsWith('/dashboard')), 'business navigation has no customer destinations').toBe(true);
       expect(r.overflow).toBeLessThanOrEqual(1);
       expect(r.overlaps).toBe(0);
       expect(r.heights.length, 'metric cells share one height per row').toBeLessThanOrEqual(1);

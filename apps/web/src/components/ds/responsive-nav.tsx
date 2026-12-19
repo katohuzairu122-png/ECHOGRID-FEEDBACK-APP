@@ -1,6 +1,11 @@
 import Link from 'next/link';
+import type { ComponentProps } from 'react';
 
-export interface ResponsiveNavItem { href: string; label: string; current: boolean }
+function Anchor({ hard, ...props }: ComponentProps<typeof Link> & { hard?: boolean | undefined }) {
+  return hard ? <a {...(props as unknown as ComponentProps<'a'>)} /> : <Link {...props} />;
+}
+
+export interface ResponsiveNavItem { href: string; label: string; current: boolean; /** A full page load (the camera page's Permissions-Policy is fixed when the document loads). */ hard?: boolean }
 
 /**
  * GLOBAL-UX-02D: tabs that become a dropdown when they cannot fit. Both forms are plain server-rendered links (deep links, history and refresh work,
@@ -23,17 +28,17 @@ export function ResponsiveNav({ label, items, variant = 'tabs' }: { label: strin
         <ul className="absolute inset-x-0 z-20 mt-1 rounded-[var(--ds-radius)] border border-neutral-300 bg-white p-1 text-neutral-900 shadow-lg dark:bg-neutral-900 dark:text-neutral-100">
           {items.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} {...(item.current ? { 'aria-current': 'page' as const } : {})} className="flex min-h-[var(--ds-control)] items-center rounded px-3 text-[length:var(--ds-text-body)] hover:bg-current/5 aria-[current=page]:font-semibold">
+              <Anchor hard={item.hard} href={item.href} {...(item.current ? { 'aria-current': 'page' as const } : {})} className="flex min-h-[var(--ds-control)] items-center rounded px-3 text-[length:var(--ds-text-body)] hover:bg-current/5 aria-[current=page]:font-semibold">
                 {item.label}
-              </Link>
+              </Anchor>
             </li>
           ))}
         </ul>
       </details>
-      <ul className={`hidden min-w-0 gap-1 overflow-x-auto sm:flex ${variant === 'tabs' ? 'border-b border-neutral-200' : ''}`}>
+      <ul className={`hidden min-w-0 gap-1 sm:flex ${variant === 'tabs' ? 'overflow-x-auto border-b border-neutral-200' : 'flex-wrap'}`}>
         {items.map((item) => (
           <li key={item.href} className="shrink-0">
-            <Link href={item.href} {...(item.current ? { 'aria-current': 'page' as const } : {})} className={tab}>{item.label}</Link>
+            <Anchor hard={item.hard} href={item.href} {...(item.current ? { 'aria-current': 'page' as const } : {})} className={tab}>{item.label}</Anchor>
           </li>
         ))}
       </ul>

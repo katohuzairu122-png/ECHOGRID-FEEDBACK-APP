@@ -1,7 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { canConfigureProgramme, canReversePurchase, classifyWorkspace, getMyAccess } from '@/lib/permissions';
 import { LoyaltySubnavLinks } from './loyalty-subnav-links';
-import styles from './loyalty-visual.module.css';
 
 /** Shared staff navigation across account, tier, campaign, QR and settings screens. */
 export async function LoyaltySubnav() {
@@ -34,8 +33,6 @@ export async function LoyaltySubnav() {
     { href: '/dashboard/loyalty/settings', label: t('settings') },
   ];
   return (
-    <nav className={styles.subnav} aria-label={t('navigationLabel')}>
-      <LoyaltySubnavLinks items={items} />
-    </nav>
+    <LoyaltySubnavLinks label={t('navigationLabel')} items={items} />
   );
 }

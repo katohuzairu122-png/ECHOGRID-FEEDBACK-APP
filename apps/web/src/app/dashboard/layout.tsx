@@ -1,3 +1,6 @@
+import { BusinessIdentity } from '@/components/workspace/business-identity';
+import { ToolbarMenu } from '@/components/ds/toolbar-menu';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { PreviewLanguageSelector } from '@/components/preview-language-selector';
 import { keepStaffSurfacesOffCashierHost } from '@/lib/cashier/host-guard';
 import { redirect } from 'next/navigation';
@@ -54,20 +57,26 @@ export default async function DashboardLayout({ children }: { children: React.Re
       navigation={<DashboardNav platformConsole={platformConsole} {...(business ? { businessName: business.name } : {})} />}
       back={{ home, label: t('back') }}
       skipLabel={t('skip')}
+      themeInMenu
       context={
         <>
-          <PreviewLanguageSelector />
-          <p className="text-sm font-semibold">{business?.name ?? t('business')}</p>
-          {business && <BusinessSwitcher businesses={businesses} activeBusinessId={business.id} />}
+          <BusinessIdentity name={business?.name ?? t('business')} />
           {business && !impersonating && kind === 'management' && access.permissions.has('notifications:view') && access.permissions.has('loyalty:accounts:view') && (
-            <OperationalInboxBadge key={business.id} scope="business" businessId={business.id} />
+            <OperationalInboxBadge key={business.id} scope="business" businessId={business.id} compact />
           )}
-          {kind === 'management' && (
-            <ConsoleButton
-              href={platformConsole ? '/platform' : OVERVIEW_HOME}
-              label={platformConsole ? t('platformConsole') : t('businessConsole')}
-            />
-          )}
+          <ToolbarMenu label={t('more')}>
+            <div className="flex items-center gap-2">
+              <PreviewLanguageSelector toolbar />
+              <ThemeToggle className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" />
+            </div>
+            {business && <BusinessSwitcher businesses={businesses} activeBusinessId={business.id} />}
+            {kind === 'management' && (
+              <ConsoleButton
+                href={platformConsole ? '/platform' : OVERVIEW_HOME}
+                label={platformConsole ? t('platformConsole') : t('businessConsole')}
+              />
+            )}
+          </ToolbarMenu>
         </>
       }
     >

@@ -20,6 +20,7 @@ export function WorkspaceShell({
   density,
   home,
   wrapToolbar,
+  themeInMenu,
 }: {
   navigation: ReactNode;
   context?: ReactNode;
@@ -35,6 +36,8 @@ export function WorkspaceShell({
   home?: { href: string; label: string };
   /** Toolbars with many variable controls (business and customer consoles) may wrap to a second row instead of overflowing. */
   wrapToolbar?: boolean;
+  /** The theme toggle is not shown in the toolbar: the caller places it in the toolbar's overflow menu (OD-02 A). */
+  themeInMenu?: boolean;
 }) {
   const resolvedFooter = footer ?? (density === 'compact' ? <CompactLegalFooter /> : <AppFooter />);
   return (
@@ -45,16 +48,17 @@ export function WorkspaceShell({
       {navigation}
       <div className={styles.body}>
         <header className={styles.context}>
+          {density === 'compact' && back && <BackButton home={back.home} label={back.label} compact />}
           {density === 'compact' && home && (
             <Link href={home.href} aria-label={home.label} className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 lg:hidden">
               <Logo variant="icon" iconSize={28} />
             </Link>
           )}
           {context}
-          <ThemeToggle className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" />
+          {!themeInMenu && <ThemeToggle className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" />}
         </header>
         <main id="workspace-content" tabIndex={-1} className={styles.content}>
-          {back && <BackButton home={back.home} label={back.label} />}
+          {back && density !== 'compact' && <BackButton home={back.home} label={back.label} />}
           {children}
         </main>
         {resolvedFooter}
