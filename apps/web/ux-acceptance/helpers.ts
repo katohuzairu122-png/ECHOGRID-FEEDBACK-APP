@@ -11,8 +11,24 @@ export function collapseDevelopmentChrome(page: Page) {
  * request limit that is not relaxed for tests; a long run can reach it, which renders the error boundary. The window is
  * waited out and the route reloaded (three times at most) so an error view is never measured as if it were the page.
  */
+/**
+ * page.goto that survives a client redirect interrupting the navigation (Chromium reports ERR_ABORTED, Firefox NS_BINDING_ABORTED,
+ * WebKit "interrupted"): the page then settles on the redirect target, so the navigation is retried a few times.
+ */
+export async function safeGoto(page: Page, route: string) {
+  for (let i = 0; ; i++) {
+    try {
+      return await page.goto(route);
+    } catch (error) {
+      if (i >= 3 || !/ABORTED|interrupted|Navigation to .* is interrupted/i.test(String(error))) throw error;
+      await page.waitForLoadState('load').catch(() => undefined);
+      await page.waitForTimeout(500);
+    }
+  }
+}
+
 export async function gotoSettled(page: Page, route: string) {
-  let response = await page.goto(route);
+  let response = await safeGoto(page, route);
   for (let i = 0; i < 3; i++) {
     await page.waitForTimeout(400);
     const errored =
@@ -24,7 +40,7 @@ export async function gotoSettled(page: Page, route: string) {
       `[ux] ${route}: ${errored ? 'error view' : 'no shell'} (likely rate limited); waiting 35s, reload ${i + 1}`,
     );
     await page.waitForTimeout(35_000);
-    response = await page.goto(route);
+    response = await safeGoto(page, route);
   }
   return response;
 }

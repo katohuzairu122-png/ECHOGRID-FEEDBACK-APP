@@ -4,6 +4,7 @@ import path from 'node:path';
 import { collapseDevelopmentBadge } from '../e2e/helpers/development-chrome';
 import { signUpBusinessOwner, skipProgrammeSetup } from '../e2e/helpers/signup';
 import { measure, type PageMetrics } from './measure';
+import { safeGoto } from './helpers';
 
 /** GLOBAL-UX-02L-A: real authenticated business-owner routes, measured and photographed. UX_OUT names the output folder (baseline or after). */
 const OUT = process.env.UX_OUT ?? path.resolve(__dirname, '../test-results/ux');
@@ -22,7 +23,7 @@ const WIDTHS = (process.env.UX_WIDTHS ?? '360,390,768,1280,1920').split(',').map
  * renders the route's error boundary instead of the shell; wait for the window to pass and reload, up to three times.
  */
 async function gotoWithRecovery(page: Page, route: string) {
-  let response = await page.goto(route);
+  let response = await safeGoto(page, route);
   for (let i = 0; i < 3; i++) {
     const shellVisible = await page
       .locator('[data-testid="context-title"]')
@@ -37,7 +38,7 @@ async function gotoWithRecovery(page: Page, route: string) {
       `[ux] ${route}: shell not rendered (likely rate limited); waiting 35s before reload ${i + 1}`,
     );
     await page.waitForTimeout(35_000);
-    response = await page.goto(route);
+    response = await safeGoto(page, route);
   }
   return response;
 }
