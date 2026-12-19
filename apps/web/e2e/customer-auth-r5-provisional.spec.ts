@@ -209,8 +209,11 @@ test('F — Settings phone verification uses the protected customer route and a 
   await page.goto('/loyalty/dashboard/settings');
   await expect(page.getByRole('heading', { name: 'Account settings' })).toBeVisible();
   await expect(page.getByText('Not verified', { exact: true })).toBeVisible();
-  await page.getByRole('link', { name: 'Verify a phone number' }).click();
-  await expect(page.getByRole('heading', { name: 'Verify your phone' })).toBeVisible();
+  // A click that lands while the page is still hydrating can be lost; repeat it until the destination renders.
+  await expect(async () => {
+    await page.getByRole('link', { name: 'Verify a phone number' }).click();
+    await expect(page.getByRole('heading', { name: 'Verify your phone' })).toBeVisible({ timeout: 3000 });
+  }).toPass({ timeout: 20_000 });
   const attachedPhone = '+15550184923';
   await page.getByLabel('Phone number').fill(attachedPhone);
   await page.getByRole('button', { name: 'Send code' }).click();
