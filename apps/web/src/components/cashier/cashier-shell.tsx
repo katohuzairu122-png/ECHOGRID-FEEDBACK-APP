@@ -11,7 +11,6 @@ import { BranchSwitcher } from './branch-switcher';
 import { CashierTabs } from './cashier-tabs';
 import { OfflineBanner } from './offline-banner';
 import { LogoMark } from '@/components/brand';
-import { ThemeToggle } from '@/components/theme/theme-toggle';
 import styles from './cashier-workspace.module.css';
 
 /**
@@ -83,7 +82,6 @@ export async function CashierShell({ children }: { children: React.ReactNode }) 
                 }}
               />
             )}
-            <ThemeToggle className={styles.theme} />
           </div>
         </div>
       </header>

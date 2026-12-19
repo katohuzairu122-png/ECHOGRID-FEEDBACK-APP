@@ -28,7 +28,7 @@ test('QR code scan to feedback inbox, end to end', async ({ page }) => {
   // BCOMM-01: a new owner lands on the Community hub; these specs exercise the Business Overview, which keeps its own destination.
   await expect(page.getByRole('heading', { name: 'Community', exact: true })).toBeVisible();
   await page.goto('/dashboard/overview');
-  await page.getByRole('link', { name: 'View branches' }).click();
+  await page.getByTestId('shortcut-grid').getByRole('link', { name: 'Branches' }).click();
   await page.getByRole('button', { name: 'Create branch' }).click();
   await page.getByLabel('Name').fill('Main');
   await page.getByRole('button', { name: 'Review branch details' }).click();

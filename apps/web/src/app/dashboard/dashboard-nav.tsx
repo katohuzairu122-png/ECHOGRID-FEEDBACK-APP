@@ -1,4 +1,8 @@
 import { getTranslations } from 'next-intl/server';
+import type { BusinessDto } from '@echo-grid-feedback/shared-types';
+import { PreviewLanguageSelector } from '@/components/preview-language-selector';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
+import { BusinessSwitcher } from './business-switcher';
 import { logoutAction } from '@/lib/actions/auth';
 import { Button } from '@/components/ui';
 import { PwaInstallButton } from '@/components/pwa-install-button';
@@ -28,10 +32,12 @@ const REQUIRED: Record<string, string | undefined> = {
   '/dashboard/network': 'b2b:view',
 };
 
-export async function DashboardNav({ platformConsole = false, businessName }: { platformConsole?: boolean; businessName?: string } = {}) {
+/** The destinations the current account may use (OD-02 C): the SAME authorized list drives the navigation and the overview shortcuts. Presentation only: the API enforces each one. */
+export async function authorizedBusinessItems(platformConsole = false) {
   const t = await getTranslations('dashboard');
   const access = await getMyAccess();
   const kind = classifyWorkspace(access);
+  const legal = await getTranslations('legal.footer');
   const support: WorkspaceNavItem = { href: '/support', label: t('nav.support'), icon: 'chat' };
 
   // BCOMM-01: Community is the FIRST item (one entry, no duplicates). Customers and rewards live inside Loyalty, so Loyalty carries them; the
@@ -64,6 +70,7 @@ export async function DashboardNav({ platformConsole = false, businessName }: { 
       ? [{ href: '/platform', label: t('nav.platformConsole'), icon: 'shield' as const }]
       : []),
     support,
+    { href: '/legal', label: legal('center'), icon: 'shield' },
   ];
 
   // One counter entry: "Serve customers". The Cashier app page (open/install the cashier app, sign-in sessions, activity, cashier accounts) is reached
@@ -78,17 +85,23 @@ export async function DashboardNav({ platformConsole = false, businessName }: { 
         ? [support]
         : all.filter((item) => {
             if (item.href === COMMUNITY_HOME) return canViewCommunityHub(access);
-            if (item.href === '/dashboard/profile' || item.href === '/platform') return true;
+            if (item.href === '/dashboard/profile' || item.href === '/platform' || item.href === '/legal') return true;
             const need = REQUIRED[item.href];
             return !need || access.permissions.has(need);
           });
 
+  return { items, kind, access };
+}
+
+export async function DashboardNav({ platformConsole = false, businessName, businesses = [], activeBusinessId }: { platformConsole?: boolean; businessName?: string; businesses?: BusinessDto[]; activeBusinessId?: string } = {}) {
+  const t = await getTranslations('dashboard');
+  const { items, kind, access } = await authorizedBusinessItems(platformConsole);
   const groups: WorkspaceNavGroup[] = [
     { id: 'community', label: t('nav.community'), hrefs: [COMMUNITY_HOME, '/dashboard/network', '/dashboard/messages', '/dashboard/notifications'] },
     { id: 'business', label: t('overview.workspace'), hrefs: [OVERVIEW_HOME, '/dashboard/profile', '/dashboard/branches', '/dashboard/settings/team'] },
     { id: 'operations', label: t('overview.loyalty'), hrefs: ['/dashboard/loyalty/scan', '/dashboard/loyalty', '/dashboard/settlements'] },
     { id: 'insights', label: t('overview.trend'), hrefs: ['/dashboard/feedback', '/dashboard/analytics', '/dashboard/surveys'] },
-    { id: 'settings', label: t('nav.settings'), hrefs: ['/dashboard/settings', '/dashboard/billing', '/platform', '/support'] },
+    { id: 'settings', label: t('nav.settings'), hrefs: ['/dashboard/settings', '/dashboard/billing', '/platform', '/support', '/legal'] },
   ];
 
   return (
@@ -120,6 +133,12 @@ export async function DashboardNav({ platformConsole = false, businessName }: { 
       items={items}
       utilities={
         <>
+          {/* OD-03 4: account controls live in the Menu, not in the page header. */}
+          <div className="flex items-center gap-2" data-account-controls="">
+            <PreviewLanguageSelector toolbar />
+            <ThemeToggle className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" />
+          </div>
+          {activeBusinessId && <BusinessSwitcher businesses={businesses} activeBusinessId={activeBusinessId} />}
           <PwaInstallButton label={t('nav.installApp')} iosHint={t('nav.installIosHint')} />
           <form action={logoutAction}>
             <Button type="submit" variant="ghost">

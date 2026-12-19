@@ -9,7 +9,13 @@ const initialState: TeamActionState = {};
 const selectClass = 'h-9 rounded-md border border-neutral-300 bg-white px-2 text-sm';
 
 /** Change one member's role and branch access. A refusal is shown next to the form; it never replaces the page. */
-export function TeamAccessForm({ action, roleId, branchId, roles, branches }: {
+export function TeamAccessForm({
+  action,
+  roleId,
+  branchId,
+  roles,
+  branches,
+}: {
   action: (state: TeamActionState, formData: FormData) => Promise<TeamActionState>;
   roleId: string;
   branchId: string | null;
@@ -21,14 +27,35 @@ export function TeamAccessForm({ action, roleId, branchId, roles, branches }: {
   return (
     <form action={formAction} className="flex flex-col gap-1">
       <div className="flex flex-wrap gap-2">
-        <select aria-label={t('role')} name="roleId" defaultValue={roleId} className={selectClass}>{roles.map((role) => <option key={role.id} value={role.id}>{role.name}</option>)}</select>
-        <select aria-label={t('access')} name="branchId" defaultValue={branchId ?? ''} className={selectClass}>
-          <option value="">{t('allBranches')}</option>
-          {branches.map((branch) => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
+        <select aria-label={t('role')} name="roleId" defaultValue={roleId} className={selectClass}>
+          {roles.map((role) => (
+            <option key={role.id} value={role.id}>
+              {role.name}
+            </option>
+          ))}
         </select>
-        <Button size="sm" variant="outline" type="submit" disabled={pending}>{t('save')}</Button>
+        <select
+          aria-label={t('access')}
+          name="branchId"
+          defaultValue={branchId ?? ''}
+          className={selectClass}
+        >
+          <option value="">{t('allBranches')}</option>
+          {branches.map((branch) => (
+            <option key={branch.id} value={branch.id}>
+              {branch.name}
+            </option>
+          ))}
+        </select>
+        <Button size="sm" variant="outline" type="submit" disabled={pending}>
+          {t('save')}
+        </Button>
       </div>
-      {state.error && <p role="alert" className="max-w-xs text-xs text-danger">{t(`errors.${state.error}`)}</p>}
+      {state.error && (
+        <p role="alert" className="max-w-xs text-xs text-danger">
+          {t(`errors.${state.error}`)}
+        </p>
+      )}
     </form>
   );
 }

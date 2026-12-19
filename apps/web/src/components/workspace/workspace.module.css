@@ -902,3 +902,150 @@
     padding-block: 2px calc(2px + env(safe-area-inset-bottom));
   }
 }
+
+/* GLOBAL-UX-02D: consoles with several variable toolbar controls wrap instead of overlapping or overflowing. */
+.workspace[data-density='compact'][data-wrap] .context {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+/* GLOBAL-UX-02F/H: metric cards of the business and customer consoles read as ONE grouped panel in the compact shell: a single border, hairline
+   dividers, equal-height cells, no per-card gradient or shadow, a small icon beside the label. Markup (MetricCard) is unchanged. */
+.workspace[data-density='compact'] .metricGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--ws-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ws-surface);
+}
+@media (min-width: 1024px) {
+  .workspace[data-density='compact'] .metricGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.workspace[data-density='compact'] .metric {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  column-gap: 8px;
+  padding: 10px 12px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: 1px solid var(--ws-border);
+  outline-offset: -0.5px;
+}
+.workspace[data-density='compact'] .metricIcon {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border-radius: 8px;
+}
+.workspace[data-density='compact'] .metricIcon svg {
+  width: 16px;
+  height: 16px;
+}
+.workspace[data-density='compact'] .metricLabel {
+  align-self: center;
+  font-size: 12.5px;
+}
+.workspace[data-density='compact'] .metricValue {
+  grid-column: 1 / -1;
+  margin-block: 2px;
+  font-size: 22px;
+}
+.workspace[data-density='compact'] .metricHint {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* GLOBAL-UX-02 OD-02 B: on a phone the metric panel is tighter and shows each explanation only when a figure is unavailable (the reason is then needed).
+   A ready figure keeps its hint for assistive technology. Three columns when the count allows (data-cols="3"). */
+@media (max-width: 639px) {
+  .workspace[data-density='compact'] .metric {
+    padding: 8px 10px;
+  }
+  .workspace[data-density='compact'] .metric[data-state='ready'] .metricHint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .workspace[data-density='compact'] .metricGrid[data-cols='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* GLOBAL-UX-02 OD-02 E: in the compact shell the navigation surfaces follow the active theme. Day mode no longer keeps dark-navy chrome: sidebar, bottom
+   navigation and menu sheet use the Day surface, and the text tokens that PCC-17C re-pointed to Night values for a dark chrome return to Day values (so
+   the contrast of dark text on the Day surface is the Day-mode contrast). Night mode is unchanged. */
+.workspace[data-density='compact'][data-ws-theme='light'] {
+  --ws-chrome: var(--ws-surface);
+}
+:global([data-ws-theme='light']) .workspace[data-density='compact'] .sidebar,
+:global([data-ws-theme='light']) .workspace[data-density='compact'] .mobileHeader,
+:global([data-ws-theme='light']) .workspace[data-density='compact'] .bottomNav,
+.workspace[data-density='compact'][data-ws-theme='light'] .sidebar,
+.workspace[data-density='compact'][data-ws-theme='light'] .mobileHeader,
+.workspace[data-density='compact'][data-ws-theme='light'] .bottomNav {
+  --ws-text: #0f2137;
+  --ws-text-muted: #475569;
+  --ws-text-faint: #5b6b80;
+  --ws-accent-text: #047857;
+  --ws-surface-2: #eef2f7;
+  --ws-border: #cfd8e3;
+  --ws-border-soft: #dde4ec;
+  --ws-focus: #0891b2;
+  --color-accent-700: #0e7490;
+  --color-neutral-500: #5b6b80;
+}
+.workspace[data-density='compact'][data-ws-theme='light'] .bottomNav {
+  box-shadow: 0 -4px 14px #0f213712;
+}
+
+/* The shared h2 rule of the compact content would otherwise win over the metric label (higher specificity): the label stays small and the cell stays short. */
+.workspace[data-density='compact'] .content .metricLabel {
+  font-size: 12.5px;
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 0;
+}
+.workspace[data-density='compact'] .metricValue {
+  font-size: 20px;
+  line-height: 1.2;
+}
+/* The wordmark text is white for the dark chrome; on the Day chrome it follows the Day text colour (the mint accent keeps the brand). */
+.workspace[data-density='compact'][data-ws-theme='light'] .sidebar :global(.text-white),
+.workspace[data-density='compact'][data-ws-theme='light'] .mobileHeader :global(.text-white) {
+  color: var(--ws-text);
+}
+/* The mint "ship" of the wordmark is 1.8:1 on the Day chrome (axe, WCAG 1.4.3); it takes the Day accent text colour, the brand mint stays on Night. */
+.workspace[data-density='compact'][data-ws-theme='light'] .sidebar :global(.text-brand-400),
+.workspace[data-density='compact'][data-ws-theme='light'] .mobileHeader :global(.text-brand-400) {
+  color: var(--ws-accent-text);
+}
+
+/* OD-02 A: the business name is already in the toolbar, so the repeated page eyebrow is not shown in the compact shell. */
+.workspace[data-density='compact'] .eyebrow {
+  display: none;
+}
+
+
+/* The generic "full-width utility button" rule must not stretch the icon controls of the account row (language and theme) over each other. */
+.utilities [data-account-controls] button,
+.sheetUtilities [data-account-controls] button {
+  width: 44px;
+  flex: none;
+  justify-content: center;
+}
+
+/* OD-03 7: a page line that only repeats the business name is not shown in the compact shell (the identity is in the Menu). Transaction pages (redeem, purchases, scan) keep it. */
+.workspace[data-density='compact'] :global([data-business-eyebrow]) {
+  display: none;
+}

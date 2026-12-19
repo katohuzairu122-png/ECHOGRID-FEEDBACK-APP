@@ -54,7 +54,7 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <p className="text-sm text-neutral-500">{business.name}</p>
+        <p data-business-eyebrow="" className="text-sm text-neutral-500">{business.name}</p>
         <h1 className="text-2xl font-semibold text-neutral-900">{isSetup ? t('setup.title') : t('title')}</h1>
         <p className="text-sm text-neutral-600">{isSetup ? t('setup.intro') : t('subtitle')}</p>
       </header>

@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { ApiError, apiFetch } from '@/lib/api-client';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
+import { MetricPanel } from '@/components/ds/metric-panel';
+import { FigureText, figureOf, type Figure } from '@/components/ds/state';
 
 /** PCC-04: the API's aggregate summary (counts only). Every group is optional because the API returns only what the caller's role may see. */
 export interface CommandCentreSummary {
@@ -56,6 +58,15 @@ export function tilesFor(s: CommandCentreSummary): StatTile[] {
   return tiles;
 }
 
+const ATTENTION_KEYS = new Set(['accountReports', 'verifications', 'postsAwaiting', 'contentReports']);
+const PLATFORM_KEYS = ['businesses', 'activeBusinesses', 'customers', 'restricted', 'subscriptions', 'billingAttention'] as const;
+const ATTENTION_ORDER = ['verifications', 'accountReports', 'contentReports', 'postsAwaiting'] as const;
+
+/**
+ * ADMIN-UX-01C / GLOBAL-UX-02E: grouped operational metrics (one panel) and the actionable items needing attention (one list). A figure is shown only
+ * when the API returned it; a failed read shows every figure as unavailable (a dash), never as zero. A group the API omitted for this role is not shown
+ * (the role may not see it), which is distinct from unavailable. Confirmed zeros come straight from the aggregate queries over the authoritative tables.
+ */
 export async function CommandCentreStats() {
   const t = await getTranslations('platform.console.cc');
   let summary: CommandCentreSummary | null = null;
@@ -65,23 +76,37 @@ export async function CommandCentreStats() {
     rethrowControlFlow(error);
     if (!(error instanceof ApiError)) throw error;
   }
+  const tiles = new Map((summary ? tilesFor(summary) : []).map((tile) => [tile.key, tile]));
+  const hrefs: Record<string, string> = { businesses: '/platform/businesses', activeBusinesses: '/platform/businesses', customers: '/platform/customers', restricted: '/platform/customers', subscriptions: '/platform/billing', billingAttention: '/platform/billing', accountReports: '/platform/customers/reports', verifications: '/platform/business-verifications', postsAwaiting: '/platform/network-moderation', contentReports: '/platform/network-moderation/reports' };
+  const figureFor = (key: string): Figure => {
+    const tile = tiles.get(key);
+    return tile ? figureOf(tile.value) : { state: 'unavailable' };
+  };
+  // Failed read: show the full admin set as unavailable. Successful read: show only what the API returned for this role.
+  const visible = (keys: readonly string[]) => keys.filter((k) => !summary || tiles.has(k));
+  const labels = { unavailable: t('unavailable') };
+  const platformItems = visible(PLATFORM_KEYS).map((key) => ({ key, label: t(key as 'businesses'), figure: figureFor(key), href: tiles.get(key)?.href ?? hrefs[key]! }));
+  const attention = visible(ATTENTION_ORDER).filter((k) => ATTENTION_KEYS.has(k));
   return (
-    <section aria-labelledby="cc-title" data-testid="command-centre-stats">
-      <h2 id="cc-title" className="text-base font-semibold text-neutral-900">{t('title')}</h2>
-      {summary ? (
-        <ul className="mt-2 grid grid-cols-3 gap-2 lg:grid-cols-6">
-          {tilesFor(summary).map((tile) => (
-            <li key={tile.key}>
-              <Link href={tile.href} data-testid={`stat-${tile.key}`} className="block min-h-11 rounded-lg border border-neutral-200 px-2 py-2 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
-                <span className="block text-xl font-semibold leading-tight text-neutral-900">{tile.value}</span>
-                <span className="block text-xs text-neutral-600">{t(tile.labelKey as 'businesses')}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p role="status" className="mt-2 text-sm text-neutral-600" data-testid="command-centre-unavailable">{t('unavailable')}</p>
+    <div className="flex flex-col gap-3" data-testid="command-centre-stats">
+      {platformItems.length > 0 && (
+        <MetricPanel id="cc-title" title={t('title')} items={platformItems} stateLabels={labels} note={!summary ? <p role="status" data-testid="command-centre-unavailable">{t('unavailable')}</p> : null} />
       )}
-    </section>
+      {attention.length > 0 && (
+        <section aria-labelledby="cc-attention" data-testid="attention-list">
+          <h2 id="cc-attention" className="mb-1 text-[length:var(--ds-h2)] font-semibold">{t('attentionTitle')}</h2>
+          <ul className="divide-y divide-neutral-200 rounded-[var(--ds-radius)] border border-neutral-200">
+            {attention.map((key) => (
+              <li key={key}>
+                <Link href={tiles.get(key)?.href ?? hrefs[key]!} data-testid={`stat-${key}`} className="flex min-h-[var(--ds-control)] items-center justify-between gap-3 px-3 text-[length:var(--ds-text-body)] hover:bg-current/5 focus-visible:outline-[length:2px] focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600">
+                  <span className="min-w-0">{t(key as 'verifications')}</span>
+                  <span className="flex items-center gap-2 font-semibold"><FigureText figure={figureFor(key)} labels={labels} /><span aria-hidden="true" className="opacity-60">›</span></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
   );
 }

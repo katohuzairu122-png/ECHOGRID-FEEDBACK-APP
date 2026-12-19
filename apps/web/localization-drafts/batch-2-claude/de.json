@@ -2394,6 +2394,7 @@
   "platform.console.quality.roles.anonymous": "Anonymer Besucher",
   "dashboard.publicProfile.errors.REVIEW_PENDING": "Ihre Änderungen wurden als Entwurf gespeichert, aber eine frühere Version wartet noch auf die Prüfung. Sie können diese senden, sobald die Prüfung abgeschlossen ist.",
   "dashboard.publicProfile.errors.STATE_CONFLICT": "Der Eintrag kann in seinem aktuellen Zustand nicht geändert werden. Prüfen Sie seinen Status, bevor Sie es erneut versuchen.",
+  "platform.console.cc.attentionTitle": "Erfordert Aufmerksamkeit",
   "common.reportIssue.screenshotLabel": "Bildschirmfoto (optional)",
   "common.reportIssue.screenshotHint": "PNG oder JPEG, bis zu 2 MB. Sie wird geprüft und privat gespeichert; nur das Prüfteam kann sie öffnen.",
   "common.reportIssue.screenshotInvalid": "Wähle ein PNG- oder JPEG-Bild mit höchstens 2 MB.",

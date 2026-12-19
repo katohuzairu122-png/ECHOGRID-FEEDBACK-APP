@@ -5,7 +5,12 @@ import { customerLogoutAction } from '@/lib/actions/customer-auth';
 import { Button } from '@/components/ui';
 import { LanguageSelector } from '@/components/language-selector';
 import { WorkspaceShell } from '@/components/workspace/workspace-shell';
-import { WorkspaceNavigation } from '@/components/workspace/workspace-navigation';
+import {
+  WorkspaceNavigation,
+  type WorkspaceNavItem,
+} from '@/components/workspace/workspace-navigation';
+import { ContextTitle } from '@/components/workspace/context-title';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { isCustomerDeletionWebEnabled } from '@/lib/customer-deletion-config';
 import { getCustomerDeletionStatus } from '@/lib/actions/customer-deletion';
 import { loadGlobalProfile } from '@/lib/global-profile-server';
@@ -36,19 +41,58 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
   const rewardAlerts = await getTranslations('loyalty.customer.rewardNotifications');
   const shell = await getTranslations('common.workspace');
   const profile = await loadGlobalProfile();
+  const legal = await getTranslations('legal.footer');
+  const items: WorkspaceNavItem[] = [
+    {
+      href: '/loyalty/dashboard/community',
+      label: shell('community'),
+      icon: 'users',
+    },
+    {
+      href: '/loyalty/dashboard/messages',
+      label: messages('title'),
+      icon: 'chat',
+      badgeSource: 'customer-messages',
+      activePathPattern: '^/loyalty/dashboard/[^/]+/messages$',
+    },
+    {
+      href: '/loyalty/dashboard/notifications',
+      label: rewardAlerts('navLabel'),
+      icon: 'bell',
+      badgeSource: 'customer-rewards',
+    },
+    { href: '/loyalty/dashboard/profile', label: t('myProfile'), icon: 'users' },
+    { href: '/loyalty/dashboard/qr', label: shell('qr'), icon: 'qr' },
+    {
+      href: '/loyalty/dashboard/loyalties',
+      label: t('brand'),
+      icon: 'star',
+    },
+    { href: '/loyalty/dashboard/surveys', label: shell('surveys'), icon: 'chart' },
+    { href: '/loyalty/dashboard/settlements', label: shell('settlements'), icon: 'gift' },
+    { href: '/support', label: shell('support'), icon: 'chat' },
+  ];
+  items.push({ href: '/legal', label: legal('center'), icon: 'shield' });
+  const roots = [
+    '/loyalty/dashboard',
+    '/loyalty/dashboard/community',
+    '/loyalty/dashboard/messages',
+    '/loyalty/dashboard/profile',
+    '/loyalty/dashboard/qr',
+  ];
 
   return (
     <WorkspaceShell
+      density="compact"
+      wrapToolbar
+      themeInMenu
+      back={{ home: '/loyalty/dashboard', label: shell('back'), roots }}
       footer={null}
       skipLabel={shell('skip')}
       context={
-        <SignedInAs
-          profile={profile}
-          labels={{
-            fallback: shell('customer'),
-            signedInAs: t('signedInAs'),
-            profile: t('myProfile'),
-          }}
+        <ContextTitle
+          items={items.map(({ href, label }) => ({ href, label }))}
+          fallback={shell('customer')}
         />
       }
       navigation={
@@ -75,39 +119,13 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
               }}
             />
           }
-          items={[
-            {
-              href: '/loyalty/dashboard/community',
-              label: shell('community'),
-              icon: 'users',
-            },
-            {
-              href: '/loyalty/dashboard/messages',
-              label: messages('title'),
-              icon: 'chat',
-              badgeSource: 'customer-messages',
-              activePathPattern: '^/loyalty/dashboard/[^/]+/messages$',
-            },
-            {
-              href: '/loyalty/dashboard/notifications',
-              label: rewardAlerts('navLabel'),
-              icon: 'bell',
-              badgeSource: 'customer-rewards',
-            },
-            { href: '/loyalty/dashboard/profile', label: t('myProfile'), icon: 'users' },
-            { href: '/loyalty/dashboard/qr', label: shell('qr'), icon: 'qr' },
-            {
-              href: '/loyalty/dashboard/loyalties',
-              label: t('brand'),
-              icon: 'star',
-            },
-            { href: '/loyalty/dashboard/surveys', label: shell('surveys'), icon: 'chart' },
-            { href: '/loyalty/dashboard/settlements', label: shell('settlements'), icon: 'gift' },
-            { href: '/support', label: shell('support'), icon: 'chat' },
-          ]}
+          items={items}
           utilities={
             <>
-              <LanguageSelector compact />
+              <div className="flex items-center gap-2" data-account-controls="">
+                <LanguageSelector compact />
+                <ThemeToggle className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" />
+              </div>
               <form action={customerLogoutAction}>
                 <Button type="submit" variant="ghost">
                   {t('logout')}

@@ -2394,6 +2394,7 @@
   "platform.console.quality.roles.anonymous": "Анонимный посетитель",
   "dashboard.publicProfile.errors.REVIEW_PENDING": "Ваши изменения сохранены как черновик, но предыдущая версия всё ещё ожидает проверки. Вы сможете отправить эту версию после завершения проверки.",
   "dashboard.publicProfile.errors.STATE_CONFLICT": "Список нельзя изменить в его текущем состоянии. Проверьте его статус, прежде чем повторить попытку.",
+  "platform.console.cc.attentionTitle": "Требует внимания",
   "common.reportIssue.screenshotLabel": "Снимок экрана (необязательно)",
   "common.reportIssue.screenshotHint": "PNG или JPEG, до 2 MB. Файл проверяется и хранится в закрытом виде; открыть его может только команда проверки.",
   "common.reportIssue.screenshotInvalid": "Выберите изображение PNG или JPEG размером не более 2 MB.",

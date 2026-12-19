@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { ResponsiveNav } from '@/components/ds/responsive-nav';
 import { usePathname } from 'next/navigation';
 
 export interface CategoryTabsGroup { id: string; label: string; items: { href: string; label: string }[] }
@@ -21,20 +21,8 @@ export function CategoryTabs({ groups, label }: { groups: CategoryTabsGroup[]; l
   if (!best || best.group.items.length < 2) return null;
   const active = best.href;
   return (
-    <nav aria-label={`${label}: ${best.group.label}`} className="-mx-1 mb-3 overflow-x-auto" data-testid="category-tabs">
-      <ul className="flex min-w-max gap-1 px-1">
-        {best.group.items.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              {...(item.href === active ? { 'aria-current': 'page' as const } : {})}
-              className="inline-flex min-h-11 items-center rounded-full border border-neutral-300 px-3 text-sm hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 aria-[current=page]:border-brand-600 aria-[current=page]:bg-brand-50 aria-[current=page]:font-semibold"
-            >
-              {item.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div className="mb-3" data-testid="category-tabs">
+      <ResponsiveNav variant="pills" label={`${label}: ${best.group.label}`} items={best.group.items.map((i) => ({ ...i, current: i.href === active }))} />
+    </div>
   );
 }

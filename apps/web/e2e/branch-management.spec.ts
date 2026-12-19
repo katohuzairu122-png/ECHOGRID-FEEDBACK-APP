@@ -30,7 +30,7 @@ test('signup, create a business, create a branch, see it listed', async ({ page 
   await expect(page.getByRole('heading', { name: 'Business Overview', exact: true })).toBeVisible();
   await expect(page.getByText(`E2E Business ${unique}`, { exact: true }).first()).toBeVisible();
 
-  await page.getByRole('link', { name: 'View branches' }).click();
+  await page.getByTestId('shortcut-grid').getByRole('link', { name: 'Branches' }).click();
   await expect(page).toHaveURL('/dashboard/branches');
 
   await page.getByRole('button', { name: 'Create branch' }).click();

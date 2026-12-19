@@ -14,7 +14,11 @@ describe('staff Team localization', () => {
     vi.mocked(inviteTeamMemberAction).mockResolvedValueOnce({ success: 'invited' });
     render(
       <NextIntlClientProvider locale="es" messages={{ auth: es }}>
-        <InviteForm roles={[{ id: 'role-1', name: 'Business role' }]} branches={[{ id: 'branch-1', name: 'Business branch' }]} defaultBranchId="branch-1" />
+        <InviteForm
+          roles={[{ id: 'role-1', name: 'Business role' }]}
+          branches={[{ id: 'branch-1', name: 'Business branch' }]}
+          defaultBranchId="branch-1"
+        />
       </NextIntlClientProvider>,
     );
     const user = userEvent.setup();
@@ -34,10 +38,16 @@ describe('staff Team localization', () => {
   it('localizes a denied action rather than rendering a raw API message', async () => {
     render(
       <NextIntlClientProvider locale="es" messages={{ auth: es }}>
-        <TeamActionButton action={async () => ({ error: 'notAllowed' })} label="Revocar acceso" pendingLabel="Revocando…" />
+        <TeamActionButton
+          action={async () => ({ error: 'notAllowed' })}
+          label="Revocar acceso"
+          pendingLabel="Revocando…"
+        />
       </NextIntlClientProvider>,
     );
     await userEvent.setup().click(screen.getByRole('button', { name: 'Revocar acceso' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('No tienes permiso para esta acción.');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'No tienes permiso para esta acción.',
+    );
   });
 });

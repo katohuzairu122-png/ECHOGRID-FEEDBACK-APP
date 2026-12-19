@@ -2394,6 +2394,7 @@
   "platform.console.quality.roles.anonymous": "Anonim ziyaretçi",
   "dashboard.publicProfile.errors.REVIEW_PENDING": "Değişiklikleriniz taslak olarak kaydedildi, ancak önceki sürüm hâlâ inceleme bekliyor. Bu inceleme bittiğinde bunu gönderebilirsiniz.",
   "dashboard.publicProfile.errors.STATE_CONFLICT": "Liste mevcut durumunda değiştirilemez. Yeniden denemeden önce durumunu kontrol edin.",
+  "platform.console.cc.attentionTitle": "Dikkat gerektirenler",
   "common.reportIssue.screenshotLabel": "Ekran görüntüsü (isteğe bağlı)",
   "common.reportIssue.screenshotHint": "PNG veya JPEG, en fazla 2 MB. Kontrol edilir ve özel olarak saklanır; yalnızca inceleme ekibi açabilir.",
   "common.reportIssue.screenshotInvalid": "2 MB veya daha küçük bir PNG ya da JPEG görseli seçin.",

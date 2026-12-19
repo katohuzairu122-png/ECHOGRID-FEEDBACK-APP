@@ -31,7 +31,7 @@ export default async function LoyaltyAutomationPage() {
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <p className="text-sm text-neutral-500">{business.name}</p>
+        <p data-business-eyebrow="" className="text-sm text-neutral-500">{business.name}</p>
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </header>

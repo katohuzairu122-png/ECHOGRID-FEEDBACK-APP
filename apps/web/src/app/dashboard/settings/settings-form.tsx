@@ -13,12 +13,17 @@ import {
   updateBusinessSettingsAction,
   type BusinessSettingsFormState,
 } from '@/lib/actions/business';
-import { getCurrencyOptions } from '@/lib/currencies';
+import { getCurrencyOptions, type CurrencyOption } from '@/lib/currencies';
 import { Button, Input, Label, Select, TimezoneSelect } from '@/components/ui';
 
 const initialState: BusinessSettingsFormState = {};
 
-export function SettingsForm({ business, categories }: { business: BusinessDto; categories?: BusinessCategoryDto[] }) {
+/**
+ * `currencies` is computed ON THE SERVER by the page: Intl.DisplayNames knows different currency names in Node and in the browser (for example SLE),
+ * so computing the labels in this client component made the server and client option text differ (a hydration mismatch). The tests render
+ * the form without the prop and fall back to the same function.
+ */
+export function SettingsForm({ business, categories, currencies: serverCurrencies }: { business: BusinessDto; categories?: BusinessCategoryDto[]; currencies?: CurrencyOption[] }) {
   const [state, formAction, pending] = useActionState(updateBusinessSettingsAction, initialState);
   // i18n & Multi-Currency Block 4. LOCALE_LABELS is deliberately NOT run
   // through t() -- each language's name is shown in that language's own
@@ -28,7 +33,7 @@ export function SettingsForm({ business, categories }: { business: BusinessDto; 
   const t = useTranslations('dashboard.settings');
   const locale = useLocale();
   const publicT = useTranslations('dashboard.publicProfile');
-  const currencies = getCurrencyOptions(locale, business.defaultCurrency);
+  const currencies = serverCurrencies ?? getCurrencyOptions(locale, business.defaultCurrency);
 
   return (
     <form action={formAction} className="flex flex-col gap-4">

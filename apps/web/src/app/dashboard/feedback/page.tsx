@@ -87,7 +87,7 @@ export default async function FeedbackPage({ searchParams }: FeedbackPageProps) 
   const header = (
     <header className={styles.header}>
       <div>
-        <p className={styles.eyebrow}>{business.name}</p>
+        <p data-business-eyebrow="" className={styles.eyebrow}>{business.name}</p>
         <h1 className="text-2xl font-semibold">{t('title')}</h1>
       </div>
       <div className={styles.headerActions}>

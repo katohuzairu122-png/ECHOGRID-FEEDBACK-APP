@@ -2394,6 +2394,7 @@
   "platform.console.quality.roles.anonymous": "匿名访客",
   "dashboard.publicProfile.errors.REVIEW_PENDING": "你的更改已保存为草稿，但之前的版本仍在等待审核。审核完成后，你就可以发送这一版。",
   "dashboard.publicProfile.errors.STATE_CONFLICT": "当前状态下无法更改该列表。请先查看其状态，再重试。",
+  "platform.console.cc.attentionTitle": "需要关注",
   "common.reportIssue.screenshotLabel": "截图（可选）",
   "common.reportIssue.screenshotHint": "PNG 或 JPEG，最大 2 MB。文件会经过检查并私密存储，只有审核团队可以打开。",
   "common.reportIssue.screenshotInvalid": "请选择不超过 2 MB 的 PNG 或 JPEG 图片。",

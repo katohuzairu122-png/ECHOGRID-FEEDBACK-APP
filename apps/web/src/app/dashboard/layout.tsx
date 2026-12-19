@@ -1,17 +1,15 @@
-import { PreviewLanguageSelector } from '@/components/preview-language-selector';
 import { keepStaffSurfacesOffCashierHost } from '@/lib/cashier/host-guard';
 import { redirect } from 'next/navigation';
 import { hasSession, isImpersonating } from '@/lib/session';
 import { getTranslations } from 'next-intl/server';
 import { WorkspaceShell } from '@/components/workspace/workspace-shell';
-import { BusinessSwitcher } from './business-switcher';
 import { getBusinesses, getActiveBusinessQuiet } from '@/lib/business';
-import { DashboardNav } from './dashboard-nav';
+import { DashboardNav, authorizedBusinessItems } from './dashboard-nav';
+import { ContextTitle } from '@/components/workspace/context-title';
 import { ImpersonationBanner } from './impersonation-banner';
 import { getCurrentUser } from '@/lib/platform';
 import { canViewCommunityHub, classifyWorkspace, getMyAccess } from '@/lib/permissions';
 import { COMMUNITY_HOME, OVERVIEW_HOME, CASHIER_HOME } from '@/lib/workspace-guard';
-import { ConsoleButton } from '@/components/workspace/console-button';
 import { OperationalInboxBadge } from '@/components/workspace/operational-inbox-badge';
 
 /**
@@ -46,24 +44,28 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const home =
     kind === 'cashier' ? CASHIER_HOME : canViewCommunityHub(access) ? COMMUNITY_HOME : OVERVIEW_HOME;
 
+  const { items: registry } = await authorizedBusinessItems(platformConsole);
+  const roots = [home, COMMUNITY_HOME, '/dashboard/loyalty', '/dashboard/messages'];
+
   return (
     <WorkspaceShell
-      navigation={<DashboardNav platformConsole={platformConsole} {...(business ? { businessName: business.name } : {})} />}
-      back={{ home, label: t('back') }}
+      density="compact"
+      wrapToolbar
+      themeInMenu
+      navigation={
+        <DashboardNav
+          platformConsole={platformConsole}
+          {...(business ? { businessName: business.name, activeBusinessId: business.id } : {})}
+          businesses={businesses}
+        />
+      }
+      back={{ home, label: t('back'), roots }}
       skipLabel={t('skip')}
       context={
         <>
-          <PreviewLanguageSelector />
-          <p className="text-sm font-semibold">{business?.name ?? t('business')}</p>
-          {business && <BusinessSwitcher businesses={businesses} activeBusinessId={business.id} />}
+          <ContextTitle items={registry.map(({ href, label }) => ({ href, label }))} fallback={t('business')} />
           {business && !impersonating && kind === 'management' && access.permissions.has('notifications:view') && access.permissions.has('loyalty:accounts:view') && (
-            <OperationalInboxBadge key={business.id} scope="business" businessId={business.id} />
-          )}
-          {kind === 'management' && (
-            <ConsoleButton
-              href={platformConsole ? '/platform' : OVERVIEW_HOME}
-              label={platformConsole ? t('platformConsole') : t('businessConsole')}
-            />
+            <OperationalInboxBadge key={business.id} scope="business" businessId={business.id} compact />
           )}
         </>
       }

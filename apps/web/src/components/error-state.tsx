@@ -35,7 +35,10 @@ export function ErrorState({
   const t = useTranslations('common');
 
   return (
-    <div className={className ?? 'flex min-h-[60vh] items-center justify-center p-6'}>
+    <div
+      data-testid="error-state"
+      className={className ?? 'flex min-h-[60vh] items-center justify-center p-6'}
+    >
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>{t('error.title')}</CardTitle>

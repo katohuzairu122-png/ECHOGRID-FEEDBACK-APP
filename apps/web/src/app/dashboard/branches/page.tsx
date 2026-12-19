@@ -53,7 +53,7 @@ export default async function BranchesPage() {
     <div className="flex flex-col gap-5">
       <header className="flex flex-wrap items-start justify-between gap-4 rounded-xl border border-neutral-200 bg-white p-5 sm:p-6">
         <div className="min-w-0">
-          <p className="text-sm font-medium text-neutral-600"><bdi>{business.name}</bdi></p>
+          <p data-business-eyebrow="" className="text-sm font-medium text-neutral-600"><bdi>{business.name}</bdi></p>
           <h1 className="mt-1 text-2xl font-semibold text-neutral-900">{t('title')}</h1>
           <p className="mt-1 text-sm text-neutral-600">{t('subtitle')}</p>
         </div>
