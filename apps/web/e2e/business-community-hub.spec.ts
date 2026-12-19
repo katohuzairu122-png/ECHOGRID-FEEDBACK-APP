@@ -154,8 +154,12 @@ test('mobile: the bar reads Community, Loyalty, Messages and Menu; the Overview 
   await expect(bottom.getByRole('link', { name: 'Messages', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('community-home-mobile.png'), fullPage: true });
-  await bottom.getByRole('button', { name: 'Menu', exact: true }).click();
   const sheet = page.getByRole('dialog', { name: 'Menu' });
+  // A click during hydration can be lost: repeat it until the Menu is open.
+  await expect(async () => {
+    if (!(await sheet.isVisible())) await bottom.getByRole('button', { name: 'Menu', exact: true }).click({ timeout: 3_000 });
+    await expect(sheet).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 20_000 });
   await sheet.getByRole('link', { name: 'Business Overview', exact: true }).click();
   await expect(page).toHaveURL('/dashboard/overview');
   await expect(page.getByRole('heading', { name: 'Business Overview', exact: true })).toBeVisible();
