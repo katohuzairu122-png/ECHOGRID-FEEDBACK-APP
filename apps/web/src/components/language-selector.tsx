@@ -27,7 +27,7 @@ export function localeShortCode(code: string): string {
  * Each language is shown in its own name (not translated). Choosing one saves
  * it (cookie, plus the customer's account when signed in) and refreshes.
  */
-export function LanguageSelector({ className, browserOnly = false, compact = false }: { className?: string; browserOnly?: boolean; /** Navigation placement: collapsed it shows the short code; the open list shows the native name with its code. */ compact?: boolean }) {
+export function LanguageSelector({ className, browserOnly = false, compact = false, toolbar = false }: { className?: string; browserOnly?: boolean; /** Persistent toolbar placement (ADMIN-UX-01B): no separate search control and a 44 px target; the native list stays searchable by typing. */ toolbar?: boolean; /** Navigation placement: collapsed it shows the short code; the open list shows the native name with its code. */ compact?: boolean }) {
   const t = useTranslations('common.language');
   const preview = useLanguagePreview();
   const locale = selectRuntimeLocale(useLocale(), preview) ?? DEFAULT_LOCALE;
@@ -85,7 +85,7 @@ export function LanguageSelector({ className, browserOnly = false, compact = fal
       <label htmlFor={id} className="sr-only">
         {t('label')}
       </label>
-      <button
+      {!toolbar && <button
         type="button"
         className="mt-1 inline-flex min-h-6 items-center text-sm underline underline-offset-2 focus-visible:outline-2"
         aria-expanded={searching}
@@ -97,8 +97,8 @@ export function LanguageSelector({ className, browserOnly = false, compact = fal
         }}
       >
         {t(searching ? 'closeSearch' : 'search')}
-      </button>
-      {searching && (
+      </button>}
+      {searching && !toolbar && (
         <div className="mb-1">
           <label htmlFor={`${id}-search`} className="sr-only">{t('search')}</label>
           <Input
@@ -113,7 +113,7 @@ export function LanguageSelector({ className, browserOnly = false, compact = fal
         </div>
       )}
       {compact ? (
-        <div className="relative mt-1 inline-flex h-8 min-w-[3.25rem] items-center justify-center rounded-md border border-neutral-300 bg-white text-sm font-semibold text-neutral-900 focus-within:ring-2 focus-within:ring-brand-600 has-[:disabled]:opacity-50">
+        <div className={`relative inline-flex ${toolbar ? 'h-11 min-w-11' : 'mt-1 h-8 min-w-[3.25rem]'} items-center justify-center rounded-md border border-neutral-300 bg-white text-sm font-semibold text-neutral-900 focus-within:ring-2 focus-within:ring-brand-600 has-[:disabled]:opacity-50`}>
           <span aria-hidden="true" className="pointer-events-none flex items-center gap-1 px-2" data-language-code="">
             {localeShortCode(locale)}
             <svg width="10" height="10" viewBox="0 0 10 10" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>

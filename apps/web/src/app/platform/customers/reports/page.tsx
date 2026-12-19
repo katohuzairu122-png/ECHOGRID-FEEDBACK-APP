@@ -9,11 +9,11 @@ import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from
 export const dynamic = 'force-dynamic';
 
 /** MASTER-02a: the open account-report queue. Platform administrators only (the API enforces it again); disabled when LOYALTY_ACCOUNT_REPORTS_ENABLED is off. */
-export default async function AccountReportQueuePage({ searchParams }: { searchParams?: Promise<{ reason?: string }> } = {}) {
+export default async function AccountReportQueuePage({ searchParams }: { searchParams: Promise<{ reason?: string }> }) {
   const user = await getCurrentUser();
   if (user?.platformRole !== 'admin') notFound();
   const [t, format, tw] = await Promise.all([getTranslations('platform.customers.reports'), getFormatter(), getTranslations('platform.console.ws')]);
-  const reasonFilter = (await searchParams)?.reason ?? '';
+  const reasonFilter = (await searchParams).reason ?? '';
   let rows: AccountReportQueueRow[] | null = [];
   try {
     rows = await apiFetch<AccountReportQueueRow[]>('/platform/customers/reports/queue', { cache: 'no-store' });

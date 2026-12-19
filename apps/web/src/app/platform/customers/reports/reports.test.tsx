@@ -27,7 +27,8 @@ vi.mock('next-intl/server', () => ({
   },
 }));
 
-import QueuePage from './page';
+import AccountQueuePage from './page';
+const QueuePage = (reason?: string) => AccountQueuePage({ searchParams: Promise.resolve(reason ? { reason } : {}) });
 import DetailPage from './[reportId]/page';
 
 const ID = '11111111-1111-4111-8111-111111111111';
@@ -45,6 +46,20 @@ describe('MASTER-02a account report administration', () => {
     expect(q.textContent).toContain('Business aaaaaaaa');
     expect(q.textContent).not.toContain(base.businessId);
     expect(q.querySelector('a')?.getAttribute('href')).toBe(`/platform/customers/reports/${ID}`);
+  });
+  it('filters by report type (ADMIN-UX-01F) and never exposes a reporter', async () => {
+    m.queue = [
+      { id: ID, businessId: base.businessId, reasonCode: 'threats', createdAt: base.createdAt },
+      { id: '22222222-2222-4222-8222-222222222222', businessId: base.businessId, reasonCode: 'hate_or_harassment', createdAt: base.createdAt },
+    ];
+    render(await QueuePage());
+    expect(screen.getByTestId('account-reports-filter')).toBeTruthy();
+    expect(screen.getByTestId('account-reports-queue').querySelectorAll('li')).toHaveLength(2);
+    cleanup();
+    render(await QueuePage('threats'));
+    const q = screen.getByTestId('account-reports-queue');
+    expect(q.querySelectorAll('li')).toHaveLength(1);
+    expect(q.textContent).not.toMatch(/reporter/i);
   });
   it('shows the empty state and the disabled state', async () => {
     render(await QueuePage());
