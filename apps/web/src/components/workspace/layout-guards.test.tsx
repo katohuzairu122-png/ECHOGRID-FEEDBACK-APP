@@ -15,6 +15,7 @@ vi.mock('next/navigation', () => ({
     throw new Error('redirect:' + path);
   },
   usePathname: () => identity.path,
+  useRouter: () => ({ back: () => undefined, push: () => undefined, replace: () => undefined }),
 }));
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) => key }));
 vi.mock('@/lib/session', () => ({
@@ -85,6 +86,7 @@ describe('authenticated workspace layout boundaries', () => {
     expect(paths(sidebar)).toEqual([
       ...['community', 'messages', 'notifications', 'profile', 'qr', 'loyalties', 'surveys', 'settlements'].map((part) => `${prefix}/${part}`),
       '/support',
+      '/legal',
     ]);
     expect(paths(mobile)).toEqual(['community', 'messages', 'profile', 'qr'].map((part) => `${prefix}/${part}`));
     for (const nav of [sidebar, mobile]) {

@@ -55,15 +55,30 @@ export default async function PlatformLayout({ children }: { children: React.Rea
   const shell = await getTranslations('common.workspace');
   const tc = await getTranslations('platform.console');
   const labelOf = await workspaceLabeller();
-  const groups = adminCategoriesFor(user.platformRole, consoleControls()).map((c) => ({ id: c.id, label: tc(`adminCategories.${c.id}`), items: c.workspaces.map((w) => ({ href: w.href, label: labelOf(w.label) })) }));
+  const groups = adminCategoriesFor(user.platformRole, consoleControls()).map((c) => ({
+    id: c.id,
+    label: tc(`adminCategories.${c.id}`),
+    items: c.workspaces.map((w) => ({ href: w.href, label: labelOf(w.label) })),
+  }));
   return (
     <WorkspaceShell
       density="compact"
-      home={{ href: '/platform', label: (await getTranslations('common'))('homeLink') }}
+      themeInMenu
       navigation={<PlatformNav role={user.platformRole} />}
       skipLabel={shell('skip')}
-      back={{ home: '/platform', label: shell('back') }}
-      context={<PlatformToolbar role={user.platformRole} impersonating={user.impersonatedBy !== null} />}
+      back={{
+        home: '/platform',
+        label: shell('back'),
+        roots: [
+          '/platform',
+          '/platform/businesses',
+          '/platform/customers',
+          '/platform/customers/reports',
+        ],
+      }}
+      context={
+        <PlatformToolbar role={user.platformRole} impersonating={user.impersonatedBy !== null} />
+      }
     >
       <CategoryTabs label={tc('ws.categoryTabs')} groups={groups} />
       {children}
