@@ -841,6 +841,39 @@
       "legal": "Legal y gobernanza",
       "operations": "Operaciones de la plataforma"
     },
-    "adminWorkspacesTitle": "Espacios de trabajo administrativos"
+    "adminWorkspacesTitle": "Espacios de trabajo administrativos",
+    "ws": {
+      "tabsLabel": "Secciones",
+      "categoryTabs": "Espacios de trabajo relacionados",
+      "selectorSearch": "Buscar",
+      "selectorEmpty": "Sin coincidencias.",
+      "selectBusiness": "Negocio",
+      "selectCustomer": "Cliente",
+      "business": {
+        "overview": "Resumen",
+        "verification": "Verificación",
+        "subscription": "Suscripción",
+        "network": "Red",
+        "actions": "Acciones",
+        "history": "Historial"
+      },
+      "customer": {
+        "overview": "Resumen",
+        "intelligence": "Información",
+        "reports": "Informes",
+        "restrictions": "Restricciones",
+        "history": "Historial",
+        "actions": "Acciones"
+      },
+      "openVerification": "Abrir la revisión de verificación",
+      "openBilling": "Abrir el espacio de facturación",
+      "verificationState": "Estado de verificación",
+      "unavailable": "No disponible.",
+      "openReports": "Abrir la cola de informes de cuenta",
+      "teamCount": "Miembros del equipo: {count}",
+      "reasonFilter": "Tipo de informe",
+      "reasonAll": "Todos los tipos",
+      "apply": "Aplicar"
+    }
   }
 }

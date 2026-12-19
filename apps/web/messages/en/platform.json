@@ -841,6 +841,39 @@
       "legal": "Legal and governance",
       "operations": "Platform operations"
     },
-    "adminWorkspacesTitle": "Administrative workspaces"
+    "adminWorkspacesTitle": "Administrative workspaces",
+    "ws": {
+      "tabsLabel": "Sections",
+      "categoryTabs": "Related workspaces",
+      "selectorSearch": "Search",
+      "selectorEmpty": "No matches.",
+      "selectBusiness": "Business",
+      "selectCustomer": "Customer",
+      "business": {
+        "overview": "Overview",
+        "verification": "Verification",
+        "subscription": "Subscription",
+        "network": "Network",
+        "actions": "Actions",
+        "history": "History"
+      },
+      "customer": {
+        "overview": "Overview",
+        "intelligence": "Intelligence",
+        "reports": "Reports",
+        "restrictions": "Restrictions",
+        "history": "History",
+        "actions": "Actions"
+      },
+      "openVerification": "Open the verification review",
+      "openBilling": "Open the billing workspace",
+      "verificationState": "Verification state",
+      "unavailable": "Not available.",
+      "openReports": "Open the account report queue",
+      "teamCount": "Team members: {count}",
+      "reasonFilter": "Report type",
+      "reasonAll": "All types",
+      "apply": "Apply"
+    }
   }
 }

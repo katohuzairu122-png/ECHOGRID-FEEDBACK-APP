@@ -841,6 +841,39 @@
       "legal": "Juridique et gouvernance",
       "operations": "Opérations de la plateforme"
     },
-    "adminWorkspacesTitle": "Espaces de travail d'administration"
+    "adminWorkspacesTitle": "Espaces de travail d'administration",
+    "ws": {
+      "tabsLabel": "Sections",
+      "categoryTabs": "Espaces de travail associés",
+      "selectorSearch": "Rechercher",
+      "selectorEmpty": "Aucun résultat.",
+      "selectBusiness": "Entreprise",
+      "selectCustomer": "Client",
+      "business": {
+        "overview": "Vue d'ensemble",
+        "verification": "Vérification",
+        "subscription": "Abonnement",
+        "network": "Réseau",
+        "actions": "Actions",
+        "history": "Historique"
+      },
+      "customer": {
+        "overview": "Vue d'ensemble",
+        "intelligence": "Analyse",
+        "reports": "Signalements",
+        "restrictions": "Restrictions",
+        "history": "Historique",
+        "actions": "Actions"
+      },
+      "openVerification": "Ouvrir l'examen de vérification",
+      "openBilling": "Ouvrir l'espace de facturation",
+      "verificationState": "État de vérification",
+      "unavailable": "Indisponible.",
+      "openReports": "Ouvrir la file des signalements de compte",
+      "teamCount": "Membres de l'équipe : {count}",
+      "reasonFilter": "Type de signalement",
+      "reasonAll": "Tous les types",
+      "apply": "Appliquer"
+    }
   }
 }

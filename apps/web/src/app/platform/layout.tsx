@@ -9,7 +9,9 @@ import { buttonVariants } from '@/components/ui';
 import { cn } from '@/lib/utils';
 import { WorkspaceThemeRoot } from '@/components/workspace/workspace-theme';
 import { WorkspaceShell } from '@/components/workspace/workspace-shell';
-import { PlatformNav } from './platform-nav';
+import { PlatformNav, consoleControls, workspaceLabeller } from './platform-nav';
+import { CategoryTabs } from '@/components/workspace/category-tabs';
+import { adminCategoriesFor } from '@/lib/platform-admin-workspaces';
 import { PlatformToolbar } from './platform-toolbar';
 
 /**
@@ -51,6 +53,9 @@ export default async function PlatformLayout({ children }: { children: React.Rea
   }
 
   const shell = await getTranslations('common.workspace');
+  const tc = await getTranslations('platform.console');
+  const labelOf = await workspaceLabeller();
+  const groups = adminCategoriesFor(user.platformRole, consoleControls()).map((c) => ({ id: c.id, label: tc(`adminCategories.${c.id}`), items: c.workspaces.map((w) => ({ href: w.href, label: labelOf(w.label) })) }));
   return (
     <WorkspaceShell
       density="compact"
@@ -59,6 +64,7 @@ export default async function PlatformLayout({ children }: { children: React.Rea
       back={{ home: '/platform', label: shell('back') }}
       context={<PlatformToolbar role={user.platformRole} impersonating={user.impersonatedBy !== null} />}
     >
+      <CategoryTabs label={tc('ws.categoryTabs')} groups={groups} />
       {children}
     </WorkspaceShell>
   );

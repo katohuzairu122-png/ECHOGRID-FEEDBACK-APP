@@ -13,6 +13,7 @@ vi.mock('@/lib/api-client', () => {
   return {
     ApiError,
     apiFetch: async (path: string) => {
+      if (path.startsWith('/platform/customers?')) return [];
       if (path.endsWith('/history-integrity')) { if (m.fail) throw new ApiError('down'); return m.integrity; }
       return { id: 'c1', maskedPhone: '+1 ***', status: 'active', limitedUntil: null, suspendedUntil: null, businessCount: 1, warningCount: 1, joinedAt: '2026-01-01T00:00:00Z', history: [], management: null, intelligence: m.intelligence };
     },
@@ -28,7 +29,7 @@ vi.mock('next-intl/server', () => ({
 }));
 
 import PlatformCustomerDetailPage from './page';
-const show = async () => render(await PlatformCustomerDetailPage({ params: Promise.resolve({ id: 'c1' }) }));
+const show = async (tab = 'history') => render(await PlatformCustomerDetailPage({ params: Promise.resolve({ id: 'c1' }), searchParams: Promise.resolve({ tab }) }));
 
 describe('PCC-18 customer history integrity indicator', () => {
   afterEach(() => { cleanup(); m.fail = false; m.integrity = null; });
@@ -69,7 +70,7 @@ describe('MASTER-02b account intelligence card', () => {
       referrals: { referredAccounts: 4, byStatus: { active: 4 }, referredByAnotherCustomer: true },
       lastVisitAt: '2026-02-03T10:00:00Z',
     };
-    await show();
+    await show('intelligence');
     const text = screen.getByTestId('customer-intelligence').textContent ?? '';
     expect(text).toContain('Business memberships: 3');
     expect(text).toContain('Active: 2 · Left: 1');
@@ -80,10 +81,25 @@ describe('MASTER-02b account intelligence card', () => {
   });
   it('omits the last visit for support (the API does not send it) and the card when absent', async () => {
     m.intelligence = { phoneVerifiedAt: null, memberships: { total: 0, byStatus: {} }, community: { status: 'none', joinedAt: null, pilotEligible: false }, referrals: { referredAccounts: 0, byStatus: {}, referredByAnotherCustomer: false } };
-    await show();
+    await show('intelligence');
     expect(screen.getByTestId('customer-intelligence').textContent).not.toContain('Last visit');
     cleanup(); m.intelligence = undefined;
-    await show();
+    await show('intelligence');
     expect(screen.queryByTestId('customer-intelligence')).toBeNull();
+  });
+});
+
+describe('ADMIN-UX-01E customer workspace tabs', () => {
+  afterEach(cleanup);
+  it('offers the six sections as deep-linkable links and defaults to the overview for an unknown tab', async () => {
+    await show('nope');
+    const nav = screen.getByTestId('workspace-tabs');
+    expect([...nav.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['overview', 'intelligence', 'reports', 'restrictions', 'history', 'actions'].map((t) => `/platform/customers/c1?tab=${t}`));
+    expect(screen.queryByTestId('customer-history-integrity')).toBeNull();
+  });
+  it('shows only the selected section, and keeps the phone masked everywhere', async () => {
+    await show('restrictions');
+    expect(screen.getByTestId('customer-restrictions-tab')).toBeTruthy();
+    expect(screen.getAllByText('+1 ***').length).toBeGreaterThan(0);
   });
 });
