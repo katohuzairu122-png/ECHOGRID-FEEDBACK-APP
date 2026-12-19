@@ -46,7 +46,7 @@ export function WorkspaceShell({
       <div className={styles.body}>
         <header className={styles.context}>
           {density === 'compact' && home && (
-            <Link href={home.href} aria-label={home.label} className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 lg:hidden">
+            <Link href={home.href} aria-label={home.label} className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 lg:hidden">
               <Logo variant="icon" iconSize={28} />
             </Link>
           )}

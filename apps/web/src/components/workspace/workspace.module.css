@@ -908,3 +908,57 @@
   flex-wrap: wrap;
   row-gap: 4px;
 }
+
+/* GLOBAL-UX-02F/H: metric cards of the business and customer consoles read as ONE grouped panel in the compact shell: a single border, hairline
+   dividers, equal-height cells, no per-card gradient or shadow, a small icon beside the label. Markup (MetricCard) is unchanged. */
+.workspace[data-density='compact'] .metricGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--ws-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ws-surface);
+}
+@media (min-width: 1024px) {
+  .workspace[data-density='compact'] .metricGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.workspace[data-density='compact'] .metric {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  column-gap: 8px;
+  padding: 10px 12px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: 1px solid var(--ws-border);
+  outline-offset: -0.5px;
+}
+.workspace[data-density='compact'] .metricIcon {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border-radius: 8px;
+}
+.workspace[data-density='compact'] .metricIcon svg {
+  width: 16px;
+  height: 16px;
+}
+.workspace[data-density='compact'] .metricLabel {
+  align-self: center;
+  font-size: 12.5px;
+}
+.workspace[data-density='compact'] .metricValue {
+  grid-column: 1 / -1;
+  margin-block: 2px;
+  font-size: 22px;
+}
+.workspace[data-density='compact'] .metricHint {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  line-height: 1.4;
+}
