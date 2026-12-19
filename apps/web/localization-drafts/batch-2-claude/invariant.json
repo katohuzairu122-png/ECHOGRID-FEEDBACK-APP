@@ -256,5 +256,14 @@
  },
  "platform.verification.entity.nonprofit": {
   "fil": "Non-profit"
+ },
+ "platform.console.ws.selectCustomer": {
+  "fil": "Customer"
+ },
+ "platform.console.ws.business.subscription": {
+  "fil": "Subscription"
+ },
+ "platform.console.ws.business.network": {
+  "fil": "Network"
  }
 }

@@ -818,3 +818,87 @@
   --color-accent-700: #67e8f9;
   --color-neutral-500: #8fb0c2;
 }
+
+/* ADMIN-UX-01B/I: the compact administration density. Scoped to data-density="compact" so the business, customer and cashier workspaces are unchanged. Brand
+   colours, typography and both themes are untouched; only spacing, minimum heights, container weight and the toolbar change. Interactive targets stay 44px. */
+.workspace[data-density='compact']::before {
+  opacity: 0.025;
+}
+.workspace[data-density='compact'] .context {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 52px;
+  gap: 8px;
+  padding: 4px 16px;
+  flex-wrap: nowrap;
+}
+.workspace[data-density='compact'] .content {
+  min-height: 0;
+  padding: 12px 16px;
+}
+.workspace[data-density='compact'] .content h1 {
+  font-size: clamp(20px, 2vw, 24px);
+  letter-spacing: -0.02em;
+}
+.workspace[data-density='compact'] .content h2 {
+  font-size: 16px;
+}
+.workspace[data-density='compact'] .content :global([data-ui-card]) {
+  border-radius: 10px;
+  box-shadow: none;
+}
+.workspace[data-density='compact'] .content :global([data-ui-card] > div) {
+  padding: 8px 12px;
+}
+.workspace[data-density='compact'] .content :global(.gap-6) {
+  gap: 12px;
+}
+.workspace[data-density='compact'] .content :global(.gap-4) {
+  gap: 10px;
+}
+.workspace[data-density='compact'] .content :global(.mt-6),
+.workspace[data-density='compact'] .content :global(.mt-8) {
+  margin-top: 12px;
+}
+.workspace[data-density='compact'] .content :global(.mb-4) {
+  margin-bottom: 8px;
+}
+.workspace[data-density='compact'] .content :global(.py-3) {
+  padding-block: 8px;
+}
+.workspace[data-density='compact'] .content :global(.p-6) {
+  padding: 12px;
+}
+.workspace[data-density='compact'] .sidebar {
+  padding: 16px 12px 12px;
+}
+.workspace[data-density='compact'] .brand {
+  padding-bottom: 8px;
+}
+.workspace[data-density='compact'] .workspaceLabel {
+  padding-bottom: 6px;
+}
+.workspace[data-density='compact'] .navGroup {
+  padding-block: 4px;
+}
+.workspace[data-density='compact'] .utilities {
+  padding-top: 12px;
+  gap: 4px;
+}
+@media (max-width: 1023px) {
+  /* One persistent toolbar: the logo moves into it, so the separate mobile header row is not rendered. */
+  .workspace[data-density='compact'] .mobileHeader {
+    display: none;
+  }
+  .workspace[data-density='compact'] .body {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+  .workspace[data-density='compact'] .content,
+  .workspace[data-density='compact'] .context {
+    padding-inline: 12px;
+  }
+  .workspace[data-density='compact'] .bottomNav {
+    padding-block: 2px calc(2px + env(safe-area-inset-bottom));
+  }
+}

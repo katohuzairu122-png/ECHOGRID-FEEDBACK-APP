@@ -18,7 +18,9 @@
     "more": "Más",
     "close": "Cerrar",
     "customers": "Clientes",
-    "verification": "Verificación de negocios"
+    "verification": "Verificación de negocios",
+    "overview": "Resumen",
+    "reports": "Informes"
   },
   "accessDenied": {
     "title": "Se requiere acceso de administrador de plataforma",
@@ -828,6 +830,50 @@
       "errApprover": "Quien propuso una corrección no puede aprobarla.",
       "errRevision": "La versión de este idioma no ha cambiado desde la propuesta. Publique primero el cambio gobernado.",
       "back": "Volver a la gobernanza de traducciones"
+    },
+    "adminCategories": {
+      "business": "Gestión de negocios",
+      "customers": "Gestión de clientes",
+      "moderation": "Moderación y cumplimiento",
+      "billing": "Facturación y suscripciones",
+      "network": "Red de negocios",
+      "publishing": "Publicación y comunicaciones",
+      "legal": "Legal y gobernanza",
+      "operations": "Operaciones de la plataforma"
+    },
+    "adminWorkspacesTitle": "Espacios de trabajo administrativos",
+    "ws": {
+      "tabsLabel": "Secciones",
+      "categoryTabs": "Espacios de trabajo relacionados",
+      "selectorSearch": "Buscar",
+      "selectorEmpty": "Sin coincidencias.",
+      "selectBusiness": "Negocio",
+      "selectCustomer": "Cliente",
+      "business": {
+        "overview": "Resumen",
+        "verification": "Verificación",
+        "subscription": "Suscripción",
+        "network": "Red",
+        "actions": "Acciones",
+        "history": "Historial"
+      },
+      "customer": {
+        "overview": "Resumen",
+        "intelligence": "Información",
+        "reports": "Informes",
+        "restrictions": "Restricciones",
+        "history": "Historial",
+        "actions": "Acciones"
+      },
+      "openVerification": "Abrir la revisión de verificación",
+      "openBilling": "Abrir el espacio de facturación",
+      "verificationState": "Estado de verificación",
+      "unavailable": "No disponible.",
+      "openReports": "Abrir la cola de informes de cuenta",
+      "teamCount": "Miembros del equipo: {count}",
+      "reasonFilter": "Tipo de informe",
+      "reasonAll": "Todos los tipos",
+      "apply": "Aplicar"
     }
   }
 }

@@ -9,10 +9,10 @@ import { buttonVariants } from '@/components/ui';
 import { cn } from '@/lib/utils';
 import { WorkspaceThemeRoot } from '@/components/workspace/workspace-theme';
 import { WorkspaceShell } from '@/components/workspace/workspace-shell';
-import { PlatformNav } from './platform-nav';
-import { ConsoleButton } from '@/components/workspace/console-button';
-import { VerificationAttention } from './verification-attention';
-import { OperationalInboxBadge } from '@/components/workspace/operational-inbox-badge';
+import { PlatformNav, consoleControls, workspaceLabeller } from './platform-nav';
+import { CategoryTabs } from '@/components/workspace/category-tabs';
+import { adminCategoriesFor } from '@/lib/platform-admin-workspaces';
+import { PlatformToolbar } from './platform-toolbar';
 
 /**
  * Three layers of gating, same defense-in-depth reasoning as
@@ -53,25 +53,18 @@ export default async function PlatformLayout({ children }: { children: React.Rea
   }
 
   const shell = await getTranslations('common.workspace');
-  const cc = await getTranslations('platform.console.cc');
+  const tc = await getTranslations('platform.console');
+  const labelOf = await workspaceLabeller();
+  const groups = adminCategoriesFor(user.platformRole, consoleControls()).map((c) => ({ id: c.id, label: tc(`adminCategories.${c.id}`), items: c.workspaces.map((w) => ({ href: w.href, label: labelOf(w.label) })) }));
   return (
     <WorkspaceShell
+      density="compact"
       navigation={<PlatformNav role={user.platformRole} />}
       skipLabel={shell('skip')}
       back={{ home: '/platform', label: shell('back') }}
-      context={
-        <>
-          <p className="text-sm font-semibold">{shell('platform')}</p>
-          <ConsoleButton href="/dashboard" label={shell('businessConsole')} />
-          {user.platformRole === 'admin' && user.impersonatedBy === null && (
-            <>
-              <OperationalInboxBadge scope="platform" />
-              <VerificationAttention label={cc('verifications')} unavailableLabel={cc('unavailable')} />
-            </>
-          )}
-        </>
-      }
+      context={<PlatformToolbar role={user.platformRole} impersonating={user.impersonatedBy !== null} />}
     >
+      <CategoryTabs label={tc('ws.categoryTabs')} groups={groups} />
       {children}
     </WorkspaceShell>
   );

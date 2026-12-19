@@ -67,13 +67,13 @@ export async function CommandCentreStats() {
   }
   return (
     <section aria-labelledby="cc-title" data-testid="command-centre-stats">
-      <h2 id="cc-title" className="text-lg font-semibold text-neutral-900">{t('title')}</h2>
+      <h2 id="cc-title" className="text-base font-semibold text-neutral-900">{t('title')}</h2>
       {summary ? (
-        <ul className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+        <ul className="mt-2 grid grid-cols-3 gap-2 lg:grid-cols-6">
           {tilesFor(summary).map((tile) => (
             <li key={tile.key}>
-              <Link href={tile.href} data-testid={`stat-${tile.key}`} className="block rounded-lg border border-neutral-200 px-3 py-3 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
-                <span className="block text-2xl font-semibold text-neutral-900">{tile.value}</span>
+              <Link href={tile.href} data-testid={`stat-${tile.key}`} className="block min-h-11 rounded-lg border border-neutral-200 px-2 py-2 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
+                <span className="block text-xl font-semibold leading-tight text-neutral-900">{tile.value}</span>
                 <span className="block text-xs text-neutral-600">{t(tile.labelKey as 'businesses')}</span>
               </Link>
             </li>

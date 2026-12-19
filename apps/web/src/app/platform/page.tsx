@@ -3,8 +3,8 @@ import type { PlatformBusinessDto } from '@echo-grid-feedback/shared-types';
 import Link from 'next/link';
 import { apiFetch } from '@/lib/api-client';
 import { getCurrentUser } from '@/lib/platform';
-import { DEPARTMENT_IDS, departmentPath, workspacesFor } from '@/lib/platform-console';
-import { consoleControls } from './platform-nav';
+import { adminCategoriesFor } from '@/lib/platform-admin-workspaces';
+import { consoleControls, workspaceLabeller } from './platform-nav';
 import { CommandCentreStats } from './command-centre-stats';
 import { RecentRegistrationAttention } from './recent-registration-attention';
 import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
@@ -34,30 +34,44 @@ const STATUS_LABEL_KEYS: Record<PlatformBusinessDto['status'], string> = {
 export default async function PlatformHomePage() {
   const t = await getTranslations('platform.home');
   const tc = await getTranslations('platform.console');
+  const label = await workspaceLabeller();
   const user = await getCurrentUser();
   const role = user?.platformRole ?? null;
   const adminActivity = role === 'admin' && user?.impersonatedBy === null;
   const recent = adminActivity ? [] : await apiFetch<PlatformBusinessDto[]>('/platform/businesses?limit=5');
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       <div>
-        <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
-        <p className="text-sm text-neutral-500">{t('description')}</p>
+        <h1 className="text-xl font-semibold text-neutral-900">{t('title')}</h1>
+        <p className="text-xs text-neutral-600">{t('description')}</p>
       </div>
       <CommandCentreStats />
       {adminActivity && <RecentRegistrationAttention />}
       {role ? (
         <section aria-labelledby="departments-title" data-testid="departments">
-          <h2 id="departments-title" className="text-lg font-semibold text-neutral-900">{tc('departmentsTitle')}</h2>
-          <p className="text-sm text-neutral-500">{tc('departmentsDescription')}</p>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {DEPARTMENT_IDS.map((id) => (
-              <li key={id}>
-                <Link href={departmentPath(id)} className="flex items-center justify-between gap-2 rounded-lg border border-neutral-200 px-3 py-3 text-sm font-medium text-neutral-900 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
-                  <span>{tc(`departments.${id}`)}</span>
-                  <span className="text-xs font-normal text-neutral-500">{workspacesFor(id, role, consoleControls()).length}</span>
-                </Link>
+          <h2 id="departments-title" className="text-base font-semibold text-neutral-900">{tc('adminWorkspacesTitle')}</h2>
+          <ul className="mt-2 flex flex-col gap-2">
+            {adminCategoriesFor(role, consoleControls()).map((category) => (
+              <li key={category.id}>
+                <details data-testid={`admin-category-${category.id}`} className="group rounded-lg border border-neutral-200">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold text-neutral-900">{tc(`adminCategories.${category.id}`)}</span>
+                      <span className="block truncate text-xs text-neutral-600">{category.workspaces.map((w) => label(w.label)).join(' · ')}</span>
+                    </span>
+                    <span aria-hidden="true" className="text-neutral-500 transition-transform group-open:rotate-90">›</span>
+                  </summary>
+                  <ul className="border-t border-neutral-100">
+                    {category.workspaces.map((w) => (
+                      <li key={w.href}>
+                        <Link href={w.href} className="flex min-h-11 items-center px-3 py-2 text-sm text-neutral-900 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600">
+                          {label(w.label)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               </li>
             ))}
           </ul>
@@ -74,7 +88,7 @@ export default async function PlatformHomePage() {
           ) : (
             <ul className="flex flex-col divide-y divide-neutral-100">
               {recent.map((business) => (
-                <li key={business.id} className="flex items-center justify-between py-3">
+                <li key={business.id} className="flex items-center justify-between py-2">
                   <div>
                     <p className="text-sm font-medium text-neutral-900">{business.name}</p>
                     <p className="text-xs text-neutral-500">/{business.slug}</p>

@@ -18,7 +18,9 @@
     "more": "المزيد",
     "close": "إغلاق",
     "customers": "العملاء",
-    "verification": "توثيق الأنشطة التجارية"
+    "verification": "توثيق الأنشطة التجارية",
+    "overview": "نظرة عامة",
+    "reports": "التقارير"
   },
   "accessDenied": {
     "title": "يلزم الوصول كمسؤول للمنصة",
@@ -828,6 +830,50 @@
       "errApprover": "لا يمكن لمن اقترح التصحيح أن يوافق عليه.",
       "errRevision": "لم يتغير إصدار هذه اللغة منذ الاقتراح. انشر التغيير الخاضع للحوكمة أولًا.",
       "back": "العودة إلى حوكمة الترجمة"
+    },
+    "adminCategories": {
+      "business": "إدارة الأعمال",
+      "customers": "إدارة العملاء",
+      "moderation": "الإشراف والامتثال",
+      "billing": "الفوترة والاشتراكات",
+      "network": "شبكة الأعمال",
+      "publishing": "النشر والاتصالات",
+      "legal": "الشؤون القانونية والحوكمة",
+      "operations": "عمليات المنصة"
+    },
+    "adminWorkspacesTitle": "مساحات العمل الإدارية",
+    "ws": {
+      "tabsLabel": "الأقسام",
+      "categoryTabs": "مساحات العمل ذات الصلة",
+      "selectorSearch": "بحث",
+      "selectorEmpty": "لا توجد نتائج مطابقة.",
+      "selectBusiness": "النشاط التجاري",
+      "selectCustomer": "العميل",
+      "business": {
+        "overview": "نظرة عامة",
+        "verification": "التحقق",
+        "subscription": "الاشتراك",
+        "network": "الشبكة",
+        "actions": "الإجراءات",
+        "history": "السجل"
+      },
+      "customer": {
+        "overview": "نظرة عامة",
+        "intelligence": "الرؤى",
+        "reports": "التقارير",
+        "restrictions": "القيود",
+        "history": "السجل",
+        "actions": "الإجراءات"
+      },
+      "openVerification": "افتح مراجعة التحقق",
+      "openBilling": "افتح مساحة عمل الفوترة",
+      "verificationState": "حالة التحقق",
+      "unavailable": "غير متاح.",
+      "openReports": "افتح قائمة بلاغات الحسابات",
+      "teamCount": "أعضاء الفريق: {count}",
+      "reasonFilter": "نوع البلاغ",
+      "reasonAll": "كل الأنواع",
+      "apply": "تطبيق"
     }
   }
 }
