@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { collapseDevelopmentChrome, measureSettled } from './helpers';
+import { collapseDevelopmentChrome, measureSettled, safeGoto } from './helpers';
 import { signUpBusinessOwner, skipProgrammeSetup } from '../e2e/helpers/signup';
 import { measure } from './measure';
 
@@ -34,7 +34,7 @@ test('overview branch filter: type to search, choose, apply', async ({ page }) =
   }
   for (const width of [360, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/dashboard/overview');
+    await safeGoto(page, '/dashboard/overview');
     await collapseDevelopmentChrome(page);
     const box = page.getByRole('combobox', { name: 'Branch' });
     const list = page.getByRole('listbox', { name: 'Branch' });

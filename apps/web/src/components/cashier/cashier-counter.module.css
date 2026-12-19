@@ -51,6 +51,9 @@
 
 .viewfinder {
   position: relative;
+  /* WebKit derives the inline size from min-block-size x aspect-ratio (about 358px) and overflows a 320px screen: the width is definite. */
+  inline-size: 100%;
+  max-inline-size: 100%;
   aspect-ratio: 2.18;
   display: grid;
   place-items: center;
