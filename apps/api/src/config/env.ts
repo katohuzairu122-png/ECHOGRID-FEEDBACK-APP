@@ -342,6 +342,9 @@ export interface Bindings {
   OFFICIAL_MEDIA_RETENTION_POLICY_VERSION?: string | undefined;
   /** Exact Owner-approved visual policy version; missing configuration never permits new attachments. */
   OFFICIAL_MEDIA_MODERATION_POLICY_VERSION?: string | undefined;
+  /** P4E: dedicated private, isolated development bucket only; never bound by this change. */
+  TIDCS_PRIVATE_AV_PREVIEW_ENABLED?: string;
+  TIDCS_PRIVATE_AV_BUCKET?: import('../network/tidcs-av-preview').CandidateBucket;
   OFFICIAL_MEDIA_BUCKET?: import('../assets/r2-asset-store').R2BucketLike | undefined;
   OFFICIAL_MEDIA_PROCESSOR?: import('../network/official-media-provider').OfficialMediaServiceBinding | undefined;
   /** MEDIA-02E: customer direct publication after a screening PASS. Disabled unless exactly "true" and only while customer posts are open. Needs migration 0165. Not set in wrangler.toml; activation is the Owner's decision. */

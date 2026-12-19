@@ -29,6 +29,14 @@ export async function apiFetch<T>(
   path: string,
   options: RequestInit & { businessId?: string; branchId?: string } = {},
 ): Promise<T> {
+  return parseEnvelope<T>(await apiFetchResponse(path, options));
+}
+
+/** Authenticated raw response for closed, server-owned binary routes. */
+export async function apiFetchResponse(
+  path: string,
+  options: RequestInit & { businessId?: string; branchId?: string } = {},
+): Promise<Response> {
   const { businessId, branchId, ...init } = options;
   // SEC-CASHIER-R2 F4: the staff API is not reachable from the cashier-only origin; only a cashier action may call out there.
   if (!isCashierSurface() && (await onCashierHost())) {
@@ -39,8 +47,7 @@ export async function apiFetch<T>(
   // SEC-CASHIER-POST-R2 C1 / H2: every call carries the signed real client (when the secret is configured), so the API's audit rows
   // and its global per-source floor name the person's device, not this Worker's shared egress address.
   const attribution = await signedAttributionHeadersSafe();
-  const response = await callApi(path, init, accessToken, businessId, branchId, attribution);
-  return parseEnvelope<T>(response);
+  return callApi(path, init, accessToken, businessId, branchId, attribution);
 }
 
 async function callApi(

@@ -24,6 +24,7 @@ import { NetworkPublishingAccessService } from '../network/network-publishing-ac
 import { NetworkOfficialPublishingService } from '../network/network-official-publishing.service';
 import { OfficialMediaJobService, officialMediaJobsEnabled } from '../network/official-media-jobs';
 import { OfficialAttachmentService, officialMediaEnabled, readOfficialAttachment } from '../network/official-media-attachments';
+import { TidcsAvPreview, tidcsAvEnabled } from '../network/tidcs-av-preview';
 import { preflightOfficialMedia } from '../network/official-media-preflight';
 import { getNetworkSavedDraft, listNetworkSavedDrafts, type NetworkDraftCursor } from '../network/network-saved-drafts';
 
@@ -63,6 +64,13 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     if (!isNetworkFeedEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
     await next();
   });
+  // The P4E capability is absent before auth in staging/production or when unbound.
+  for (const path of ['/posts/:handle/tidcs-av','/posts/:handle/tidcs-av/*']) {
+    routes.use(path, async (c,next) => {
+      if (!tidcsAvEnabled(c.env)) throw new AppError('Not found.',404,'NOT_FOUND');
+      await next();
+    });
+  }
   routes.use('*', authenticate, requirePlatformRole(['support', 'billing', 'admin']));
 
   // MEDIA-01-RBAC-01 (Owner D1): official authorities are re-resolved from the database on EVERY request (verified owner or an active Owner delegation),
@@ -194,6 +202,33 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
     if (c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED !== 'true') throw new AppError('Not found.', 404, 'NOT_FOUND');
     c.header('Cache-Control', 'private, no-store');
     return ok(c, await preflightOfficialMedia(c.req.raw));
+  });
+
+  // P4E private draft candidate: deliberately not a network_official_attachment or publishing job.
+  routes.post('/posts/:handle/tidcs-av', needs('network:author'), async c => {
+    if (!tidcsAvEnabled(c.env) || new URL(c.req.url).search) throw new AppError('Not found.',404,'NOT_FOUND');
+    const h=await open(c);
+    try {
+      c.header('Cache-Control','private, no-store');
+      const result=await new TidcsAvPreview(h.db,c.env).put(handleOf(c),c.get('userId') as string,c.get('platformRole'),c.req.raw);
+      c.set('auditMetadata',{action:'network.tidcs_private_preview_stored',entityType:'network_post',details:{postHandle:handleOf(c),sha256:result.sha256}});
+      return ok(c,result,201);
+    } finally {h.release();}
+  });
+  routes.get('/posts/:handle/tidcs-av', needs('network:author'), async c => {
+    if (!tidcsAvEnabled(c.env) || new URL(c.req.url).search) throw new AppError('Not found.',404,'NOT_FOUND');
+    const h=await open(c);
+    try {c.header('Cache-Control','private, no-store');return ok(c,await new TidcsAvPreview(h.db,c.env).read(handleOf(c),c.get('userId') as string,c.get('platformRole')));}
+    finally {h.release();}
+  });
+  routes.get('/posts/:handle/tidcs-av/:sha/:part', needs('network:author'), async c => {
+    if (!tidcsAvEnabled(c.env) || new URL(c.req.url).search) throw new AppError('Not found.',404,'NOT_FOUND');
+    const h=await open(c);
+    try {
+      const result=await new TidcsAvPreview(h.db,c.env).read(handleOf(c),c.get('userId') as string,c.get('platformRole'),c.req.param('part'),c.req.header('range'),c.req.param('sha'));
+      if (!(result instanceof Response)) throw new AppError('Not found.',404,'NOT_FOUND');
+      return result;
+    } finally {h.release();}
   });
 
   routes.get('/posts/:handle/media', needs('network:author'), async c => {
@@ -450,7 +485,7 @@ export function createNetworkModerationRoutes(options: { open?: (c: Context<Env>
   routes.get('/access/me', async (c) => {
     c.header('Cache-Control', 'private, no-store');
     const authority = await resolveAuthority(c);
-    return ok(c, { isOwner: authority.isOwner, permissions: [...authority.permissions].sort(), directPublishingEnabled: isOfficialDirectPublishingEnabled(c.env), mediaAttachmentsEnabled: officialMediaJobsEnabled(c.env) && authority.permissions.has('network:author'), mediaPreflightEnabled: c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED === 'true' && authority.permissions.has('network:author') });
+    return ok(c, { isOwner: authority.isOwner, permissions: [...authority.permissions].sort(), directPublishingEnabled: isOfficialDirectPublishingEnabled(c.env), mediaAttachmentsEnabled: officialMediaJobsEnabled(c.env) && authority.permissions.has('network:author'), mediaPreflightEnabled: c.env.NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED === 'true' && authority.permissions.has('network:author'), ...(tidcsAvEnabled(c.env) && authority.permissions.has('network:author') ? {tidcsAvPreviewEnabled:true} : {}) });
   });
   routes.get('/access/delegations', needs('network:delegate_publisher'), async (c) => {
     c.header('Cache-Control', 'private, no-store');

@@ -198,6 +198,27 @@ describe('platform network moderation routes', () => {
     adminToken = await signAccessToken(adminId, jwtSecret);
   });
 
+  it('P4E native MEDIA routes are unmounted before auth outside explicitly isolated development', async () => {
+    const bucket={put:vi.fn(),get:vi.fn()};
+    const prefix=basePath+'/posts/'+handle+'/tidcs-av';
+    for(const environment of ['production','staging','development'] as const){
+      const response=await app().request(prefix,{method:'GET'},{...env('true'),ENVIRONMENT:environment,TIDCS_PRIVATE_AV_PREVIEW_ENABLED:environment==='development'?'false':'true',TIDCS_PRIVATE_AV_BUCKET:bucket},ctx);
+      expect(response.status).toBe(404);
+    }
+    expect(state.findById).not.toHaveBeenCalled();expect(bucket.get).not.toHaveBeenCalled();expect(bucket.put).not.toHaveBeenCalled();
+  });
+  it('P4E enabled route still requires real session and database-resolved author permission', async () => {
+    const bucket={put:vi.fn(),get:vi.fn()};
+    const enabled={...env('true'),ENVIRONMENT:'development' as const,TIDCS_PRIVATE_AV_PREVIEW_ENABLED:'true',TIDCS_PRIVATE_AV_BUCKET:bucket};
+    const prefix=basePath+'/posts/'+handle+'/tidcs-av';
+    expect((await app().request(prefix,{method:'GET'},enabled,ctx)).status).toBe(401);
+    // An ordinary administrator keeps network:author (SEC-MEDIA-02), so the denial case is an account whose database-resolved authority has no author permission.
+    state.role='support';state.authority={isOwner:false,delegation:null};
+    const denied=await app().request(prefix,{method:'GET',headers:{authorization:`Bearer ${adminToken}`}},enabled,ctx);
+    expect(denied.status).toBe(403);expect(await denied.json()).toMatchObject({success:false,error:{code:'PLATFORM_PERMISSION_DENIED'}});
+    expect(bucket.get).not.toHaveBeenCalled();expect(bucket.put).not.toHaveBeenCalled();
+  });
+
   it.each(ROUTES)(
     '%s %s is a generic 404 with the flag off, before authentication or any service call',
     async (method, path, body) => {
