@@ -21,12 +21,19 @@ export function ToolbarMenu({ label, children }: { label: string; children: Reac
     };
     document.addEventListener('keydown', close);
     document.addEventListener('pointerdown', close);
-    return () => { document.removeEventListener('keydown', close); document.removeEventListener('pointerdown', close); };
+    return () => {
+      document.removeEventListener('keydown', close);
+      document.removeEventListener('pointerdown', close);
+    };
   }, []);
   return (
     <details ref={ref} className="relative shrink-0" data-testid="toolbar-menu">
       <summary className="inline-flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="5" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="12" cy="19" r="2" />
+        </svg>
         <span className="sr-only">{label}</span>
       </summary>
       <div className="absolute end-0 z-30 mt-2 flex max-h-[calc(100svh-72px)] w-64 max-w-[calc(100vw-24px)] flex-col gap-2 overflow-y-auto rounded-[var(--ds-radius)] border border-neutral-300 bg-white p-3 text-neutral-900 shadow-lg dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100">

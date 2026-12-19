@@ -11,11 +11,22 @@ export type StateLabels = Partial<Record<Exclude<DataState, 'value'>, string>>;
 
 export type Figure = { state: 'value'; value: number } | { state: Exclude<DataState, 'value'> };
 
-export const figureOf = (value: number | null | undefined, state: Exclude<DataState, 'value'> = 'unavailable'): Figure =>
+export const figureOf = (
+  value: number | null | undefined,
+  state: Exclude<DataState, 'value'> = 'unavailable',
+): Figure =>
   typeof value === 'number' && Number.isFinite(value) ? { state: 'value', value } : { state };
 
 /** Compact display of a figure: a number only when confirmed; a dash (with an accessible state name) otherwise. */
-export function FigureText({ figure, labels, format = String }: { figure: Figure; labels: StateLabels; format?: (n: number) => string }) {
+export function FigureText({
+  figure,
+  labels,
+  format = String,
+}: {
+  figure: Figure;
+  labels: StateLabels;
+  format?: (n: number) => string;
+}) {
   if (figure.state === 'value') return <span className="tabular-nums">{format(figure.value)}</span>;
   return (
     <span title={labels[figure.state] ?? labels.unavailable}>
@@ -26,9 +37,21 @@ export function FigureText({ figure, labels, format = String }: { figure: Figure
 }
 
 /** Empty, feature-disabled, unauthorized or unavailable notice for a whole panel: one shared look, role=status so it is announced. */
-export function StateNotice({ kind, children, className = '' }: { kind: 'empty' | 'disabled' | 'unauthorized' | 'unavailable' | 'loading'; children: ReactNode; className?: string }) {
+export function StateNotice({
+  kind,
+  children,
+  className = '',
+}: {
+  kind: 'empty' | 'disabled' | 'unauthorized' | 'unavailable' | 'loading';
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <p role="status" data-state={kind} className={`rounded-[var(--ds-radius)] bg-current/5 px-3 py-2 text-[length:var(--ds-text-secondary)] opacity-90 ${className}`}>
+    <p
+      role="status"
+      data-state={kind}
+      className={`rounded-[var(--ds-radius)] bg-current/5 px-3 py-2 text-[length:var(--ds-text-secondary)] opacity-90 ${className}`}
+    >
       {children}
     </p>
   );
