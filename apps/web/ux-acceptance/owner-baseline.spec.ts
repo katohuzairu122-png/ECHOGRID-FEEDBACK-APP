@@ -129,14 +129,23 @@ test('business owner routes: measurements and screenshots', async ({ page }) => 
   expect(box.width).toBeGreaterThanOrEqual(43);
   expect(box.height).toBeGreaterThanOrEqual(43);
   const sheet = page.getByRole('dialog');
-  // The button is server-rendered before it is hydrated, so a click that lands too early is repeated until the Menu opens.
-  await expect(async () => {
-    await page
-      .getByRole('navigation', { name: 'Business workspace' })
-      .getByRole('button', { name: /Menu/ })
-      .click();
-    await expect(sheet).toBeVisible({ timeout: 2000 });
-  }).toPass({ timeout: 20_000 });
+  // The button is server-rendered before it is hydrated, so a click that lands too early is repeated until the Menu opens. If the shared API's
+  // per-minute limit left the Menu without its destinations, wait the window out, reload and open it again (never relaxed, never skipped).
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await expect(async () => {
+      if (!(await sheet.isVisible())) {
+        await page
+          .getByRole('navigation', { name: 'Business workspace' })
+          .getByRole('button', { name: /Menu/ })
+          .click({ timeout: 3_000 });
+      }
+      await expect(sheet).toBeVisible({ timeout: 2000 });
+    }).toPass({ timeout: 20_000 });
+    if (await sheet.getByRole('link', { name: 'Business Overview' }).isVisible()) break;
+    console.log(`[ux] Menu without destinations (likely rate limited); waiting 35s, reload ${attempt + 1}`);
+    await page.waitForTimeout(35_000);
+    await gotoWithRecovery(page, '/dashboard/branches');
+  }
   await expect(sheet.getByRole('link', { name: 'Business Overview' })).toBeVisible();
   await expect(sheet.getByRole('link', { name: 'Branches' })).toBeVisible();
   await expect(sheet.getByRole('link', { name: 'Legal Center' })).toBeVisible();
