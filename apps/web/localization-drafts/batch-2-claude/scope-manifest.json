@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2461,
+  "sourceKeysInNamespaces": 2472,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2393,
+  "inScope": 2404,
   "byBatch": {
     "b1-shared-ui": 336,
     "b2-dashboard": 642,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 711,
+    "b5-platform": 722,
     "b6-legal": 197
   },
   "keys": [
@@ -8336,6 +8336,51 @@
       "batch": "b5-platform"
     },
     {
+      "key": "platform.console.adminCategories.billing",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.adminCategories.business",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.adminCategories.customers",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.adminCategories.legal",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.adminCategories.moderation",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.adminCategories.network",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.adminCategories.operations",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.adminCategories.publishing",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.console.adminWorkspacesTitle",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
       "key": "platform.console.business.branches",
       "namespace": "platform",
       "batch": "b5-platform"
@@ -10692,6 +10737,16 @@
     },
     {
       "key": "platform.nav.networkModeration",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.overview",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.nav.reports",
       "namespace": "platform",
       "batch": "b5-platform"
     },

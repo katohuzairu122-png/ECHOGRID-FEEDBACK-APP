@@ -18,7 +18,9 @@
     "more": "Más",
     "close": "Cerrar",
     "customers": "Clientes",
-    "verification": "Verificación de negocios"
+    "verification": "Verificación de negocios",
+    "overview": "Resumen",
+    "reports": "Informes"
   },
   "accessDenied": {
     "title": "Se requiere acceso de administrador de plataforma",
@@ -828,6 +830,17 @@
       "errApprover": "Quien propuso una corrección no puede aprobarla.",
       "errRevision": "La versión de este idioma no ha cambiado desde la propuesta. Publique primero el cambio gobernado.",
       "back": "Volver a la gobernanza de traducciones"
-    }
+    },
+    "adminCategories": {
+      "business": "Gestión de negocios",
+      "customers": "Gestión de clientes",
+      "moderation": "Moderación y cumplimiento",
+      "billing": "Facturación y suscripciones",
+      "network": "Red de negocios",
+      "publishing": "Publicación y comunicaciones",
+      "legal": "Legal y gobernanza",
+      "operations": "Operaciones de la plataforma"
+    },
+    "adminWorkspacesTitle": "Espacios de trabajo administrativos"
   }
 }

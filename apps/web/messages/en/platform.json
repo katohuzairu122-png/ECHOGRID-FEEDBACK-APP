@@ -18,7 +18,9 @@
     "more": "More",
     "close": "Close",
     "customers": "Customers",
-    "verification": "Business verification"
+    "verification": "Business verification",
+    "overview": "Overview",
+    "reports": "Reports"
   },
   "accessDenied": {
     "title": "Platform admin access required",
@@ -828,6 +830,17 @@
       "errApprover": "The person who proposed a correction cannot approve it.",
       "errRevision": "This language's revision has not changed since the proposal. Release the governed change first.",
       "back": "Back to translation governance"
-    }
+    },
+    "adminCategories": {
+      "business": "Business management",
+      "customers": "Customer management",
+      "moderation": "Moderation and compliance",
+      "billing": "Billing and subscriptions",
+      "network": "Business network",
+      "publishing": "Publishing and communications",
+      "legal": "Legal and governance",
+      "operations": "Platform operations"
+    },
+    "adminWorkspacesTitle": "Administrative workspaces"
   }
 }

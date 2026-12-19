@@ -10,9 +10,7 @@ import { cn } from '@/lib/utils';
 import { WorkspaceThemeRoot } from '@/components/workspace/workspace-theme';
 import { WorkspaceShell } from '@/components/workspace/workspace-shell';
 import { PlatformNav } from './platform-nav';
-import { ConsoleButton } from '@/components/workspace/console-button';
-import { VerificationAttention } from './verification-attention';
-import { OperationalInboxBadge } from '@/components/workspace/operational-inbox-badge';
+import { PlatformToolbar } from './platform-toolbar';
 
 /**
  * Three layers of gating, same defense-in-depth reasoning as
@@ -53,24 +51,13 @@ export default async function PlatformLayout({ children }: { children: React.Rea
   }
 
   const shell = await getTranslations('common.workspace');
-  const cc = await getTranslations('platform.console.cc');
   return (
     <WorkspaceShell
+      density="compact"
       navigation={<PlatformNav role={user.platformRole} />}
       skipLabel={shell('skip')}
       back={{ home: '/platform', label: shell('back') }}
-      context={
-        <>
-          <p className="text-sm font-semibold">{shell('platform')}</p>
-          <ConsoleButton href="/dashboard" label={shell('businessConsole')} />
-          {user.platformRole === 'admin' && user.impersonatedBy === null && (
-            <>
-              <OperationalInboxBadge scope="platform" />
-              <VerificationAttention label={cc('verifications')} unavailableLabel={cc('unavailable')} />
-            </>
-          )}
-        </>
-      }
+      context={<PlatformToolbar role={user.platformRole} impersonating={user.impersonatedBy !== null} />}
     >
       {children}
     </WorkspaceShell>

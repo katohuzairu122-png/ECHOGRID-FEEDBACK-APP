@@ -18,7 +18,9 @@
     "more": "Plus",
     "close": "Fermer",
     "customers": "Clients",
-    "verification": "Vérification des entreprises"
+    "verification": "Vérification des entreprises",
+    "overview": "Vue d'ensemble",
+    "reports": "Signalements"
   },
   "accessDenied": {
     "title": "Accès administrateur de la plateforme requis",
@@ -828,6 +830,17 @@
       "errApprover": "La personne qui a proposé une correction ne peut pas l’approuver.",
       "errRevision": "La version de cette langue n’a pas changé depuis la proposition. Publiez d’abord le changement encadré.",
       "back": "Retour à la gouvernance des traductions"
-    }
+    },
+    "adminCategories": {
+      "business": "Gestion des entreprises",
+      "customers": "Gestion des clients",
+      "moderation": "Modération et conformité",
+      "billing": "Facturation et abonnements",
+      "network": "Réseau d'entreprises",
+      "publishing": "Publication et communications",
+      "legal": "Juridique et gouvernance",
+      "operations": "Opérations de la plateforme"
+    },
+    "adminWorkspacesTitle": "Espaces de travail d'administration"
   }
 }

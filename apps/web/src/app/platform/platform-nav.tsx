@@ -8,14 +8,26 @@ import { DEPARTMENT_IDS, workspacesFor, type ConsoleControls } from '@/lib/platf
 /** Deployment controls that gate a workspace's listing (the API and page still enforce their own gates). */
 export const consoleControls = (): ConsoleControls => ({ GOV_ENG_SUPPORT_WEB_ENABLED: process.env.GOV_ENG_SUPPORT_WEB_ENABLED === 'true', QUALITY_REPORTS_ENABLED: process.env.QUALITY_REPORTS_ENABLED === 'true', TRANSLATION_GOVERNANCE_ENABLED: process.env.TRANSLATION_GOVERNANCE_ENABLED === 'true' });
 
+const PRIMARY_HREFS = ['/platform', '/platform/businesses', '/platform/customers', '/platform/customers/reports'];
+
 type PlatformRole = NonNullable<CurrentUserDto['platformRole']>;
-export async function PlatformNav({ role }: { role: PlatformRole }) {
+/** Display label of a registry workspace (shared by the navigation and the dashboard categories). */
+export async function workspaceLabeller(): Promise<(key: string) => string> {
   const t = await getTranslations('platform.nav');
   const tc = await getTranslations('platform.console');
   const ts = await getTranslations('common.tentashipCampaign');
+  return (key) => (key === 'console:shuffle' ? ts('title') : key.startsWith('console:') ? tc(`workspaces.${key.slice(8)}` as 'workspaces.support') : t(key as 'directory'));
+}
+
+export async function PlatformNav({ role }: { role: PlatformRole }) {
+  const t = await getTranslations('platform.nav');
+  const tc = await getTranslations('platform.console');
   const controls = consoleControls();
-  const labelOf = (key: string) => (key === 'console:shuffle' ? ts('title') : key.startsWith('console:') ? tc(`workspaces.${key.slice(8)}` as 'workspaces.support') : t(key as 'directory'));
-  const items = DEPARTMENT_IDS.flatMap((id) => workspacesFor(id, role, controls).map((w) => ({ href: w.href, label: labelOf(w.label), icon: w.icon })));
+  const labelOf = await workspaceLabeller();
+  const cc = await getTranslations('platform.console.cc');
+  // ADMIN-UX-01J: the five primary entries are Overview, Businesses, Customers, Reports and More; the registry stays the single source of every workspace.
+  const primaryLabels: Record<string, string> = { '/platform': t('overview'), '/platform/businesses': cc('businesses'), '/platform/customers/reports': t('reports') };
+  const items = DEPARTMENT_IDS.flatMap((id) => workspacesFor(id, role, controls).map((w) => ({ href: w.href, label: primaryLabels[w.href] ?? labelOf(w.label), icon: w.icon })));
   const groups = DEPARTMENT_IDS.flatMap((id) => {
     const hrefs = workspacesFor(id, role, controls).map((w) => w.href);
     return hrefs.length ? [{ id, label: tc(`departments.${id}`), hrefs }] : [];
@@ -28,6 +40,7 @@ export async function PlatformNav({ role }: { role: PlatformRole }) {
       moreLabel={t('more')}
       closeLabel={t('close')}
       groups={groups}
+      primaryHrefs={PRIMARY_HREFS}
       items={[...items, { href: '/dashboard', label: t('backToDashboard'), icon: 'arrow' }]}
       utilities={
         <>
