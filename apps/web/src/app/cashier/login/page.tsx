@@ -5,6 +5,7 @@ import { CashierLoginForm } from './cashier-login-form';
 import { Logo } from '@/components/brand';
 import { canOfferCashierLanguage } from '@/lib/cashier/language-handoff-server';
 import { CashierLanguageOffer } from '@/components/cashier/cashier-language-offer';
+import { PreviewLanguageSelector } from '@/components/preview-language-selector';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 /**
@@ -12,7 +13,11 @@ import { ThemeToggle } from '@/components/theme/theme-toggle';
  * so a refusal can never bounce between the sign-in and the app. Otherwise a device that already has a session goes
  * straight to the counter (the layout re-validates it) and a lapsed access token is renewed by the refresh handler.
  */
-export default async function CashierLoginPage({ searchParams }: { searchParams: Promise<{ reason?: string }> }) {
+export default async function CashierLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ reason?: string }>;
+}) {
   const { reason } = await searchParams;
   if (!reason) {
     if (await getCashierAccessToken()) redirect('/cashier');
@@ -22,9 +27,12 @@ export default async function CashierLoginPage({ searchParams }: { searchParams:
     <>
       <div className="flex items-center justify-between gap-3 px-3 pt-2">
         <Logo iconSize={28} />
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <PreviewLanguageSelector toolbar />
+          <ThemeToggle />
+        </div>
       </div>
-      {await canOfferCashierLanguage() && <CashierLanguageOffer />}
+      {(await canOfferCashierLanguage()) && <CashierLanguageOffer />}
       <CashierLoginForm showInstall={canPromoteCashierInstall()} />
     </>
   );
