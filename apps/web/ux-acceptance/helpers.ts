@@ -5,3 +5,24 @@ import { collapseDevelopmentBadge } from '../e2e/helpers/development-chrome';
 export function collapseDevelopmentChrome(page: Page) {
   return collapseDevelopmentBadge(page);
 }
+
+/**
+ * Navigates and returns only once the route rendered rather than its error view. The API enforces a real per-minute
+ * request limit that is not relaxed for tests; a long run can reach it, which renders the error boundary. The window is
+ * waited out and the route reloaded (three times at most) so an error view is never measured as if it were the page.
+ */
+export async function gotoSettled(page: Page, route: string) {
+  let response = await page.goto(route);
+  for (let i = 0; i < 3; i++) {
+    await page.waitForTimeout(400);
+    const errored = await page.locator('[data-testid="error-state"]').count();
+    const shell = await page.locator('[data-testid="context-title"]').count();
+    if (!errored && shell) return response;
+    console.log(
+      `[ux] ${route}: ${errored ? 'error view' : 'no shell'} (likely rate limited); waiting 35s, reload ${i + 1}`,
+    );
+    await page.waitForTimeout(35_000);
+    response = await page.goto(route);
+  }
+  return response;
+}
