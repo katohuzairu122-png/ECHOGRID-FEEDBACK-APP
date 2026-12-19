@@ -226,9 +226,11 @@ Status words are strict: a route is "verified" only where an authenticated brows
 | --- | --- | --- | --- |
 | `/dashboard/{overview,loyalty,branches,community,feedback,settings}` | Owner | `ux-acceptance/owner-baseline.spec.ts` (360/390/1280, light and dark) | Verified locally; hosted CI pending |
 | `/dashboard/{overview,loyalty,branches,community,settings}` and `/dashboard/settings/team` | Manager, Staff | `ux-acceptance/team-roles.spec.ts` (invitation flow; navigation is a subset of the owner's; staff lands on the scan workspace) | Verified locally; hosted CI pending |
-| `/dashboard/settings/team` members | Owner | Shared DataTable, DetailDrawer and ConfirmDialog adopted; drawer and dialog fit at 390 and 1280 px | Implemented, verified locally |
+| `/dashboard/settings/team` members and pending invitations | Owner | Shared DataTable, DetailDrawer, ConfirmDialog and CompactList adopted; drawer and dialog fit at 390 and 1280 px; pending list measured at 320, 390 and 1280 px | Implemented, verified locally |
 | `/platform`, `/platform/{businesses,customers,staff}` | Administrator, support, billing, no platform role | `ux-acceptance/platform-roles.spec.ts` | Verified locally; hosted CI pending |
 | `/loyalty/dashboard/{community,messages,notifications,profile,qr,loyalties,surveys,settlements}` | Customer | `e2e/customer-shell-acceptance.spec.ts` (ten widths, light/dark, Arabic RTL, 200% text, no business or platform destination in navigation) | Verified locally; hosted CI pending |
-| `/cashier`, `/cashier/redeem`, `/cashier/account` | Cashier | Unit tests only; needs the dedicated cashier host fixture | Blocked: no authenticated browser run |
-| Restricted customer | Customer under deletion hold | Existing CUST-DEL-02 flow; shell measurement not repeated | Not verified |
+| `/cashier`, `/cashier/redeem`, `/cashier/account` | Cashier | `ux-acceptance/cashier-role.spec.ts`: owner creates a managed cashier through the real cashier-account API (password re-authentication included), the cashier signs in with business code, username and password; six widths, light and dark; header holds no language or theme control; Account tab does | Verified locally; hosted CI pending |
+| `/loyalty/deletion/pending` and the closed dashboard | Restricted customer (deletion pending) | `e2e/customer-shell-acceptance.spec.ts`: six widths, light and dark, no dashboard link, `/loyalty/dashboard*` redirects to the pending page | Verified locally; hosted CI pending |
 | Firefox and WebKit | All | Not installed in this environment | Not run |
+
+Observed, not changed: the root layout's inline theme-initialisation script logs React's development warning "Encountered a script tag while rendering React component" on client navigation (cashier run); it is the documented pre-existing pattern and is not a hydration mismatch. A transient API rate limit shows the dashboard's "We couldn't confirm your access" state, which is the intended fail-closed behaviour.

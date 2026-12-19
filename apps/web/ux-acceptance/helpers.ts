@@ -15,7 +15,9 @@ export async function gotoSettled(page: Page, route: string) {
   let response = await page.goto(route);
   for (let i = 0; i < 3; i++) {
     await page.waitForTimeout(400);
-    const errored = await page.locator('[data-testid="error-state"]').count();
+    const errored =
+      (await page.locator('[data-testid="error-state"]').count()) +
+      (await page.getByRole('heading', { name: /couldn.t confirm your access/i }).count());
     const shell = await page.locator('[data-testid="context-title"]').count();
     if (!errored && shell) return response;
     console.log(

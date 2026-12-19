@@ -33,7 +33,7 @@ const ROUTES = [
   'settlements',
 ].map((r) => `/loyalty/dashboard/${r}`);
 
-async function confirmationLink(page: Page): Promise<string> {
+async function confirmationLink(page: Page, address: string): Promise<string> {
   const response = await page.request.get(
     `${api}/__test/mailbox?recipient=${encodeURIComponent(recipient)}`,
     { headers: fixtureHeaders },
@@ -61,7 +61,7 @@ test('customer workspace: all routes, ten widths, light/dark, RTL, 200% text', a
   await page.getByLabel('Confirm password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Send confirmation link' }).click();
   await expect(page.getByRole('heading', { name: 'Check your email' })).toBeVisible();
-  await page.goto(await confirmationLink(page));
+  await page.goto(await confirmationLink(page, recipient));
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
 
@@ -129,6 +129,56 @@ test('customer workspace: all routes, ten widths, light/dark, RTL, 200% text', a
   }
   if (hydration.length)
     failures.push(`hydration mismatches: ${hydration.length} e.g. ${hydration[0]}`);
+  // RESTRICTED shell: the same customer now requests account deletion. Only the pending-deletion page is reachable and it is held to the same standard.
+  await page
+    .context()
+    .addCookies([{ name: 'ff_locale', value: 'en', url: 'http://localhost:3000' }]);
+  await page.goto('/loyalty/dashboard/profile/manage');
+  await page.locator('#deletion-password').fill(password);
+  await page.getByRole('checkbox', { name: /I understand that all sessions/ }).check();
+  await page.getByRole('button', { name: 'Request account deletion' }).click();
+  await expect(page).toHaveURL(/\/loyalty\/login\?next=/);
+  await page.goto('/loyalty/login/email?next=%2Floyalty%2Fdeletion%2Fpending');
+  await page.getByLabel('Email', { exact: true }).fill(recipient);
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(page).toHaveURL(/\/loyalty\/deletion\/pending/);
+
+  for (const theme of ['light', 'dark'] as const) {
+    await page
+      .context()
+      .addCookies([{ name: 'tentaship-theme', value: theme, url: 'http://localhost:3000' }]);
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto('/loyalty/deletion/pending');
+    await expect(
+      page.getByRole('heading', { name: 'Your account deletion is pending' }),
+    ).toBeVisible();
+    for (const width of [320, 360, 390, 768, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForTimeout(200);
+      const m = await measure(page, '/loyalty/deletion/pending', width, theme);
+      const foreign = m.navLinks.filter((l) =>
+        /^\/(dashboard|platform|cashier|loyalty\/dashboard)(\/|$)/.test(l),
+      );
+      const problems = [
+        m.overflow > 1 && `overflow ${m.overflow}`,
+        m.overlaps > 0 && `overlaps ${m.overlapDetail.join('|')}`,
+        m.rawKeys.length > 0 && `raw keys ${m.rawKeys.join(',')}`,
+        foreign.length > 0 && `dashboard links ${foreign.join(',')}`,
+      ].filter(Boolean);
+      if (problems.length) failures.push(`${theme} @${width}: ${problems.join('; ')}`);
+    }
+  }
+  for (const route of [
+    '/loyalty/dashboard',
+    '/loyalty/dashboard/community',
+    '/loyalty/dashboard/profile',
+  ]) {
+    await page.goto(route);
+    if (!/\/loyalty\/deletion\/pending/.test(page.url()))
+      failures.push(`restricted customer reached ${route} -> ${new URL(page.url()).pathname}`);
+  }
+
   console.log(`[ux] customer failures: ${failures.length}\n${failures.join('\n')}`);
   expect(failures).toEqual([]);
 });

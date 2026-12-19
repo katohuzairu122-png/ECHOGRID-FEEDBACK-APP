@@ -13,6 +13,7 @@ import {
 } from '@/lib/actions/team';
 import { TeamActionButton } from './team-action-button';
 import { TeamMembers } from './team-members';
+import { CompactList } from '@/components/ds/compact-list';
 
 type TeamData = {
   members: Array<{
@@ -115,27 +116,14 @@ export default async function TeamSettingsPage({
           <CardTitle>{t('pendingTitle')}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
-          {visibleInvites.length === 0 ? (
-            <p className="text-sm text-neutral-500">{t('pendingEmpty')}</p>
-          ) : (
-            visibleInvites.map((invitation) => (
-              <div
-                key={invitation.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 p-4"
-              >
-                <div>
-                  <p className="font-medium">
-                    <bdi dir="ltr">{invitation.email}</bdi>
-                  </p>
-                  <p className="text-sm text-neutral-500">
-                    {invitation.role.name} · {invitation.branch?.name ?? t('allBranches')} ·{' '}
-                    {t('expires', {
-                      date: format.dateTime(new Date(invitation.expiresAt), {
-                        dateStyle: 'medium',
-                      }),
-                    })}
-                  </p>
-                </div>
+          <CompactList
+            label={t('pendingTitle')}
+            empty={t('pendingEmpty')}
+            items={visibleInvites.map((invitation) => ({
+              id: invitation.id,
+              title: <bdi dir="ltr">{invitation.email}</bdi>,
+              meta: `${invitation.role.name} · ${invitation.branch?.name ?? t('allBranches')} · ${t('expires', { date: format.dateTime(new Date(invitation.expiresAt), { dateStyle: 'medium' }) })}`,
+              trailing: (
                 <div className="flex gap-2">
                   <TeamActionButton
                     action={resendInvitationAction.bind(null, invitation.id)}
@@ -148,9 +136,9 @@ export default async function TeamSettingsPage({
                     pendingLabel={t('cancelling')}
                   />
                 </div>
-              </div>
-            ))
-          )}
+              ),
+            }))}
+          />
         </CardContent>
       </Card>
     </div>

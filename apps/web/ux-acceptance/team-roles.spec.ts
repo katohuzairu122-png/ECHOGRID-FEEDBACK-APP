@@ -57,6 +57,7 @@ async function memberContext(
   role: 'Manager' | 'Staff',
   label: string,
   unique: number,
+  whilePending?: () => Promise<void>,
 ) {
   const access = (await ownerPage.context().cookies('http://localhost:3000')).find(
     (c) => c.name === 'ff_access_token',
@@ -94,6 +95,7 @@ async function memberContext(
   psql(
     `UPDATE team_invitations SET token_hash = '${createHash('sha256').update(token).digest('hex')}' WHERE email = '${email}' AND accepted_at IS NULL`,
   );
+  await whilePending?.();
   const ctx = await browser.newContext({ baseURL: 'http://localhost:3000' });
   const page = await ctx.newPage();
   await collapseDevelopmentChrome(page);
@@ -127,12 +129,32 @@ test('manager and staff: dashboard routes are clean and permission-filtered', as
   await gotoSettled(page, '/dashboard/overview');
   const ownerNav = new Set((await measure(page, '/dashboard/overview', 1280, 'light')).navLinks);
 
+  const whilePending = async () => {
+    // The invitation exists but is not accepted yet: it shows in the shared compact list with its resend and cancel actions.
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await gotoSettled(page, '/dashboard/settings/team');
+      await expect(page.getByTestId('compact-list')).toBeVisible();
+      const m = await measureSettled(page, () =>
+        measure(page, '/dashboard/settings/team', width, 'light'),
+      );
+      expect(m.overflow, `pending list overflow at ${width}`).toBeLessThanOrEqual(1);
+      expect(m.overlaps, `pending list overlaps at ${width} ${m.overlapDetail.join('|')}`).toBe(0);
+    }
+  };
   const navByRole: Record<string, Set<string>> = {};
   for (const [role, label] of [
     ['Manager', 'manager'],
     ['Staff', 'staff'],
   ] as const) {
-    const { page: p, ctx } = await memberContext(browser, page, role, label, unique);
+    const { page: p, ctx } = await memberContext(
+      browser,
+      page,
+      role,
+      label,
+      unique,
+      role === 'Staff' ? whilePending : undefined,
+    );
     const links = new Set<string>();
     const redirects = new Set<string>();
     for (const theme of ['light', 'dark'] as const) {

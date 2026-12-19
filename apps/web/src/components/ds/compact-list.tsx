@@ -42,12 +42,15 @@ export function CompactList({
       )}
     >
       {items.map((i) => (
-        <li key={i.id} className="flex min-h-11 items-center justify-between gap-3 px-3 py-2">
-          <div className="min-w-0">
+        <li
+          key={i.id}
+          className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2"
+        >
+          <div className="min-w-0 flex-1 basis-40">
             <div className="break-words text-sm font-medium">{i.title}</div>
             {i.meta ? <div className="break-words text-xs opacity-70">{i.meta}</div> : null}
           </div>
-          {i.trailing ? <div className="shrink-0 text-sm tabular-nums">{i.trailing}</div> : null}
+          {i.trailing ? <div className="text-sm tabular-nums">{i.trailing}</div> : null}
         </li>
       ))}
     </ul>
