@@ -1025,6 +1025,11 @@
 .workspace[data-density='compact'][data-ws-theme='light'] .mobileHeader :global(.text-white) {
   color: var(--ws-text);
 }
+/* The mint "ship" of the wordmark is 1.8:1 on the Day chrome (axe, WCAG 1.4.3); it takes the Day accent text colour, the brand mint stays on Night. */
+.workspace[data-density='compact'][data-ws-theme='light'] .sidebar :global(.text-brand-400),
+.workspace[data-density='compact'][data-ws-theme='light'] .mobileHeader :global(.text-brand-400) {
+  color: var(--ws-accent-text);
+}
 
 /* OD-02 A: the business name is already in the toolbar, so the repeated page eyebrow is not shown in the compact shell. */
 .workspace[data-density='compact'] .eyebrow {
