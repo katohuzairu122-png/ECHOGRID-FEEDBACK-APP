@@ -23,6 +23,7 @@ const ROUTES = [
   '/dashboard/branches',
   '/dashboard/community',
   '/dashboard/settings',
+  '/dashboard/settings/team',
 ];
 const API = 'http://localhost:8787/api/v1';
 const PASSWORD = 'a-strong-test-password';
@@ -173,6 +174,30 @@ test('manager and staff: dashboard routes are clean and permission-filtered', as
     navByRole[role] = links;
     redirects.forEach((r) => console.log(`[ux] redirect ${r}`));
     await ctx.close();
+  }
+  // Shared components in a real workspace: the member table opens the detail drawer, and revoking asks for confirmation first.
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await gotoSettled(page, '/dashboard/settings/team');
+    const accessButton = page.getByRole('button', { name: /^Access: UX manager/ }).first();
+    await expect(async () => {
+      await accessButton.click();
+      await expect(page.getByTestId('detail-drawer')).toBeVisible({ timeout: 2000 });
+    }).toPass({ timeout: 20_000 });
+    const drawer = page.getByTestId('detail-drawer');
+    const box = (await drawer.boundingBox())!;
+    expect(box.x + box.width, `drawer fits ${width}px`).toBeLessThanOrEqual(width + 1);
+    await drawer.getByRole('button', { name: 'Revoke access' }).click();
+    const dialog = page.getByTestId('confirm-dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeVisible();
+    const dbox = (await dialog.boundingBox())!;
+    expect(dbox.x, `dialog left edge at ${width}px`).toBeGreaterThanOrEqual(-1);
+    expect(dbox.x + dbox.width, `dialog right edge at ${width}px`).toBeLessThanOrEqual(width + 1);
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    await expect(dialog).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('detail-drawer')).toHaveCount(0);
   }
   const dash = (s: Set<string>) => [...s].filter((l) => l.startsWith('/dashboard')).sort();
   console.log(`[ux] owner nav: ${dash(ownerNav).join(' ')}`);

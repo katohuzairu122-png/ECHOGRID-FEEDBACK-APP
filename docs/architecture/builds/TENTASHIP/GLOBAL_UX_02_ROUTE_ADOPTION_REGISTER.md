@@ -218,3 +218,17 @@ Summary: Intentionally exempted: 47, Adopted: 165
 | `/support/account-access` | Intentionally exempted | Legal and governance documents keep their reviewed, accessible reading layout and AppFooter links (legal accessibility) |
 | `/terms` | Intentionally exempted | Legal and governance documents keep their reviewed, accessible reading layout and AppFooter links (legal accessibility) |
 | `/verify-email` | Intentionally exempted | Authentication and recovery flows keep their dedicated layout; tokens apply, no structural change (security-sensitive) |
+
+## OD-03 verification addendum (authenticated evidence, local Chromium)
+Status words are strict: a route is "verified" only where an authenticated browser run measured it.
+
+| Surface | Identity | Evidence | Status |
+| --- | --- | --- | --- |
+| `/dashboard/{overview,loyalty,branches,community,feedback,settings}` | Owner | `ux-acceptance/owner-baseline.spec.ts` (360/390/1280, light and dark) | Verified locally; hosted CI pending |
+| `/dashboard/{overview,loyalty,branches,community,settings}` and `/dashboard/settings/team` | Manager, Staff | `ux-acceptance/team-roles.spec.ts` (invitation flow; navigation is a subset of the owner's; staff lands on the scan workspace) | Verified locally; hosted CI pending |
+| `/dashboard/settings/team` members | Owner | Shared DataTable, DetailDrawer and ConfirmDialog adopted; drawer and dialog fit at 390 and 1280 px | Implemented, verified locally |
+| `/platform`, `/platform/{businesses,customers,staff}` | Administrator, support, billing, no platform role | `ux-acceptance/platform-roles.spec.ts` | Verified locally; hosted CI pending |
+| `/loyalty/dashboard/{community,messages,notifications,profile,qr,loyalties,surveys,settlements}` | Customer | `e2e/customer-shell-acceptance.spec.ts` (ten widths, light/dark, Arabic RTL, 200% text, no business or platform destination in navigation) | Verified locally; hosted CI pending |
+| `/cashier`, `/cashier/redeem`, `/cashier/account` | Cashier | Unit tests only; needs the dedicated cashier host fixture | Blocked: no authenticated browser run |
+| Restricted customer | Customer under deletion hold | Existing CUST-DEL-02 flow; shell measurement not repeated | Not verified |
+| Firefox and WebKit | All | Not installed in this environment | Not run |
