@@ -21,11 +21,11 @@ export function workspaceParentPath(pathname: string, home: string): string | nu
  * Top-of-page back navigation. Uses real history when the previous entry is on this site, otherwise the parent
  * route. The arrow is mirrored in right-to-left languages. Presentation only.
  */
-export function BackButton({ home, label, compact = false }: { home: string; label: string; compact?: boolean }) {
+export function BackButton({ home, label, compact = false, roots = [] }: { home: string; label: string; compact?: boolean; /** Root-level destinations (the primary navigation): no backward arrow is shown on them. */ roots?: string[] }) {
   const pathname = usePathname();
   const router = useRouter();
   const fallback = workspaceParentPath(pathname, home);
-  if (!fallback) return null;
+  if (!fallback || roots.includes(pathname.replace(/\/+$/, ''))) return null;
 
   const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;

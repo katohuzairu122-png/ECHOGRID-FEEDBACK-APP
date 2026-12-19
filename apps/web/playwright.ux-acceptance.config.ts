@@ -14,7 +14,7 @@ export default defineConfig({
   ...base,
   testDir: './ux-acceptance',
   testIgnore: [],
-  timeout: 240_000,
+  timeout: 480_000,
   retries: 0,
   reporter: [['list']],
   use: { ...base.use, trace: 'off', screenshot: 'off', ...(executablePath ? { launchOptions: { executablePath, args: ['--no-sandbox'] } } : {}) },

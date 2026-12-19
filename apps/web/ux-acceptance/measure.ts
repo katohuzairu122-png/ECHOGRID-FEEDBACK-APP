@@ -4,7 +4,7 @@ export interface PageMetrics {
   route: string; width: number; theme: string;
   overflow: number; overlaps: number; overlapDetail: string[]; smallTargets: number;
   headerHeight: number; metricPanelHeight: number; shortcuts: number; rawKeys: string[];
-  navLinks: string[]; navBackgroundLuminance: number | null; pageBackgroundLuminance: number | null; firstScreenControls: number;
+  navLinks: string[]; navBackgroundLuminance: number | null; pageBackgroundLuminance: number | null; firstScreenControls: number; headerTitle: string; headerText: string; backControls: number; textBackLinks: number; visibleH1: string[]; headerControls: number;
 }
 
 /** One in-page measurement. Geometry AND content quality signals; geometry alone is never treated as proof of a professional interface. */
@@ -40,6 +40,12 @@ export function measure(page: Page, route: string, width: number, theme: string)
       navLinks: [...document.querySelectorAll('nav a')].filter(vis).map((a) => a.getAttribute('href') ?? ''),
       navBackgroundLuminance: nav ? lum(getComputedStyle(nav).backgroundColor) : null,
       pageBackgroundLuminance: lum(getComputedStyle(document.body).backgroundColor),
+      headerTitle: (document.querySelector('[data-testid="context-title"]')?.textContent ?? '').trim(),
+      headerText: header ? (header as HTMLElement).innerText.trim().replace(/\s+/g, ' ') : '',
+      backControls: document.querySelectorAll('[data-testid="back-button"]').length,
+      textBackLinks: [...document.querySelectorAll('main a, main button')].filter((e) => vis(e) && /^\s*(back)\s*$/i.test(e.textContent ?? '')).length,
+      visibleH1: [...document.querySelectorAll('main h1')].filter((e) => vis(e) && e.getBoundingClientRect().width > 2 && e.getBoundingClientRect().height > 2).map((e) => (e.textContent ?? '').trim()),
+      headerControls: header ? [...header.querySelectorAll('a, button, select')].filter(vis).length : 0,
       firstScreenControls: rects.filter((x) => x.r.top < window.innerHeight && x.r.bottom > 0).length,
     };
   }, { route, width, theme });

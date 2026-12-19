@@ -1,8 +1,9 @@
+import { getCurrencyOptions } from '@/lib/currencies';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import type { BusinessCategoryDto, CurrentUserDto } from '@echo-grid-feedback/shared-types';
 import { LOCALE_LABELS } from '@echo-grid-feedback/shared-types';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
 import { apiFetch } from '@/lib/api-client';
 import { getMyAccess } from '@/lib/permissions';
@@ -53,7 +54,7 @@ export default async function BusinessProfilePage() {
         </CardHeader>
         <CardContent>
           {canEdit ? (
-            <SettingsForm business={business} {...(categories === undefined ? {} : { categories })} />
+            <SettingsForm business={business} currencies={getCurrencyOptions(await getLocale(), business.defaultCurrency)} {...(categories === undefined ? {} : { categories })} />
           ) : (
             <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
               <div><dt className="text-neutral-500">{t('name')}</dt><dd>{business.name}</dd></div>

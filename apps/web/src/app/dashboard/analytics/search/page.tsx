@@ -115,7 +115,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           {t('backToOverview')}
         </Link>
         <h1 className="mt-1 text-2xl font-semibold text-neutral-900">{t('title')}</h1>
-        <p className="text-sm text-neutral-500">{business.name}</p>
+        <p data-business-eyebrow="" className="text-sm text-neutral-500">{business.name}</p>
       </div>
 
       <Card>

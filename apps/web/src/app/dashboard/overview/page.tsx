@@ -13,7 +13,7 @@ import {
   WorkspaceState,
 } from '@/components/workspace/overview-components';
 import { LandingIcon } from '@/components/landing/landing-icon';
-import { Button, Select, SentimentTrendChart, buttonVariants } from '@/components/ui';
+import { Button, Select, SentimentTrendChart } from '@/components/ui';
 import styles from '@/components/workspace/workspace.module.css';
 import { SentimentBreakdown } from '@/components/workspace/sentiment-breakdown';
 
@@ -38,7 +38,7 @@ export default async function BusinessOverviewPage({
     getBusinessOverview(business.id, requestedBranch),
   ]);
   const { items: authorized } = await authorizedBusinessItems();
-  const shortcuts = authorized.filter((i) => i.href !== '/dashboard/overview' && i.href !== '/support' && i.href !== '/dashboard/profile');
+  const shortcuts = authorized.filter((i) => i.href !== '/dashboard/overview' && i.href !== '/support' && i.href !== '/legal' && i.href !== '/dashboard/profile');
   const chart = await getTranslations('analytics.page.chart');
   const listing = await getTranslations('dashboard.publicProfile');
   const totals = data.trend.status === 'ready' ? trendTotals(data.trend.data) : null;
@@ -51,14 +51,7 @@ export default async function BusinessOverviewPage({
       : undefined;
   return (
     <div className={styles.overview}>
-      <header className="flex items-center justify-between gap-2">
-        <h1 className="min-w-0 truncate">{t('title')}</h1>
-        {authorized.some((i) => i.href === '/dashboard/branches') && (
-          <Link href="/dashboard/branches" className={buttonVariants({ variant: 'secondary' })}>
-            {t('viewBranches')}
-          </Link>
-        )}
-      </header>
+      <h1>{t('title')}</h1>
       {branchList.length > 1 && (
         <form method="get" className={styles.filterBar} aria-describedby="branch-filter-note">
           <label htmlFor="branch-filter">{t('branchFilterLabel')}</label>

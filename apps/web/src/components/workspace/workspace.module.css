@@ -1035,3 +1035,17 @@
 .workspace[data-density='compact'] .eyebrow {
   display: none;
 }
+
+
+/* The generic "full-width utility button" rule must not stretch the icon controls of the account row (language and theme) over each other. */
+.utilities [data-account-controls] button,
+.sheetUtilities [data-account-controls] button {
+  width: 44px;
+  flex: none;
+  justify-content: center;
+}
+
+/* OD-03 7: a page line that only repeats the business name is not shown in the compact shell (the identity is in the Menu). Transaction pages (redeem, purchases, scan) keep it. */
+.workspace[data-density='compact'] :global([data-business-eyebrow]) {
+  display: none;
+}

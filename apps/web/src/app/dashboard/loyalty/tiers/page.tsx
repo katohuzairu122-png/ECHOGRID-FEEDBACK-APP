@@ -22,7 +22,7 @@ export default async function LoyaltyTiersPage() {
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>{business.name}</p>
+          <p data-business-eyebrow="" className={styles.eyebrow}>{business.name}</p>
           <h1 className="text-2xl font-semibold">{t('subnav.tiers')}</h1>
         </div>
         <div className={styles.headerActions}>

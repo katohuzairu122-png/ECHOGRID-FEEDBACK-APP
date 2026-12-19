@@ -91,7 +91,7 @@ export default async function BranchWorkspace({ params, searchParams }: {
   return <div className="flex flex-col gap-5">
     <Link href="/dashboard/branches" className="w-fit text-sm font-semibold text-brand-700 hover:underline">{t('back')}</Link>
     <header className="rounded-xl border border-neutral-200 bg-white p-5 sm:p-6">
-      <p className="text-sm font-medium text-neutral-600"><bdi>{business.name}</bdi></p>
+      <p data-business-eyebrow="" className="text-sm font-medium text-neutral-600"><bdi>{business.name}</bdi></p>
       <div className="mt-1 flex flex-wrap items-center gap-3"><h1 className="break-words text-2xl font-semibold text-neutral-900"><bdi>{branch.name}</bdi></h1><span className={branchStatusClass(branch.status)}>{t(`status.${branch.status}`)}</span></div>
       <p className="mt-2 break-all font-mono text-sm text-neutral-600"><bdi>/{branch.slug}</bdi></p>
     </header>
