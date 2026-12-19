@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "note": "Reference and governed-artifact tables the environment reset NEVER deletes from. Users that these tables reference as authors or approvers are kept as DEACTIVATED users when the operator passes --keep-referenced-authors (history is never rewritten); otherwise the reset is blocked. platform_owner_designations must reference the kept administrator. Changing this list is a reviewed commit.",
+  "retain": [
+    "b2b_terms_documents",
+    "b2b_terms_lifecycle_events",
+    "community_screening_policies",
+    "governance_decision_policies",
+    "legal_document_events",
+    "legal_document_versions",
+    "platform_owner_designations",
+    "publication_policy_bundles",
+    "qualification_rule_versions",
+    "retention_policies",
+    "tentaship_badge_definition_versions",
+    "tentaship_badge_definitions"
+  ]
+}

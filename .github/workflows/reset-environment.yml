@@ -1,0 +1,109 @@
+name: Reset environment (keep one administrator)
+
+# MASTER-13. Governed removal of test accounts from STAGING or PRODUCTION: every customer, every business and every user except ONE named active platform
+# administrator, plus everything derived from them, in a single transaction that rolls back on any error (apps/api/scripts/environment-reset/reset.mjs).
+# Reference data (apps/api/scripts/environment-reset/retain-manifest.json) is never deleted; the append-only triggers are switched off per affected table
+# inside the transaction and restored to their exact original state, verified, before commit; no schema change. A mode of "plan" is read-only.
+# Gates: manual dispatch from main, full 40-character SHA equal to the tip of main, a recorded Neon snapshot id taken BEFORE the run (apply only), the typed
+# phrase RESET <TARGET> <database name>, and the Owner's GitHub environment approval. The kept account's email is the environment secret RESET_KEEP_EMAIL
+# (never in the repository, never printed). Restoring from the snapshot remains a separate Owner action.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Database to reset (staging or production)
+        required: true
+        type: choice
+        options: [staging, production]
+      mode:
+        description: plan (read-only, shows what would be removed) or apply
+        required: true
+        type: choice
+        options: [plan, apply]
+      expected_commit:
+        description: Full main-branch commit SHA reviewed for this run
+        required: true
+        type: string
+      backup_snapshot:
+        description: Neon snapshot id (snap-...) taken before this run. Required for apply.
+        required: false
+        type: string
+      confirmation:
+        description: For apply, type exactly RESET STAGING <database> or RESET PRODUCTION <database>
+        required: false
+        type: string
+      keep_referenced_authors:
+        description: Keep authors of retained governed artifacts as DEACTIVATED users instead of blocking
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reset-environment-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  reset:
+    name: Reset ${{ inputs.target }} (${{ inputs.mode }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ inputs.target }}
+    env:
+      DATABASE_URL: ${{ inputs.target == 'production' && secrets.PRODUCTION_DATABASE_URL || secrets.STAGING_DATABASE_URL }}
+      RESET_KEEP_EMAIL: ${{ secrets.RESET_KEEP_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Verify reviewed commit and inputs
+        shell: bash
+        env:
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          DISPATCH_REF: ${{ github.ref }}
+          RUN_SHA: ${{ github.sha }}
+          MODE: ${{ inputs.mode }}
+          BACKUP: ${{ inputs.backup_snapshot }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          test "$DISPATCH_REF" = "refs/heads/main"
+          test "$RUN_SHA" = "$EXPECTED_COMMIT"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          test -n "${DATABASE_URL}"
+          test -n "${RESET_KEEP_EMAIL}"
+          if [ "$MODE" = "apply" ]; then [[ "$BACKUP" =~ ^snap-[a-z0-9]+(-[a-z0-9]+){1,6}$ ]]; fi
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run the reset (single transaction)
+        working-directory: apps/api
+        shell: bash
+        env:
+          TARGET: ${{ inputs.target }}
+          MODE: ${{ inputs.mode }}
+          BACKUP: ${{ inputs.backup_snapshot }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          KEEP_AUTHORS: ${{ inputs.keep_referenced_authors }}
+        run: |
+          set -euo pipefail
+          args=(--"$MODE" --target "$TARGET")
+          if [ "$MODE" = "apply" ]; then args+=(--backup-ref "$BACKUP" --confirm "$CONFIRMATION"); fi
+          if [ "$KEEP_AUTHORS" = "true" ]; then args+=(--keep-referenced-authors); fi
+          node scripts/environment-reset/reset.mjs "${args[@]}" | tee reset-summary.json
+          { echo "### Environment reset: $TARGET ($MODE)"; echo '```json'; cat reset-summary.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
