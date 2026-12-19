@@ -4,6 +4,7 @@ import path from 'node:path';
 import { collapseDevelopmentBadge } from '../e2e/helpers/development-chrome';
 import { signUpBusinessOwner, skipProgrammeSetup } from '../e2e/helpers/signup';
 import { measure, type PageMetrics } from './measure';
+import { safeGoto } from './helpers';
 
 /** GLOBAL-UX-02L-A: real authenticated business-owner routes, measured and photographed. UX_OUT names the output folder (baseline or after). */
 const OUT = process.env.UX_OUT ?? path.resolve(__dirname, '../test-results/ux');
@@ -22,7 +23,7 @@ const WIDTHS = (process.env.UX_WIDTHS ?? '360,390,768,1280,1920').split(',').map
  * renders the route's error boundary instead of the shell; wait for the window to pass and reload, up to three times.
  */
 async function gotoWithRecovery(page: Page, route: string) {
-  let response = await page.goto(route);
+  let response = await safeGoto(page, route);
   for (let i = 0; i < 3; i++) {
     const shellVisible = await page
       .locator('[data-testid="context-title"]')
@@ -37,7 +38,7 @@ async function gotoWithRecovery(page: Page, route: string) {
       `[ux] ${route}: shell not rendered (likely rate limited); waiting 35s before reload ${i + 1}`,
     );
     await page.waitForTimeout(35_000);
-    response = await page.goto(route);
+    response = await safeGoto(page, route);
   }
   return response;
 }
@@ -128,14 +129,23 @@ test('business owner routes: measurements and screenshots', async ({ page }) => 
   expect(box.width).toBeGreaterThanOrEqual(43);
   expect(box.height).toBeGreaterThanOrEqual(43);
   const sheet = page.getByRole('dialog');
-  // The button is server-rendered before it is hydrated, so a click that lands too early is repeated until the Menu opens.
-  await expect(async () => {
-    await page
-      .getByRole('navigation', { name: 'Business workspace' })
-      .getByRole('button', { name: /Menu/ })
-      .click();
-    await expect(sheet).toBeVisible({ timeout: 2000 });
-  }).toPass({ timeout: 20_000 });
+  // The button is server-rendered before it is hydrated, so a click that lands too early is repeated until the Menu opens. If the shared API's
+  // per-minute limit left the Menu without its destinations, wait the window out, reload and open it again (never relaxed, never skipped).
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await expect(async () => {
+      if (!(await sheet.isVisible())) {
+        await page
+          .getByRole('navigation', { name: 'Business workspace' })
+          .getByRole('button', { name: /Menu/ })
+          .click({ timeout: 3_000 });
+      }
+      await expect(sheet).toBeVisible({ timeout: 2000 });
+    }).toPass({ timeout: 20_000 });
+    if (await sheet.getByRole('link', { name: 'Business Overview' }).isVisible()) break;
+    console.log(`[ux] Menu without destinations (likely rate limited); waiting 35s, reload ${attempt + 1}`);
+    await page.waitForTimeout(35_000);
+    await gotoWithRecovery(page, '/dashboard/branches');
+  }
   await expect(sheet.getByRole('link', { name: 'Business Overview' })).toBeVisible();
   await expect(sheet.getByRole('link', { name: 'Branches' })).toBeVisible();
   await expect(sheet.getByRole('link', { name: 'Legal Center' })).toBeVisible();
