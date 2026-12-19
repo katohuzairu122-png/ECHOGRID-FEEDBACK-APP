@@ -30,3 +30,7 @@ Navigation labels never overlap: tab sets collapse to a dropdown below 640 px (C
 
 ## 5. Governance (GLOBAL-UX-02K)
 New UI must reuse the components above and the `--ds-*` tokens; no page-specific design systems, no second navigation architecture, no oversized layouts without a recorded justification; must pass responsive acceptance (no horizontal overflow, no overlapping controls at 320–1920 px, light and dark), keyboard and screen-reader access, and compose by role (the interface shows only what the role may use; server-side checks remain authoritative). Intentional exceptions are recorded in the route adoption register (`GLOBAL_UX_02_ROUTE_ADOPTION_REGISTER.md`).
+
+## 6. Verification record (this change)
+Chromium on the disposable PCC fixture, administration only: 120 page loads (6 workspaces x 10 widths 320/360/375/390/412/768/1024/1280/1440/1920 x light and dark): horizontal overflow 0, overlapping controls 0 (fixed or sticky chrome compared within its own layer), toolbar 53 px. Existing PCC browser spec (axe AA, RTL, every language) passed on the preceding commit. eslint, tsc and 1472 web unit/component tests pass.
+Not done and not claimed: authenticated browser acceptance of business, manager, cashier and customer views (no fixture exists in this repo for them), before screenshots, 200% text-size and RTL measurement runs of the new spec, hosted CI for this branch, row-level migration of business and customer page bodies, a shared data-table component.
