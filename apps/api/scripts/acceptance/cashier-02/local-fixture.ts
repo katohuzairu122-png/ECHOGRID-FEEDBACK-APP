@@ -6,6 +6,7 @@ import { Client } from 'pg';
 import { buildDb } from '../../../src/db/client';
 import { createRepositories } from '../../../src/repositories';
 import { RoleProvisioningService } from '../../../src/rbac/role-provisioning.service';
+import { hashToken } from '../../../src/auth/token-hash';
 import { signCustomerAccessToken } from '../../../src/customer-auth/customer-jwt';
 
 /**
@@ -69,11 +70,19 @@ export async function buildLocalFixture(databaseUrl: string): Promise<LocalFixtu
   const ownerPassword = `Fx-${randomBytes(9).toString('base64url')}-1`;
   const signup = await api('POST', '/auth/signup', { body: { email: ownerEmail, password: ownerPassword, fullName: 'Fixture Owner', businessName: 'Fixture' } });
   if (signup.status !== 201) throw new Error(`owner sign-up failed (${signup.status})`);
-  const ownerId = JSON.parse(Buffer.from((signup.data.accessToken as string).split('.')[1] as string, 'base64url').toString()).sub as string;
 
   const client = new Client({ connectionString: databaseUrl });
   await client.connect();
   try {
+    // Owner sign-up now requires email confirmation. Locally the email is only logged, so the fixture issues its own single-use confirmation
+    // token for the owner it just created (local database only) and confirms it through the REAL confirmation route.
+    const ownerRow = await client.query<{ id: string }>('select id from users where email = $1', [ownerEmail]);
+    const ownerId = ownerRow.rows[0]?.id;
+    if (!ownerId) throw new Error('owner row not found after sign-up');
+    const rawToken = randomBytes(24).toString('base64url');
+    await client.query("insert into email_verification_tokens (user_id, token_hash, expires_at) values ($1, $2, now() + interval '1 hour')", [ownerId, await hashToken(rawToken)]);
+    const confirm = await api('POST', '/auth/email-verification/confirm', { body: { token: rawToken } });
+    if (confirm.status !== 204 && confirm.status !== 200) throw new Error(`owner email confirmation failed (${confirm.status})`);
     const repos = createRepositories(buildDb(client));
     const business = await repos.businesses.create({ name: `Alpha ${run}`, slug: `fx-${run}` });
     const branches: Array<{ id: string; name: string }> = [];
