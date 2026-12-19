@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import Link from 'next/link';
+import { Logo } from '@/components/brand';
 import { AppFooter } from '@/components/brand';
 import styles from './workspace.module.css';
 import { WorkspaceThemeRoot, type WorkspaceTheme } from './workspace-theme';
@@ -16,6 +18,8 @@ export function WorkspaceShell({
   theme,
   back,
   density,
+  home,
+  wrapToolbar,
 }: {
   navigation: ReactNode;
   context?: ReactNode;
@@ -27,16 +31,25 @@ export function WorkspaceShell({
   back?: { home: string; label: string };
   /** `compact`: the information-dense administration shell (ADMIN-UX-01B/I): a slim sticky toolbar, tighter spacing, a collapsed legal section. */
   density?: 'compact';
+  /** Compact density hides the separate mobile header, so the toolbar carries the logo (below 1024 px; the sidebar has it above). */
+  home?: { href: string; label: string };
+  /** Toolbars with many variable controls (business and customer consoles) may wrap to a second row instead of overflowing. */
+  wrapToolbar?: boolean;
 }) {
   const resolvedFooter = footer ?? (density === 'compact' ? <CompactLegalFooter /> : <AppFooter />);
   return (
-    <WorkspaceThemeRoot {...(theme ? { theme } : {})} {...(density ? { density } : {})} className={styles.workspace}>
+    <WorkspaceThemeRoot {...(theme ? { theme } : {})} {...(density ? { density } : {})} {...(wrapToolbar ? { wrapToolbar } : {})} className={styles.workspace}>
       <a href="#workspace-content" className={styles.skipLink}>
         {skipLabel}
       </a>
       {navigation}
       <div className={styles.body}>
         <header className={styles.context}>
+          {density === 'compact' && home && (
+            <Link href={home.href} aria-label={home.label} className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 lg:hidden">
+              <Logo variant="icon" iconSize={28} />
+            </Link>
+          )}
           {context}
           <ThemeToggle className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" />
         </header>

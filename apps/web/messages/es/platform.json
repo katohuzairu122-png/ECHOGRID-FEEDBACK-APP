@@ -540,7 +540,8 @@
       "verifications": "Verificaciones por revisar",
       "postsAwaiting": "Publicaciones pendientes de revisión",
       "contentReports": "Denuncias de contenido abiertas",
-      "unavailable": "Las cifras en vivo no están disponibles ahora."
+      "unavailable": "Las cifras en vivo no están disponibles ahora.",
+      "attentionTitle": "Requiere atención"
     },
     "customer": {
       "title": "Resumen de la cuenta",

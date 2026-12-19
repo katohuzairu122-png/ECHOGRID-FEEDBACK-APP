@@ -902,3 +902,9 @@
     padding-block: 2px calc(2px + env(safe-area-inset-bottom));
   }
 }
+
+/* GLOBAL-UX-02D: consoles with several variable toolbar controls wrap instead of overlapping or overflowing. */
+.workspace[data-density='compact'][data-wrap] .context {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}

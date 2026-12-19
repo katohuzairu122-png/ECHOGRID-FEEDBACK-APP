@@ -2394,6 +2394,7 @@
   "platform.console.quality.roles.anonymous": "Omugenyi atamanyiddwa",
   "dashboard.publicProfile.errors.REVIEW_PENDING": "Enkyukakyuka zo ziterekeddwa nga kasasiro, naye ekyasooka kikyalindiridde okwekebejjebwa. Oyinza okuweereza kino okwekebejja okwo bwe kuggwa.",
   "dashboard.publicProfile.errors.STATE_CONFLICT": "Lisiti teyinza kukyusibwa mu mbeera yaayo eriwo kati. Kebera embeera yaayo nga tonnaddamu kugezaako.",
+  "platform.console.cc.attentionTitle": "Kyetaaga okufaako",
   "common.reportIssue.screenshotLabel": "Ekifaananyi ky'ekyuma (si kya buwaze)",
   "common.reportIssue.screenshotHint": "PNG oba JPEG, okutuuka ku MB 2. Kikeberebwa era ne kiterekebwa mu kyama, era ekibinja ekyekebejja kyokka kye kiyinza okukiggulawo.",
   "common.reportIssue.screenshotInvalid": "Londa ekifaananyi kya PNG oba JPEG ekitasukka MB 2.",

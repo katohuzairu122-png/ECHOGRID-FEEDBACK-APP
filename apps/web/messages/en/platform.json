@@ -540,7 +540,8 @@
       "verifications": "Verifications to review",
       "postsAwaiting": "Posts awaiting review",
       "contentReports": "Open content reports",
-      "unavailable": "Live figures are unavailable right now."
+      "unavailable": "Live figures are unavailable right now.",
+      "attentionTitle": "Requires attention"
     },
     "customer": {
       "title": "Account overview",

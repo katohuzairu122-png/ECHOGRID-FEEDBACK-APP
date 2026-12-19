@@ -1,9 +1,7 @@
-import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import type { CurrentUserDto } from '@echo-grid-feedback/shared-types';
 import { logoutAction } from '@/lib/actions/auth';
 import { Badge, Button } from '@/components/ui';
-import { Logo } from '@/components/brand';
 import { PreviewLanguageSelector } from '@/components/preview-language-selector';
 import { ConsoleButton } from '@/components/workspace/console-button';
 import { OperationalInboxBadge } from '@/components/workspace/operational-inbox-badge';
@@ -21,14 +19,10 @@ export async function PlatformToolbar({ role, impersonating }: { role: PlatformR
   const shell = await getTranslations('common.workspace');
   const cc = await getTranslations('platform.console.cc');
   const nav = await getTranslations('platform.nav');
-  const home = await getTranslations('common');
   return (
     <>
-      <Link href="/platform" aria-label={home('homeLink')} className="inline-flex shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 lg:hidden">
-        <Logo variant="icon" iconSize={28} />
-      </Link>
-      <p className="min-w-0 truncate text-sm font-semibold">{shell('platform')}</p>
-      <div className="ml-auto flex shrink-0 flex-1 items-center justify-end gap-1.5">
+      <p className="min-w-0 flex-1 truncate text-sm font-semibold">{shell('platform')}</p>
+      <div className="flex shrink-0 items-center justify-end gap-1.5">
         {role === 'admin' && !impersonating && (
           <>
             <OperationalInboxBadge scope="platform" compact />

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 
 const state = vi.hoisted(() => ({ pathname: '/platform/customers/reports' }));
 vi.mock('next/navigation', () => ({ usePathname: () => state.pathname }));
@@ -12,10 +12,13 @@ const groups = [
 
 describe('ADMIN-UX-01H category tabs', () => {
   it('shows the sibling workspaces of the current category and marks the current one', () => {
-    render(<CategoryTabs groups={groups} label="Related" />);
+    const { container } = render(<CategoryTabs groups={groups} label="Related" />);
     expect(screen.getByRole('navigation', { name: 'Related: Moderation' })).toBeTruthy();
-    expect(screen.getByRole('link', { name: 'Reports' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'Appeals' })).not.toHaveAttribute('aria-current');
+    const row = within(container.querySelector('ul.hidden') as HTMLElement);
+    expect(row.getByRole('link', { name: 'Reports' })).toHaveAttribute('aria-current', 'page');
+    expect(row.getByRole('link', { name: 'Appeals' })).not.toHaveAttribute('aria-current');
+    // below 640 px the same links are offered as a dropdown showing the current item
+    expect(screen.getByTestId('responsive-nav-menu').textContent).toContain('Reports');
   });
   it('renders nothing for a single-workspace category or an unrelated path', () => {
     state.pathname = '/platform/customers';

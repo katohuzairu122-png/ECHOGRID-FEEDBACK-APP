@@ -2394,6 +2394,7 @@
   "platform.console.quality.roles.anonymous": "Visitante anónimo",
   "dashboard.publicProfile.errors.REVIEW_PENDING": "As suas alterações foram guardadas como rascunho, mas uma versão anterior ainda aguarda revisão. Poderá enviar esta quando essa revisão terminar.",
   "dashboard.publicProfile.errors.STATE_CONFLICT": "A listagem não pode ser alterada no estado atual. Verifique o estado antes de tentar novamente.",
+  "platform.console.cc.attentionTitle": "Requer atenção",
   "common.reportIssue.screenshotLabel": "Captura de ecrã (opcional)",
   "common.reportIssue.screenshotHint": "PNG ou JPEG, até 2 MB. É verificada e guardada de forma privada, e só a equipa de revisão a pode abrir.",
   "common.reportIssue.screenshotInvalid": "Escolha uma imagem PNG ou JPEG com no máximo 2 MB.",
