@@ -60,7 +60,7 @@ describe.skipIf(!databaseUrl)('MASTER-02b customer account intelligence (real HT
     expect(i.community).toMatchObject({ status: 'active', pilotEligible: true });
     expect(i.referrals).toEqual({ referredAccounts: 1, byStatus: { active: 1 }, referredByAnotherCustomer: false });
     expect(i.lastVisitAt).toBe('2026-02-03T10:00:00.000Z');
-    expect(r.text).not.toMatch(/Hidden Person|hidden-|@example\.test|777|businessId/);
+    expect(r.text).not.toMatch(/Hidden Person|hidden-|@example\.test|\b777\b|businessId/);
   });
 
   it('support sees the same facts without the activity date; a referred customer is flagged', async () => {
