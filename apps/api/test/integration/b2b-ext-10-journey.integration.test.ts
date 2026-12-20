@@ -1,12 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createHash, randomUUID } from 'node:crypto';
-import { Client } from 'pg';
-import { buildDb } from '../../src/db/client';
-import { createRepositories } from '../../src/repositories';
-import { BusinessProfileService, type ProfileActor } from '../../src/business-profile/business-profile.service';
-import { RoleProvisioningService } from '../../src/rbac/role-provisioning.service';
-import { B2bParticipationService } from '../../src/b2b/b2b-participation.service';
-import { appDbOf } from '../helpers/runtime-db';
+import { createB2bFixture, type B2bFixture } from '../helpers/b2b-commercial-fixture';
 import { B2bCatalogueService } from '../../src/b2b/b2b-catalogue.service';
 import { B2bInquiriesService } from '../../src/b2b/b2b-inquiries.service';
 import { B2bCommercialContactsService } from '../../src/b2b/b2b-commercial-contacts';
@@ -16,98 +9,34 @@ import { B2bCommercialContactsService } from '../../src/b2b/b2b-commercial-conta
  * (profile opt-in, listing review, discovery, inquiry, reply, reads, contact consent and revocation, report,
  * close and block). Synthetic data only; every business is created here and left soft-deleted at the end.
  */
+type Key = 'supplier' | 'buyer' | 'starter' | 'outsider';
 describe.skipIf(!process.env.DATABASE_URL)('B2B-EXT-10 commercial journey (integration)', () => {
-  const run = [...randomUUID().replace(/-/g, '')].slice(0, 8).map((c) => 'ghijklmnop'[parseInt(c, 16) % 10]).join('');
-  let admin: Client;
-  let db: ReturnType<typeof buildDb>;
-  let repos: ReturnType<typeof createRepositories>;
-  let profiles: BusinessProfileService;
-  let termsVersionId: string;
-  let syntheticTerms: string | null = null;
-  let termsVersionName: string;
-  let participation: B2bParticipationService;
+  let fx: B2bFixture<Key>;
+  let db: B2bFixture['db'];
+  let run: string;
   let ownerUser: string;
   let moderator: string;
-  const biz = {} as Record<'supplier' | 'buyer' | 'starter' | 'outsider', string>;
-  const handle = {} as Record<keyof typeof biz, string>;
-  const actor = (businessId: string) => ({ businessId, userId: ownerUser });
-  const q = async <T = Record<string, unknown>>(sql: string, params: unknown[] = []) => (await admin.query(sql, params)).rows as T[];
-  const errorCode = async (promise: Promise<unknown>) => {
-    try { await promise; } catch (error) { return (error as { code?: string }).code ?? 'NO_CODE'; }
-    return 'NO_ERROR';
-  };
-
-  async function setPlan(businessId: string, key: string) {
-    await q(`INSERT INTO business_subscriptions (business_id, plan_id, status, current_period_end)
-      SELECT $1, id, 'active', now() + interval '30 days' FROM subscription_plans WHERE key = $2
-      ON CONFLICT (business_id) DO UPDATE SET plan_id = EXCLUDED.plan_id, status = 'active', trial_ends_at = NULL, current_period_end = EXCLUDED.current_period_end`, [businessId, key]);
-  }
-
-  async function makeBusiness(key: keyof typeof biz, plan: string, opts: { enrolled: boolean }) {
-    const b = await repos.businesses.create({ name: `Extten ${run} ${key}`, slug: `ext10-${run}-${key}` });
-    biz[key] = b.id;
-    await q('UPDATE businesses SET category_id = (SELECT id FROM business_categories LIMIT 1) WHERE id = $1', [b.id]);
-    const draft = await profiles.saveDraft(b.id, { userId: ownerUser, role: 'business' } as ProfileActor, {
-      websiteUrl: `https://example.test/${key}`,
-      translations: [{ locale: 'en', displayName: `Extten ${run} ${key}`, summary: 'Synthetic summary', description: 'Synthetic description.' }],
-      locations: [{ kind: 'place', label: 'Main site', countryCode: 'GB', city: 'London' }],
-    });
-    const submitted = await profiles.submit(b.id, { userId: ownerUser, role: 'business' } as ProfileActor, draft.revisionId!);
-    await profiles.approve(submitted.revisionId!, { userId: moderator, role: 'platform_admin' } as ProfileActor, submitted.digest);
-    handle[key] = (await q<{ profile_handle: string }>('SELECT profile_handle FROM business_public_profiles WHERE business_id = $1', [b.id]))[0]!.profile_handle;
-    await setPlan(b.id, plan);
-    if (!opts.enrolled) return;
-    await q('INSERT INTO business_verifications(business_id) VALUES ($1) ON CONFLICT DO NOTHING', [b.id]);
-    for (const state of ['pending', 'under_review', 'verified']) {
-      await q(`UPDATE business_verifications SET state=$2, version=version+1,
-        verified_at = CASE WHEN $2='verified' THEN now() END, expires_at = CASE WHEN $2='verified' THEN now() + interval '300 days' END
-        WHERE business_id=$1 AND state <> $2`, [b.id, state]);
-    }
-    const roles = await new RoleProvisioningService(repos).seedDefaultRoles(b.id, ownerUser);
-    await repos.userBusinessRoles.grant({ userId: ownerUser, businessId: b.id, branchId: null, roleId: roles.Owner, createdBy: ownerUser });
-    const { acceptanceRef } = await participation.recordAcceptance({ businessId: b.id, authenticatedUserId: ownerUser, termsVersion: termsVersionName });
-    await participation.enroll({ businessId: b.id, consentingUserId: ownerUser, platformAdminId: moderator, termsVersion: termsVersionName, acceptanceRef });
-  }
+  let biz: B2bFixture<Key>['biz'];
+  let handle: B2bFixture<Key>['handle'];
+  let actor: B2bFixture['actor'];
+  let q: B2bFixture['q'];
+  let errorCode: B2bFixture['errorCode'];
 
   beforeAll(async () => {
-    admin = new Client({ connectionString: process.env.DATABASE_URL });
-    await admin.connect();
-    db = buildDb(admin);
-    repos = createRepositories(db);
-    profiles = new BusinessProfileService(db);
-    const user = async (label: string, platformRole: string | null = null) =>
-      (await q<{ id: string }>('INSERT INTO users(email,password_hash,full_name,status,platform_role) VALUES($1,$2,$3,$4,$5) RETURNING id', [`ext10-${label}-${run}@example.test`, 'unused', label, 'active', platformRole]))[0]!.id;
-    ownerUser = await user('owner');
-    moderator = await user('moderator', 'admin');
-    participation = new B2bParticipationService(appDbOf(db), async () => undefined);
-    const existing = (await q<{ id: string; version: string }>("SELECT id, version FROM b2b_terms_versions WHERE state = 'active' ORDER BY effective_at DESC LIMIT 1"))[0];
-    if (existing) { termsVersionId = existing.id; termsVersionName = existing.version; }
-    else {
-      const text = `Synthetic Extten terms ${run}`;
-      const digest = createHash('sha256').update(text).digest('hex');
-      syntheticTerms = `extten-${run}`;
-      termsVersionName = syntheticTerms;
-      termsVersionId = (await q<{ id: string }>("INSERT INTO b2b_terms_versions (version, terms_digest, state) VALUES ($1,$2,'draft') RETURNING id", [syntheticTerms, digest]))[0]!.id;
-      await q('INSERT INTO b2b_terms_documents (terms_version_id, terms_text, authored_by_user_id) VALUES ($1,$2,$3)', [termsVersionId, text, moderator]);
-      await q("UPDATE b2b_terms_versions SET state = 'active', effective_at = now() WHERE id = $1", [termsVersionId]);
-    }
-    await makeBusiness('supplier', 'growth', { enrolled: true });
-    await makeBusiness('buyer', 'business', { enrolled: true });
-    await makeBusiness('starter', 'starter', { enrolled: true });
-    await makeBusiness('outsider', 'growth', { enrolled: false });
+    fx = await createB2bFixture('extten', ['supplier', 'buyer', 'starter', 'outsider'] as const);
+    ({ db, run, ownerUser, moderator, biz, handle, actor, q, errorCode } = fx);
+    await fx.makeBusiness('supplier', 'growth', { enrolled: true });
+    await fx.makeBusiness('buyer', 'business', { enrolled: true });
+    await fx.makeBusiness('starter', 'starter', { enrolled: true });
+    await fx.makeBusiness('outsider', 'growth', { enrolled: false });
   });
 
-  afterAll(async () => {
-    for (const id of Object.values(biz)) await q('UPDATE businesses SET is_deleted = true WHERE id = $1', [id]);
-    // The guard allows active -> retired only; leave no synthetic terms active for later suites.
-    if (syntheticTerms) await q("UPDATE b2b_terms_versions SET state = 'retired', retired_at = now() WHERE version = $1 AND state = 'active'", [syntheticTerms]);
-    await admin.end();
-  });
+  afterAll(async () => { await fx.close(); });
 
   const catalogue = () => new B2bCatalogueService(db as never);
   const inquiries = () => new B2bInquiriesService(db as never);
   const contacts = () => new B2bCommercialContactsService(db as never, true);
-  const search = (as: keyof typeof biz, filters: Record<string, unknown> = {}) =>
+  const search = (as: Key, filters: Record<string, unknown> = {}) =>
     catalogue().search(biz[as], { q: `Extten ${run}`, limit: 20, offset: 0, ...filters } as never);
   let listingId: string;
   let listingVersion: number;
