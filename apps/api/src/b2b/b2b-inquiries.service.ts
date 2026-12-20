@@ -138,7 +138,9 @@ export class B2bInquiriesService {
     return this.db.transaction(async (tx) => {
       const inquiry = await scope(tx, actor, id);
       await privateAccess(tx, actor, inquiry);
-      const rows = await tx.select({ id: b2bMessages.id, body: b2bMessages.body, senderBusinessId: b2bMessages.senderBusinessId, createdAt: b2bMessages.createdAt }).from(b2bMessages)
+      // B2B-EXT-11A: the counterparty's internal business id is never returned; each message carries a thread-scoped own/peer marker.
+      const rows = await tx.select({ id: b2bMessages.id, body: b2bMessages.body,
+        sender: sql<'own' | 'peer'>`CASE WHEN ${b2bMessages.senderBusinessId} = ${actor.businessId} THEN 'own' ELSE 'peer' END`, createdAt: b2bMessages.createdAt }).from(b2bMessages)
         .where(eq(b2bMessages.inquiryId, id)).orderBy(desc(b2bMessages.createdAt), desc(b2bMessages.id)).limit(limit + 1).offset(offset);
       const [peer] = await tx.select({ name: businesses.name, handle: businessPublicProfiles.profileHandle }).from(businesses)
         .leftJoin(businessPublicProfiles, and(eq(businessPublicProfiles.businessId, businesses.id), eq(businessPublicProfiles.publicationState, 'published')))
