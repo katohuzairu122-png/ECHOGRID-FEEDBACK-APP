@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import auth from '../../../messages/en/auth.json';
 
 vi.mock('server-only', () => ({}));
@@ -19,6 +19,13 @@ vi.mock('next-intl', () => ({
 }));
 
 import { AppealAccess } from './appeal-access';
+
+// B2B-EXT-11B (closes B2B-EXT-10-F2). Every await in this file crosses a React transition and a mocked server action. Testing Library's
+// default 1s async-utility timeout is shorter than a loaded CI runner needs for that, which made "signs out through the API" fail
+// intermittently. The assertions are unchanged; only the polling window is widened (still far below the 20s test timeout).
+const DEFAULT_ASYNC_TIMEOUT = 1000;
+beforeAll(() => configure({ asyncUtilTimeout: 8000 }));
+afterAll(() => configure({ asyncUtilTimeout: DEFAULT_ASYNC_TIMEOUT }));
 
 const SID = '33333333-3333-4333-8333-333333333333';
 const APPEAL = '44444444-4444-4444-8444-444444444444';

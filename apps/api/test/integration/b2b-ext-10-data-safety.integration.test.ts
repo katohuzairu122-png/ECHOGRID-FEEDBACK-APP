@@ -51,17 +51,35 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B-EXT-10 data safety (integration)
     const text = JSON.stringify(payloads);
     expect(text).not.toMatch(PERSONAL);
     expect(text).not.toContain(fx.ownerUser);
-    // KNOWN FINDING (B2B-EXT-10-F1, recorded for the Owner): the thread read returns `senderBusinessId`, so a participant
-    // sees the counterparty's internal business id. Pin that this is the ONLY place it appears (search, inbox, exits, totals
-    // and profile never carry it) so the exposure cannot widen unnoticed; remove this exception when the field is replaced.
-    const withoutSender = text.replaceAll(/"senderBusinessId":"[0-9a-f-]{36}"/g, '"senderBusinessId":"-"');
-    expect(withoutSender).not.toContain(fx.biz.supplier);
-    expect(text.split(fx.biz.supplier).length - 1).toBe(1);
+    // B2B-EXT-11A (closes B2B-EXT-10-F1): no payload carries the counterparty's internal business id.
+    expect(text).not.toContain(fx.biz.supplier);
+    expect(text).not.toContain('senderBusinessId');
     // The published contact card is the only place a phone number may appear, and only on an entitled, unblocked read.
     expect(JSON.stringify(await contacts().read(fx.biz.buyer, fx.handle.supplier))).toContain('+442071234567');
     // Notifications carry no message text or contact data.
     const notices = JSON.stringify(await fx.q('SELECT subject, body FROM b2b_notifications WHERE resource_id = $1', [inquiryId]));
     expect(notices).not.toMatch(/private (question|answer)|\+44/);
+  });
+
+  it('shows thread senders only as a thread-scoped own/peer marker from either side', async () => {
+    const buyerView = await inquiries().read(fx.actor(fx.biz.buyer), inquiryId, 50, 0);
+    const supplierView = await inquiries().read(fx.actor(fx.biz.supplier), inquiryId, 50, 0);
+    for (const view of [buyerView, supplierView]) {
+      expect(view.data.length).toBeGreaterThanOrEqual(2);
+      for (const row of view.data) {
+        expect(Object.keys(row).sort()).toEqual(['body', 'createdAt', 'id', 'sender']);
+        expect(['own', 'peer']).toContain(row.sender);
+      }
+      const raw = JSON.stringify(view);
+      expect(raw).not.toContain(fx.biz.buyer);
+      expect(raw).not.toContain(fx.biz.supplier);
+    }
+    const bodiesBy = (view: typeof buyerView, who: 'own' | 'peer') => view.data.filter((row) => row.sender === who).map((row) => row.body);
+    expect(bodiesBy(buyerView, 'own')).toContain('Synthetic private question');
+    expect(bodiesBy(buyerView, 'peer')).toContain('Synthetic private answer');
+    // The two views are exact mirrors: what one side calls own, the other calls peer.
+    expect(bodiesBy(supplierView, 'own')).toEqual(bodiesBy(buyerView, 'peer'));
+    expect(bodiesBy(supplierView, 'peer')).toEqual(bodiesBy(buyerView, 'own'));
   });
 
   it('keeps the audit trail and message history immutable', async () => {
@@ -87,10 +105,14 @@ describe.skipIf(!process.env.DATABASE_URL)('B2B-EXT-10 data safety (integration)
   });
 
   it('treats a soft-deleted business the same way and restores access only when the business is active again', async () => {
-    await fx.q("UPDATE businesses SET is_deleted = true WHERE id = $1", [fx.biz.supplier]);
+    // B2B-EXT-11D correction: the previous version ran while the supplier was still suspended, so it never exercised deletion. Restore first,
+    // then soft-delete exactly as the product does (BusinessRepository.softDelete sets is_deleted AND deleted_at).
+    await fx.q("UPDATE businesses SET status = 'active' WHERE id = $1", [fx.biz.supplier]);
+    expect((await catalogue().search(fx.biz.buyer, { q: `Extten ${fx.run} safe`, limit: 20, offset: 0 } as never)).data).toHaveLength(1);
+    await fx.q("UPDATE businesses SET is_deleted = true, deleted_at = now() WHERE id = $1", [fx.biz.supplier]);
     expect((await catalogue().search(fx.biz.buyer, { q: `Extten ${fx.run} safe`, limit: 20, offset: 0 } as never)).data).toEqual([]);
     expect(await fx.errorCode(inquiries().open(fx.actor(fx.biz.buyer), fx.handle.supplier, null, `s2-${fx.run}`, 'Synthetic again'))).toBe('B2B_NOT_FOUND');
-    await fx.q("UPDATE businesses SET is_deleted = false, status = 'active' WHERE id = $1", [fx.biz.supplier]);
+    await fx.q("UPDATE businesses SET is_deleted = false, deleted_at = NULL, status = 'active' WHERE id = $1", [fx.biz.supplier]);
     expect((await catalogue().search(fx.biz.buyer, { q: `Extten ${fx.run} safe`, limit: 20, offset: 0 } as never)).data).toHaveLength(1);
   });
 

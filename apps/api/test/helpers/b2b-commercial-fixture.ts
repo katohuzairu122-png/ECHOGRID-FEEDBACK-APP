@@ -54,12 +54,18 @@ export async function createB2bFixture<K extends string>(label: string, _keys: r
         trial_ends_at = EXCLUDED.trial_ends_at, current_period_end = EXCLUDED.current_period_end`, [businessId, key, status, trialEndsAt]);
   }
 
-  async function makeBusiness(key: K, plan: string, opts: { enrolled: boolean }) {
-    const b = await repos.businesses.create({ name: `Extten ${run} ${key}`, slug: `ext10-${run}-${key}` });
+  /**
+   * `adopt` (B2B-EXT-11C, browser acceptance only) makes an EXISTING business created through the real sign-up flow commercially
+   * ready on behalf of its real owner: profile, plan, verification, terms acceptance and enrolment, using the same services.
+   * Its default roles were already seeded by the product, so none are granted here, and `close()` leaves it untouched.
+   */
+  async function makeBusiness(key: K, plan: string, opts: { enrolled: boolean; adopt?: { businessId: string; ownerUserId: string } }) {
+    const ownerId = opts.adopt?.ownerUserId ?? ownerUser;
+    const b = opts.adopt ? { id: opts.adopt.businessId } : await repos.businesses.create({ name: `Extten ${run} ${key}`, slug: `ext10-${run}-${key}` });
     biz[key] = b.id;
-    businessIds.push(b.id);
+    if (!opts.adopt) businessIds.push(b.id);
     await q('UPDATE businesses SET category_id = (SELECT id FROM business_categories LIMIT 1) WHERE id = $1', [b.id]);
-    const owner = { userId: ownerUser, role: 'business' } as ProfileActor;
+    const owner = { userId: ownerId, role: 'business' } as ProfileActor;
     const draft = await profiles.saveDraft(b.id, owner, {
       websiteUrl: `https://example.test/${key}`,
       translations: [{ locale: 'en', displayName: `Extten ${run} ${key}`, summary: 'Synthetic summary', description: 'Synthetic description.' }],
@@ -69,9 +75,11 @@ export async function createB2bFixture<K extends string>(label: string, _keys: r
     await profiles.approve(submitted.revisionId!, { userId: moderator, role: 'platform_admin' } as ProfileActor, submitted.digest);
     handle[key] = (await q<{ profile_handle: string }>('SELECT profile_handle FROM business_public_profiles WHERE business_id = $1', [b.id]))[0]!.profile_handle;
     await setPlan(b.id, plan);
-    const seeded = await new RoleProvisioningService(repos).seedDefaultRoles(b.id, ownerUser);
-    roles[key] = seeded as unknown as Record<string, string>;
-    await repos.userBusinessRoles.grant({ userId: ownerUser, businessId: b.id, branchId: null, roleId: seeded.Owner, createdBy: ownerUser });
+    if (!opts.adopt) {
+      const seeded = await new RoleProvisioningService(repos).seedDefaultRoles(b.id, ownerUser);
+      roles[key] = seeded as unknown as Record<string, string>;
+      await repos.userBusinessRoles.grant({ userId: ownerUser, businessId: b.id, branchId: null, roleId: seeded.Owner, createdBy: ownerUser });
+    }
     if (!opts.enrolled) return b.id;
     await q('INSERT INTO business_verifications(business_id) VALUES ($1) ON CONFLICT DO NOTHING', [b.id]);
     for (const state of ['pending', 'under_review', 'verified']) {
@@ -79,8 +87,8 @@ export async function createB2bFixture<K extends string>(label: string, _keys: r
         verified_at = CASE WHEN $2='verified' THEN now() END, expires_at = CASE WHEN $2='verified' THEN now() + interval '300 days' END
         WHERE business_id=$1 AND state <> $2`, [b.id, state]);
     }
-    const { acceptanceRef } = await participation.recordAcceptance({ businessId: b.id, authenticatedUserId: ownerUser, termsVersion: termsVersionName });
-    await participation.enroll({ businessId: b.id, consentingUserId: ownerUser, platformAdminId: moderator, termsVersion: termsVersionName, acceptanceRef });
+    const { acceptanceRef } = await participation.recordAcceptance({ businessId: b.id, authenticatedUserId: ownerId, termsVersion: termsVersionName });
+    await participation.enroll({ businessId: b.id, consentingUserId: ownerId, platformAdminId: moderator, termsVersion: termsVersionName, acceptanceRef });
     return b.id;
   }
 
@@ -92,7 +100,7 @@ export async function createB2bFixture<K extends string>(label: string, _keys: r
       return 'NO_ERROR';
     },
     async close() {
-      for (const id of businessIds) await q('UPDATE businesses SET is_deleted = true WHERE id = $1', [id]);
+      for (const id of businessIds) await q('UPDATE businesses SET is_deleted = true, deleted_at = now() WHERE id = $1', [id]);
       // The guard allows active -> retired only; leave no synthetic terms active for later suites.
       if (syntheticTerms) await q("UPDATE b2b_terms_versions SET state = 'retired', retired_at = now() WHERE version = $1 AND state = 'active'", [syntheticTerms]);
       await admin.end();

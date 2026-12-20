@@ -11,7 +11,7 @@ import { InquiryRead } from './inquiry-read';
 
 const root = '/dashboard/network/inquiries';
 type Thread = { id: string; status: 'open' | 'closed'; peerName: string | null; peerHandle: string | null;
-  data: { id: string; body: string; senderBusinessId: string; createdAt: string }[]; page: { hasMore: boolean } };
+  data: { id: string; body: string; sender: 'own' | 'peer'; createdAt: string }[]; page: { hasMore: boolean } };
 
 export default async function InquiryPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ offset?: string; notice?: string }> }) {
   const business = await getActiveBusiness();
@@ -38,10 +38,10 @@ export default async function InquiryPage({ params, searchParams }: { params: Pr
     {(query.notice === 'error' || query.notice === 'saved') && <p role={query.notice === 'error' ? 'alert' : 'status'}>{t(query.notice)}</p>}
     {!thread ? <p role="status">{error === 'ENTITLEMENT_REQUIRED' ? <>{b('commercialLocked')} <Link href="/dashboard/billing" className="underline">{b('upgradeGrowth')}</Link></> : t('unavailable')}</p> : <>
       {thread.peerHandle && <CommercialContactCard businessId={business.id} handle={thread.peerHandle} />}
-      <InquiryRead inquiryId={id} ids={thread.data.filter((m) => m.senderBusinessId !== business.id).map((m) => m.id)} />
+      <InquiryRead inquiryId={id} ids={thread.data.filter((m) => m.sender === 'peer').map((m) => m.id)} />
       <ol className="grid gap-3">
         {[...thread.data].reverse().map((row) => <li key={row.id} className="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
-          <p className="text-xs text-neutral-600">{row.senderBusinessId === business.id ? t('you') : thread.peerName} · {fmt.dateTime(new Date(row.createdAt), 'shortDateTime')}</p>
+          <p className="text-xs text-neutral-600">{row.sender === 'own' ? t('you') : thread.peerName} · {fmt.dateTime(new Date(row.createdAt), 'shortDateTime')}</p>
           <p dir="auto" className="whitespace-pre-wrap break-words text-start">{row.body}</p>
         </li>)}
       </ol>
