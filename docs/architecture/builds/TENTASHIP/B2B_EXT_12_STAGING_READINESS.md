@@ -34,3 +34,16 @@ Owner instruction: snapshot staging, dry-run and run the permission reconciliati
 - **Controls:** `B2B_CATALOGUE_ENABLED` and `B2B_INQUIRIES_ENABLED` = "true" in the API `[env.staging.vars]` table only, pinned by `b2b-ext-12-staging-activation-scope.test.ts`. They take effect only when this change is merged (Owner) and `deploy-staging` is approved by the Owner at the GitHub environment gate. Not merged, not deployed at the time of writing.
 - **Still pending, in this order:** Owner merge, `deploy-staging` run (expected commit = the merge commit), activation of a B2B terms version and two verified synthetic businesses on staging, operational acceptance and the security pass, recorded here.
 - Production: untouched (read-only checks only).
+
+## 6. Deployed to staging (2026-12-20, Owner-approved gate)
+`deploy-staging` run 50666139007 at main `91b19158` (merge of #1004) completed successfully (Owner approved the staging environment gate). Staging API `/health` answers 200 and `/api/v1/b2b/*` is mounted (unauthenticated requests answer 401 before any control check, so the control state cannot be read without a session). `B2B_CATALOGUE_ENABLED` and `B2B_INQUIRIES_ENABLED` are now `"true"` on staging; production is unchanged. Staging holds 0 active terms, 0 participations and 0 verified businesses.
+
+## 7. Acceptance runbook (Owner decision: application workflows only, no direct SQL seeding)
+Blocked for the assistant by email verification: staging sign-up requires clicking an emailed verification link, and the assistant has no mailbox on a staging-capable address and no staging platform-admin session. Steps, in order, each through the product:
+1. Platform admin (staging): publish and activate a B2B terms version (Platform Console, Business Network, Terms).
+2. Two synthetic owners sign up on staging with mailboxes the Owner controls, verify the email, create a business each (letters-only names, a category, a website, a London location), complete and submit the public profile; the platform admin approves both profiles.
+3. Platform admin: review and verify both businesses (Business Verifications).
+4. Each owner upgrades to Growth (billing path of the staging payment mode in use) or the admin applies the approved plan path.
+5. Each owner accepts the B2B terms and the platform admin enrols them (Business Network, Enrolments).
+6. Acceptance: opt in to discovery, create/submit a listing, admin approves, discovery, inquiry, reply, contact consent, report/close/block; thread read must show `sender` own/peer and no counterparty business id.
+7. Security pass: Starter/non-entitled and non-enrolled accounts refused, cross-tenant refusal, no personal data in payloads, rate limits, audit rows present.
