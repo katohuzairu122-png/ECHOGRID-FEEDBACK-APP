@@ -1,8 +1,8 @@
 # CircleCI pipeline for Tentaship (Echo Grid). Mirrors the static and unit-test core of the GitHub Actions
 # "Typecheck & Test" job (.github/workflows/ci-cd.yml). It is verification only: it holds no deploy, migration or
-# secret step, and uses no database. GitHub Actions stays the authoritative gate and the only deploy path
-# (governed workflows with environment approvals). Database-backed integration tests and the browser suites
-# remain in GitHub Actions.
+# secret step. The integration job runs against a throwaway Postgres 16 container (fixture credentials, nothing
+# real). GitHub Actions stays the only deploy and migration path (governed workflows with environment approvals);
+# the browser suites remain there too.
 version: 2.1
 
 executors:
@@ -65,9 +65,53 @@ jobs:
           name: Unit tests (web)
           command: pnpm --filter @echo-grid-feedback/web test
 
+  # Real Postgres, mirroring the GitHub Actions integration tier: replay every migration on an empty database,
+  # repair/verify permissions, seed the permission catalog, then run the API integration suite.
+  integration-api:
+    docker:
+      - image: cimg/node:22.12
+      - image: cimg/postgres:16.4
+        environment:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_test
+    resource_class: large
+    working_directory: ~/project
+    environment:
+      DATABASE_URL: postgresql://echogrid:echogrid@localhost:5432/echogrid_test
+      CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgresql://echogrid:echogrid@localhost:5432/echogrid_test
+    steps:
+      - setup
+      - run:
+          name: Install PostgreSQL client
+          command: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - run:
+          name: Wait for Postgres
+          command: dockerize -wait tcp://localhost:5432 -timeout 90s
+      - run:
+          name: Apply migrations to the empty database
+          command: pnpm --filter @echo-grid-feedback/api db:migrate
+      - run:
+          name: Validate permission repair and repeat execution
+          command: psql -X "$DATABASE_URL" -f apps/api/scripts/b2b-rel-04-rbac.sql
+      - run:
+          name: Verify evidence schema and append-only denials
+          working_directory: apps/api
+          environment:
+            SPLIT07_DISPOSABLE_DB: I_ACKNOWLEDGE
+          command: node scripts/verify-heta-evidence-schema.mjs
+      - run:
+          name: Seed permission catalog
+          command: pnpm --filter @echo-grid-feedback/api db:seed
+      - run:
+          name: Integration tests (API, real Postgres)
+          no_output_timeout: 30m
+          command: pnpm --filter @echo-grid-feedback/api test:integration
+
 workflows:
   verify:
     jobs:
       - static
       - unit-api
       - unit-web
+      - integration-api
