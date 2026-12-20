@@ -1,0 +1,66 @@
+version: 2.1
+
+# Starter pipeline: install, lint, typecheck, unit tests (no deploy, no secrets).
+# Integration tests that need Postgres are out of scope for this starter.
+
+functions:
+  setup-node: github.com/circleci-functions/setup-node@v0.7.0
+
+jobs:
+  lint-and-typecheck:
+    docker:
+      - image: cimg/base:current
+    resource_class: medium.gen2
+    steps:
+      - checkout
+      - setup-node:
+          with:
+            node-version: "22"
+      - setup-node/install-packages:
+          with:
+            package-manager: pnpm
+      - run:
+          name: Lint
+          command: pnpm lint
+      - run:
+          name: Typecheck
+          command: pnpm typecheck
+
+  test-api:
+    docker:
+      - image: cimg/base:current
+    resource_class: medium.gen2
+    steps:
+      - checkout
+      - setup-node:
+          with:
+            node-version: "22"
+      - setup-node/install-packages:
+          with:
+            package-manager: pnpm
+      - run:
+          name: API unit tests
+          command: circleci testsuite run "api-unit"
+
+  test-web:
+    docker:
+      - image: cimg/base:current
+    resource_class: medium.gen2
+    steps:
+      - checkout
+      - setup-node:
+          with:
+            node-version: "22"
+      - setup-node/install-packages:
+          with:
+            package-manager: pnpm
+      - run:
+          name: Web unit tests
+          command: circleci testsuite run "web-unit"
+
+workflows:
+  starter:
+    jobs:
+      - lint-and-typecheck
+      - test-api
+      - test-web

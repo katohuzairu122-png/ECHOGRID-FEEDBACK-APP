@@ -1,0 +1,23 @@
+version: 2.1
+
+suites:
+  api-unit:
+    discover: cd apps/api && find src scripts/acceptance -name '*.test.ts' | sort
+    run: >-
+      cd apps/api && mkdir -p ../../test-results/api &&
+      pnpm exec vitest run --config vitest.config.ts
+      --reporter=default --reporter=junit
+      --outputFile.junit=../../test-results/api/junit.xml
+      << test.atoms >>
+    outputs:
+      junit: test-results/api/junit.xml
+  web-unit:
+    discover: cd apps/web && find src localization-drafts/batch-2-claude \( -name '*.test.ts' -o -name '*.test.tsx' \) | sort
+    run: >-
+      cd apps/web && mkdir -p ../../test-results/web &&
+      pnpm exec vitest run --config vitest.config.ts
+      --reporter=default --reporter=junit
+      --outputFile.junit=../../test-results/web/junit.xml
+      << test.atoms >>
+    outputs:
+      junit: test-results/web/junit.xml
