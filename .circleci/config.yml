@@ -1,0 +1,73 @@
+# CircleCI pipeline for Tentaship (Echo Grid). Mirrors the static and unit-test core of the GitHub Actions
+# "Typecheck & Test" job (.github/workflows/ci-cd.yml). It is verification only: it holds no deploy, migration or
+# secret step, and uses no database. GitHub Actions stays the authoritative gate and the only deploy path
+# (governed workflows with environment approvals). Database-backed integration tests and the browser suites
+# remain in GitHub Actions.
+version: 2.1
+
+executors:
+  node:
+    docker:
+      - image: cimg/node:22.12
+    resource_class: large
+    working_directory: ~/project
+
+commands:
+  setup:
+    steps:
+      - checkout
+      - run:
+          name: Install pnpm
+          command: sudo npm install -g pnpm@11.9.0
+      - restore_cache:
+          keys:
+            - pnpm-store-v1-{{ checksum "pnpm-lock.yaml" }}
+            - pnpm-store-v1-
+      - run:
+          name: Install dependencies
+          command: pnpm install --frozen-lockfile
+      - save_cache:
+          key: pnpm-store-v1-{{ checksum "pnpm-lock.yaml" }}
+          paths:
+            - ~/.local/share/pnpm/store
+
+jobs:
+  static:
+    executor: node
+    steps:
+      - setup
+      - run:
+          name: Migrations up to date (API)
+          command: pnpm --filter @echo-grid-feedback/api db:check
+      - run:
+          name: Lint
+          command: pnpm lint
+      - run:
+          name: Typecheck API
+          command: pnpm --filter @echo-grid-feedback/api typecheck
+      - run:
+          name: Typecheck web
+          command: pnpm --filter @echo-grid-feedback/web typecheck
+
+  unit-api:
+    executor: node
+    steps:
+      - setup
+      - run:
+          name: Unit tests (API)
+          command: pnpm --filter @echo-grid-feedback/api test
+
+  unit-web:
+    executor: node
+    steps:
+      - setup
+      - run:
+          name: Unit tests (web)
+          command: pnpm --filter @echo-grid-feedback/web test
+
+workflows:
+  verify:
+    jobs:
+      - static
+      - unit-api
+      - unit-web
