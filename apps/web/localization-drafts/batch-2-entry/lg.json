@@ -1744,6 +1744,7 @@
         "branchIdAllOption": "Amatabi gonna",
         "typeLabel": "Ekika ky’empeera",
         "typePoints": "Obubonero",
+        "typePointsHint": "Empeera ya Obubonero teyinza kulondebwa ng’empeera ya pulogulaamu. Ku mpeera z’omulimu, okusoomooza oba okugenda mu maaso, londa Ekintu eky’obwereere, Okukendeeza ku bbeeyi oba Akawandiiko k’empeera.",
         "typeDiscount": "Okukendeeza ku bbeeyi",
         "typeFreeItem": "Ekintu eky’obwereere",
         "typeVoucher": "Akawandiiko k’empeera",
@@ -1998,7 +1999,7 @@
       },
       "form": {
         "chooseReward": "Londa empeera",
-        "noRewards": "Sooka oteekewo empeera ekola ey'ekintu eky'obwereere, okukendeeza ku bbeeyi oba vawuca (Obwesigwa, Empeera). Empeera zirondebwa mu lukalala lwo.",
+        "noRewards": "Tewannaba kubaawo mpeera esaanidde. Empeera za pulogulaamu zirina okuba mpeera ezikola eza Ekintu eky’obwereere, Okukendeeza ku bbeeyi oba Akawandiiko k’empeera; empeera za Obubonero tezikozesebwa wano. Sooka okole emu (Okukuuma bakasitoma, Empeera).",
         "createRewardLink": "Teekawo empeera",
         "pointsPerUnit": "Obubonero ku buli {currency} esaasaanyiziddwa",
         "pointsPerUnitHint": "Omuwendo omujjuvu oba ogw'obutundutundu, okugeza 1.5. Ekitundu ekitasobola kukola kabonero kajjuvu tekibalibwa.",

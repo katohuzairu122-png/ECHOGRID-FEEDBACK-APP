@@ -1744,6 +1744,7 @@
         "branchIdAllOption": "Tüm şubeler",
         "typeLabel": "Ödül türü",
         "typePoints": "Puan",
+        "typePointsHint": "Puan ödülü program ödülü olarak seçilemez. Görev, meydan okuma veya seri ödülleri için Ücretsiz ürün, İndirim veya Kupon seçin.",
         "typeDiscount": "İndirim",
         "typeFreeItem": "Ücretsiz ürün",
         "typeVoucher": "Kupon",
@@ -1998,7 +1999,7 @@
       },
       "form": {
         "chooseReward": "Ödül seçin",
-        "noRewards": "Önce etkin bir ücretsiz ürün, indirim veya kupon ödülü oluşturun (Sadakat, Ödüller). Ödüller kataloğunuzdan seçilir.",
+        "noRewards": "Henüz uygun bir ödül yok. Program ödülleri etkin Ücretsiz ürün, İndirim veya Kupon ödülleri olmalıdır; Puan ödülleri burada sunulmaz. Önce bir tane oluşturun (Sadakat, Ödüller).",
         "createRewardLink": "Ödül oluşturun",
         "pointsPerUnit": "Harcanan her {currency} için puan",
         "pointsPerUnitHint": "Tam veya ondalık sayı, örneğin 1,5. Puanın kesirli kısmı atılır.",

@@ -1744,6 +1744,7 @@
         "branchIdAllOption": "Lahat ng sangay",
         "typeLabel": "Uri ng gantimpala",
         "typePoints": "Mga puntos",
+        "typePointsHint": "Ang gantimpalang Mga puntos ay hindi mapipili bilang premyo ng programa. Para sa mga premyo ng misyon, hamon o streak, piliin ang Libreng item, Diskuwento o Bawtsyer.",
         "typeDiscount": "Diskuwento",
         "typeFreeItem": "Libreng item",
         "typeVoucher": "Bawtsyer",
@@ -1998,7 +1999,7 @@
       },
       "form": {
         "chooseReward": "Pumili ng gantimpala",
-        "noRewards": "Gumawa muna ng aktibong gantimpalang libreng item, diskuwento o voucher (Loyalty, Mga gantimpala). Sa iyong katalogo kukunin ang gantimpala.",
+        "noRewards": "Wala pang karapat-dapat na gantimpala. Ang mga premyo ng programa ay dapat aktibong gantimpalang Libreng item, Diskuwento o Bawtsyer; hindi iniaalok dito ang mga gantimpalang Mga puntos. Gumawa muna ng isa (Loyalty, Mga gantimpala).",
         "createRewardLink": "Gumawa ng gantimpala",
         "pointsPerUnit": "Puntos sa bawat {currency} na gagastusin",
         "pointsPerUnitHint": "Buong numero o decimal, halimbawa 1.5. Hindi binibilang ang bahagi ng isang punto.",

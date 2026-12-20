@@ -1744,6 +1744,7 @@
         "branchIdAllOption": "Alle Filialen",
         "typeLabel": "Prämienart",
         "typePoints": "Punkte",
+        "typePointsHint": "Eine Punkte-Prämie kann nicht als Programmpreis gewählt werden. Wählen Sie für Missions-, Herausforderungs- oder Serienpreise Gratisartikel, Rabatt oder Gutschein.",
         "typeDiscount": "Rabatt",
         "typeFreeItem": "Gratisartikel",
         "typeVoucher": "Gutschein",
@@ -1998,7 +1999,7 @@
       },
       "form": {
         "chooseReward": "Prämie auswählen",
-        "noRewards": "Erstellen Sie zuerst eine aktive Prämie für einen Gratisartikel, Rabatt oder Gutschein (Kundenbindung, Prämien). Prämien werden aus Ihrem Katalog ausgewählt.",
+        "noRewards": "Noch keine geeignete Prämie. Programmpreise müssen aktive Prämien vom Typ Gratisartikel, Rabatt oder Gutschein sein; Punkte-Prämien werden hier nicht angeboten. Erstellen Sie zuerst eine (Kundenbindung, Prämien).",
         "createRewardLink": "Prämie erstellen",
         "pointsPerUnit": "Punkte je ausgegebenem {currency}",
         "pointsPerUnitHint": "Ganze Zahl oder Dezimalzahl, zum Beispiel 1,5. Bruchteile eines Punkts entfallen.",
