@@ -1,0 +1,114 @@
+version: 2.1
+
+# Starter pipeline: install, lint, typecheck, unit tests (no deploy, no secrets).
+# Integration tests that need Postgres are out of scope for this starter.
+
+functions:
+  setup-node: github.com/circleci-functions/setup-node@v0.7.0
+
+jobs:
+  lint-and-typecheck:
+    docker:
+      - image: cimg/base:current
+    resource_class: medium.gen2
+    steps:
+      - checkout
+      - setup-node:
+          with:
+            node-version: "22"
+      - setup-node/install-packages:
+          with:
+            package-manager: pnpm
+      - run:
+          name: Lint
+          command: pnpm lint
+      - run:
+          name: Typecheck
+          command: pnpm typecheck
+
+  test-api:
+    docker:
+      - image: cimg/base:current
+    resource_class: medium.gen2
+    steps:
+      - checkout
+      - setup-node:
+          with:
+            node-version: "22"
+      - setup-node/install-packages:
+          with:
+            package-manager: pnpm
+      - run:
+          name: API unit tests
+          command: circleci testsuite run "api-unit"
+
+  test-web:
+    docker:
+      - image: cimg/base:current
+    resource_class: medium.gen2
+    steps:
+      - checkout
+      - setup-node:
+          with:
+            node-version: "22"
+      - setup-node/install-packages:
+          with:
+            package-manager: pnpm
+      - run:
+          name: Web unit tests
+          command: |
+            mkdir -p test-results/web
+            cd apps/web
+            pnpm exec vitest run --config vitest.config.ts --reporter=default --reporter=junit --outputFile.junit=../../test-results/web/junit.xml
+      - store_test_results:
+          path: test-results/web
+
+  # Real Postgres: replay every migration on an empty database, repair permissions, seed the catalogue, then run the
+  # B2B integration tier (fixture credentials for a throwaway container; no secrets, no deploy).
+  integration-b2b:
+    docker:
+      - image: cimg/base:current
+      - image: cimg/postgres:16.4
+        environment:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_test
+    resource_class: medium.gen2
+    environment:
+      DATABASE_URL: postgresql://echogrid:echogrid@localhost:5432/echogrid_test
+      CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgresql://echogrid:echogrid@localhost:5432/echogrid_test
+    steps:
+      - checkout
+      - setup-node:
+          with:
+            node-version: "22"
+      - setup-node/install-packages:
+          with:
+            package-manager: pnpm
+      - run:
+          name: Install PostgreSQL client and wait for the database
+          command: |
+            sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+            for i in $(seq 1 45); do pg_isready -h localhost -p 5432 && exit 0; sleep 2; done
+            exit 1
+      - run:
+          name: Apply migrations to the empty database
+          command: pnpm --filter @echo-grid-feedback/api db:migrate
+      - run:
+          name: Repair and verify B2B permissions
+          command: psql -X "$DATABASE_URL" -f apps/api/scripts/b2b-rel-04-rbac.sql
+      - run:
+          name: Seed permission catalogue
+          command: pnpm --filter @echo-grid-feedback/api db:seed
+      - run:
+          name: B2B integration tests (real Postgres)
+          no_output_timeout: 20m
+          command: cd apps/api && pnpm exec vitest run --config vitest.integration.config.ts test/integration/b2b-
+
+workflows:
+  starter:
+    jobs:
+      - lint-and-typecheck
+      - test-api
+      - test-web
+      - integration-b2b
