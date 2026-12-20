@@ -56,7 +56,12 @@ jobs:
             package-manager: pnpm
       - run:
           name: Web unit tests
-          command: circleci testsuite run "web-unit"
+          command: |
+            mkdir -p test-results/web
+            cd apps/web
+            pnpm exec vitest run --config vitest.config.ts --reporter=default --reporter=junit --outputFile.junit=../../test-results/web/junit.xml
+      - store_test_results:
+          path: test-results/web
 
 workflows:
   starter:
