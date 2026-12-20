@@ -1,0 +1,10 @@
+name: api-unit
+discover: cd apps/api && find src scripts/acceptance -name '*.test.ts' | sort
+run: >-
+    cd apps/api && mkdir -p ../../test-results/api &&
+    pnpm exec vitest run --config vitest.config.ts
+    --reporter=default --reporter=junit
+    --outputFile.junit=../../test-results/api/junit.xml
+    << test.atoms >>
+outputs:
+    junit: test-results/api/junit.xml

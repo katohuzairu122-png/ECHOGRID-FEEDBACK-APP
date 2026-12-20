@@ -36,8 +36,25 @@ def check_table(table, snapshot):
 
 
 def main():
-    if os.environ.get("DATABASE_URL") != DATABASE or os.environ.get("GITHUB_ACTIONS") != "true":
-        raise RuntimeError("This gate requires the disposable GitHub Actions service")
+    provider = os.environ.get("TENTASHIP_SUPPLEMENTAL_PROVIDER")
+    supplemental = (
+        os.environ.get("CI") == "true"
+        and os.environ.get("TENTASHIP_DISPOSABLE_CI") == "I_ACKNOWLEDGE"
+        and (
+            (provider == "circleci" and os.environ.get("CIRCLECI") == "true"
+             and os.environ.get("CIRCLE_SHA1") == os.environ.get("TENTASHIP_SUPPLEMENTAL_SHA"))
+            or (provider == "azure" and os.environ.get("TF_BUILD", "").lower() == "true"
+                and os.environ.get("BUILD_REASON") == "Manual"
+                and os.environ.get("BUILD_SOURCEVERSION") == os.environ.get("TENTASHIP_SUPPLEMENTAL_SHA"))
+        )
+        and bool(os.environ.get("TENTASHIP_SUPPLEMENTAL_SHA"))
+        and subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+        == os.environ.get("TENTASHIP_SUPPLEMENTAL_SHA")
+    )
+    if os.environ.get("DATABASE_URL") != DATABASE or not (
+        os.environ.get("GITHUB_ACTIONS") == "true" or supplemental
+    ):
+        raise RuntimeError("This gate requires an recognized hosted CI disposable service")
     if query("SELECT current_database()='echogrid_test' AND to_regclass('drizzle.__drizzle_migrations') IS NULL") != "t":
         raise RuntimeError("Expected an empty CI database")
     journal = Path("drizzle/meta/_journal.json")

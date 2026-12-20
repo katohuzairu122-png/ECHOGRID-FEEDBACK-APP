@@ -1,0 +1,27 @@
+# TENTASHIP-CI-FEDERATION-02 — CI independence and infrastructure resilience
+
+Owner directive, 2026-12-20. GitHub remains the source of truth; do not migrate, mirror, change visibility, bypass required checks, or deploy. This document supersedes the pilot workload division, not its custody rules.
+
+## Consolidation and registry repair
+
+- PR #996 (`chatgpt/ci-federation-01`) is the consolidated review branch; includes #997's manual intent-adjusted disposable PostgreSQL integration tier. Both prior drafts are preserved in Git history. Do not merge the overlapping PR separately.
+- The failed CI/CD run [50580155587](https://github.com/katohuzairu122-png/ECHOGRID-FEEDBACK-APP/actions/runs/50580155587) initialized the runner, but the ECR Public mirror failed three pulls of PostgreSQL 16 with "Data limit exceeded". Replace only the CI/CD job's service image with Docker's official upstream `docker.io/library/postgres:16`. Retain 16 major, health checks, database, release job names, required CI gate and all existing verification commands. Other standalone workflows remain untouched; investigate their own failures if they occur. Do not claim the registry fix operational until the new hosted job initializes and passes.
+- Both supplemental providers now use the same script, with the GitHub CI/CD verify job's substantive command coverage: static migration consistency and lint; Blocks 2E–2H security/release/commercial readiness; API/web/mail typecheck and unit/Workers-runtime tests; R15 offline proof; native secure-file build; sequential B2B upgrades, migration, RBAC/append-only evidence and seed; real disposable PostgreSQL integration; isolated provisional-award concurrency; three dry-run/builds; contained components and Block 2D browser acceptance. Preserve evidence and exact source SHA. This is parity with the CI/CD verify job only, NOT all independent GitHub workflows or post-deployment gates.
+- The sequential B2B rehearsal guard still accepts the original GitHub Actions path and admits only the exact disposable database and explicit, commit-bound CircleCI/Azure hosted acknowledgment. Supplemental script verifies a fresh PostgreSQL 16 fixture before migration. No shared environment is a test target.
+- The original pilot checks remain historical. The new CircleCI context, `ci/circleci: full-verification`, is advisory until acceptance and explicit Owner approval; GitHub's `Typecheck & Test` and other required gates are unchanged.
+
+## Setup and acceptance
+
+1. Scope application access to the four already-approved current repositories only, not future repositories. No repository migration. Use Free plans, no paid parallelism/overage or runtime credentials. Retain the existing CircleCI projects with no event triggers. On the Tentaship project, manually select `chatgpt/ci-federation-01` for config and checkout, `run_supplemental_ci=true`. Confirm exact GitHub SHA in CircleCI and GitHub commit status. All previous projects remain separate.
+2. Azure DevOps: private projects; GitHub App access limited to the approved four; choose existing branch YAML, manual only. Microsoft-hosted free grant must be available; do not configure paid capacity, self-hosted agents, live service connections or secrets. Verify each repo's exact commit before accepting the connection. Prior onboarding returned HTTP 403; remain blocked if this persists.
+3. Hosted acceptance: capture exact head, successful GitHub CI/CD and CircleCI full-verification results; Azure hosted results for all repositories if onboarding/agent allowance permits. Preserve test evidence. Compare check outcomes, runtime and credit usage. Required checks and deployment gate configuration remain unchanged until an explicit Owner decision after complete parity evidence. No false green, no bypass.
+4. Rollback before merge: leave draft and keep current GitHub authority; disable the new pipeline if it misbehaves. Never force-push or remove a protection. No runtime or data migration has been performed.
+
+The supplementary job uses fixture-only local PostgreSQL, no shared contexts/credentials, and default false/manual-only triggers. Image availability and all hosted provider runs must be proved; syntax and guard checks alone are not hosted acceptance.
+
+## Federation-03 follow-up (2026-12-20)
+
+- PR #999 starter + Smarter Testing and #996 full verification consolidated by retaining both parent histories. PR #998's main registry mirror changes are retained, not overwritten; supplemental CircleCI/Azure continue using the previously available disposable official PostgreSQL 16 image.
+- Hosted failure: [full-verification job 2](https://app.circleci.com/workflow/31941fcf-b9b6-4eaf-ad9b-5868d3de32f7/job/61bf184d-3455-4789-bc72-55f25731caa5). The first RBAC grant summary printed before the terminal stalled and timed out. Disable psql paging and detach its stdin; preserve fail-fast errors and all checks. This is a targeted repair hypothesis pending hosted validation.
+- Default starter tier preserves the already-configured #999 behavior; the manual full tier requires `run_supplemental_ci=true` and excludes starter duplication. Do not add automatic triggers to supplemental-only projects. The new consolidated branch requires fresh exact-SHA verification; previous starter success is not proof of the full tier.
+- Owner review and existing release gates remain mandatory. Azure login/onboarding and all Azure runs remain unresolved until evidence exists.

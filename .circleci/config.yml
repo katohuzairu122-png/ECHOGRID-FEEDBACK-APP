@@ -1,0 +1,108 @@
+version: 2.1
+
+# TENTASHIP-CI-FEDERATION-03: consolidated starter and full verification.
+# No deployment or runtime credentials. GitHub remains the authoritative release gate.
+# Existing starter trigger runs the inexpensive tier; opt in to the full job manually.
+
+parameters:
+  run_supplemental_ci:
+    type: boolean
+    default: false
+
+functions:
+  setup-node: github.com/circleci-functions/setup-node@v0.7.0
+
+jobs:
+  lint-and-typecheck:
+    docker:
+      - image: cimg/base:current
+    resource_class: medium.gen2
+    steps:
+      - checkout
+      - setup-node:
+          with:
+            node-version: "22"
+      - setup-node/install-packages:
+          with:
+            package-manager: pnpm
+      - run:
+          name: Lint
+          command: pnpm lint
+      - run:
+          name: Typecheck
+          command: pnpm typecheck
+
+  test-api:
+    docker:
+      - image: cimg/base:current
+    resource_class: medium.gen2
+    steps:
+      - checkout
+      - setup-node:
+          with:
+            node-version: "22"
+      - setup-node/install-packages:
+          with:
+            package-manager: pnpm
+      - run:
+          name: API unit tests
+          command: circleci testsuite run "api-unit"
+
+  test-web:
+    docker:
+      - image: cimg/base:current
+    resource_class: medium.gen2
+    steps:
+      - checkout
+      - setup-node:
+          with:
+            node-version: "22"
+      - setup-node/install-packages:
+          with:
+            package-manager: pnpm
+      - run:
+          name: Web unit tests
+          command: |
+            mkdir -p test-results/web
+            cd apps/web
+            pnpm exec vitest run --config vitest.config.ts --reporter=default --reporter=junit --outputFile.junit=../../test-results/web/junit.xml
+      - store_test_results:
+          path: test-results/web
+
+  full-verification:
+    docker:
+      - image: node:22-bookworm
+      - image: docker.io/library/postgres:16
+        environment:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_test
+    resource_class: large
+    environment:
+      CI: "true"
+    steps:
+      - checkout
+      - run:
+          name: Install disposable test prerequisites
+          command: |
+            apt-get update -qq
+            apt-get install -y --no-install-recommends postgresql-client python3 make g++ pkg-config
+      - run:
+          name: Full GitHub CI/CD verification parity (disposable PostgreSQL)
+          command: timeout 65m bash scripts/ci/supplemental-verify.sh circleci
+          no_output_timeout: 15m
+      - store_artifacts:
+          path: .artifacts
+          destination: verification-evidence
+
+workflows:
+  starter:
+    unless: << pipeline.parameters.run_supplemental_ci >>
+    jobs:
+      - lint-and-typecheck
+      - test-api
+      - test-web
+  tentaship-supplemental:
+    when: << pipeline.parameters.run_supplemental_ci >>
+    jobs:
+      - full-verification
