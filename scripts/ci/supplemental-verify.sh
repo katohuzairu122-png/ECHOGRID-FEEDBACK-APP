@@ -43,6 +43,8 @@ trap cleanup EXIT
 npm install --global --prefix "$tool_dir" --no-audit --no-fund "pnpm@$pnpm_version"
 export PATH="$tool_dir/bin:$PATH"
 export CI=true
+# CircleCI can allocate a terminal; psql must never block on its interactive pager.
+export PSQL_PAGER=cat PAGER=cat
 # Existing evidence writers read GITHUB_SHA as commit metadata. Do not set GITHUB_ACTIONS.
 export GITHUB_SHA="$actual_sha" BLOCK18_GIT_COMMIT="$actual_sha"
 [[ "$(pnpm --version)" == "$pnpm_version" ]]
@@ -87,7 +89,9 @@ pnpm --filter @echo-grid-feedback/secure-file build:native
 # and restores it in its finally block. Only the dedicated ephemeral database is touched.
 (cd apps/api && python3 scripts/b2b-rel-04-upgrade.py)
 pnpm --filter @echo-grid-feedback/api db:migrate
-psql -X "$DATABASE_URL" -f apps/api/scripts/b2b-rel-04-rbac.sql
+printf 'Rehearsing RBAC permission repair with paging disabled\n'
+psql -X -P pager=off -v ON_ERROR_STOP=1 "$DATABASE_URL" -f apps/api/scripts/b2b-rel-04-rbac.sql </dev/null
+printf 'RBAC permission repair and repeat-execution assertions passed\n'
 (cd apps/api && SPLIT07_DISPOSABLE_DB=I_ACKNOWLEDGE node scripts/verify-heta-evidence-schema.mjs)
 pnpm --filter @echo-grid-feedback/api db:seed
 pnpm --filter @echo-grid-feedback/api test:integration

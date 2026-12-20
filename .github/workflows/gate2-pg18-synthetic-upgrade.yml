@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 25
     services:
       postgres:
-        image: public.ecr.aws/docker/library/postgres:18
+        image: mirror.gcr.io/library/postgres:18
         env:
           POSTGRES_USER: echogrid
           POSTGRES_PASSWORD: echogrid
@@ -73,18 +73,18 @@ jobs:
           docker run --rm --network host \
             -v "$RUNNER_TEMP:/backup" \
             -e PGPASSWORD=echogrid \
-            public.ecr.aws/docker/library/postgres:18 pg_dump -h localhost -p 5432 -U echogrid \
+            mirror.gcr.io/library/postgres:18 pg_dump -h localhost -p 5432 -U echogrid \
             -d echogrid_ci_pg18_upgrade -Fc -f /backup/gate2-r4.dump
           test -s "$RUNNER_TEMP/gate2-r4.dump"
       - name: Restore backup to a second disposable PostgreSQL 18 database
         shell: bash
         run: |
           set -euo pipefail
-          docker run --rm --network host -e PGPASSWORD=echogrid public.ecr.aws/docker/library/postgres:18 \
+          docker run --rm --network host -e PGPASSWORD=echogrid mirror.gcr.io/library/postgres:18 \
             createdb -h localhost -p 5432 -U echogrid echogrid_ci_pg18_restored
           docker run --rm --network host \
             -v "$RUNNER_TEMP:/backup:ro" -e PGPASSWORD=echogrid \
-            public.ecr.aws/docker/library/postgres:18 pg_restore -h localhost -p 5432 -U echogrid \
+            mirror.gcr.io/library/postgres:18 pg_restore -h localhost -p 5432 -U echogrid \
             -d echogrid_ci_pg18_restored --no-owner /backup/gate2-r4.dump
       - name: Verify restored tenant fixtures and pre-upgrade migration history
         working-directory: apps/api

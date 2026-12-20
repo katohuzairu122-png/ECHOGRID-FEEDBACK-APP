@@ -18,3 +18,10 @@ Owner directive, 2026-12-20. GitHub remains the source of truth; do not migrate,
 4. Rollback before merge: leave draft and keep current GitHub authority; disable the new pipeline if it misbehaves. Never force-push or remove a protection. No runtime or data migration has been performed.
 
 The supplementary job uses fixture-only local PostgreSQL, no shared contexts/credentials, and default false/manual-only triggers. Image availability and all hosted provider runs must be proved; syntax and guard checks alone are not hosted acceptance.
+
+## Federation-03 follow-up (2026-12-20)
+
+- PR #999 starter + Smarter Testing and #996 full verification consolidated by retaining both parent histories. PR #998's main registry mirror changes are retained, not overwritten; supplemental CircleCI/Azure continue using the previously available disposable official PostgreSQL 16 image.
+- Hosted failure: [full-verification job 2](https://app.circleci.com/workflow/31941fcf-b9b6-4eaf-ad9b-5868d3de32f7/job/61bf184d-3455-4789-bc72-55f25731caa5). The first RBAC grant summary printed before the terminal stalled and timed out. Disable psql paging and detach its stdin; preserve fail-fast errors and all checks. This is a targeted repair hypothesis pending hosted validation.
+- Default starter tier preserves the already-configured #999 behavior; the manual full tier requires `run_supplemental_ci=true` and excludes starter duplication. Do not add automatic triggers to supplemental-only projects. The new consolidated branch requires fresh exact-SHA verification; previous starter success is not proof of the full tier.
+- Owner review and existing release gates remain mandatory. Azure login/onboarding and all Azure runs remain unresolved until evidence exists.
