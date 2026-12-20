@@ -1,0 +1,27 @@
+# TENTASHIP-CI-FEDERATION-01: supplemental verification only.
+# An explicit pipeline parameter is required; pushes and PRs by themselves do not run jobs.
+version: 2.1
+parameters:
+  run_supplemental_ci:
+    type: boolean
+    default: false
+
+jobs:
+  api-offline:
+    docker:
+      - image: node:22-bookworm
+    resource_class: medium
+    environment:
+      CI: "true"
+    steps:
+      - checkout
+      - run:
+          name: Verify API (offline)
+          command: timeout 30m bash scripts/ci/supplemental-verify.sh circleci
+          no_output_timeout: 15m
+
+workflows:
+  tentaship-supplemental:
+    when: << pipeline.parameters.run_supplemental_ci >>
+    jobs:
+      - api-offline

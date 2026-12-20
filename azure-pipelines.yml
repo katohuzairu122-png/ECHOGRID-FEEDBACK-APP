@@ -1,0 +1,25 @@
+# TENTASHIP-CI-FEDERATION-01: supplemental verification only.
+# Explicit manual runs; do not override triggers in the Azure DevOps UI.
+trigger: none
+pr: none
+
+jobs:
+  - job: web_static_offline
+    displayName: Tentaship web and static verification
+    condition: and(succeeded(), eq(variables['Build.Reason'], 'Manual'))
+    timeoutInMinutes: 35
+    pool:
+      vmImage: ubuntu-24.04
+    steps:
+      - checkout: self
+        clean: true
+        fetchDepth: 1
+        persistCredentials: false
+      - task: UseNode@1
+        inputs:
+          version: '22.x'
+          checkLatest: false
+      - bash: timeout 30m bash scripts/ci/supplemental-verify.sh azure
+        displayName: Verify web and static checks (offline)
+        env:
+          CI: 'true'

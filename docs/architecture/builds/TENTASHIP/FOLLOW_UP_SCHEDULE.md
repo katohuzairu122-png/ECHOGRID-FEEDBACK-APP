@@ -1,5 +1,9 @@
 # Tentaship follow-up schedule and design register
 
+## TENTASHIP-CI-FEDERATION-01 — supplemental CircleCI and Azure Pipelines pilot
+
+Owner instruction (2026-12-20): integrate CircleCI and Azure DevOps with Tentaship without moving from GitHub. Implemented in pilot PR: manual-only API and web/static supplemental verification configurations, exact checkout SHA guard, pinned package-manager installation and provider setup/acceptance runbook. Existing GitHub CI and release controls unchanged. No migration, deployment, activation, expenditure or runtime credentials. Provider account connections, hosted CI verification, measured usage and acceptance remain pending. [Pilot and acceptance runbook](CI_FEDERATION_01_PILOT.md).
+
 ## UX-BUSINESS-PRO-01 — grouped navigation, profile and settings increment
 
 Owner instruction (2026-12-13): group related unfinished developments to reduce integration time. This increment groups already-permitted business navigation destinations across desktop and mobile, preserves mobile primary pins and cashier restrictions, displays authoritative business name in menu, and keeps unmatched destinations reachable. Settings separates business configuration from personal account/security with permission-filtered Team/Billing links; Profile displays existing business identity and regional defaults before the existing listing, verification and account controls. Existing translation keys, forms, routes, RBAC and brand tokens reused. Two navigation regression tests authored. Implementation committed; hosted CI and browser acceptance pending. No schema change, deployment or activation. Full profile assets, wider settings categories and final mockup fidelity remain open.
