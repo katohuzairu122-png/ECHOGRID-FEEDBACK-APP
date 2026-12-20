@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { archivePostAction, restorePostAction, savePostAction, submitPostAction, uploadPostImageAction, loadPostImageLibraryAction, type PostImageLibrary, type PostFormState, type PostImageState } from '@/lib/actions/business-posts';
 import type { BusinessPost, PostStage } from '@/lib/business-posts';
 import { publicationView, type PublicationView } from '@/lib/community-publication-view';
@@ -54,7 +55,7 @@ export function EditWindowNote({ post }: { post: BusinessPost }) {
     : <p className="mt-2 text-xs text-neutral-700" data-testid="edit-window" data-open="false">{t('editClosedNote')}</p>;
 }
 
-export function PostComposer({ editing, onDone, defaultLocale, businessName, identity }: { editing: BusinessPost | null; onDone: () => void; defaultLocale: string; businessName?: string; identity?: { logoUrl: string | null; verified: boolean } }) {
+export function PostComposer({ editing, onDone, defaultLocale, businessName, identity }: { editing: BusinessPost | null; onDone: (submitted?: boolean) => void; defaultLocale: string; businessName?: string; identity?: { logoUrl: string | null; verified: boolean } }) {
   const t = useTranslations('businessCommunity.posts');
   const tp = useTranslations('dashboard.communityPosts');
   const router = useRouter();
@@ -71,6 +72,8 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName, ide
   // After a refused submission the draft already exists: keep editing THAT draft instead of creating a second one.
   const savedHandle = state.handle ?? editing?.handle ?? '';
   const handled = useRef<PostFormState | null>(null);
+  // Which button was pressed: only an accepted "Save and submit for review" opens the confirmation.
+  const intent = useRef<'draft' | 'submit'>('draft');
   const [imageId, setImageId] = useState<string | null>(editing?.imageAssetId ?? null);
   const [imageError, setImageError] = useState<NonNullable<PostImageState['error']> | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -107,7 +110,7 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName, ide
     if (state.ok && handled.current !== state) {
       handled.current = state;
       router.refresh();
-      onDone();
+      onDone(intent.current === 'submit');
     }
   }, [state, router, onDone]);
   return (
@@ -219,9 +222,9 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName, ide
       <p className="text-xs text-neutral-600">{t('composer.submitNote')}</p>
       <LegalContextLink target="communityStandards" />
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending || uploading}>{pending ? t('composer.saving') : t('composer.save')}</Button>
-        <Button type="submit" name="intent" value="submit" disabled={pending || uploading} data-testid="post-save-submit">{t('composer.saveAndSubmit')}</Button>
-        <Button type="button" variant="outline" onClick={onDone}>{t('composer.cancel')}</Button>
+        <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending || uploading} onClick={() => { intent.current = 'draft'; }}>{pending ? t('composer.saving') : t('composer.save')}</Button>
+        <Button type="submit" name="intent" value="submit" disabled={pending || uploading} data-testid="post-save-submit" onClick={() => { intent.current = 'submit'; }}>{t('composer.saveAndSubmit')}</Button>
+        <Button type="button" variant="outline" onClick={() => onDone()}>{t('composer.cancel')}</Button>
       </div>
     </form>
   );
@@ -258,13 +261,13 @@ export function PublicationNotice({ view }: { view: PublicationView }) {
   );
 }
 
-function PostAction({ handle, action, label, variant }: { handle: string; action: typeof submitPostAction; label: string; variant: 'primary' | 'outline' }) {
+function PostAction({ handle, action, label, variant, onSuccess }: { handle: string; action: typeof submitPostAction; label: string; variant: 'primary' | 'outline'; onSuccess?: () => void }) {
   const router = useRouter();
   const [state, run, pending] = useActionState(action, EMPTY);
   const handled = useRef<PostFormState | null>(null);
   useEffect(() => {
-    if (state.ok && handled.current !== state) { handled.current = state; router.refresh(); }
-  }, [state, router]);
+    if (state.ok && handled.current !== state) { handled.current = state; router.refresh(); onSuccess?.(); }
+  }, [state, router, onSuccess]);
   return (
     <form action={run} className="inline-flex flex-col gap-1">
       <input type="hidden" name="handle" value={handle} />
@@ -285,13 +288,25 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate, busin
   const te = useTranslations('loyalty.richEditor');
   const tp = useTranslations('dashboard.communityPosts');
   const [composer, setComposer] = useState<{ editing: BusinessPost | null } | null>(null);
-  const close = () => setComposer(null);
+  const [sent, setSent] = useState(false);
+  const tc = useTranslations('common');
+  const close = (submitted?: boolean) => { setComposer(null); if (submitted === true) setSent(true); };
+  const markSent = () => setSent(true);
   const groups: { key: 'drafts' | 'review' | 'live' | 'rejected' | 'suspended' | 'archived'; stages: PostStage[] }[] = [
     { key: 'drafts', stages: ['draft'] }, { key: 'review', stages: ['awaiting_review'] }, { key: 'live', stages: ['live'] },
     { key: 'rejected', stages: ['rejected'] }, { key: 'suspended', stages: ['suspended'] }, { key: 'archived', stages: ['archived'] },
   ];
   return (
     <div className="space-y-5" data-testid="community-posts">
+      <Dialog open={sent} onOpenChange={setSent}>
+        <DialogContent data-testid="post-sent-dialog">
+          <DialogTitle>{t('stages.awaiting_review')}</DialogTitle>
+          <DialogDescription>{t('awaitingNote')}</DialogDescription>
+          <div className="mt-4 flex justify-end">
+            <DialogClose render={<Button type="button" />}>{tc('actions.close')}</DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
       {writable ? (
         composer ? (
           <PostComposer editing={composer.editing} onDone={close} defaultLocale={defaultLocale} {...(businessName ? { businessName } : {})} {...(identity ? { identity } : {})} key={composer.editing?.handle ?? 'new'} />
@@ -330,7 +345,7 @@ export function PostsManager({ posts, writable, defaultLocale, formatDate, busin
                       {CAN_EDIT.includes(post.stage) && post.editable ? (
                         <Button type="button" size="sm" variant="outline" onClick={() => setComposer({ editing: post })}>{t('actions.edit')}</Button>
                       ) : null}
-                      {CAN_SUBMIT.includes(post.stage) ? <PostAction handle={post.handle} action={submitPostAction} label={t('actions.submit')} variant="primary" /> : null}
+                      {CAN_SUBMIT.includes(post.stage) ? <PostAction handle={post.handle} action={submitPostAction} label={t('actions.submit')} variant="primary" onSuccess={markSent} /> : null}
                       {post.canRestore ? <PostAction handle={post.handle} action={restorePostAction} label={tp('restore')} variant="primary" /> : null}
                       {CAN_ARCHIVE.includes(post.stage) ? <PostAction handle={post.handle} action={archivePostAction} label={t('actions.archive')} variant="outline" /> : null}
                     </div>
