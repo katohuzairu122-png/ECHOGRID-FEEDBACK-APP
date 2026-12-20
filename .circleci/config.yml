@@ -1,7 +1,13 @@
 version: 2.1
 
-# Starter pipeline: install, lint, typecheck, unit tests (no deploy, no secrets).
-# Integration tests that need Postgres are out of scope for this starter.
+# TENTASHIP-CI-FEDERATION-03: consolidated starter and full verification.
+# No deployment or runtime credentials. GitHub remains the authoritative release gate.
+# Existing starter trigger runs the inexpensive tier; opt in to the full job manually.
+
+parameters:
+  run_supplemental_ci:
+    type: boolean
+    default: false
 
 functions:
   setup-node: github.com/circleci-functions/setup-node@v0.7.0
@@ -63,6 +69,32 @@ jobs:
       - store_test_results:
           path: test-results/web
 
+  full-verification:
+    docker:
+      - image: node:22-bookworm
+      - image: docker.io/library/postgres:16
+        environment:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_test
+    resource_class: large
+    environment:
+      CI: "true"
+    steps:
+      - checkout
+      - run:
+          name: Install disposable test prerequisites
+          command: |
+            apt-get update -qq
+            apt-get install -y --no-install-recommends postgresql-client python3 make g++ pkg-config
+      - run:
+          name: Full GitHub CI/CD verification parity (disposable PostgreSQL)
+          command: timeout 65m bash scripts/ci/supplemental-verify.sh circleci
+          no_output_timeout: 15m
+      - store_artifacts:
+          path: .artifacts
+          destination: verification-evidence
+
   # Real Postgres: replay every migration on an empty database, repair permissions, seed the catalogue, then run the
   # B2B integration tier (fixture credentials for a throwaway container; no secrets, no deploy).
   integration-b2b:
@@ -107,8 +139,13 @@ jobs:
 
 workflows:
   starter:
+    unless: << pipeline.parameters.run_supplemental_ci >>
     jobs:
       - lint-and-typecheck
       - test-api
       - test-web
       - integration-b2b
+  tentaship-supplemental:
+    when: << pipeline.parameters.run_supplemental_ci >>
+    jobs:
+      - full-verification
