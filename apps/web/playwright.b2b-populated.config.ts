@@ -15,7 +15,8 @@ const servers = (Array.isArray(base.webServer) ? base.webServer : []).map((s, i)
 }));
 export default defineConfig({
   ...base,
-  testMatch: ['b2b-populated.spec.ts'],
+  testMatch: ['b2b-populated.spec.ts', 'b2b-network.spec.ts'],
+  testIgnore: [],
   timeout: 900_000,
   webServer: servers,
   projects: names.map((name) => ({ name, use: { ...known[name], launchOptions: name === 'chromium' && executablePath ? { executablePath, args: ['--no-sandbox'] } : {} } })),

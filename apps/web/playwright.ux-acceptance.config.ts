@@ -13,7 +13,9 @@ const executablePath = process.env.UX_CHROMIUM_PATH;
 export default defineConfig({
   ...base,
   testDir: './ux-acceptance',
-  testIgnore: [],
+  // B2B-EXT-11: the Business Network specs need the two B2B controls on (default-off, never set in hosted config) and, for the populated one, the
+  // API fixture; they run under playwright.b2b-populated.config.ts, which enables the controls on the disposable local API only.
+  testIgnore: ['**/b2b-network.spec.ts', '**/b2b-populated.spec.ts'],
   timeout: 480_000,
   retries: 0,
   reporter: [['list']],
