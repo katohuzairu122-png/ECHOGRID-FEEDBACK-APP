@@ -1,15 +1,28 @@
-# TENTASHIP-CI-FEDERATION-01: supplemental verification only.
-# Explicit manual runs; do not override triggers in the Azure DevOps UI.
+# TENTASHIP-CI-FEDERATION-02: complete supplemental verification; no live deploy.
+# Manual execution only; do not override the trigger configuration in the UI.
 trigger: none
 pr: none
+resources:
+  containers:
+    - container: disposable_postgres
+      image: docker.io/library/postgres:16
+      env:
+        POSTGRES_USER: echogrid
+        POSTGRES_PASSWORD: echogrid
+        POSTGRES_DB: echogrid_test
+      ports:
+        - '5432:5432'
+      options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
 
 jobs:
-  - job: web_static_offline
-    displayName: Tentaship web and static verification
+  - job: full_verification
+    displayName: Full GitHub CI/CD verification parity
     condition: and(succeeded(), eq(variables['Build.Reason'], 'Manual'))
-    timeoutInMinutes: 35
+    timeoutInMinutes: 60
     pool:
       vmImage: ubuntu-24.04
+    services:
+      postgres: disposable_postgres
     steps:
       - checkout: self
         clean: true
@@ -19,7 +32,17 @@ jobs:
         inputs:
           version: '22.x'
           checkLatest: false
-      - bash: timeout 30m bash scripts/ci/supplemental-verify.sh azure
-        displayName: Verify web and static checks (offline)
+      - bash: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends postgresql-client python3 make g++ pkg-config
+        displayName: Install disposable test prerequisites
+      - bash: timeout 55m bash scripts/ci/supplemental-verify.sh azure
+        displayName: Full verification (disposable PostgreSQL)
         env:
           CI: 'true'
+      - task: PublishPipelineArtifact@1
+        condition: and(succeededOrFailed(), eq(variables['Build.Reason'], 'Manual'))
+        inputs:
+          targetPath: .artifacts
+          artifact: verification-evidence
+        displayName: Publish verification evidence

@@ -1,27 +1,38 @@
-# TENTASHIP-CI-FEDERATION-01: supplemental verification only.
-# An explicit pipeline parameter is required; pushes and PRs by themselves do not run jobs.
+# TENTASHIP-CI-FEDERATION-02: complete supplemental verification; no live deploy.
+# GitHub remains the authoritative release gate until Owner approves any change.
 version: 2.1
 parameters:
   run_supplemental_ci:
     type: boolean
     default: false
-
 jobs:
-  api-offline:
+  full-verification:
     docker:
       - image: node:22-bookworm
-    resource_class: medium
+      - image: docker.io/library/postgres:16
+        environment:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_test
+    resource_class: large
     environment:
       CI: "true"
     steps:
       - checkout
       - run:
-          name: Verify API (offline)
-          command: timeout 30m bash scripts/ci/supplemental-verify.sh circleci
+          name: Install disposable test prerequisites
+          command: |
+            apt-get update -qq
+            apt-get install -y --no-install-recommends postgresql-client python3 make g++ pkg-config
+      - run:
+          name: Full GitHub CI/CD verification parity (disposable PostgreSQL)
+          command: timeout 65m bash scripts/ci/supplemental-verify.sh circleci
           no_output_timeout: 15m
-
+      - store_artifacts:
+          path: .artifacts
+          destination: verification-evidence
 workflows:
   tentaship-supplemental:
     when: << pipeline.parameters.run_supplemental_ci >>
     jobs:
-      - api-offline
+      - full-verification
