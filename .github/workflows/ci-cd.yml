@@ -57,7 +57,7 @@ jobs:
       # behaviour that differs there (planner choices, and anything touching
       # collation or JSON functions most of all).
       postgres:
-        image: public.ecr.aws/docker/library/postgres:16
+        image: mirror.gcr.io/library/postgres:16
         env:
           # Not secrets. This container is reachable only from this job's
           # network namespace, holds nothing but throwaway fixtures, and is
