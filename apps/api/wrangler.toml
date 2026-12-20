@@ -435,6 +435,11 @@ QUALITY_REPORTS_ENABLED = "true"
 TRANSLATION_GOVERNANCE_ENABLED = "true"
 CUSTOMER_APPEALS_ENABLED = "true"
 TENTASHIP_SHUFFLE_DISCOVERY_ENABLED = "true"
+# B2B-EXT-12 (Owner instruction 2026-12-20): Business Network catalogue and inquiries, STAGING ONLY, for operational acceptance with synthetic businesses. Both stay fail-closed
+# until an operator activates a B2B terms version and a business is verified, enrolled and on a paid plan. Production and every other config keep them absent.
+# Rollback: remove these two lines and redeploy staging.
+B2B_CATALOGUE_ENABLED = "true"
+B2B_INQUIRIES_ENABLED = "true"
 # --- CUSTOMER EMAIL SIGN-UP: STAGING ONLY, ACTIVATED (CUSTOMER-EMAIL-AUTH-STAGING-ACTIVATION-01). -----------------------------
 # The feature is ON in STAGING only, owner-authorized 2026-11-16. It must be "true" on BOTH this Worker and the web Worker
 # (the drift guard enforces that). Production sets nothing and stays off. Rollback: set "false" on both and redeploy. Values below are the
