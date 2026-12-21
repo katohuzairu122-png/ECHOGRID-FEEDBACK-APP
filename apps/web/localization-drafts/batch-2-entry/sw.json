@@ -1744,6 +1744,7 @@
         "branchIdAllOption": "Matawi yote",
         "typeLabel": "Aina ya zawadi",
         "typePoints": "Pointi",
+        "typePointsHint": "Zawadi ya Pointi haiwezi kuchaguliwa kuwa zawadi ya programu. Kwa zawadi za dhamira, changamoto au mfululizo, chagua Bidhaa ya bure, Punguzo au Vocha.",
         "typeDiscount": "Punguzo",
         "typeFreeItem": "Bidhaa ya bure",
         "typeVoucher": "Vocha",
@@ -1998,7 +1999,7 @@
       },
       "form": {
         "chooseReward": "Chagua zawadi",
-        "noRewards": "Unda kwanza zawadi inayotumika ya bidhaa ya bila malipo, punguzo au vocha (Uaminifu, Zawadi). Zawadi huchaguliwa kwenye orodha yako.",
+        "noRewards": "Bado hakuna zawadi inayostahili. Zawadi za programu lazima ziwe zawadi hai za Bidhaa ya bure, Punguzo au Vocha; zawadi za Pointi hazitolewi hapa. Tengeneza moja kwanza (Uaminifu, Zawadi).",
         "createRewardLink": "Unda zawadi",
         "pointsPerUnit": "Pointi kwa kila {currency} inayotumika",
         "pointsPerUnitHint": "Namba nzima au ya desimali, kwa mfano 1.5. Sehemu ya pointi isiyofikia pointi nzima huondolewa.",

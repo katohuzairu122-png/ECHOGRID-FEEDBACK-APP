@@ -102,6 +102,9 @@ export function RewardFormDialog({ reward, branches, trigger }: RewardFormDialog
               <option value="free_item">{t('typeFreeItem')}</option>
               <option value="voucher">{t('typeVoucher')}</option>
             </Select>
+            {type === 'points' && (
+              <p className="text-xs text-neutral-600">{t('typePointsHint')}</p>
+            )}
           </div>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="branchId">{t('branchIdLabel')}</Label>

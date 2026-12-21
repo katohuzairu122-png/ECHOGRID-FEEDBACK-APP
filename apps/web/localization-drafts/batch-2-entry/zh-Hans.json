@@ -1744,6 +1744,7 @@
         "branchIdAllOption": "所有门店",
         "typeLabel": "奖励类型",
         "typePoints": "积分",
+        "typePointsHint": "积分奖励不能被选为计划奖品。任务、挑战或连续奖励的奖品，请选择免费商品、折扣或代金券。",
         "typeDiscount": "折扣",
         "typeFreeItem": "免费商品",
         "typeVoucher": "代金券",
@@ -1998,7 +1999,7 @@
       },
       "form": {
         "chooseReward": "选择奖励",
-        "noRewards": "请先创建一项已启用的免费商品、折扣或代金券奖励（忠诚度，奖励）。奖品从您的奖励目录中选择。",
+        "noRewards": "暂无符合条件的奖励。计划奖品必须是已启用的免费商品、折扣或代金券奖励；此处不提供积分奖励。请先创建一个（忠诚度，奖励）。",
         "createRewardLink": "创建奖励",
         "pointsPerUnit": "每消费 {currency} 可获得的积分",
         "pointsPerUnitHint": "可输入整数或小数，例如 1.5。积分的小数部分将舍去。",

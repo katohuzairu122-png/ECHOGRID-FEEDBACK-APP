@@ -96,6 +96,7 @@
       "branchIdAllOption": "Toutes les succursales",
       "typeLabel": "Type de récompense",
       "typePoints": "Points",
+      "typePointsHint": "Une récompense en points ne peut pas être choisie comme lot du programme. Pour les lots de missions, de défis ou de séries, choisissez Article gratuit, Remise ou Bon.",
       "typeDiscount": "Réduction",
       "typeFreeItem": "Article gratuit",
       "typeVoucher": "Bon",
@@ -1696,7 +1697,7 @@
     },
     "form": {
       "chooseReward": "Choisissez une récompense",
-      "noRewards": "Créez d’abord une récompense active (article gratuit, remise ou bon) dans Fidélité, Récompenses ; les lots se choisissent dans votre catalogue.",
+      "noRewards": "Aucune récompense éligible pour le moment. Les lots du programme doivent être des récompenses actives de type article gratuit, remise ou bon ; les récompenses en points ne sont pas proposées ici. Créez-en une d’abord (Fidélité, Récompenses).",
       "createRewardLink": "Créer une récompense",
       "pointsPerUnit": "Points par {currency} dépensé",
       "pointsPerUnitHint": "Entier ou décimal, par exemple 1,5. Les fractions de point sont ignorées.",
