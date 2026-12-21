@@ -11,7 +11,8 @@ import { canPreviewLanguages } from '@/i18n/local-preview';
 import { LanguagePreviewProvider } from '@/components/language-runtime-context';
 import { formats } from '@/i18n/formats';
 import './globals.css';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
+import { PATH_HEADER, clientNamespacesForPath, pickMessages } from '@/i18n/client-namespaces';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { THEME_CHROME_COLOR, THEME_COOKIE, THEME_INIT_SCRIPT, initialResolvedTheme, parseThemePreference } from '@/lib/theme';
 
@@ -74,6 +75,7 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const [locale, messages, languagePreview] = await Promise.all([getLocale(), getMessages(), canPreviewLanguages()]);
   const themePreference = parseThemePreference((await cookies()).get(THEME_COOKIE)?.value);
+  const clientMessages = pickMessages(messages, clientNamespacesForPath((await headers()).get(PATH_HEADER)));
 
   return (
     <html
@@ -94,7 +96,7 @@ export default async function RootLayout({
             but "probably" is not worth a silent fallback to String(date)
             across 18 call sites, and the prop costs nothing. */}
         <ThemeProvider initialPreference={themePreference}>
-          <NextIntlClientProvider locale={locale} messages={messages} formats={formats}>
+          <NextIntlClientProvider locale={locale} messages={clientMessages} formats={formats}>
             <LanguagePreviewProvider enabled={languagePreview}>
               {languagePreview && <p lang="en" dir="ltr" className="px-3 py-1 text-center text-xs" role="status">Local language preview. Drafts are not approved for release.</p>}
               <TranslationNoticeMount />
