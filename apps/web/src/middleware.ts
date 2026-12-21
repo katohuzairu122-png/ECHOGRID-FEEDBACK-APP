@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { ACCESS_TOKEN_COOKIE, REFRESH_TOKEN_COOKIE } from '@/lib/cookies';
+import { PATH_HEADER } from '@/i18n/client-namespaces';
 import { CUSTOMER_TOKEN_COOKIE } from '@/lib/customer-cookies';
 import { safeInternalPath } from '@/lib/safe-redirect';
 
@@ -178,7 +179,10 @@ export async function middleware(request: NextRequest) {
   if (isStaffAuthPath && hasAccessToken && hasRefreshToken) {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
-  return NextResponse.next();
+  // PERF-01: let the root layout trim the client translation payload on the public entry pages (overwrites any client-sent value).
+  const forwarded = new Headers(request.headers);
+  forwarded.set(PATH_HEADER, pathname);
+  return NextResponse.next({ request: { headers: forwarded } });
 }
 
 async function refreshProtectedSession(request: NextRequest): Promise<NextResponse> {
