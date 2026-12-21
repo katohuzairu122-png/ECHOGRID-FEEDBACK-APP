@@ -100,7 +100,7 @@ describe('each programme has its OWN configuration form', () => {
   });
   it('warns when there is no prize reward to choose from', () => {
     render(<ProgrammeForm type="LP-04" config={{}} rewards={[]} currency="USD" />);
-    expect(screen.getByRole('note')).toHaveTextContent(/Create an active free-item, discount or voucher reward first/);
+    expect(screen.getByRole('note')).toHaveTextContent(/Points rewards are not offered here/);
   });
   it('requires an explicit confirmation and explains what stays, what changes and what needs consent', () => {
     open('LP-03', {}, { replaces: 'Fixed points per purchase' });

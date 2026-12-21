@@ -1744,6 +1744,7 @@
         "branchIdAllOption": "Semua cabang",
         "typeLabel": "Jenis hadiah",
         "typePoints": "Poin",
+        "typePointsHint": "Hadiah Poin tidak dapat dipilih sebagai hadiah program. Untuk hadiah misi, tantangan, atau rangkaian, pilih Barang gratis, Diskon, atau Kupon.",
         "typeDiscount": "Diskon",
         "typeFreeItem": "Barang gratis",
         "typeVoucher": "Kupon",
@@ -1998,7 +1999,7 @@
       },
       "form": {
         "chooseReward": "Pilih hadiah",
-        "noRewards": "Buat dahulu hadiah aktif berupa produk gratis, diskon, atau voucer (Loyalitas, Hadiah). Hadiah dipilih dari katalog Anda.",
+        "noRewards": "Belum ada hadiah yang memenuhi syarat. Hadiah program harus berupa hadiah aktif Barang gratis, Diskon, atau Kupon; hadiah Poin tidak ditawarkan di sini. Buat satu terlebih dahulu (Loyalitas, Hadiah).",
         "createRewardLink": "Buat hadiah",
         "pointsPerUnit": "Poin per {currency} yang dibelanjakan",
         "pointsPerUnitHint": "Bilangan bulat atau desimal, misalnya 1,5. Pecahan poin dibuang.",

@@ -1744,6 +1744,7 @@
         "branchIdAllOption": "Todas as unidades",
         "typeLabel": "Tipo de recompensa",
         "typePoints": "Pontos",
+        "typePointsHint": "Uma recompensa de Pontos não pode ser escolhida como prémio do programa. Para prémios de missões, desafios ou sequências, escolha Item grátis, Desconto ou Vale.",
         "typeDiscount": "Desconto",
         "typeFreeItem": "Item grátis",
         "typeVoucher": "Vale",
@@ -1998,7 +1999,7 @@
       },
       "form": {
         "chooseReward": "Escolha uma recompensa",
-        "noRewards": "Primeiro, crie uma recompensa ativa de item grátis, desconto ou voucher (Fidelidade, Recompensas). As recompensas são escolhidas no seu catálogo.",
+        "noRewards": "Ainda não há recompensa elegível. Os prémios do programa têm de ser recompensas ativas de Item grátis, Desconto ou Vale; as recompensas de Pontos não são oferecidas aqui. Crie primeiro uma (Fidelização, Recompensas).",
         "createRewardLink": "Criar uma recompensa",
         "pointsPerUnit": "Pontos por {currency} gasto",
         "pointsPerUnitHint": "Número inteiro ou decimal, por exemplo 1,5. As frações de ponto são descartadas.",
