@@ -95,7 +95,8 @@ describe.skipIf(!url)('UGS-02 guidance progress (disposable PostgreSQL)', () => 
     const write = await call('/staff', 'PUT', { state: state(), baseRevision: 2 });
     expect(write.status).toBe(403);
     expect(write.error?.code).toBe('IMPERSONATION_READ_ONLY');
-    identity = { ...identity, impersonatedBy: undefined };
+    const { impersonatedBy: _stopped, ...ownSession } = identity;
+    identity = ownSession;
     expect((await call('/staff')).data).toMatchObject({ revision: 2 });
   });
 
