@@ -6,6 +6,7 @@ import { classifyWorkspace, type MyAccess } from './workspace-access';
 
 export type { MyAccess, WorkspaceKind } from './workspace-access';
 export {
+  businessLanding,
   canConfigureProgramme,
   canReversePurchase,
   canViewCommunityHub,

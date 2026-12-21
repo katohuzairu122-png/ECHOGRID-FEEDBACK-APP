@@ -36,7 +36,7 @@ export default async function LoyaltyRewardsPage() {
         <div className={styles.headerActions}>
           <RewardFormDialog
             branches={branches}
-            trigger={<Button type="button">{t('rewards.newButton')}</Button>}
+            trigger={<Button type="button" data-guide="rewards-new">{t('rewards.newButton')}</Button>}
           />
         </div>
       </header>

@@ -26,7 +26,7 @@ export default async function StaffQrPage() {
         <p className="pt-2 text-sm text-neutral-600">{t('scanHint')}</p>
         <p className="sr-only">{t('title')}. {t('subtitle')}</p>
       </header>
-      <StaffQrMenu contexts={contexts} />
+      <div data-guide="serve-menu"><StaffQrMenu contexts={contexts} /></div>
       <p className="text-center text-sm">
         <Link href="/dashboard/cashier" className="underline">{t('cashierAppLink')}</Link>
       </p>

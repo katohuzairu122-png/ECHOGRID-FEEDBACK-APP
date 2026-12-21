@@ -3006,6 +3006,308 @@
         "programme": "Ginagamit ang karaniwang setting ng programa.",
         "anytime": "Walang nakatakdang iskedyul."
       }
+    },
+    "guidance": {
+      "identity": "Isang account. Lahat ng loyalty.",
+      "stepOf": "Hakbang {current} ng {total}",
+      "pause": "Tapusin mamaya",
+      "resume": "Ituloy ang pagsisimula",
+      "back": "Bumalik",
+      "next": "Susunod",
+      "skip": "Laktawan ang tutorial",
+      "done": "Tapos na",
+      "close": "Isara",
+      "restart": "Simulan muli",
+      "start": "Simulan ang tutorial",
+      "retry": "Subukan muli",
+      "working": "Sinusuri sa server",
+      "offline": "Offline ka. Walang makukumpirma hangga't hindi ka muling online.",
+      "failed": "Hindi gumana. Walang binago. Subukan muli.",
+      "business": {
+        "title": "I-set up ang iyong loyalty program",
+        "intro": "Limang maiikling hakbang mula sa pag-sign up hanggang sa paglilingkod sa mga tapat na customer.",
+        "steps": {
+          "programme": {
+            "title": "Piliin ang iyong programa",
+            "body": "Piliin kung paano kumikita ang mga customer. Ginagamit ng mga halaga ang currency ng iyong negosyo, {currency}.",
+            "drafts": "May naka-save kang mga draft. Ituloy ang isa, o pumili ng bagong uri.",
+            "none": "Walang uri ng programa ang maaaring i-set up para sa negosyong ito sa ngayon."
+          },
+          "earning": {
+            "title": "Itakda ang mga patakaran sa pagkita",
+            "body": "Pagpasyahan kung paano kumikita ang mga customer. Sa pag-save, sinusuri ng server ang bawat patakaran bago may maitago.",
+            "prizeFirst": "Nagbibigay ang programang ito ng premyo sa mga customer, kaya gawin muna ang reward na iyon.",
+            "saved": "Na-save ang mga patakaran sa pagkita."
+          },
+          "rewards": {
+            "title": "Magdagdag ng mga reward",
+            "body": "Ang mga reward ang pinag-iipunan ng mga customer.",
+            "required": "Kailangan ng programang ito ng kahit isang aktibong reward na libreng item, diskwento o voucher.",
+            "optional": "Opsyonal ang mga reward sa programang ito, pero mas gustong sumali ng mga customer kapag may nakikita silang reward.",
+            "count": "Mga aktibong reward: {count}",
+            "create": "Gumawa ng reward",
+            "continueWithout": "Ituloy nang walang reward"
+          },
+          "enrollment": {
+            "title": "Kunin ang iyong QR code sa pagsali",
+            "body": "Ini-scan ng mga customer ang code na ito sa iyong counter para sumali. I-print ito o ipakita sa screen.",
+            "noBranch": "Magdagdag muna ng sangay. May sariling code sa pagsali ang bawat sangay.",
+            "addBranch": "Magdagdag ng sangay",
+            "show": "Ipakita ang code sa pagsali",
+            "unavailable": "Hindi available ang code sa pagsali ng sangay na ito. Tingnan ang mga setting ng QR ng sangay."
+          },
+          "activation": {
+            "title": "Suriin at i-activate",
+            "body": "Suriin ang buod. Agad na sinisimulan ng pag-activate ang pagkita para sa iyong mga customer.",
+            "programme": "Programa",
+            "rewards": "Mga reward",
+            "enrollment": "Code sa pagsali",
+            "complete": "Kumpleto",
+            "missing": "Kulang",
+            "notRequired": "Hindi kailangan",
+            "outstanding": "Tapusin ang mga kulang bago mag-activate.",
+            "ownerOnly": "Ang may-ari lang ng negosyo ang makakapag-activate ng programa. Hilingin sa may-ari na tapusin ang hakbang na ito."
+          }
+        },
+        "done": {
+          "title": "Handa na ang iyong loyalty program.",
+          "body": "Maaari nang sumali at magsimulang kumita ang mga customer.",
+          "showQr": "Ipakita ang QR code sa pagsali",
+          "serve": "Paglingkuran ang iyong unang customer",
+          "workspace": "Buksan ang loyalty workspace"
+        }
+      },
+      "customer": {
+        "title": "Sumali sa iyong unang loyalty program",
+        "intro": "Itago ang lahat ng iyong loyalty card sa iisang lugar.",
+        "browse": "Tumingin-tingin muna",
+        "steps": {
+          "find": {
+            "title": "Maghanap ng negosyo",
+            "body": "I-scan ang QR code ng negosyo sa counter, o hanapin ito ayon sa pangalan.",
+            "search": "Maghanap ng mga negosyo",
+            "searchLabel": "Pangalan ng negosyo",
+            "noResults": "Walang kalahok na negosyong tumutugma sa pangalang iyon.",
+            "scanToJoin": "Para sumali sa {name}, i-scan ang QR code nito sa counter. Sa ganitong paraan, nasa tamang negosyo ang iyong membership.",
+            "loadFailed": "Hindi maipakita ang mga negosyo sa ngayon."
+          },
+          "join": {
+            "title": "Sumali sa programa",
+            "body": "Suriin kung ano ang ibinabahagi mo sa negosyong ito, saka piliin kung papayag ka."
+          },
+          "card": {
+            "title": "Ang iyong loyalty card",
+            "body": "Ipakita ang card na ito kapag bumibili. Palagi mo itong makikita sa Ang aking mga loyalty program."
+          }
+        },
+        "done": "Miyembro ka na. Handa na ang iyong card."
+      },
+      "launcher": {
+        "label": "Tulong at mga tutorial",
+        "learnPage": "Alamin ang pahinang ito",
+        "noTutorial": "Wala pang tutorial para sa pahinang ito.",
+        "center": "Tulong at mga tutorial"
+      },
+      "offer": {
+        "body": "Bago ka rito? Silipin ang maikling paglilibot sa pahinang ito.",
+        "start": "Ipakita",
+        "later": "Hindi muna"
+      },
+      "tour": {
+        "region": "Gabay",
+        "missingTarget": "Hindi nakikita ngayon ang bahaging ito ng pahina, kaya narito ang paliwanag nang mag-isa.",
+        "readOnly": "Nagpapaliwanag lang ang mga tutorial. Hindi nito kailanman binabago ang iyong data."
+      },
+      "center": {
+        "title": "Tulong at mga tutorial",
+        "intro": "Matuto sa sarili mong bilis. Nagpapaliwanag lang ang mga tutorial; anumang nagbabago sa iyong data ay gumagamit ng karaniwang screen at humihingi ng kumpirmasyon.",
+        "gettingStarted": "Pagsisimula",
+        "setupComplete": "Tapos na ang pagsisimula.",
+        "learnPage": "Alamin ang pahinang ito",
+        "learnPageHint": "Buksan ang pahinang gusto mong alamin, saka piliin ang Alamin ang pahinang ito sa help button sa itaas.",
+        "all": "Lahat ng tutorial",
+        "completed": "Mga natapos na tutorial",
+        "noneCompleted": "Wala ka pang natatapos na tutorial.",
+        "status": {
+          "new": "Hindi pa nasisimulan",
+          "inProgress": "Kasalukuyang ginagawa",
+          "completed": "Natapos",
+          "dismissed": "Nilaktawan"
+        },
+        "faq": {
+          "title": "Mga madalas itanong",
+          "dataQ": "Binabago ba ng mga tutorial ang aking data?",
+          "dataA": "Hindi. Nagha-highlight at nagpapaliwanag lang ang mga tutorial. Anumang nagbabago sa iyong data ay gumagamit ng karaniwang screen at humihingi ng kumpirmasyon.",
+          "restartQ": "Nire-reset ba ng pag-restart ng tutorial ang aking setup?",
+          "restartA": "Hindi. Nananatiling eksakto ang mga programa, membership, reward at puntos.",
+          "laterQ": "Maaari ko bang tapusin ang pagsisimula mamaya?",
+          "laterA": "Oo. Isara ang window kahit kailan at ituloy mula rito. Nananatiling naka-save ang mga hakbang na na-save mo.",
+          "devicesQ": "Sumusunod ba sa ibang device ang aking progreso sa tutorial?",
+          "devicesA": "Hindi pa. Nakatago sa browser na ito ang progreso sa tutorial. Ang setup mo mismo ay naka-save sa iyong account at nakikita kahit saan."
+        },
+        "support": {
+          "title": "Humingi ng tulong",
+          "contact": "Makipag-ugnayan sa suporta",
+          "report": "Mag-ulat ng isyu"
+        },
+        "preferences": {
+          "title": "Mga mungkahing tutorial",
+          "suggest": "Magmungkahi ng tutorial sa unang beses na magbukas ako ng pahina",
+          "saved": "Naka-save sa browser na ito."
+        }
+      },
+      "tutorials": {
+        "loyaltyProgrammes": {
+          "title": "Mga loyalty program",
+          "s1": "Ang iyong programa ang nagpapasya kung paano kumikita ang mga customer: puntos, tatak, pagbisita o misyon.",
+          "s2": "Isang programa lang ang aktibo sa isang pagkakataon. Sa mga draft, maihahanda mo ang mga pagbabago bago i-activate."
+        },
+        "earningRules": {
+          "title": "Mga patakaran sa pagkita",
+          "s1": "Itinatakda ng mga patakaran sa pagkita kung magkano ang nakukuha ng customer sa bawat pagbisita o pagbili.",
+          "s2": "Baguhin ang isang halaga at i-save. Susundin ng mga bagong kita ang mga naka-save na patakaran."
+        },
+        "rewards": {
+          "title": "Mga reward",
+          "s1": "Ang mga reward ang pinagkakagastusan ng mga customer ng kanilang puntos.",
+          "s2": "Gumawa ng reward, itakda ang halaga nito, at i-deactivate ito kapag kailangan."
+        },
+        "tiers": {
+          "title": "Mga antas at milestone",
+          "s1": "Kinikilala ng mga antas ang iyong pinakatapat na customer kapag lumampas sila sa isang milestone ng puntos.",
+          "s2": "Gumawa ng antas na may pangalan at pinakamababang puntos na kailangan para maabot ito."
+        },
+        "enrollment": {
+          "title": "Pagsali ng customer",
+          "s1": "Sumasali ang mga customer sa iyong programa sa pag-scan ng QR code sa pagsali ng isang sangay.",
+          "s2": "Buksan ang QR code ng sangay para i-print ito o ipakita sa iyong counter."
+        },
+        "serve": {
+          "title": "Asikasuhin ang mga customer",
+          "s1": "Magsimula rito para sa bawat customer: hanapin sila sa telepono o i-scan ang kanilang card.",
+          "s2": "Maaaring sumali ang bagong customer mula sa parehong screen pagkatapos nilang pumayag.",
+          "s3": "Magbigay ng puntos para sa pagbili o pagbisita, saka kumpirmahin ang halaga sa customer.",
+          "s4": "Mag-redeem lang ng reward kapag sapat ang puntos ng customer at hinihiling niya ito.",
+          "s5": "Kapag naka-block ang isang aksyon, ipinapaliwanag ng mensahe kung bakit. Walang nagbabago hangga't hindi mo kinukumpirma."
+        },
+        "profile": {
+          "title": "Profile at listing ng negosyo",
+          "s1": "Ang profile mo ang nakikita ng mga customer tungkol sa iyong negosyo.",
+          "s2": "Panatilihing updated ang pangalan, logo at detalye para makilala ka ng mga customer."
+        },
+        "branches": {
+          "title": "Pamamahala ng sangay",
+          "s1": "Magdagdag ng sangay para sa bawat lokasyon kung saan ka naglilingkod sa mga customer.",
+          "s2": "Buksan ang sangay para i-edit ang mga detalye, cashier at code sa pagsali nito."
+        },
+        "team": {
+          "title": "Team at mga pahintulot",
+          "s1": "Imbitahan ang mga manager at cashier na magtrabaho sa iyong negosyo.",
+          "s2": "Nakikita lang ng bawat role ang kailangan nito. Naglilingkod lang sa customer ang mga cashier."
+        },
+        "community": {
+          "title": "Komunidad",
+          "s1": "Ang Komunidad ang lugar kung saan nakikilahok ang iyong negosyo sa mga usapan kasama ang mga customer.",
+          "s2": "Gamitin ang mga tab para lumipat sa mga post, pakikilahok, insight at abiso."
+        },
+        "publishing": {
+          "title": "Paglalathala sa Komunidad",
+          "s1": "Sumulat dito ng post para sa iyong mga customer.",
+          "s2": "Sinusuri ang mga post bago ito makita ng mga customer, at sinasabihan ka sa resulta."
+        },
+        "notices": {
+          "title": "Mga abiso ng moderasyon at apela",
+          "s1": "Ipinapaliwanag ng mga abiso ang anumang desisyon ng moderasyon tungkol sa iyong mga post.",
+          "s2": "Kung hindi ka sang-ayon sa isang desisyon, maaari kang umapela mula sa abiso."
+        },
+        "network": {
+          "title": "Paggamit ng Business Network",
+          "s1": "Ikinokonekta ng Business Network ang iyong negosyo sa iba pang negosyo.",
+          "s2": "Inililista ng iyong commercial catalogue ang iniaalok mo sa ibang negosyo.",
+          "s3": "Ang mga inquiry ay mga kahilingan mula sa ibang negosyo. Ibinabahagi lang ang contact details kapag may pahintulot."
+        },
+        "messages": {
+          "title": "Mga mensahe",
+          "s1": "Nasa Mga mensahe ang iyong mga usapan kasama ang mga customer.",
+          "s2": "Magbukas ng usapan para basahin ito at sumagot."
+        },
+        "feedback": {
+          "title": "Feedback ng customer",
+          "s1": "Kinokolekta ng feedback ang sinasabi ng mga customer tungkol sa kanilang pagbisita.",
+          "s2": "Magbukas ng item para basahin ito nang buo."
+        },
+        "surveys": {
+          "title": "Mga survey",
+          "s1": "Itinatanong ng mga survey sa mga customer ang mga tanong na pinili mo.",
+          "s2": "Gumawa ng survey dito at subaybayan ang mga sagot nito."
+        },
+        "analytics": {
+          "title": "Analytics ng negosyo",
+          "s1": "Ipinapakita ng analytics ang mga trend sa feedback ng iyong mga customer.",
+          "s2": "Ipinapakitang hindi available ang numerong hindi mabasa, hindi kailanman bilang zero."
+        },
+        "billing": {
+          "title": "Billing at mga subscription",
+          "s1": "Ipinapakita ng billing ang iyong plano at mga detalye nito.",
+          "s2": "Suriin dito ang iyong plano bago gumawa ng anumang pagbabago."
+        },
+        "settings": {
+          "title": "Mga setting ng negosyo",
+          "s1": "Nasa mga setting ang detalye ng iyong negosyo at seguridad ng account.",
+          "s2": "Palaging humihingi ng kumpirmasyon ang mga permanenteng aksyon, gaya ng pagsasara ng negosyo."
+        },
+        "myLoyalty": {
+          "title": "Ang aking mga loyalty program",
+          "s1": "Narito ang bawat negosyong sinalihan mo, kasama ang iyong puntos at mga reward.",
+          "s2": "Nakalista rin dito ang mga reward na magagamit mo ngayon.",
+          "s3": "Magbukas ng negosyo para makita ang iyong kasaysayan dito at pamahalaan ang iyong membership."
+        },
+        "join": {
+          "title": "Pagsali sa mga loyalty program",
+          "s1": "Para sumali sa negosyo, i-scan ang QR code nito sa counter.",
+          "s2": "Bago sumali, makikita mo ang ibinabahagi mo sa negosyo at pipiliin mo kung papayag ka."
+        },
+        "card": {
+          "title": "Loyalty card at puntos",
+          "s1": "Ito ang iyong loyalty card. Ipakita ito kapag bumibili para makaipon ng puntos.",
+          "s2": "Ipinapakita ng kamakailang aktibidad ang mga puntos na naipon mo at mga reward na ginamit mo."
+        },
+        "discover": {
+          "title": "Tumuklas ng mga negosyo",
+          "s1": "Nagmumungkahi ang Tumuklas ng mga negosyong maaaring magustuhan mo.",
+          "s2": "Lumipat sa iba't ibang paraan ng mungkahi. Walang negosyong makakabayad para sa posisyon nito."
+        },
+        "customerCommunity": {
+          "title": "Komunidad",
+          "s1": "Ipinapakita ng Komunidad ang mga post mula sa mga negosyo at ibang miyembro.",
+          "s2": "I-report ang anumang lumalabag sa mga patakaran para masuri ito ng mga moderator."
+        },
+        "customerMessages": {
+          "title": "Mga mensahe",
+          "s1": "Ang Mga mensahe ay ang iyong mga usapan kasama ang mga negosyo.",
+          "s2": "Magbukas ng usapan para basahin ito at sumagot."
+        },
+        "activity": {
+          "title": "Aktibidad",
+          "s1": "Inililista ng Aktibidad ang mga reward at balita mula sa iyong mga negosyo.",
+          "s2": "Markahan bilang nabasa ang mga item kapag nakita mo na."
+        },
+        "privacy": {
+          "title": "Privacy, pahintulot at mga setting",
+          "s1": "Nasa mga setting ang detalye ng iyong account, pag-sign in at mga pagpipilian sa privacy.",
+          "s2": "Ipinapakita ng Legal Center sa menu ang mga tuntunin at abisong naaangkop sa iyo."
+        },
+        "customerProfile": {
+          "title": "Profile ko",
+          "s1": "Ang iyong profile ang paraan ng pagkakita sa iyo ng iba sa Komunidad.",
+          "s2": "Palitan ang iyong display name at larawan kahit kailan."
+        }
+      },
+      "nav": {
+        "insights": "Feedback, mga survey at analytics",
+        "businessManagement": "Pamamahala ng negosyo",
+        "settingsBilling": "Mga setting at billing"
+      }
     }
   },
   "messaging": {

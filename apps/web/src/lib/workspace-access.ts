@@ -77,3 +77,13 @@ export function canConfigureProgramme(access: MyAccess): boolean {
 export function canViewCommunityHub(access: MyAccess): boolean {
   return access.known && classifyWorkspace(access) === 'management' && holdsCommunityHubPermission(access.permissions);
 }
+
+
+/** UGS-01D: choose a usable home from effective permissions; never infer privileges. */
+export function businessLanding(access: MyAccess): string {
+  const kind = classifyWorkspace(access);
+  if (kind === 'cashier') return '/dashboard/loyalty/scan';
+  if (access.known && access.permissions.has('loyalty:accounts:view')) return '/dashboard/loyalty';
+  if (canViewCommunityHub(access)) return '/dashboard/community';
+  return '/dashboard/overview';
+}

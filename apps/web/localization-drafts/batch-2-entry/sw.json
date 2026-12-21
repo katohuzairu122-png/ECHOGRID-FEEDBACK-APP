@@ -3006,6 +3006,308 @@
         "programme": "Unatumia ratiba chaguo-msingi ya programu.",
         "anytime": "Hakuna ratiba iliyowekwa."
       }
+    },
+    "guidance": {
+      "identity": "Akaunti moja. Uaminifu wote.",
+      "stepOf": "Hatua {current} kati ya {total}",
+      "pause": "Maliza baadaye",
+      "resume": "Endelea na kuanza",
+      "back": "Rudi",
+      "next": "Inayofuata",
+      "skip": "Ruka mafunzo",
+      "done": "Imekamilika",
+      "close": "Funga",
+      "restart": "Anza upya",
+      "start": "Anza mafunzo",
+      "retry": "Jaribu tena",
+      "working": "Inakagua na seva",
+      "offline": "Huko nje ya mtandao. Hakuna kinachothibitishwa hadi urudi mtandaoni.",
+      "failed": "Haikufaulu. Hakuna kilichobadilishwa. Jaribu tena.",
+      "business": {
+        "title": "Sanidi mpango wako wa uaminifu",
+        "intro": "Hatua tano fupi zinakutoa kwenye usajili hadi kuhudumia wateja waaminifu.",
+        "steps": {
+          "programme": {
+            "title": "Chagua mpango wako",
+            "body": "Chagua jinsi wateja wanavyopata. Kiasi kinatumia sarafu ya biashara yako, {currency}.",
+            "drafts": "Una rasimu zilizohifadhiwa. Endelea na moja au chagua aina mpya.",
+            "none": "Hakuna aina ya mpango inayoweza kusanidiwa kwa biashara hii kwa sasa."
+          },
+          "earning": {
+            "title": "Weka kanuni za kupata",
+            "body": "Amua jinsi wateja wanavyopata. Ukihifadhi, seva hukagua kila kanuni kabla ya kuhifadhi chochote.",
+            "prizeFirst": "Mpango huu unawapa wateja zawadi kuu, kwa hiyo unda zawadi hiyo kwanza.",
+            "saved": "Kanuni za kupata zimehifadhiwa."
+          },
+          "rewards": {
+            "title": "Ongeza zawadi",
+            "body": "Zawadi ni vitu ambavyo wateja huwekea akiba.",
+            "required": "Mpango huu unahitaji angalau zawadi moja hai ya bidhaa ya bure, punguzo au vocha.",
+            "optional": "Zawadi ni hiari kwa mpango huu, lakini wateja hujiunga kwa urahisi zaidi wanapoona zawadi.",
+            "count": "Zawadi hai: {count}",
+            "create": "Unda zawadi",
+            "continueWithout": "Endelea bila zawadi"
+          },
+          "enrollment": {
+            "title": "Pata msimbo wako wa QR wa kujiunga",
+            "body": "Wateja huchanganua msimbo huu kwenye kaunta yako ili kujiunga. Uchapishe au uonyeshe kwenye skrini.",
+            "noBranch": "Ongeza tawi kwanza. Kila tawi lina msimbo wake wa kujiunga.",
+            "addBranch": "Ongeza tawi",
+            "show": "Onyesha msimbo wa kujiunga",
+            "unavailable": "Msimbo wa kujiunga wa tawi hili haupatikani. Angalia mipangilio ya QR ya tawi."
+          },
+          "activation": {
+            "title": "Kagua na uwashe",
+            "body": "Kagua muhtasari. Kuwasha huanzisha upataji kwa wateja wako mara moja.",
+            "programme": "Mpango",
+            "rewards": "Zawadi",
+            "enrollment": "Msimbo wa kujiunga",
+            "complete": "Imekamilika",
+            "missing": "Haipo",
+            "notRequired": "Haihitajiki",
+            "outstanding": "Kamilisha vipengele vinavyokosekana kabla ya kuwasha.",
+            "ownerOnly": "Ni mmiliki wa biashara pekee anayeweza kuwasha mpango. Mwombe mmiliki amalize hatua hii."
+          }
+        },
+        "done": {
+          "title": "Mpango wako wa uaminifu uko tayari.",
+          "body": "Wateja sasa wanaweza kujiunga na kuanza kupata.",
+          "showQr": "Onyesha msimbo wa QR wa kujiunga",
+          "serve": "Hudumia mteja wako wa kwanza",
+          "workspace": "Fungua eneo la uaminifu"
+        }
+      },
+      "customer": {
+        "title": "Jiunge na mpango wako wa kwanza wa uaminifu",
+        "intro": "Weka kadi zako zote za uaminifu mahali pamoja.",
+        "browse": "Vinjari kwanza",
+        "steps": {
+          "find": {
+            "title": "Tafuta biashara",
+            "body": "Changanua msimbo wa QR wa biashara kwenye kaunta, au itafute kwa jina.",
+            "search": "Tafuta biashara",
+            "searchLabel": "Jina la biashara",
+            "noResults": "Hakuna biashara inayoshiriki inayolingana na jina hilo.",
+            "scanToJoin": "Ili kujiunga na {name}, changanua msimbo wake wa QR kwenye kaunta. Hivyo uanachama wako unabaki kwenye biashara sahihi.",
+            "loadFailed": "Biashara haziwezi kuorodheshwa kwa sasa."
+          },
+          "join": {
+            "title": "Jiunge na mpango",
+            "body": "Kagua unachoshiriki na biashara hii, kisha uchague kama unakubali."
+          },
+          "card": {
+            "title": "Kadi yako ya uaminifu",
+            "body": "Onyesha kadi hii unaponunua. Utaipata kila wakati kwenye Mipango yangu ya uaminifu."
+          }
+        },
+        "done": "Wewe ni mwanachama. Kadi yako iko tayari."
+      },
+      "launcher": {
+        "label": "Msaada na mafunzo",
+        "learnPage": "Jifunze ukurasa huu",
+        "noTutorial": "Bado hakuna mafunzo ya ukurasa huu.",
+        "center": "Msaada na mafunzo"
+      },
+      "offer": {
+        "body": "Mgeni hapa? Pitia ziara fupi ya ukurasa huu.",
+        "start": "Nionyeshe",
+        "later": "Si sasa"
+      },
+      "tour": {
+        "region": "Mafunzo",
+        "missingTarget": "Sehemu hii ya ukurasa haionekani kwa sasa, kwa hiyo haya ni maelezo pekee.",
+        "readOnly": "Mafunzo yanaeleza tu. Hayabadilishi data yako kamwe."
+      },
+      "center": {
+        "title": "Msaada na mafunzo",
+        "intro": "Jifunze kwa kasi yako. Mafunzo yanaeleza tu; chochote kinachobadilisha data yako hutumia skrini ya kawaida na kukuomba uthibitishe.",
+        "gettingStarted": "Kuanza",
+        "setupComplete": "Kuanza kumekamilika.",
+        "learnPage": "Jifunze ukurasa huu",
+        "learnPageHint": "Fungua ukurasa unaotaka kujifunza, kisha uchague Jifunze ukurasa huu kwenye kitufe cha msaada juu.",
+        "all": "Mafunzo yote",
+        "completed": "Mafunzo yaliyokamilika",
+        "noneCompleted": "Bado hujakamilisha mafunzo yoyote.",
+        "status": {
+          "new": "Hayajaanza",
+          "inProgress": "Yanaendelea",
+          "completed": "Yamekamilika",
+          "dismissed": "Yamerukwa"
+        },
+        "faq": {
+          "title": "Maswali yanayoulizwa mara kwa mara",
+          "dataQ": "Je, mafunzo yanabadilisha data yangu?",
+          "dataA": "Hapana. Mafunzo yanaangazia na kueleza tu. Chochote kinachobadilisha data yako hutumia skrini ya kawaida na kukuomba uthibitishe.",
+          "restartQ": "Je, kuanza upya mafunzo kunaweka upya usanidi wangu?",
+          "restartA": "Hapana. Mipango, uanachama, zawadi na pointi hubaki kama zilivyo kabisa.",
+          "laterQ": "Je, naweza kumaliza kuanza baadaye?",
+          "laterA": "Ndiyo. Funga dirisha wakati wowote na uendelee kutoka hapa. Hatua ulizohifadhi zinabaki zimehifadhiwa.",
+          "devicesQ": "Je, maendeleo yangu ya mafunzo yananifuata kwenye vifaa vingine?",
+          "devicesA": "Bado. Maendeleo ya mafunzo huhifadhiwa kwenye kivinjari hiki. Usanidi wako wenyewe huhifadhiwa kwenye akaunti yako na huonekana kila mahali."
+        },
+        "support": {
+          "title": "Pata msaada",
+          "contact": "Wasiliana na usaidizi",
+          "report": "Ripoti tatizo"
+        },
+        "preferences": {
+          "title": "Mapendekezo ya mafunzo",
+          "suggest": "Pendekeza mafunzo mara ya kwanza ninapofungua ukurasa",
+          "saved": "Imehifadhiwa kwenye kivinjari hiki."
+        }
+      },
+      "tutorials": {
+        "loyaltyProgrammes": {
+          "title": "Mipango ya uaminifu",
+          "s1": "Mpango wako huamua jinsi wateja wanavyopata: pointi, stempu, ziara au misheni.",
+          "s2": "Mpango mmoja tu ndio hai kwa wakati mmoja. Rasimu hukuwezesha kuandaa mabadiliko kabla ya kuyawasha."
+        },
+        "earningRules": {
+          "title": "Kanuni za kupata",
+          "s1": "Kanuni za kupata huweka kiasi wanachopata wateja kwa kila ziara au ununuzi.",
+          "s2": "Badilisha thamani na uhifadhi. Mapato mapya hufuata kanuni zilizohifadhiwa."
+        },
+        "rewards": {
+          "title": "Zawadi",
+          "s1": "Zawadi ni vitu ambavyo wateja hutumia pointi zao kupata.",
+          "s2": "Unda zawadi, weka gharama yake, na uizime wakati wowote unapohitaji."
+        },
+        "tiers": {
+          "title": "Viwango na hatua muhimu",
+          "s1": "Viwango huwatambua wateja wako waaminifu zaidi wanapovuka hatua fulani ya pointi.",
+          "s2": "Unda kiwango chenye jina na pointi za chini zinazohitajika kukifikia."
+        },
+        "enrollment": {
+          "title": "Kujiunga kwa wateja",
+          "s1": "Wateja hujiunga na mpango wako kwa kuchanganua msimbo wa QR wa kujiunga wa tawi.",
+          "s2": "Fungua msimbo wa QR wa tawi ili kuuchapisha au kuuonyesha kwenye kaunta yako."
+        },
+        "serve": {
+          "title": "Hudumia wateja",
+          "s1": "Anza hapa kwa kila mteja: mtafute kwa simu au changanua kadi yake.",
+          "s2": "Mteja mpya anaweza kujiunga kwenye skrini hii hii baada ya kukubali.",
+          "s3": "Toa pointi kwa ununuzi au ziara, kisha thibitisha kiasi na mteja.",
+          "s4": "Komboa zawadi pale tu mteja anapokuwa na pointi za kutosha na akaiomba.",
+          "s5": "Kitendo kikizuiwa, ujumbe unaeleza sababu. Hakuna kinachobadilika hadi uthibitishe."
+        },
+        "profile": {
+          "title": "Wasifu wa biashara na orodha",
+          "s1": "Wasifu wako ndio wateja wanaouona kuhusu biashara yako.",
+          "s2": "Weka jina, nembo na maelezo yako yakiwa ya sasa ili wateja wakutambue."
+        },
+        "branches": {
+          "title": "Usimamizi wa matawi",
+          "s1": "Ongeza tawi kwa kila mahali unapohudumia wateja.",
+          "s2": "Fungua tawi ili kuhariri maelezo yake, washika fedha na msimbo wa kujiunga."
+        },
+        "team": {
+          "title": "Timu na ruhusa",
+          "s1": "Alika mameneja na washika fedha kufanya kazi katika biashara yako.",
+          "s2": "Kila jukumu huona tu kile linachohitaji. Washika fedha huhudumia wateja tu."
+        },
+        "community": {
+          "title": "Jumuiya",
+          "s1": "Jumuiya ni mahali biashara yako inaposhiriki mazungumzo na wateja.",
+          "s2": "Tumia vichupo kuhama kati ya machapisho, ushiriki, maarifa na arifa."
+        },
+        "publishing": {
+          "title": "Uchapishaji kwenye Jumuiya",
+          "s1": "Andika chapisho kwa wateja wako hapa.",
+          "s2": "Machapisho hukaguliwa kabla wateja hawajayaona, na unaarifiwa matokeo."
+        },
+        "notices": {
+          "title": "Arifa za udhibiti na rufaa",
+          "s1": "Arifa zinaeleza uamuzi wowote wa udhibiti kuhusu machapisho yako.",
+          "s2": "Ukikataa uamuzi, unaweza kukata rufaa kutoka kwenye arifa."
+        },
+        "network": {
+          "title": "Mtandao wa Biashara",
+          "s1": "Mtandao wa Biashara unaunganisha biashara yako na biashara nyingine.",
+          "s2": "Katalogi yako ya kibiashara inaorodhesha unachotoa kwa biashara nyingine.",
+          "s3": "Maulizo ni maombi kutoka kwa biashara nyingine. Maelezo ya mawasiliano hushirikiwa tu kwa idhini."
+        },
+        "messages": {
+          "title": "Ujumbe",
+          "s1": "Ujumbe una mazungumzo yako na wateja.",
+          "s2": "Fungua mazungumzo ili kuyasoma na kujibu."
+        },
+        "feedback": {
+          "title": "Maoni",
+          "s1": "Maoni hukusanya kile wateja wanachokuambia kuhusu ziara yao.",
+          "s2": "Fungua kipengele ili ukisome chote."
+        },
+        "surveys": {
+          "title": "Tafiti",
+          "s1": "Tafiti huwauliza wateja maswali unayochagua.",
+          "s2": "Unda utafiti hapa na ufuatilie majibu yake."
+        },
+        "analytics": {
+          "title": "Uchanganuzi",
+          "s1": "Uchanganuzi unaonyesha mienendo katika maoni ya wateja wako.",
+          "s2": "Takwimu isiyoweza kusomeka huonyeshwa kama haipatikani, kamwe si sifuri."
+        },
+        "billing": {
+          "title": "Malipo na usajili",
+          "s1": "Malipo yanaonyesha mpango wako na maelezo yake.",
+          "s2": "Kagua mpango wako hapa kabla ya kufanya mabadiliko yoyote."
+        },
+        "settings": {
+          "title": "Mipangilio ya biashara",
+          "s1": "Mipangilio ina maelezo ya biashara yako na usalama wa akaunti.",
+          "s2": "Vitendo vya kudumu, kama kufunga biashara, huomba uthibitisho kila wakati."
+        },
+        "myLoyalty": {
+          "title": "Mipango yangu ya uaminifu",
+          "s1": "Hapa kuna kila biashara uliyojiunga nayo, pamoja na pointi na zawadi zako.",
+          "s2": "Zawadi unazoweza kutumia sasa pia zimeorodheshwa hapa.",
+          "s3": "Fungua biashara ili kuona historia yako nayo na kusimamia uanachama wako."
+        },
+        "join": {
+          "title": "Kujiunga na mipango ya uaminifu",
+          "s1": "Ili kujiunga na biashara, changanua msimbo wake wa QR kwenye kaunta.",
+          "s2": "Kabla ya kujiunga, unaona unachoshiriki na biashara na uchague kama unakubali."
+        },
+        "card": {
+          "title": "Kadi ya uaminifu na pointi",
+          "s1": "Hii ni kadi yako ya uaminifu. Ionyeshe unaponunua ili ukusanye pointi.",
+          "s2": "Shughuli za hivi karibuni zinaonyesha pointi ulizokusanya na zawadi ulizotumia."
+        },
+        "discover": {
+          "title": "Gundua biashara",
+          "s1": "Gundua hukupendekezea biashara unazoweza kupenda.",
+          "s2": "Badilisha kati ya njia za mapendekezo. Hakuna biashara inayoweza kulipia nafasi yake."
+        },
+        "customerCommunity": {
+          "title": "Jumuiya",
+          "s1": "Jumuiya inaonyesha machapisho ya biashara na wanachama wengine.",
+          "s2": "Ripoti chochote kinachokiuka kanuni ili wasimamizi wakikague."
+        },
+        "customerMessages": {
+          "title": "Ujumbe",
+          "s1": "Ujumbe ni mazungumzo yako na biashara.",
+          "s2": "Fungua mazungumzo ili kuyasoma na kujibu."
+        },
+        "activity": {
+          "title": "Shughuli",
+          "s1": "Shughuli huorodhesha zawadi na habari mpya kutoka kwa biashara zako.",
+          "s2": "Weka alama vipengele kuwa vimesomwa baada ya kuviona."
+        },
+        "privacy": {
+          "title": "Faragha, idhini na mipangilio",
+          "s1": "Mipangilio ina maelezo ya akaunti yako, kuingia na chaguo za faragha.",
+          "s2": "Kituo cha Sheria kwenye menyu kinaonyesha masharti na arifa zinazokuhusu."
+        },
+        "customerProfile": {
+          "title": "Wasifu",
+          "s1": "Wasifu wako ndivyo wengine wanavyokuona kwenye Jumuiya.",
+          "s2": "Badilisha jina lako la kuonyeshwa na picha wakati wowote."
+        }
+      },
+      "nav": {
+        "insights": "Maoni, tafiti na uchanganuzi",
+        "businessManagement": "Usimamizi wa biashara",
+        "settingsBilling": "Mipangilio na malipo"
+      }
     }
   },
   "messaging": {

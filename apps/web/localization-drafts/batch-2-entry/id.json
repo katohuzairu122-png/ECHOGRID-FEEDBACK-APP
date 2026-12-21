@@ -3006,6 +3006,308 @@
         "programme": "Menggunakan pengaturan bawaan program.",
         "anytime": "Belum ada jadwal yang diatur."
       }
+    },
+    "guidance": {
+      "identity": "Satu akun. Semua loyalitas.",
+      "stepOf": "Langkah {current} dari {total}",
+      "pause": "Selesaikan nanti",
+      "resume": "Lanjutkan memulai",
+      "back": "Kembali",
+      "next": "Berikutnya",
+      "skip": "Lewati tutorial",
+      "done": "Selesai",
+      "close": "Tutup",
+      "restart": "Mulai ulang",
+      "start": "Mulai tutorial",
+      "retry": "Coba lagi",
+      "working": "Memeriksa dengan server",
+      "offline": "Anda sedang offline. Tidak ada yang dikonfirmasi sampai Anda kembali online.",
+      "failed": "Tidak berhasil. Tidak ada yang diubah. Coba lagi.",
+      "business": {
+        "title": "Siapkan program loyalitas Anda",
+        "intro": "Lima langkah singkat membawa Anda dari pendaftaran hingga melayani pelanggan setia.",
+        "steps": {
+          "programme": {
+            "title": "Pilih program Anda",
+            "body": "Pilih cara pelanggan mengumpulkan. Jumlah memakai mata uang bisnis Anda, {currency}.",
+            "drafts": "Anda punya draf tersimpan. Lanjutkan salah satunya atau pilih jenis baru.",
+            "none": "Saat ini tidak ada jenis program yang bisa disiapkan untuk bisnis ini."
+          },
+          "earning": {
+            "title": "Tetapkan aturan perolehan",
+            "body": "Tentukan cara pelanggan mengumpulkan. Saat disimpan, server memeriksa setiap aturan sebelum menyimpan apa pun.",
+            "prizeFirst": "Program ini memberi pelanggan hadiah, jadi buat hadiah itu terlebih dahulu.",
+            "saved": "Aturan perolehan tersimpan."
+          },
+          "rewards": {
+            "title": "Tambahkan hadiah",
+            "body": "Hadiah adalah hal yang ditabung pelanggan.",
+            "required": "Program ini membutuhkan setidaknya satu hadiah aktif berupa barang gratis, diskon, atau voucher.",
+            "optional": "Hadiah bersifat opsional untuk program ini, tetapi pelanggan lebih mau bergabung jika melihatnya.",
+            "count": "Hadiah aktif: {count}",
+            "create": "Buat hadiah",
+            "continueWithout": "Lanjutkan tanpa hadiah"
+          },
+          "enrollment": {
+            "title": "Dapatkan kode QR pendaftaran",
+            "body": "Pelanggan memindai kode ini di kasir Anda untuk bergabung. Cetak atau tampilkan di layar.",
+            "noBranch": "Tambahkan cabang terlebih dahulu. Setiap cabang punya kode pendaftarannya sendiri.",
+            "addBranch": "Tambahkan cabang",
+            "show": "Tampilkan kode pendaftaran",
+            "unavailable": "Kode pendaftaran cabang ini tidak tersedia. Periksa pengaturan QR cabang."
+          },
+          "activation": {
+            "title": "Tinjau dan aktifkan",
+            "body": "Periksa ringkasannya. Aktivasi langsung memulai perolehan untuk pelanggan Anda.",
+            "programme": "Program",
+            "rewards": "Hadiah",
+            "enrollment": "Kode pendaftaran",
+            "complete": "Lengkap",
+            "missing": "Belum ada",
+            "notRequired": "Tidak diperlukan",
+            "outstanding": "Lengkapi item yang belum ada sebelum mengaktifkan.",
+            "ownerOnly": "Hanya pemilik bisnis yang dapat mengaktifkan program. Minta pemilik untuk menyelesaikan langkah ini."
+          }
+        },
+        "done": {
+          "title": "Program loyalitas Anda sudah siap.",
+          "body": "Pelanggan sekarang dapat bergabung dan mulai mengumpulkan.",
+          "showQr": "Tampilkan kode QR pendaftaran",
+          "serve": "Layani pelanggan pertama Anda",
+          "workspace": "Buka ruang kerja loyalitas"
+        }
+      },
+      "customer": {
+        "title": "Bergabunglah dengan program loyalitas pertama Anda",
+        "intro": "Simpan semua kartu loyalitas di satu tempat.",
+        "browse": "Jelajahi dulu",
+        "steps": {
+          "find": {
+            "title": "Temukan bisnis",
+            "body": "Pindai kode QR bisnis di kasir, atau cari berdasarkan nama.",
+            "search": "Cari bisnis",
+            "searchLabel": "Nama bisnis",
+            "noResults": "Tidak ada bisnis peserta yang cocok dengan nama itu.",
+            "scanToJoin": "Untuk bergabung dengan {name}, pindai kode QR-nya di kasir. Dengan begitu keanggotaan Anda tercatat di bisnis yang tepat.",
+            "loadFailed": "Bisnis tidak dapat ditampilkan saat ini."
+          },
+          "join": {
+            "title": "Bergabung dengan program",
+            "body": "Tinjau apa yang Anda bagikan dengan bisnis ini, lalu pilih apakah Anda menyetujuinya."
+          },
+          "card": {
+            "title": "Kartu loyalitas Anda",
+            "body": "Tunjukkan kartu ini saat membeli. Anda selalu dapat menemukannya di Program loyalitas saya."
+          }
+        },
+        "done": "Anda sudah menjadi anggota. Kartu Anda siap."
+      },
+      "launcher": {
+        "label": "Bantuan dan tutorial",
+        "learnPage": "Pelajari halaman ini",
+        "noTutorial": "Belum ada tutorial untuk halaman ini.",
+        "center": "Bantuan dan tutorial"
+      },
+      "offer": {
+        "body": "Baru di sini? Ikuti tur singkat halaman ini.",
+        "start": "Tunjukkan",
+        "later": "Nanti saja"
+      },
+      "tour": {
+        "region": "Panduan",
+        "missingTarget": "Bagian halaman ini sedang tidak tampil, jadi berikut penjelasannya saja.",
+        "readOnly": "Tutorial hanya menjelaskan. Tutorial tidak pernah mengubah data Anda."
+      },
+      "center": {
+        "title": "Bantuan dan tutorial",
+        "intro": "Belajar sesuai kecepatan Anda. Tutorial hanya menjelaskan; apa pun yang mengubah data Anda memakai layar biasa dan meminta konfirmasi.",
+        "gettingStarted": "Memulai",
+        "setupComplete": "Memulai sudah selesai.",
+        "learnPage": "Pelajari halaman ini",
+        "learnPageHint": "Buka halaman yang ingin dipelajari, lalu pilih Pelajari halaman ini dari tombol bantuan di bagian atas.",
+        "all": "Semua tutorial",
+        "completed": "Tutorial yang selesai",
+        "noneCompleted": "Anda belum menyelesaikan tutorial apa pun.",
+        "status": {
+          "new": "Belum dimulai",
+          "inProgress": "Sedang berjalan",
+          "completed": "Selesai",
+          "dismissed": "Dilewati"
+        },
+        "faq": {
+          "title": "Pertanyaan umum",
+          "dataQ": "Apakah tutorial mengubah data saya?",
+          "dataA": "Tidak. Tutorial hanya menyorot dan menjelaskan. Apa pun yang mengubah data Anda memakai layar biasa dan meminta konfirmasi.",
+          "restartQ": "Apakah memulai ulang tutorial mengatur ulang pengaturan saya?",
+          "restartA": "Tidak. Program, keanggotaan, hadiah, dan poin tetap persis seperti sekarang.",
+          "laterQ": "Bisakah saya menyelesaikan langkah memulai nanti?",
+          "laterA": "Bisa. Tutup jendela kapan saja dan lanjutkan dari sini. Langkah yang sudah disimpan tetap tersimpan.",
+          "devicesQ": "Apakah kemajuan tutorial saya ikut ke perangkat lain?",
+          "devicesA": "Belum. Kemajuan tutorial disimpan di browser ini. Pengaturan Anda sendiri disimpan di akun dan terlihat di mana saja."
+        },
+        "support": {
+          "title": "Dapatkan bantuan",
+          "contact": "Hubungi dukungan",
+          "report": "Laporkan masalah"
+        },
+        "preferences": {
+          "title": "Saran tutorial",
+          "suggest": "Sarankan tutorial saat pertama kali saya membuka halaman",
+          "saved": "Disimpan di browser ini."
+        }
+      },
+      "tutorials": {
+        "loyaltyProgrammes": {
+          "title": "Program loyalitas",
+          "s1": "Program Anda menentukan cara pelanggan mengumpulkan: poin, stempel, kunjungan, atau misi.",
+          "s2": "Hanya satu program yang aktif pada satu waktu. Draf memungkinkan Anda menyiapkan perubahan sebelum mengaktifkannya."
+        },
+        "earningRules": {
+          "title": "Aturan perolehan",
+          "s1": "Aturan perolehan menetapkan berapa banyak yang didapat pelanggan untuk setiap kunjungan atau pembelian.",
+          "s2": "Ubah nilai lalu simpan. Perolehan baru mengikuti aturan yang tersimpan."
+        },
+        "rewards": {
+          "title": "Hadiah",
+          "s1": "Hadiah adalah hal yang dibeli pelanggan dengan poin mereka.",
+          "s2": "Buat hadiah, tetapkan biayanya, dan nonaktifkan kapan pun diperlukan."
+        },
+        "tiers": {
+          "title": "Tingkat dan pencapaian",
+          "s1": "Tingkat menghargai pelanggan paling setia setelah mereka melewati pencapaian poin.",
+          "s2": "Buat tingkat dengan nama dan poin minimum yang diperlukan untuk mencapainya."
+        },
+        "enrollment": {
+          "title": "Pendaftaran pelanggan",
+          "s1": "Pelanggan bergabung dengan program Anda dengan memindai kode QR pendaftaran cabang.",
+          "s2": "Buka kode QR cabang untuk mencetaknya atau menampilkannya di kasir Anda."
+        },
+        "serve": {
+          "title": "Layani pelanggan",
+          "s1": "Mulai di sini untuk setiap pelanggan: cari berdasarkan nomor telepon atau pindai kartunya.",
+          "s2": "Pelanggan baru dapat bergabung dari layar yang sama setelah memberi persetujuan.",
+          "s3": "Berikan poin untuk pembelian atau kunjungan, lalu konfirmasi jumlahnya dengan pelanggan.",
+          "s4": "Tukarkan hadiah hanya jika pelanggan punya cukup poin dan memintanya.",
+          "s5": "Jika suatu tindakan diblokir, pesannya menjelaskan alasannya. Tidak ada yang berubah sampai Anda mengonfirmasi."
+        },
+        "profile": {
+          "title": "Profil dan daftar bisnis",
+          "s1": "Profil Anda adalah yang dilihat pelanggan tentang bisnis Anda.",
+          "s2": "Jaga nama, logo, dan detail tetap terbaru agar pelanggan mengenali Anda."
+        },
+        "branches": {
+          "title": "Pengelolaan cabang",
+          "s1": "Tambahkan cabang untuk setiap lokasi tempat Anda melayani pelanggan.",
+          "s2": "Buka cabang untuk mengubah detail, kasir, dan kode pendaftarannya."
+        },
+        "team": {
+          "title": "Tim dan izin",
+          "s1": "Undang manajer dan kasir untuk bekerja di bisnis Anda.",
+          "s2": "Setiap peran hanya melihat yang dibutuhkannya. Kasir hanya melayani pelanggan."
+        },
+        "community": {
+          "title": "Komunitas",
+          "s1": "Komunitas adalah tempat bisnis Anda ikut dalam percakapan dengan pelanggan.",
+          "s2": "Gunakan tab untuk berpindah antara postingan, partisipasi, wawasan, dan pemberitahuan."
+        },
+        "publishing": {
+          "title": "Publikasi Komunitas",
+          "s1": "Tulis postingan untuk pelanggan Anda di sini.",
+          "s2": "Postingan diperiksa sebelum pelanggan melihatnya, dan Anda diberi tahu hasilnya."
+        },
+        "notices": {
+          "title": "Pemberitahuan moderasi dan banding",
+          "s1": "Pemberitahuan menjelaskan setiap keputusan moderasi tentang postingan Anda.",
+          "s2": "Jika tidak setuju dengan keputusan, Anda dapat mengajukan banding dari pemberitahuan."
+        },
+        "network": {
+          "title": "Jaringan Bisnis",
+          "s1": "Jaringan Bisnis menghubungkan bisnis Anda dengan bisnis lain.",
+          "s2": "Katalog komersial Anda menampilkan apa yang Anda tawarkan kepada bisnis lain.",
+          "s3": "Pertanyaan adalah permintaan dari bisnis lain. Detail kontak hanya dibagikan dengan persetujuan."
+        },
+        "messages": {
+          "title": "Pesan",
+          "s1": "Pesan berisi percakapan Anda dengan pelanggan.",
+          "s2": "Buka percakapan untuk membaca dan membalas."
+        },
+        "feedback": {
+          "title": "Masukan",
+          "s1": "Masukan mengumpulkan apa yang diceritakan pelanggan tentang kunjungan mereka.",
+          "s2": "Buka item untuk membacanya secara lengkap."
+        },
+        "surveys": {
+          "title": "Survei",
+          "s1": "Survei menanyakan pelanggan pertanyaan yang Anda pilih.",
+          "s2": "Buat survei di sini dan ikuti tanggapannya."
+        },
+        "analytics": {
+          "title": "Analitik",
+          "s1": "Analitik menampilkan tren dalam masukan pelanggan Anda.",
+          "s2": "Angka yang tidak dapat dibaca ditampilkan sebagai tidak tersedia, tidak pernah sebagai nol."
+        },
+        "billing": {
+          "title": "Tagihan dan langganan",
+          "s1": "Tagihan menampilkan paket Anda dan detailnya.",
+          "s2": "Tinjau paket Anda di sini sebelum melakukan perubahan apa pun."
+        },
+        "settings": {
+          "title": "Pengaturan bisnis",
+          "s1": "Pengaturan berisi detail bisnis dan keamanan akun Anda.",
+          "s2": "Tindakan permanen, seperti menutup bisnis, selalu meminta konfirmasi."
+        },
+        "myLoyalty": {
+          "title": "Program loyalitas saya",
+          "s1": "Di sini ada setiap bisnis yang Anda ikuti, beserta poin dan hadiah Anda.",
+          "s2": "Hadiah yang dapat Anda gunakan sekarang juga tercantum di sini.",
+          "s3": "Buka bisnis untuk melihat riwayat Anda dengannya dan mengelola keanggotaan Anda."
+        },
+        "join": {
+          "title": "Bergabung dengan program loyalitas",
+          "s1": "Untuk bergabung dengan bisnis, pindai kode QR-nya di kasir.",
+          "s2": "Sebelum bergabung, Anda melihat apa yang dibagikan dengan bisnis dan memilih apakah menyetujuinya."
+        },
+        "card": {
+          "title": "Kartu loyalitas dan poin",
+          "s1": "Ini kartu loyalitas Anda. Tunjukkan saat membeli agar Anda mengumpulkan poin.",
+          "s2": "Aktivitas terbaru menampilkan poin yang Anda kumpulkan dan hadiah yang Anda gunakan."
+        },
+        "discover": {
+          "title": "Temukan bisnis",
+          "s1": "Temukan menyarankan bisnis yang mungkin Anda sukai.",
+          "s2": "Beralih antara mode saran. Tidak ada bisnis yang bisa membayar untuk posisinya."
+        },
+        "customerCommunity": {
+          "title": "Komunitas",
+          "s1": "Komunitas menampilkan postingan dari bisnis dan anggota lain.",
+          "s2": "Laporkan apa pun yang melanggar aturan agar moderator dapat meninjaunya."
+        },
+        "customerMessages": {
+          "title": "Pesan",
+          "s1": "Pesan adalah percakapan Anda dengan bisnis.",
+          "s2": "Buka percakapan untuk membaca dan membalas."
+        },
+        "activity": {
+          "title": "Aktivitas",
+          "s1": "Aktivitas mencantumkan hadiah dan kabar terbaru dari bisnis Anda.",
+          "s2": "Tandai item sebagai dibaca setelah Anda melihatnya."
+        },
+        "privacy": {
+          "title": "Privasi, persetujuan, dan pengaturan",
+          "s1": "Pengaturan berisi detail akun, masuk, dan pilihan privasi Anda.",
+          "s2": "Pusat Hukum di menu menampilkan ketentuan dan pemberitahuan yang berlaku untuk Anda."
+        },
+        "customerProfile": {
+          "title": "Profil",
+          "s1": "Profil Anda adalah cara orang lain melihat Anda di Komunitas.",
+          "s2": "Ubah nama tampilan dan foto Anda kapan saja."
+        }
+      },
+      "nav": {
+        "insights": "Masukan, survei, dan analitik",
+        "businessManagement": "Pengelolaan bisnis",
+        "settingsBilling": "Pengaturan dan tagihan"
+      }
     }
   },
   "messaging": {

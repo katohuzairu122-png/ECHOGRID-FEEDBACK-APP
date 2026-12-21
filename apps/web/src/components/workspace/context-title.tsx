@@ -43,5 +43,5 @@ export function ContextTitle({ items, fallback }: { items: ContextTitleItem[]; f
     observer.observe(main, { childList: true, subtree: true, characterData: true });
     return () => { observer.disconnect(); style.remove(); };
   }, [pathname, title]);
-  return <p data-testid="context-title" className="min-w-0 flex-1 truncate text-base font-semibold" title={title}>{title}</p>;
+  return <p data-testid="context-title" data-guide="page-title" className="min-w-0 flex-1 truncate text-base font-semibold" title={title}>{title}</p>;
 }

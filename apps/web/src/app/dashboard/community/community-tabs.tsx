@@ -15,7 +15,7 @@ export function CommunityTabs({ items, label }: { items: CommunityTab[]; label: 
     .filter((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
   return (
-    <nav aria-label={label} className="flex flex-wrap gap-2 border-b border-neutral-200 pb-2">
+    <nav aria-label={label} data-guide="community-tabs" className="flex flex-wrap gap-2 border-b border-neutral-200 pb-2">
       {items.map((item) => (
         <Link
           key={item.href}

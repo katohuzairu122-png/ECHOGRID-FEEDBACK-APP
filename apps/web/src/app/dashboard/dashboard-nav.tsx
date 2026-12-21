@@ -11,8 +11,9 @@ import {
   type WorkspaceNavItem,
   type WorkspaceNavGroup,
 } from '@/components/workspace/workspace-navigation';
-import { canViewCommunityHub, classifyWorkspace, getMyAccess } from '@/lib/permissions';
+import { businessLanding, canViewCommunityHub, classifyWorkspace, getMyAccess } from '@/lib/permissions';
 import { CASHIER_HOME, COMMUNITY_HOME, OVERVIEW_HOME } from '@/lib/workspace-guard';
+import { HELP_ROUTES } from '@/lib/guidance/routes';
 
 /** Permission each management destination needs to appear. Presentation only: the API enforces each one. */
 const REQUIRED: Record<string, string | undefined> = {
@@ -39,19 +40,15 @@ export async function authorizedBusinessItems(platformConsole = false) {
   const kind = classifyWorkspace(access);
   const legal = await getTranslations('legal.footer');
   const support: WorkspaceNavItem = { href: '/support', label: t('nav.support'), icon: 'chat' };
+  const guide = await getTranslations('loyalty.guidance');
 
-  // BCOMM-01: Community is the FIRST item (one entry, no duplicates). Customers and rewards live inside Loyalty, so Loyalty carries them; the
-  // Business Overview keeps its own destination. The mobile bar shows the first three items plus More, so it reads Community, Loyalty, Feedback.
+  // UGS-01D: loyalty first, in the Owner's order: Loyalty, Serve customers, Community, Business Network, Messages, Feedback and Surveys,
+  // Analytics, Business Management, Settings and Billing. Every existing destination keeps its route; only the order and grouping change.
   const all: WorkspaceNavItem[] = [
-    { href: COMMUNITY_HOME, label: t('nav.community'), icon: 'users' },
     { href: '/dashboard/loyalty', label: t('nav.loyalty'), icon: 'star' },
-    { href: '/dashboard/feedback', label: t('nav.feedback'), icon: 'chat' },
     { href: '/dashboard/loyalty/scan', label: t('nav.serve'), icon: 'qr', hardNavigation: true },
-    { href: '/dashboard/analytics', label: t('nav.analytics'), icon: 'chart' },
-    { href: OVERVIEW_HOME, label: t('overview.title'), icon: 'store' },
-    { href: '/dashboard/branches', label: t('nav.branches'), icon: 'store' },
-    { href: '/dashboard/settlements', label: t('nav.settlements'), icon: 'gift' },
-    { href: '/dashboard/surveys', label: t('nav.surveys'), icon: 'chart' },
+    { href: COMMUNITY_HOME, label: t('nav.community'), icon: 'users' },
+    { href: '/dashboard/network', label: t('nav.businessNetwork'), icon: 'users' },
     {
       href: '/dashboard/messages',
       label: t('nav.messages'),
@@ -59,12 +56,19 @@ export async function authorizedBusinessItems(platformConsole = false) {
       badgeSource: 'staff-messages',
     },
     { href: '/dashboard/notifications', label: t('nav.notifications'), icon: 'bell' },
-    { href: '/dashboard/network', label: t('nav.businessNetwork'), icon: 'users' },
-    { href: '/dashboard/settings', label: t('nav.settings'), icon: 'settings' },
-    { href: '/dashboard/settings/team', label: t('nav.team'), icon: 'users' },
-    { href: '/dashboard/billing', label: t('nav.billing'), icon: 'shield' },
+    { href: '/dashboard/feedback', label: t('nav.feedback'), icon: 'chat' },
+    { href: '/dashboard/surveys', label: t('nav.surveys'), icon: 'chart' },
+    { href: '/dashboard/analytics', label: t('nav.analytics'), icon: 'chart' },
+    { href: OVERVIEW_HOME, label: t('overview.title'), icon: 'store' },
     // NAV-D01: the business profile is its own destination (account menu), not a Settings sub-section.
     { href: '/dashboard/profile', label: t('nav.profile'), icon: 'users' },
+    { href: '/dashboard/branches', label: t('nav.branches'), icon: 'store' },
+    // Orphan Settlement is under Loyalty management (loyalty sub-navigation); listed here only for an account that can see settlements but not Loyalty.
+    ...(!access.permissions.has('loyalty:accounts:view') && access.permissions.has('settlement:view') ? [{ href: '/dashboard/settlements', label: t('nav.settlements'), icon: 'gift' as const }] : []),
+    { href: '/dashboard/settings/team', label: t('nav.team'), icon: 'users' },
+    { href: '/dashboard/settings', label: t('nav.settings'), icon: 'settings' },
+    { href: '/dashboard/billing', label: t('nav.billing'), icon: 'shield' },
+    { href: HELP_ROUTES.business, label: guide('launcher.center'), icon: 'check' },
     // NAV-D03: platform admins reach their console from the Menu too. Presentation only: /platform re-checks the role.
     ...(platformConsole
       ? [{ href: '/platform', label: t('nav.platformConsole'), icon: 'shield' as const }]
@@ -80,12 +84,12 @@ export async function authorizedBusinessItems(platformConsole = false) {
   // Management: only destinations the effective permissions allow.
   const items: WorkspaceNavItem[] =
     kind === 'cashier'
-      ? [{ href: CASHIER_HOME, label: t('nav.serve'), icon: 'qr', hardNavigation: true }, support]
+      ? [{ href: CASHIER_HOME, label: t('nav.serve'), icon: 'qr', hardNavigation: true }, { href: HELP_ROUTES.business, label: guide('launcher.center'), icon: 'check' }, support]
       : kind === 'unavailable'
         ? [support]
         : all.filter((item) => {
             if (item.href === COMMUNITY_HOME) return canViewCommunityHub(access);
-            if (item.href === '/dashboard/profile' || item.href === '/platform' || item.href === '/legal') return true;
+            if (item.href === '/dashboard/profile' || item.href === '/platform' || item.href === '/legal' || item.href === HELP_ROUTES.business) return true;
             const need = REQUIRED[item.href];
             return !need || access.permissions.has(need);
           });
@@ -95,13 +99,14 @@ export async function authorizedBusinessItems(platformConsole = false) {
 
 export async function DashboardNav({ platformConsole = false, businessName, businesses = [], activeBusinessId }: { platformConsole?: boolean; businessName?: string; businesses?: BusinessDto[]; activeBusinessId?: string } = {}) {
   const t = await getTranslations('dashboard');
+  const guide = await getTranslations('loyalty.guidance.nav');
   const { items, kind, access } = await authorizedBusinessItems(platformConsole);
   const groups: WorkspaceNavGroup[] = [
+    { id: 'operations', label: t('overview.loyalty'), hrefs: ['/dashboard/loyalty', '/dashboard/loyalty/scan'] },
     { id: 'community', label: t('nav.community'), hrefs: [COMMUNITY_HOME, '/dashboard/network', '/dashboard/messages', '/dashboard/notifications'] },
-    { id: 'business', label: t('overview.workspace'), hrefs: [OVERVIEW_HOME, '/dashboard/profile', '/dashboard/branches', '/dashboard/settings/team'] },
-    { id: 'operations', label: t('overview.loyalty'), hrefs: ['/dashboard/loyalty/scan', '/dashboard/loyalty', '/dashboard/settlements'] },
-    { id: 'insights', label: t('overview.trend'), hrefs: ['/dashboard/feedback', '/dashboard/analytics', '/dashboard/surveys'] },
-    { id: 'settings', label: t('nav.settings'), hrefs: ['/dashboard/settings', '/dashboard/billing', '/platform', '/support', '/legal'] },
+    { id: 'insights', label: guide('insights'), hrefs: ['/dashboard/feedback', '/dashboard/surveys', '/dashboard/analytics'] },
+    { id: 'business', label: guide('businessManagement'), hrefs: [OVERVIEW_HOME, '/dashboard/profile', '/dashboard/branches', '/dashboard/settlements', '/dashboard/settings/team'] },
+    { id: 'settings', label: guide('settingsBilling'), hrefs: ['/dashboard/settings', '/dashboard/billing', HELP_ROUTES.business, '/platform', '/support', '/legal'] },
   ];
 
   return (
@@ -109,19 +114,13 @@ export async function DashboardNav({ platformConsole = false, businessName, busi
       {...(kind === 'management' ? { groups, ...(businessName ? {
         menuHeader: <div className="px-3 py-2"><p className="text-base font-semibold break-words">{businessName}</p><p className="text-xs opacity-80">{t('overview.workspace')}</p></div>,
       } : {}) } : {})}
-      home={
-        kind === 'cashier'
-          ? CASHIER_HOME
-          : canViewCommunityHub(access)
-            ? COMMUNITY_HOME
-            : OVERVIEW_HOME
-      }
+      home={businessLanding(access)}
       {...(kind === 'cashier'
         ? { primaryCount: 1 }
         : kind === 'management'
           ? {
               // NAV-D02: Messages is pinned to the bar (when permitted) and everything else lives in the Menu.
-              primaryHrefs: [COMMUNITY_HOME, '/dashboard/loyalty', '/dashboard/messages', '/dashboard/feedback']
+              primaryHrefs: ['/dashboard/loyalty', '/dashboard/loyalty/scan', '/dashboard/messages', COMMUNITY_HOME, '/dashboard/feedback']
                 .filter((href) => items.some((item) => item.href === href))
                 .slice(0, 3),
             }

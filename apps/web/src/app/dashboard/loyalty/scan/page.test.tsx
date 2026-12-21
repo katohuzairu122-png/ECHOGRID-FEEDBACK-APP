@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderWithIntl as render } from '@/test-utils';
 
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/business', () => ({ getActiveBusiness: async () => ({ id: 'biz-1', name: 'Buddy Coffee' }) }));
 vi.mock('@/lib/api-client', () => ({ apiFetch: async () => [{ branchId: null, branchName: null }] }));
-vi.mock('@/lib/platform', () => ({ getCurrentUser: async () => ({ fullName: 'Ada Owner' }) }));
+vi.mock('@/lib/platform', () => ({ getCurrentUser: async () => ({ id: 'synthetic-staff', fullName: 'Ada Owner' }) }));
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) => (key === 'cashierAppLink' ? 'Cashier app link' : key) }));
 vi.mock('./staff-qr-menu', () => ({ StaffQrMenu: () => <div data-testid="menu" /> }));
 

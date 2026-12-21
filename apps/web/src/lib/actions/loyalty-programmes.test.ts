@@ -78,3 +78,40 @@ describe('programmeAction', () => {
     expect(await programmeAction({}, lp03([['intent', 'draft']]))).toEqual({ errorCode: 'FAILED' });
   });
 });
+
+describe('UGS guided activation', () => {
+  const draftId = 'draft-1';
+  const branchId = 'bd98aa8f-4166-4a96-98f4-4a53534c0641';
+  const guided = (extra: [string, string][] = []) => form([
+    ['intent', 'activate-guided'], ['programmeId', draftId], ['guidanceBusinessId', 'biz-1'],
+    ['branchId', branchId], ...extra,
+  ]);
+  it('never activates without explicit confirmation', async () => {
+    expect(await programmeAction({}, guided())).toEqual({ errorCode: 'CONFIRM_REQUIRED' });
+    expect(mocks.apiFetch).not.toHaveBeenCalled();
+  });
+  it('does not allow the wizard to replace an active programme', async () => {
+    mocks.apiFetch.mockResolvedValueOnce({ programmes: [{ id: 'existing', status: 'active' }, { id: draftId, status: 'draft' }] });
+    expect(await programmeAction({}, guided([['confirm', 'yes']]))).toEqual({ errorCode: 'NOT_ALLOWED' });
+    expect(mocks.apiFetch).toHaveBeenCalledTimes(1);
+  });
+  it('requires an eligible enrollment QR before validating or activating', async () => {
+    mocks.apiFetch.mockResolvedValueOnce({ programmes: [{ id: draftId, status: 'draft' }] }).mockResolvedValueOnce({ status: 'revoked' });
+    expect(await programmeAction({}, guided([['confirm', 'yes']]))).toEqual({ errorCode: 'NOT_ALLOWED' });
+    expect(mocks.apiFetch).toHaveBeenCalledTimes(2);
+  });
+  it('reads the current programme and branch QR, validates the draft, and activates through the existing API', async () => {
+    mocks.apiFetch.mockResolvedValueOnce({ programmes: [{ id: draftId, status: 'draft' }] })
+      .mockResolvedValueOnce({ status: 'active', token: 'synthetic-qr' }).mockResolvedValueOnce({}).mockResolvedValueOnce({});
+    expect(await programmeAction({}, guided([['confirm', 'yes']]))).toEqual({ saved: 'activated', programmeId: draftId });
+    expect(mocks.apiFetch.mock.calls.map((c) => c[0])).toEqual([
+      '/loyalty/programmes', `/branches/${branchId}/qr-code`, '/loyalty/programmes/draft-1/validate', '/loyalty/programmes/draft-1/activate',
+    ]);
+    expect(mocks.apiFetch.mock.calls.every((c) => c[1].businessId === 'biz-1')).toBe(true);
+  });
+  it('refuses a stale business scope before any API calls', async () => {
+    const data = guided([['confirm', 'yes']]); data.set('guidanceBusinessId', 'other-business');
+    expect(await programmeAction({}, data)).toEqual({ errorCode: 'NOT_ALLOWED' });
+    expect(mocks.apiFetch).not.toHaveBeenCalled();
+  });
+});

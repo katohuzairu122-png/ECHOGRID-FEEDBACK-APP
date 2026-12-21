@@ -1,6 +1,39 @@
 import { getTranslations } from 'next-intl/server';
-import { canConfigureProgramme, canReversePurchase, classifyWorkspace, getMyAccess } from '@/lib/permissions';
+import { canConfigureProgramme, canReversePurchase, classifyWorkspace, getMyAccess, type MyAccess } from '@/lib/permissions';
 import { LoyaltySubnavLinks } from './loyalty-subnav-links';
+
+type SubnavKey = 'accounts' | 'customers' | 'segments' | 'programme' | 'card' | 'automation' | 'kiosks' | 'integrations' | 'communications'
+  | 'analytics' | 'tiers' | 'rewards' | 'purchases' | 'redeem' | 'customerQr' | 'settlements' | 'settings';
+
+/** The Loyalty sections the effective permissions allow (presentation only; each page and the API check again). Also feeds tutorial eligibility. */
+export function loyaltySubnavEntries(access: MyAccess): { href: string; key: SubnavKey }[] {
+  if (classifyWorkspace(access) === 'cashier') return [];
+  const configure = canConfigureProgramme(access);
+  const reverse = canReversePurchase(access);
+  return [
+    { href: '/dashboard/loyalty', key: 'accounts' },
+    ...(configure ? [{ href: '/dashboard/loyalty/customers', key: 'customers' as const }, { href: '/dashboard/loyalty/segments', key: 'segments' as const }] : []),
+    ...(configure
+      ? ([
+          ['/dashboard/loyalty/programme', 'programme'],
+          ['/dashboard/loyalty/card', 'card'],
+          ['/dashboard/loyalty/automation', 'automation'],
+          ['/dashboard/loyalty/kiosks', 'kiosks'],
+          ['/dashboard/loyalty/integrations', 'integrations'],
+          ['/dashboard/loyalty/communications', 'communications'],
+          ['/dashboard/loyalty/analytics', 'analytics'],
+          ['/dashboard/loyalty/tiers', 'tiers'],
+          ['/dashboard/loyalty/rewards', 'rewards'],
+        ] as const).map(([href, key]) => ({ href, key }))
+      : []),
+    ...(reverse ? [{ href: '/dashboard/loyalty/purchases', key: 'purchases' as const }] : []),
+    { href: '/dashboard/loyalty/redeem', key: 'redeem' },
+    { href: '/dashboard/loyalty/scan', key: 'customerQr' },
+    // UGS-01D: Orphan Settlement lives here, under Loyalty management, not in the primary navigation.
+    ...(access.permissions.has('settlement:view') ? [{ href: '/dashboard/settlements', key: 'settlements' as const }] : []),
+    { href: '/dashboard/loyalty/settings', key: 'settings' },
+  ];
+}
 
 /** Shared staff navigation across account, tier, campaign, QR and settings screens. */
 export async function LoyaltySubnav() {
@@ -8,30 +41,7 @@ export async function LoyaltySubnav() {
   const access = await getMyAccess();
   // Counter staff work from Serve customers; the administrative sub-navigation is not shown to them.
   if (classifyWorkspace(access) === 'cashier') return null;
-  const configure = canConfigureProgramme(access);
-  const reverse = canReversePurchase(access);
-  const items = [
-    { href: '/dashboard/loyalty', label: t('accounts') },
-    ...(configure ? [{ href: '/dashboard/loyalty/customers', label: t('customers') }, { href: '/dashboard/loyalty/segments', label: t('segments') }] : []),
-    ...(configure
-      ? [
-          { href: '/dashboard/loyalty/programme', label: t('programme') },
-          { href: '/dashboard/loyalty/card', label: t('card') },
-          { href: '/dashboard/loyalty/automation', label: t('automation') },
-          { href: '/dashboard/loyalty/kiosks', label: t('kiosks') },
-          { href: '/dashboard/loyalty/integrations', label: t('integrations') },
-          { href: '/dashboard/loyalty/communications', label: t('communications') },
-          { href: '/dashboard/loyalty/analytics', label: t('analytics') },
-          { href: '/dashboard/loyalty/tiers', label: t('tiers') },
-          { href: '/dashboard/loyalty/rewards', label: t('rewards') },
-        ]
-      : []),
-    ...(reverse ? [{ href: '/dashboard/loyalty/purchases', label: t('purchases') }] : []),
-    { href: '/dashboard/loyalty/redeem', label: t('redeem') },
-    { href: '/dashboard/loyalty/scan', label: t('customerQr') },
-    { href: '/dashboard/settlements', label: t('settlements') },
-    { href: '/dashboard/loyalty/settings', label: t('settings') },
-  ];
+  const items = loyaltySubnavEntries(access).map(({ href, key }) => ({ href, label: t(key) }));
   return (
     <LoyaltySubnavLinks label={t('navigationLabel')} items={items} />
   );

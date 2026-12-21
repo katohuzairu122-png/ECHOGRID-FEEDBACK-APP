@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { LoyaltyProgramType } from '@echo-grid-feedback/shared-types';
 import { programmeAction, type ProgrammeFormState } from '@/lib/actions/loyalty-programmes';
@@ -21,15 +21,19 @@ export interface ProgrammeFormProps {
   setup?: boolean | undefined;
   /** Name of the programme that will stop earning when this one is activated (the switch warning), if any. */
   replaces?: string | undefined;
+  /** Guide creates a validated draft before explicit activation on a later step. */
+  guidanceBusinessId?: string | undefined;
+  onDraftSaved?: (() => void) | undefined;
 }
 
 /**
  * The configuration screen of ONE programme type: its own fields, a server-side preview of the customer's earning experience, "Save draft", and
  * an explicit, confirmed activation. Nothing is activated without the confirmation box, and activation is Owner-only on the API.
  */
-export function ProgrammeForm({ type, programmeId, config, rewards, currency, setup, replaces }: ProgrammeFormProps) {
+export function ProgrammeForm({ type, programmeId, config, rewards, currency, setup, replaces, guidanceBusinessId, onDraftSaved }: ProgrammeFormProps) {
   const [state, action, pending] = useActionState(programmeAction, initial);
   const t = useTranslations('loyalty.programmes');
+  useEffect(() => { if (guidanceBusinessId && state.saved === 'draft') onDraftSaved?.(); }, [guidanceBusinessId, state.saved, onDraftSaved]);
   const format = useFormatter();
   const Fields = FIELDS[type as keyof typeof FIELDS];
   if (!Fields) return <p role="status">{t('cards.reason.IN_DEVELOPMENT')}</p>;
@@ -38,6 +42,7 @@ export function ProgrammeForm({ type, programmeId, config, rewards, currency, se
     <form action={action} className="flex flex-col gap-6" aria-labelledby="programme-form-title">
       <input type="hidden" name="type" value={type} />
       <input type="hidden" name="programmeId" value={programmeId ?? state.programmeId ?? ''} />
+      {guidanceBusinessId ? <input type="hidden" name="guidanceBusinessId" value={guidanceBusinessId} /> : null}
       {setup ? <input type="hidden" name="setup" value="yes" /> : null}
       <h2 id="programme-form-title" className="text-lg font-semibold">{t(`types.${type}.name`)}</h2>
       <p className="text-sm text-neutral-600">{t(`types.${type}.summary`)}</p>
@@ -94,7 +99,7 @@ export function ProgrammeForm({ type, programmeId, config, rewards, currency, se
         <p role="status" className="rounded-lg border border-success/40 bg-success/5 p-3 text-sm text-success">{t(`saved.${state.saved}`)}</p>
       ) : null}
 
-      <fieldset className="rounded-lg border p-4">
+      {!guidanceBusinessId && <fieldset className="rounded-lg border p-4">
         <legend className="px-1 text-sm font-semibold">{t('activation.title')}</legend>
         <ul className="list-disc ps-5 text-sm text-neutral-700">
           <li>{t('activation.keeps')}</li>
@@ -107,12 +112,12 @@ export function ProgrammeForm({ type, programmeId, config, rewards, currency, se
           <span>{t('activation.confirm')}</span>
         </label>
         <p className="mt-1 text-xs text-neutral-500">{t('activation.ownerOnly')}</p>
-      </fieldset>
+      </fieldset>}
 
       <div className="flex flex-wrap gap-3">
         <Button type="submit" name="intent" value="preview" variant="outline" disabled={pending}>{t('actions.preview')}</Button>
         <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending}>{t('actions.saveDraft')}</Button>
-        <Button type="submit" name="intent" value="activate" disabled={pending}>{pending ? t('actions.working') : t('actions.activate')}</Button>
+        {!guidanceBusinessId && <Button type="submit" name="intent" value="activate" disabled={pending}>{pending ? t('actions.working') : t('actions.activate')}</Button>}
       </div>
     </form>
   );

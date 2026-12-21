@@ -120,6 +120,10 @@ const structuredCopy = new Map([
   ['b2b.termsConsole.confirmActivation', ['version']],
   ['b2b.termsConsole.confirmActivationSupersedes', ['version', 'previous']],
   ['loyalty.richEditor.logoAlt', ['name']],
+  ['loyalty.guidance.stepOf', ['current', 'total']],
+  ['loyalty.guidance.business.steps.programme.body', ['currency']],
+  ['loyalty.guidance.business.steps.rewards.count', ['count']],
+  ['loyalty.guidance.customer.steps.find.scanToJoin', ['name']],
   ['loyalty.richEditor.profileLink', ['name']],
   ['loyalty.redemptionSchedule.windowNumber', ['number']],
   ['loyalty.redemptionSchedule.window', ['from', 'until', 'zone']],
@@ -638,6 +642,7 @@ export function readEntryReview() {
     kioskTerminals: messages.loyalty.kioskTerminals, kioskOperational: messages.loyalty.kioskOperational,
     loyaltyAnalytics: messages.loyalty.loyaltyAnalytics, directory: messages.loyalty.directory,
     redemptionSchedule: messages.loyalty.redemptionSchedule,
+    guidance: messages.loyalty.guidance,
     programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,

@@ -3006,6 +3006,308 @@
         "programme": "Ekozesa enteekateeka eya bulijjo eya pulogulaamu.",
         "anytime": "Tewali nteekateeka y’ebiseera eteekeddwawo."
       }
+    },
+    "guidance": {
+      "identity": "Akawunti emu. Obwesigwa bwonna.",
+      "stepOf": "Omutendera {current} ku {total}",
+      "pause": "Maliriza oluvannyuma",
+      "resume": "Weeyongere okutandika",
+      "back": "Ddayo",
+      "next": "Ekiddako",
+      "skip": "Buuka ekyokuyiga",
+      "done": "Kiwedde",
+      "close": "Ggalawo",
+      "restart": "Tandika buto",
+      "start": "Tandika ekyokuyiga",
+      "retry": "Gezaako nate",
+      "working": "Kikeberwa ne seeva",
+      "offline": "Toli ku yintaneeti. Tewali kikakasibwa okutuusa ng’oddizza yintaneeti.",
+      "failed": "Tekikoze. Tewali kikyusiddwa. Gezaako nate.",
+      "business": {
+        "title": "Teekateeka pulogulaamu yo ey’obwesigwa",
+        "intro": "Emitendera etaano emimpi gikutwala okuva ku kwewandiisa okutuuka ku kuweereza bakasitoma abeesigwa.",
+        "steps": {
+          "programme": {
+            "title": "Londa pulogulaamu yo",
+            "body": "Londa engeri bakasitoma gye bafunamu. Ssente zikozesa ssente za bizinensi yo, {currency}.",
+            "drafts": "Olina ebiwandiiko ebitannaggwa by’otereese. Weeyongere n’ekimu oba londa ekika ekipya.",
+            "none": "Kati tewali kika kya pulogulaamu kisobola kuteekebwateekebwa ku bizinensi eno."
+          },
+          "earning": {
+            "title": "Teekawo amateeka g’okufuna",
+            "body": "Salawo engeri bakasitoma gye bafunamu. Bw’otereka, seeva ekebera buli tteeka nga tennaba kutereka kintu kyonna.",
+            "prizeFirst": "Pulogulaamu eno ewa bakasitoma ekirabo ekikulu, kale sooka okole ekirabo ekyo.",
+            "saved": "Amateeka g’okufuna gaterekeddwa."
+          },
+          "rewards": {
+            "title": "Yongerako ebirabo",
+            "body": "Ebirabo bye bintu bakasitoma bye batereka okufuna.",
+            "required": "Pulogulaamu eno yeetaaga waakiri ekirabo kimu ekikola: ekintu eky’obwereere, okukendeeza ku bbeeyi oba akawandiiko k’empeera.",
+            "optional": "Ebirabo si bya buwaze mu pulogulaamu eno, naye bakasitoma beegatta mangu bwe balaba ekirabo.",
+            "count": "Ebirabo ebikola: {count}",
+            "create": "Kola ekirabo",
+            "continueWithout": "Weeyongere awatali kirabo"
+          },
+          "enrollment": {
+            "title": "Funa koodi yo eya QR ey’okwegatta",
+            "body": "Bakasitoma basikaani koodi eno ku mmeeza yo okwegatta. Gikube mu kyapa oba giraga ku ssirini.",
+            "noBranch": "Sooka oyongereko ettabi. Buli ttabi lirina koodi yaalyo ey’okwegatta.",
+            "addBranch": "Yongerako ettabi",
+            "show": "Laga koodi ey’okwegatta",
+            "unavailable": "Koodi ey’okwegatta ey’ettabi lino tefunika. Kebera enteekateeka za QR ez’ettabi."
+          },
+          "activation": {
+            "title": "Kebera era okole",
+            "body": "Kebera ebifunze. Bw’okola, bakasitoma bo batandikirawo okufuna.",
+            "programme": "Pulogulaamu",
+            "rewards": "Ebirabo",
+            "enrollment": "Koodi ey’okwegatta",
+            "complete": "Kiwedde",
+            "missing": "Kibulamu",
+            "notRequired": "Tekyetaagisa",
+            "outstanding": "Maliriza ebibulamu nga tonnakola.",
+            "ownerOnly": "Nnannyini bizinensi yekka y’asobola okukola pulogulaamu. Saba nnannyini bizinensi amalirize omutendera guno."
+          }
+        },
+        "done": {
+          "title": "Pulogulaamu yo ey’obwesigwa etegese.",
+          "body": "Bakasitoma kati basobola okwegatta ne batandika okufuna.",
+          "showQr": "Laga koodi ya QR ey’okwegatta",
+          "serve": "Weereza kasitoma wo asooka",
+          "workspace": "Ggulawo ekifo ky’obwesigwa"
+        }
+      },
+      "customer": {
+        "title": "Yeegatte ku pulogulaamu yo ey’obwesigwa esooka",
+        "intro": "Tereka kaadi zo zonna ez’obwesigwa mu kifo kimu.",
+        "browse": "Sooka olabe",
+        "steps": {
+          "find": {
+            "title": "Noonya bizinensi",
+            "body": "Sikaani koodi ya QR eya bizinensi ku mmeeza, oba ginoonye ng’okozesa erinnya.",
+            "search": "Noonya bizinensi",
+            "searchLabel": "Erinnya lya bizinensi",
+            "noResults": "Tewali bizinensi yeetabamu ekwatagana n’erinnya eryo.",
+            "scanToJoin": "Okwegatta ku {name}, sikaani koodi yaayo eya QR ku mmeeza. Kino kikuuma obwammemba bwo ku bizinensi entuufu.",
+            "loadFailed": "Kati bizinensi teziyinza kulagibwa."
+          },
+          "join": {
+            "title": "Yeegatte ku pulogulaamu",
+            "body": "Kebera by’ogabana ne bizinensi eno, olwo osalewo obanga okkiriza."
+          },
+          "card": {
+            "title": "Kaadi yo ey’obwesigwa",
+            "body": "Laga kaadi eno ng’ogula. Ojja kugisanga bulijjo mu Enteekateeka zange ez’obwesigwa."
+          }
+        },
+        "done": "Oli mmemba. Kaadi yo etegese."
+      },
+      "launcher": {
+        "label": "Obuyambi n’ebyokuyiga",
+        "learnPage": "Yiga olupapula luno",
+        "noTutorial": "Tewannabaawo kyakuyiga ku lupapula luno.",
+        "center": "Obuyambi n’ebyokuyiga"
+      },
+      "offer": {
+        "body": "Oli mupya wano? Kola olugendo olumpi ku lupapula luno.",
+        "start": "Ndaga",
+        "later": "Si kati"
+      },
+      "tour": {
+        "region": "Ekyokuyiga",
+        "missingTarget": "Ekitundu kino eky’olupapula tekirabika kati, kale wano waliwo ennyinnyonnyola yokka.",
+        "readOnly": "Ebyokuyiga binnyonnyola bunnyonnyozi. Tebikyusa data yo n’akatono."
+      },
+      "center": {
+        "title": "Obuyambi n’ebyokuyiga",
+        "intro": "Yiga mu sipiidi yo. Ebyokuyiga binnyonnyola bunnyonnyozi; buli ekikyusa data yo kikozesa ssirini eya bulijjo era kikusaba okukakasa.",
+        "gettingStarted": "Okutandika",
+        "setupComplete": "Okutandika kuwedde.",
+        "learnPage": "Yiga olupapula luno",
+        "learnPageHint": "Ggulawo olupapula lw’oyagala okuyiga, olwo olonde Yiga olupapula luno ku ppeesa ly’obuyambi waggulu.",
+        "all": "Ebyokuyiga byonna",
+        "completed": "Ebyokuyiga ebiwedde",
+        "noneCompleted": "Tonnamaliriza kyakuyiga kyonna.",
+        "status": {
+          "new": "Tekitandise",
+          "inProgress": "Kigenda mu maaso",
+          "completed": "Kiwedde",
+          "dismissed": "Kibuukiddwa"
+        },
+        "faq": {
+          "title": "Ebibuuzo ebibuuzibwa ennyo",
+          "dataQ": "Ebyokuyiga bikyusa data yange?",
+          "dataA": "Nedda. Ebyokuyiga birabisa era binnyonnyola bunnyonnyozi. Buli ekikyusa data yo kikozesa ssirini eya bulijjo era kikusaba okukakasa.",
+          "restartQ": "Okutandika buto ekyokuyiga kizzaayo enteekateeka yange?",
+          "restartA": "Nedda. Pulogulaamu, obwammemba, ebirabo n’obubonero bisigala nga bwe biri.",
+          "laterQ": "Nsobola okumaliriza okutandika oluvannyuma?",
+          "laterA": "Yee. Ggalawo eddirisa ekiseera kyonna oweeyongere okuva wano. Emitendera gy’otereese gisigala nga giterekeddwa.",
+          "devicesQ": "Enkulaakulana yange mu byokuyiga engoberera ku byuma ebirala?",
+          "devicesA": "Si kati. Enkulaakulana mu byokuyiga eterekebwa mu browser eno. Enteekateeka yo yennyini eterekebwa mu akawunti yo era erabika wonna."
+        },
+        "support": {
+          "title": "Funa obuyambi",
+          "contact": "Tuukirira abakuyamba",
+          "report": "Loopa ekizibu"
+        },
+        "preferences": {
+          "title": "Ebiteeso by’ebyokuyiga",
+          "suggest": "Teesa ekyokuyiga omulundi ogusooka bwe nzigulawo olupapula",
+          "saved": "Kiterekeddwa mu browser eno."
+        }
+      },
+      "tutorials": {
+        "loyaltyProgrammes": {
+          "title": "Pulogulaamu z’obwesigwa",
+          "s1": "Pulogulaamu yo esalawo engeri bakasitoma gye bafunamu: obubonero, sitampu, okukyala oba emirimu.",
+          "s2": "Pulogulaamu emu yokka y’ekola omulundi gumu. Ebiwandiiko ebitannaggwa bikusobozesa okuteekateeka enkyukakyuka nga tonnazikola."
+        },
+        "earningRules": {
+          "title": "Amateeka g’okufuna",
+          "s1": "Amateeka g’okufuna gateekawo bakasitoma bye bafuna buli lwe bakyala oba bwe bagula.",
+          "s2": "Kyusa omuwendo otereke. Ebifunibwa ebipya bigoberera amateeka agaterekeddwa."
+        },
+        "rewards": {
+          "title": "Ebirabo",
+          "s1": "Ebirabo bye bintu bakasitoma bye bakozesaako obubonero bwabwe.",
+          "s2": "Kola ekirabo, teekawo bbeeyi yaakyo, era okiggyeko buli lw’oba weetaaga."
+        },
+        "tiers": {
+          "title": "Emitendera n’ebigendererwa",
+          "s1": "Emitendera gissaamu ekitiibwa bakasitoma bo abasinga obwesigwa bwe bayita ku kigendererwa ky’obubonero.",
+          "s2": "Kola omutendera n’erinnya n’obubonero obutono obwetaagisa okugutuukako."
+        },
+        "enrollment": {
+          "title": "Okwegatta kwa bakasitoma",
+          "s1": "Bakasitoma beegatta ku pulogulaamu yo nga basikaani koodi ya QR ey’okwegatta ey’ettabi.",
+          "s2": "Ggulawo koodi ya QR ey’ettabi ogikube mu kyapa oba ogiraga ku mmeeza yo."
+        },
+        "serve": {
+          "title": "Weereza bakasitoma",
+          "s1": "Tandikira wano ku buli kasitoma: munoonye ng’okozesa essimu oba sikaani kaadi ye.",
+          "s2": "Kasitoma omupya asobola okwegatta ku ssirini y’emu ng’amaze okukkiriza.",
+          "s3": "Waayo obubonero olw’okugula oba okukyala, olwo okakase omuwendo ne kasitoma.",
+          "s4": "Kozesa ekirabo kasitoma bw’aba n’obubonero obumala era ng’akisabye.",
+          "s5": "Ekikolwa bwe kiremesebwa, obubaka bunnyonnyola ensonga. Tewali kikyuka okutuusa ng’okakasizza."
+        },
+        "profile": {
+          "title": "Ebikwata ku bizinensi n’olukalala",
+          "s1": "Ebikwata ku ggwe bye bintu bakasitoma bye balaba ku bizinensi yo.",
+          "s2": "Kuuma erinnya, akabonero n’ebikukwatako nga bipya bakasitoma bakutegeere."
+        },
+        "branches": {
+          "title": "Okuddukanya amatabi",
+          "s1": "Yongerako ettabi ku buli kifo w’oweerereza bakasitoma.",
+          "s2": "Ggulawo ettabi okukyusa ebirikwatako, abasasuza ne koodi yaalyo ey’okwegatta."
+        },
+        "team": {
+          "title": "Ttiimu n’olukusa",
+          "s1": "Yita bamaneja n’abasasuza okukola mu bizinensi yo.",
+          "s2": "Buli mulimu gulaba kye gwetaaga kyokka. Abasasuza baweereza bakasitoma bokka."
+        },
+        "community": {
+          "title": "Ekibiina",
+          "s1": "Ekibiina kye kifo bizinensi yo w’eyingira mu mboozi ne bakasitoma.",
+          "s2": "Kozesa obutabo okutambula wakati w’ebiwandiiko, okwetaba, okwekenneenya n’ebimanyisibwa."
+        },
+        "publishing": {
+          "title": "Okufulumya mu Kibiina",
+          "s1": "Wandiika wano ekiwandiiko eri bakasitoma bo.",
+          "s2": "Ebiwandiiko bikeberwa nga bakasitoma tebannabiraba, era otegeezebwa ekivuddemu."
+        },
+        "notices": {
+          "title": "Ebimanyisibwa eby’okulondoola n’okujulira",
+          "s1": "Ebimanyisibwa binnyonnyola buli kusalawo kw’okulondoola ku biwandiiko byo.",
+          "s2": "Bw’oba tokkiriziganya n’okusalawo, osobola okujulira okuva ku kimanyisibwa."
+        },
+        "network": {
+          "title": "Omukutu gwa Bizinensi",
+          "s1": "Omukutu gwa Bizinensi gugatta bizinensi yo ne bizinensi endala.",
+          "s2": "Katalogu yo ey’obusuubuzi eraga by’owa bizinensi endala.",
+          "s3": "Ebibuuzo bye bisabo okuva mu bizinensi endala. Ebikwata ku kuyunga bigabanwa lwa kukkiriza kwokka."
+        },
+        "messages": {
+          "title": "Obubaka",
+          "s1": "Obubaka bulimu emboozi zo ne bakasitoma.",
+          "s2": "Ggulawo emboozi ogisome era oddamu."
+        },
+        "feedback": {
+          "title": "Endowooza za bakasitoma",
+          "s1": "Endowooza zikuŋŋaanya bakasitoma bye bakugamba ku kukyala kwabwe.",
+          "s2": "Ggulawo ekintu okisome kyonna."
+        },
+        "surveys": {
+          "title": "Okunoonyereza",
+          "s1": "Okunoonyereza kubuuza bakasitoma ebibuuzo by’olonze.",
+          "s2": "Kola okunoonyereza wano era ogoberere eby’okuddamu."
+        },
+        "analytics": {
+          "title": "Okwekenneenya ebibalo",
+          "s1": "Okwekenneenya ebibalo kulaga engeri endowooza za bakasitoma bo gye zigenda zikyuka.",
+          "s2": "Omuwendo ogutasobola kusomebwa gulagibwa nga tegufunika, si zeero."
+        },
+        "billing": {
+          "title": "Okusasula n’okwewandiisa",
+          "s1": "Okusasula kulaga enteekateeka yo n’ebigikwatako.",
+          "s2": "Kebera enteekateeka yo wano nga tonnakola nkyukakyuka yonna."
+        },
+        "settings": {
+          "title": "Enteekateeka za bizinensi",
+          "s1": "Enteekateeka zirimu ebikwata ku bizinensi yo n’obukuumi bwa akawunti.",
+          "s2": "Ebikolwa eby’olubeerera, ng’okuggala bizinensi, bulijjo bisaba okukakasa."
+        },
+        "myLoyalty": {
+          "title": "Enteekateeka zange ez’obwesigwa",
+          "s1": "Wano waliwo buli bizinensi gy’oyegasseeko, n’obubonero bwo n’ebirabo.",
+          "s2": "Ebirabo by’osobola okukozesa kati nabyo biri wano.",
+          "s3": "Ggulawo bizinensi olabe ebyafaayo byo nayo era oddukanye obwammemba bwo."
+        },
+        "join": {
+          "title": "Okwegatta ku pulogulaamu z’obwesigwa",
+          "s1": "Okwegatta ku bizinensi, sikaani koodi yaayo eya QR ku mmeeza.",
+          "s2": "Nga tonneegatta, olaba by’ogabana ne bizinensi era osalawo obanga okkiriza."
+        },
+        "card": {
+          "title": "Kaadi y’obwesigwa n’obubonero",
+          "s1": "Eno ye kaadi yo ey’obwesigwa. Giraga ng’ogula okukuŋŋaanya obubonero.",
+          "s2": "Ebikolebwa ebiyise biraga obubonero bw’okuŋŋaanyizza n’ebirabo by’okozesezza."
+        },
+        "discover": {
+          "title": "Zuula bizinensi",
+          "s1": "Zuula ekuteesaako bizinensi z’oyinza okwagala.",
+          "s2": "Kyusa wakati w’engeri z’okuteesa. Tewali bizinensi esobola kusasulira kifo kyayo."
+        },
+        "customerCommunity": {
+          "title": "Ekibiina",
+          "s1": "Ekibiina kiraga ebiwandiiko bya bizinensi n’ebya bammemba abalala.",
+          "s2": "Loopa buli ekimenya amateeka abalondoozi bakyekenneenye."
+        },
+        "customerMessages": {
+          "title": "Obubaka",
+          "s1": "Obubaka ze mboozi zo ne bizinensi.",
+          "s2": "Ggulawo emboozi ogisome era oddamu."
+        },
+        "activity": {
+          "title": "Ebikolebwa",
+          "s1": "Ebikolebwa biraga ebirabo n’amawulire okuva mu bizinensi zo.",
+          "s2": "Teeka akabonero ku bintu nti obisomye ng’omaze okubiraba."
+        },
+        "privacy": {
+          "title": "Ebyekyama, okukkiriza n’enteekateeka",
+          "s1": "Enteekateeka zirimu ebikwata ku akawunti yo, okuyingira n’okulonda kw’ebyekyama.",
+          "s2": "Ekifo ky’Amateeka mu menu kiraga obukwakkulizo n’ebimanyisibwa ebikukwatako."
+        },
+        "customerProfile": {
+          "title": "Ebikukwatako",
+          "s1": "Ebikukwatako y’engeri abalala gye bakulabamu mu Kibiina.",
+          "s2": "Kyusa erinnya lyo erirabika n’ekifaananyi kyo ekiseera kyonna."
+        }
+      },
+      "nav": {
+        "insights": "Endowooza, okunoonyereza n’okwekenneenya",
+        "businessManagement": "Okuddukanya bizinensi",
+        "settingsBilling": "Enteekateeka n’okusasula"
+      }
     }
   },
   "messaging": {

@@ -35,21 +35,21 @@ describe('account chooser (CX-29)', () => {
 
   it('offers both workspaces only when both sessions are verified right now, as plain links', async () => {
     await render1();
-    expect(screen.getByRole('link', { name: /Continue as a customer/ })).toHaveAttribute('href', '/loyalty/dashboard/community');
+    expect(screen.getByRole('link', { name: /Continue as a customer/ })).toHaveAttribute('href', '/loyalty/dashboard/loyalties');
     expect(screen.getByRole('link', { name: /Continue as a business/ })).toHaveAttribute('href', '/dashboard');
   });
   it('carries a safe same-role return path to the matching button only', async () => {
     await render1('/dashboard/team');
     expect(screen.getByRole('link', { name: /Continue as a business/ })).toHaveAttribute('href', '/dashboard/team');
-    expect(screen.getByRole('link', { name: /Continue as a customer/ })).toHaveAttribute('href', '/loyalty/dashboard/community');
+    expect(screen.getByRole('link', { name: /Continue as a customer/ })).toHaveAttribute('href', '/loyalty/dashboard/loyalties');
   });
   it('ignores a malicious return path', async () => {
     await render1('https://evil.example/');
     expect(screen.getByRole('link', { name: /Continue as a business/ })).toHaveAttribute('href', '/dashboard');
   });
-  it('fails closed: with only the customer session verified it opens Community, never the business area', async () => {
+  it('fails closed: with only the customer session verified it opens My Loyalty, never the business area', async () => {
     mocks.apiFetch.mockRejectedValue(new Error('401'));
-    await expect(run('/dashboard/team')).rejects.toThrow('REDIRECT:/loyalty/dashboard/community');
+    await expect(run('/dashboard/team')).rejects.toThrow('REDIRECT:/loyalty/dashboard/loyalties');
   });
   it('fails closed: with only the business session verified it opens the dashboard', async () => {
     mocks.loadGlobalProfile.mockResolvedValue(null);

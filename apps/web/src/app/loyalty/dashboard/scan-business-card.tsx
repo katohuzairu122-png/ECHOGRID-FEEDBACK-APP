@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { navigateFromCamera } from '@/lib/camera-routes';
 import { useTranslations } from 'next-intl';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
@@ -17,8 +17,9 @@ export const OPEN_SLOW_AFTER_MS = 12_000;
  * Text that is not a business QR code is refused and nothing is opened. The hardware input is a single ordinary field that only
  * receives keys while the customer has focused it: nothing captures the keyboard globally, and the value is cleared at once and never logged.
  */
-export function ScanBusinessCard() {
+export function ScanBusinessCard({ onTarget, disabled = false }: { onTarget?: (path: string) => void; disabled?: boolean } = {}) {
   const t = useTranslations('loyalty.customer.scanBusiness');
+  const id = useId();
   const [rejected, setRejected] = useState(false);
   const [opening, setOpening] = useState<string | null>(null);
   const [slow, setSlow] = useState(false);
@@ -41,13 +42,13 @@ export function ScanBusinessCard() {
 
   function handleDetect(value: string) {
     // One navigation per scan: a duplicate detection (camera frame, scanner echo) while opening is ignored.
-    if (opening) return;
+    if (opening || disabled) return;
     const target = businessQrTarget(value);
     if (!target) {
       setRejected(true);
       return;
     }
-    open(target);
+    if (onTarget) { setRejected(false); onTarget(target); } else open(target);
   }
 
   function cancel() {
@@ -77,15 +78,15 @@ export function ScanBusinessCard() {
           allowImageUpload
         />
         <form onSubmit={submitTyped} className="space-y-2">
-          <label className="block text-sm font-medium" htmlFor="business-qr-input">
+          <label className="block text-sm font-medium" htmlFor={id}>
             {t('scannerInputLabel')}
           </label>
-          <p id="business-qr-hint" className="text-xs text-neutral-600">
+          <p id={id + "-hint"} className="text-xs text-neutral-600">
             {t('scannerInputHint')}
           </p>
           <div className="flex gap-2">
             <input
-              id="business-qr-input"
+              id={id}
               name="business-qr-input"
               type="text"
               dir="ltr"
@@ -96,10 +97,10 @@ export function ScanBusinessCard() {
               autoCorrect="off"
               spellCheck={false}
               maxLength={6000}
-              aria-describedby="business-qr-hint"
+              aria-describedby={id + "-hint"}
               className="min-w-0 flex-1 rounded-md border border-neutral-300 px-3 py-2 text-sm"
             />
-            <Button type="submit" variant="outline" disabled={!typed.trim() || Boolean(opening)}>
+            <Button type="submit" variant="outline" disabled={disabled || !typed.trim() || Boolean(opening)}>
               {t('scannerInputSubmit')}
             </Button>
           </div>

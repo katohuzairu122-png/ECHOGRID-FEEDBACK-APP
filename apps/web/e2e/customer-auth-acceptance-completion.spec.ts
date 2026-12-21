@@ -1,4 +1,5 @@
 import { test, expect, type Page, type BrowserContext } from '@playwright/test';
+import { pauseCustomerGuideIfShown } from './helpers/guidance';
 
 // Synthetic identities only. The configuration and API fixture independently
 // refuse shared databases, non-loopback hosts and absent CI/test-only guards.
@@ -27,7 +28,7 @@ async function login(page: Page, recipient = email) {
   await page.getByLabel('Email', { exact: true }).fill(recipient);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
 }
 async function bearer(context: BrowserContext) {
   const value = (await context.cookies()).find(c => c.name === '__Host-ff_customer_access')?.value;
@@ -60,7 +61,7 @@ test('A/B — expired email proof cannot activate an identity; fresh proof creat
   const fresh = await register(page, email);
   await page.goto(fresh);
   await page.getByRole('button', { name: 'Create account', exact: true }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
 });
 
 test('F/G — signed branch QR preserves login context, requires explicit consent and isolates the two businesses', async ({ page, context }) => {
@@ -110,7 +111,7 @@ test('G — a second customer cannot read or mutate the first customer’s real 
   try {
     const attacker = await other.newPage(); const proof = await register(attacker, attackerEmail);
     await attacker.goto(proof); await attacker.getByRole('button', { name: 'Create account', exact: true }).click();
-    await expect(attacker).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
+    await expect(attacker).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
     const headers = { ...await bearer(other), 'X-Business-Id': businessId };
     for (const path of ['/loyalty/me/accounts/' + businessId, '/customer-memberships/' + businessId]) {
       expect((await attacker.request.get(api + '/api/v1' + path, { headers })).status()).toBe(404);
@@ -151,7 +152,7 @@ test('D — expired access refreshes through the real BFF; idle, absolute and re
   // A streamed redirect can leave the requested URL visible before the
   // refresh handler commits its cookies. Wait for the actual credential change.
   await expect.poll(async () => (await context.cookies()).find(c => c.name === '__Host-ff_customer_access')?.value !== expired.accessToken).toBe(true);
-  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
   expect((await page.request.get(api + '/api/v1/loyalty/me/profile', { headers: await bearer(context) })).status()).toBe(200);
   for (const kind of ['idle', 'absolute', 'refresh']) {
     await context.clearCookies(); await login(page);
@@ -174,7 +175,7 @@ test('D — concurrent refresh has one winner, stale replay revokes that session
     await Promise.all(clones.map(async c => {
       const tab = await c.newPage();
       await tab.goto('http://localhost:3000/loyalty/session/refresh?next=%2Floyalty%2Fdashboard');
-      await expect(tab).toHaveURL(/\/loyalty\/dashboard(?:\?|$)/);
+      await expect(tab).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
     }));
     const changed = await Promise.all(clones.map(async c => {
       const before = original.find(v => v.name === '__Host-ff_customer_refresh')?.value;
@@ -195,6 +196,7 @@ test('D — concurrent refresh has one winner, stale replay revokes that session
 
 test('D — logout with an expired but present access cookie revokes the refresh-backed session', async ({ page, context }) => {
   await login(page);
+  await pauseCustomerGuideIfShown(page);
   const expired = await (await helper(page, 'acceptance-clock', { recipient: email, kind: 'access' })).json();
   const original = await context.cookies();
   const access = original.find(c => c.name === '__Host-ff_customer_access')!;

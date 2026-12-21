@@ -3006,6 +3006,308 @@
         "programme": "Programın varsayılan ayarı kullanılıyor.",
         "anytime": "Takvim ayarlanmamış."
       }
+    },
+    "guidance": {
+      "identity": "Tek hesap. Tüm sadakatler.",
+      "stepOf": "Adım {current} / {total}",
+      "pause": "Daha sonra bitir",
+      "resume": "Başlangıca devam et",
+      "back": "Geri",
+      "next": "İleri",
+      "skip": "Eğitimi atla",
+      "done": "Bitti",
+      "close": "Kapat",
+      "restart": "Yeniden başlat",
+      "start": "Eğitimi başlat",
+      "retry": "Tekrar dene",
+      "working": "Sunucuyla kontrol ediliyor",
+      "offline": "Çevrimdışısınız. Yeniden çevrimiçi olana kadar hiçbir şey onaylanmaz.",
+      "failed": "Bu işe yaramadı. Hiçbir şey değiştirilmedi. Tekrar deneyin.",
+      "business": {
+        "title": "Sadakat programınızı kurun",
+        "intro": "Beş kısa adım sizi kayıttan sadık müşterilere hizmet vermeye götürür.",
+        "steps": {
+          "programme": {
+            "title": "Programınızı seçin",
+            "body": "Müşterilerin nasıl kazanacağını seçin. Tutarlar işletmenizin para birimini kullanır: {currency}.",
+            "drafts": "Kayıtlı taslaklarınız var. Birine devam edin veya yeni bir tür seçin.",
+            "none": "Şu anda bu işletme için hiçbir program türü kurulamıyor."
+          },
+          "earning": {
+            "title": "Kazanma kurallarını belirleyin",
+            "body": "Müşterilerin nasıl kazanacağına karar verin. Kaydettiğinizde sunucu, bir şey saklanmadan önce her kuralı kontrol eder.",
+            "prizeFirst": "Bu program müşterilere bir ödül verir, bu yüzden önce o ödülü oluşturun.",
+            "saved": "Kazanma kuralları kaydedildi."
+          },
+          "rewards": {
+            "title": "Ödül ekleyin",
+            "body": "Ödüller, müşterilerin biriktirdiği şeylerdir.",
+            "required": "Bu program en az bir etkin ücretsiz ürün, indirim veya kupon ödülüne ihtiyaç duyar.",
+            "optional": "Ödüller bu program için isteğe bağlıdır, ancak müşteriler bir ödül gördüklerinde daha istekli katılır.",
+            "count": "Etkin ödüller: {count}",
+            "create": "Ödül oluştur",
+            "continueWithout": "Ödül olmadan devam et"
+          },
+          "enrollment": {
+            "title": "Katılım QR kodunuzu alın",
+            "body": "Müşteriler katılmak için bu kodu tezgâhınızda tarar. Yazdırın veya bir ekranda gösterin.",
+            "noBranch": "Önce bir şube ekleyin. Her şubenin kendi katılım kodu vardır.",
+            "addBranch": "Şube ekle",
+            "show": "Katılım kodunu göster",
+            "unavailable": "Bu şubenin katılım kodu kullanılamıyor. Şubenin QR ayarlarını kontrol edin."
+          },
+          "activation": {
+            "title": "Gözden geçirin ve etkinleştirin",
+            "body": "Özeti kontrol edin. Etkinleştirme, müşterileriniz için kazanımı hemen başlatır.",
+            "programme": "Program",
+            "rewards": "Ödüller",
+            "enrollment": "Katılım kodu",
+            "complete": "Tamam",
+            "missing": "Eksik",
+            "notRequired": "Gerekli değil",
+            "outstanding": "Etkinleştirmeden önce eksik öğeleri tamamlayın.",
+            "ownerOnly": "Bir programı yalnızca işletme sahibi etkinleştirebilir. Bu adımı tamamlamasını işletme sahibinden isteyin."
+          }
+        },
+        "done": {
+          "title": "Sadakat programınız hazır.",
+          "body": "Müşteriler artık katılıp kazanmaya başlayabilir.",
+          "showQr": "Katılım QR kodunu göster",
+          "serve": "İlk müşterinize hizmet verin",
+          "workspace": "Sadakat çalışma alanını aç"
+        }
+      },
+      "customer": {
+        "title": "İlk sadakat programınıza katılın",
+        "intro": "Tüm sadakat kartlarınızı tek bir yerde tutun.",
+        "browse": "Önce göz at",
+        "steps": {
+          "find": {
+            "title": "Bir işletme bulun",
+            "body": "İşletmenin QR kodunu tezgâhta tarayın veya adıyla arayın.",
+            "search": "İşletme ara",
+            "searchLabel": "İşletme adı",
+            "noResults": "Bu adla eşleşen katılımcı işletme yok.",
+            "scanToJoin": "{name} işletmesine katılmak için QR kodunu tezgâhta tarayın. Böylece üyeliğiniz doğru işletmede kalır.",
+            "loadFailed": "İşletmeler şu anda listelenemiyor."
+          },
+          "join": {
+            "title": "Programa katılın",
+            "body": "Bu işletmeyle neleri paylaştığınızı inceleyin, ardından onay verip vermeyeceğinizi seçin."
+          },
+          "card": {
+            "title": "Sadakat kartınız",
+            "body": "Alışveriş yaparken bu kartı gösterin. Onu her zaman Sadakat programlarım bölümünde bulursunuz."
+          }
+        },
+        "done": "Artık üyesiniz. Kartınız hazır."
+      },
+      "launcher": {
+        "label": "Yardım ve eğitimler",
+        "learnPage": "Bu sayfayı öğren",
+        "noTutorial": "Bu sayfa için henüz bir eğitim yok.",
+        "center": "Yardım ve eğitimler"
+      },
+      "offer": {
+        "body": "Yeni misiniz? Bu sayfada kısa bir tura çıkın.",
+        "start": "Göster",
+        "later": "Şimdi değil"
+      },
+      "tour": {
+        "region": "Eğitim",
+        "missingTarget": "Sayfanın bu bölümü şu anda görünmüyor, bu yüzden açıklama tek başına burada.",
+        "readOnly": "Eğitimler yalnızca açıklar. Verilerinizi asla değiştirmez."
+      },
+      "center": {
+        "title": "Yardım ve eğitimler",
+        "intro": "Kendi hızınızda öğrenin. Eğitimler yalnızca açıklar; verilerinizi değiştiren her şey normal ekranı kullanır ve onayınızı ister.",
+        "gettingStarted": "Başlangıç",
+        "setupComplete": "Başlangıç tamamlandı.",
+        "learnPage": "Bu sayfayı öğren",
+        "learnPageHint": "Öğrenmek istediğiniz sayfayı açın, ardından üstteki yardım düğmesinden Bu sayfayı öğren seçeneğini seçin.",
+        "all": "Tüm eğitimler",
+        "completed": "Tamamlanan eğitimler",
+        "noneCompleted": "Henüz bir eğitimi tamamlamadınız.",
+        "status": {
+          "new": "Başlanmadı",
+          "inProgress": "Devam ediyor",
+          "completed": "Tamamlandı",
+          "dismissed": "Atlandı"
+        },
+        "faq": {
+          "title": "Sık sorulan sorular",
+          "dataQ": "Eğitimler verilerimi değiştirir mi?",
+          "dataA": "Hayır. Eğitimler yalnızca öne çıkarır ve açıklar. Verilerinizi değiştiren her şey normal ekranı kullanır ve onayınızı ister.",
+          "restartQ": "Bir eğitimi yeniden başlatmak kurulumumu sıfırlar mı?",
+          "restartA": "Hayır. Programlar, üyelikler, ödüller ve puanlar tam olarak oldukları gibi kalır.",
+          "laterQ": "Başlangıcı daha sonra bitirebilir miyim?",
+          "laterA": "Evet. Pencereyi istediğiniz zaman kapatın ve buradan devam edin. Kaydettiğiniz adımlar kayıtlı kalır.",
+          "devicesQ": "Eğitim ilerlemem diğer cihazlarda da görünür mü?",
+          "devicesA": "Henüz değil. Eğitim ilerlemesi bu tarayıcıda saklanır. Kurulumunuzun kendisi hesabınıza kaydedilir ve her yerde görünür."
+        },
+        "support": {
+          "title": "Yardım alın",
+          "contact": "Destekle iletişime geç",
+          "report": "Sorun bildir"
+        },
+        "preferences": {
+          "title": "Eğitim önerileri",
+          "suggest": "Bir sayfayı ilk açtığımda eğitim öner",
+          "saved": "Bu tarayıcıda kaydedildi."
+        }
+      },
+      "tutorials": {
+        "loyaltyProgrammes": {
+          "title": "Sadakat programları",
+          "s1": "Programınız müşterilerin nasıl kazanacağını belirler: puan, damga, ziyaret veya görev.",
+          "s2": "Aynı anda yalnızca bir program etkindir. Taslaklar, değişiklikleri etkinleştirmeden önce hazırlamanızı sağlar."
+        },
+        "earningRules": {
+          "title": "Kazanma kuralları",
+          "s1": "Kazanma kuralları, müşterilerin her ziyaret veya alışverişte ne kadar kazanacağını belirler.",
+          "s2": "Bir değeri değiştirip kaydedin. Yeni kazanımlar kaydedilen kurallara uyar."
+        },
+        "rewards": {
+          "title": "Ödüller",
+          "s1": "Ödüller, müşterilerin puanlarını harcadığı şeylerdir.",
+          "s2": "Bir ödül oluşturun, maliyetini belirleyin ve gerektiğinde devre dışı bırakın."
+        },
+        "tiers": {
+          "title": "Seviyeler ve kilometre taşları",
+          "s1": "Seviyeler, bir puan eşiğini geçen en sadık müşterilerinizi öne çıkarır.",
+          "s2": "Bir adla ve ulaşmak için gereken en az puanla bir seviye oluşturun."
+        },
+        "enrollment": {
+          "title": "Müşteri katılımı",
+          "s1": "Müşteriler bir şubenin katılım QR kodunu tarayarak programınıza katılır.",
+          "s2": "Bir şubenin QR kodunu yazdırmak veya tezgâhınızda göstermek için açın."
+        },
+        "serve": {
+          "title": "Müşterilere hizmet ver",
+          "s1": "Her müşteri için buradan başlayın: telefonla bulun veya kartını tarayın.",
+          "s2": "Yeni bir müşteri, onay verdikten sonra aynı ekrandan katılabilir.",
+          "s3": "Bir alışveriş veya ziyaret için puan verin, ardından tutarı müşteriyle onaylayın.",
+          "s4": "Bir ödülü yalnızca müşterinin yeterli puanı olduğunda ve istediğinde kullandırın.",
+          "s5": "Bir işlem engellenirse mesaj nedenini açıklar. Siz onaylayana kadar hiçbir şey değişmez."
+        },
+        "profile": {
+          "title": "İşletme profili ve listesi",
+          "s1": "Profiliniz, müşterilerin işletmeniz hakkında gördüğü şeydir.",
+          "s2": "Müşterilerin sizi tanıması için adınızı, logonuzu ve bilgilerinizi güncel tutun."
+        },
+        "branches": {
+          "title": "Şube yönetimi",
+          "s1": "Müşterilere hizmet verdiğiniz her konum için bir şube ekleyin.",
+          "s2": "Bilgilerini, kasiyerlerini ve katılım kodunu düzenlemek için bir şube açın."
+        },
+        "team": {
+          "title": "Ekip ve izinler",
+          "s1": "Yöneticileri ve kasiyerleri işletmenizde çalışmaya davet edin.",
+          "s2": "Her rol yalnızca ihtiyacı olanı görür. Kasiyerler yalnızca müşterilere hizmet verir."
+        },
+        "community": {
+          "title": "Topluluk",
+          "s1": "Topluluk, işletmenizin müşterilerle sohbetlere katıldığı yerdir.",
+          "s2": "Gönderiler, katılım, içgörüler ve bildirimler arasında geçiş yapmak için sekmeleri kullanın."
+        },
+        "publishing": {
+          "title": "Topluluk yayınları",
+          "s1": "Müşterileriniz için buraya bir gönderi yazın.",
+          "s2": "Gönderiler müşteriler görmeden önce kontrol edilir ve size sonuç bildirilir."
+        },
+        "notices": {
+          "title": "Moderasyon bildirimleri ve itirazlar",
+          "s1": "Bildirimler, gönderilerinizle ilgili her moderasyon kararını açıklar.",
+          "s2": "Bir karara katılmıyorsanız bildirimden itiraz edebilirsiniz."
+        },
+        "network": {
+          "title": "İşletme Ağı",
+          "s1": "İşletme Ağı, işletmenizi diğer işletmelerle bağlar.",
+          "s2": "Ticari kataloğunuz diğer işletmelere neler sunduğunuzu listeler.",
+          "s3": "Talepler diğer işletmelerden gelen isteklerdir. İletişim bilgileri yalnızca onayla paylaşılır."
+        },
+        "messages": {
+          "title": "Mesajlar",
+          "s1": "Mesajlar, müşterilerle sohbetlerinizi içerir.",
+          "s2": "Okumak ve yanıtlamak için bir sohbet açın."
+        },
+        "feedback": {
+          "title": "Geri bildirim",
+          "s1": "Geri bildirim, müşterilerin ziyaretleri hakkında söylediklerini toplar.",
+          "s2": "Tamamını okumak için bir öğe açın."
+        },
+        "surveys": {
+          "title": "Anketler",
+          "s1": "Anketler müşterilere seçtiğiniz soruları sorar.",
+          "s2": "Burada bir anket oluşturun ve yanıtlarını takip edin."
+        },
+        "analytics": {
+          "title": "Analizler",
+          "s1": "Analizler, müşteri geri bildirimlerinizdeki eğilimleri gösterir.",
+          "s2": "Okunamayan bir değer sıfır olarak değil, kullanılamıyor olarak gösterilir."
+        },
+        "billing": {
+          "title": "Faturalandırma ve abonelikler",
+          "s1": "Faturalandırma, planınızı ve ayrıntılarını gösterir.",
+          "s2": "Herhangi bir değişiklik yapmadan önce planınızı burada inceleyin."
+        },
+        "settings": {
+          "title": "İşletme ayarları",
+          "s1": "Ayarlar, işletme bilgilerinizi ve hesap güvenliğini içerir.",
+          "s2": "Bir işletmeyi kapatmak gibi kalıcı işlemler her zaman onay ister."
+        },
+        "myLoyalty": {
+          "title": "Sadakat programlarım",
+          "s1": "Katıldığınız her işletme burada, puanlarınız ve ödüllerinizle birlikte.",
+          "s2": "Şimdi kullanabileceğiniz ödüller de burada listelenir.",
+          "s3": "Geçmişinizi görmek ve üyeliğinizi yönetmek için bir işletmeyi açın."
+        },
+        "join": {
+          "title": "Sadakat programlarına katılma",
+          "s1": "Bir işletmeye katılmak için QR kodunu tezgâhta tarayın.",
+          "s2": "Katılmadan önce işletmeyle neleri paylaştığınızı görür ve onay verip vermeyeceğinizi seçersiniz."
+        },
+        "card": {
+          "title": "Sadakat kartı ve puanlar",
+          "s1": "Bu sizin sadakat kartınız. Puan toplamak için alışverişte gösterin.",
+          "s2": "Son etkinlikler, topladığınız puanları ve kullandığınız ödülleri gösterir."
+        },
+        "discover": {
+          "title": "İşletmeleri keşfet",
+          "s1": "Keşfet, beğenebileceğiniz işletmeleri önerir.",
+          "s2": "Öneri modları arasında geçiş yapın. Hiçbir işletme konumu için ödeme yapamaz."
+        },
+        "customerCommunity": {
+          "title": "Topluluk",
+          "s1": "Topluluk, işletmelerin ve diğer üyelerin gönderilerini gösterir.",
+          "s2": "Moderatörlerin incelemesi için kurallara aykırı her şeyi bildirin."
+        },
+        "customerMessages": {
+          "title": "Mesajlar",
+          "s1": "Mesajlar, işletmelerle sohbetlerinizdir.",
+          "s2": "Okumak ve yanıtlamak için bir sohbet açın."
+        },
+        "activity": {
+          "title": "Etkinlik",
+          "s1": "Etkinlik, işletmelerinizden gelen ödülleri ve güncellemeleri listeler.",
+          "s2": "Gördüğünüz öğeleri okundu olarak işaretleyin."
+        },
+        "privacy": {
+          "title": "Gizlilik, onay ve ayarlar",
+          "s1": "Ayarlar, hesap bilgilerinizi, oturum açmayı ve gizlilik tercihlerinizi içerir.",
+          "s2": "Menüdeki Hukuk Merkezi, sizin için geçerli koşulları ve bildirimleri gösterir."
+        },
+        "customerProfile": {
+          "title": "Profil",
+          "s1": "Profiliniz, Toplulukta başkalarının sizi nasıl gördüğüdür.",
+          "s2": "Görünen adınızı ve fotoğrafınızı istediğiniz zaman değiştirin."
+        }
+      },
+      "nav": {
+        "insights": "Geri bildirim, anketler ve analizler",
+        "businessManagement": "İşletme yönetimi",
+        "settingsBilling": "Ayarlar ve faturalandırma"
+      }
     }
   },
   "messaging": {

@@ -83,7 +83,7 @@ describe('customer email registration first step', () => {
     for (const next of ['/dashboard', '/dashboard/team', '/loyalty']) {
       h.api.mockClear();
       expect(await requestEmailRegistrationAction({}, signup({ next }))).toEqual({ sent: true });
-      expect(h.api.mock.calls[0]![1].body.next).toBe('/loyalty/dashboard/community');
+      expect(h.api.mock.calls[0]![1].body.next).toBe('/loyalty/dashboard/loyalties');
     }
   });
 
@@ -134,7 +134,7 @@ describe('single-use email proof completion', () => {
   it('creates a rotating customer session without re-sending name, email or password', async () => {
     h.api.mockResolvedValue({ status: 201, body: session });
     const result = await completeEmailRegistrationAction({}, form(proof));
-    expect(result).toEqual({ success: true, next: '/loyalty/dashboard/community' });
+    expect(result).toEqual({ success: true, next: '/loyalty/dashboard/loyalties' });
     expect(h.api).toHaveBeenCalledExactlyOnceWith('/customer-auth/email/register/complete', {
       body: { challengeId: 'synthetic-challenge', proof: 'synthetic-proof' },
     });
@@ -145,7 +145,7 @@ describe('single-use email proof completion', () => {
   it('preserves a safe QR destination while rejecting an external redirect', async () => {
     h.api.mockResolvedValue({ status: 201, body: session });
     expect(await completeEmailRegistrationAction({}, form({ ...proof, next: 'https://evil.test' })))
-      .toEqual({ success: true, next: '/loyalty/dashboard/community' });
+      .toEqual({ success: true, next: '/loyalty/dashboard/loyalties' });
   });
 
   it('does not create a browser session from malformed or unsuccessful API responses', async () => {
@@ -195,5 +195,5 @@ describe('returning customer password login', () => {
 
  it('defaults ordinary email login to Community', async () => {
     h.api.mockResolvedValue({ status: 200, body: session });
-    expect(await loginWithEmailAction({}, form({ email: 'new@example.test', password: 'registered-password' }))).toEqual({ success: true, next: '/loyalty/dashboard/community' });
+    expect(await loginWithEmailAction({}, form({ email: 'new@example.test', password: 'registered-password' }))).toEqual({ success: true, next: '/loyalty/dashboard/loyalties' });
   });

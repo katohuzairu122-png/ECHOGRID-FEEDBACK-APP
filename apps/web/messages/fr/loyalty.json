@@ -2704,5 +2704,307 @@
       "programme": "Horaires par défaut du programme.",
       "anytime": "Aucun horaire configuré."
     }
+  },
+  "guidance": {
+    "identity": "Un seul compte. Toute votre fidélité.",
+    "stepOf": "Étape {current} sur {total}",
+    "pause": "Terminer plus tard",
+    "resume": "Continuer la prise en main",
+    "back": "Retour",
+    "next": "Suivant",
+    "skip": "Passer le tutoriel",
+    "done": "Terminé",
+    "close": "Fermer",
+    "restart": "Recommencer",
+    "start": "Lancer le tutoriel",
+    "retry": "Réessayer",
+    "working": "Vérification auprès du serveur",
+    "offline": "Vous êtes hors ligne. Rien n’est confirmé avant votre retour en ligne.",
+    "failed": "Cela n’a pas fonctionné. Rien n’a été modifié. Réessayez.",
+    "business": {
+      "title": "Configurez votre programme de fidélité",
+      "intro": "Cinq étapes courtes vous mènent de l’inscription au service de clients fidèles.",
+      "steps": {
+        "programme": {
+          "title": "Choisissez votre programme",
+          "body": "Choisissez comment les clients cumulent. Les montants utilisent la devise de votre entreprise, {currency}.",
+          "drafts": "Vous avez des brouillons enregistrés. Reprenez-en un ou choisissez un nouveau type.",
+          "none": "Aucun type de programme ne peut être configuré pour cette entreprise pour le moment."
+        },
+        "earning": {
+          "title": "Définissez les règles de cumul",
+          "body": "Décidez comment les clients cumulent. À l’enregistrement, le serveur vérifie chaque règle avant de conserver quoi que ce soit.",
+          "prizeFirst": "Ce programme offre un prix aux clients : créez d’abord cette récompense.",
+          "saved": "Règles de cumul enregistrées."
+        },
+        "rewards": {
+          "title": "Ajoutez des récompenses",
+          "body": "Les récompenses sont ce que les clients économisent pour obtenir.",
+          "required": "Ce programme exige au moins une récompense active : article gratuit, remise ou bon.",
+          "optional": "Les récompenses sont facultatives pour ce programme, mais les clients adhèrent plus volontiers quand ils en voient une.",
+          "count": "Récompenses actives : {count}",
+          "create": "Créer une récompense",
+          "continueWithout": "Continuer sans récompense"
+        },
+        "enrollment": {
+          "title": "Obtenez votre code QR d’adhésion",
+          "body": "Les clients scannent ce code à votre comptoir pour adhérer. Imprimez-le ou affichez-le sur un écran.",
+          "noBranch": "Ajoutez d’abord un établissement. Chaque établissement a son propre code d’adhésion.",
+          "addBranch": "Ajouter un établissement",
+          "show": "Afficher le code d’adhésion",
+          "unavailable": "Le code d’adhésion de cet établissement n’est pas disponible. Vérifiez les paramètres QR de l’établissement."
+        },
+        "activation": {
+          "title": "Vérifiez et activez",
+          "body": "Vérifiez le récapitulatif. L’activation lance immédiatement le cumul pour vos clients.",
+          "programme": "Programme",
+          "rewards": "Récompenses",
+          "enrollment": "Code d’adhésion",
+          "complete": "Terminé",
+          "missing": "Manquant",
+          "notRequired": "Non requis",
+          "outstanding": "Complétez les éléments manquants avant d’activer.",
+          "ownerOnly": "Seul le propriétaire de l’entreprise peut activer un programme. Demandez-lui de terminer cette étape."
+        }
+      },
+      "done": {
+        "title": "Votre programme de fidélité est prêt.",
+        "body": "Les clients peuvent maintenant adhérer et commencer à cumuler.",
+        "showQr": "Afficher le code QR d’adhésion",
+        "serve": "Servez votre premier client",
+        "workspace": "Ouvrir l’espace fidélité"
+      }
+    },
+    "customer": {
+      "title": "Adhérez à votre premier programme de fidélité",
+      "intro": "Gardez toutes vos cartes de fidélité au même endroit.",
+      "browse": "Explorer d’abord",
+      "steps": {
+        "find": {
+          "title": "Trouvez une entreprise",
+          "body": "Scannez le code QR de l’entreprise au comptoir ou recherchez-la par son nom.",
+          "search": "Rechercher des entreprises",
+          "searchLabel": "Nom de l’entreprise",
+          "noResults": "Aucune entreprise participante ne correspond à ce nom.",
+          "scanToJoin": "Pour adhérer à {name}, scannez son code QR au comptoir. Votre adhésion est ainsi liée à la bonne entreprise.",
+          "loadFailed": "Impossible d’afficher les entreprises pour le moment."
+        },
+        "join": {
+          "title": "Adhérez au programme",
+          "body": "Vérifiez ce que vous partagez avec cette entreprise, puis choisissez de donner ou non votre consentement."
+        },
+        "card": {
+          "title": "Votre carte de fidélité",
+          "body": "Présentez cette carte lors de vos achats. Vous la retrouverez toujours dans Ma fidélité."
+        }
+      },
+      "done": "Vous êtes membre. Votre carte est prête."
+    },
+    "launcher": {
+      "label": "Aide et tutoriels",
+      "learnPage": "Découvrir cette page",
+      "noTutorial": "Il n’y a pas encore de tutoriel pour cette page.",
+      "center": "Aide et tutoriels"
+    },
+    "offer": {
+      "body": "Nouveau ici ? Faites une courte visite de cette page.",
+      "start": "Montrez-moi",
+      "later": "Pas maintenant"
+    },
+    "tour": {
+      "region": "Tutoriel",
+      "missingTarget": "Cette partie de la page n’est pas affichée pour le moment ; voici donc l’explication seule.",
+      "readOnly": "Les tutoriels se contentent d’expliquer. Ils ne modifient jamais vos données."
+    },
+    "center": {
+      "title": "Aide et tutoriels",
+      "intro": "Apprenez à votre rythme. Les tutoriels se contentent d’expliquer ; tout ce qui modifie vos données passe par l’écran habituel et vous demande de confirmer.",
+      "gettingStarted": "Prise en main",
+      "setupComplete": "La prise en main est terminée.",
+      "learnPage": "Découvrir cette page",
+      "learnPageHint": "Ouvrez la page à découvrir, puis choisissez Découvrir cette page dans le bouton d’aide en haut.",
+      "all": "Tous les tutoriels",
+      "completed": "Tutoriels terminés",
+      "noneCompleted": "Vous n’avez encore terminé aucun tutoriel.",
+      "status": {
+        "new": "Non commencé",
+        "inProgress": "En cours",
+        "completed": "Terminé",
+        "dismissed": "Ignoré"
+      },
+      "faq": {
+        "title": "Questions fréquentes",
+        "dataQ": "Les tutoriels modifient-ils mes données ?",
+        "dataA": "Non. Les tutoriels se contentent de mettre en évidence et d’expliquer. Tout ce qui modifie vos données passe par l’écran habituel et vous demande de confirmer.",
+        "restartQ": "Recommencer un tutoriel réinitialise-t-il ma configuration ?",
+        "restartA": "Non. Les programmes, adhésions, récompenses et points restent exactement tels quels.",
+        "laterQ": "Puis-je terminer la prise en main plus tard ?",
+        "laterA": "Oui. Fermez la fenêtre à tout moment et reprenez ici. Les étapes enregistrées le restent.",
+        "devicesQ": "Ma progression dans les tutoriels me suit-elle sur d’autres appareils ?",
+        "devicesA": "Pas encore. La progression des tutoriels est conservée dans ce navigateur. Votre configuration est enregistrée dans votre compte et s’affiche partout."
+      },
+      "support": {
+        "title": "Obtenir de l’aide",
+        "contact": "Contacter l’assistance",
+        "report": "Signaler un problème"
+      },
+      "preferences": {
+        "title": "Suggestions de tutoriels",
+        "suggest": "Suggérer un tutoriel la première fois que j’ouvre une page",
+        "saved": "Enregistré dans ce navigateur."
+      }
+    },
+    "tutorials": {
+      "loyaltyProgrammes": {
+        "title": "Programmes de fidélité",
+        "s1": "Votre programme décide comment les clients cumulent : points, tampons, visites ou missions.",
+        "s2": "Un seul programme est actif à la fois. Les brouillons permettent de préparer des changements avant de les activer."
+      },
+      "earningRules": {
+        "title": "Règles de cumul",
+        "s1": "Les règles de cumul fixent ce que les clients gagnent à chaque passage ou achat.",
+        "s2": "Modifiez une valeur et enregistrez. Les nouveaux gains suivent les règles enregistrées."
+      },
+      "rewards": {
+        "title": "Récompenses",
+        "s1": "Les récompenses sont ce que les clients achètent avec leurs points.",
+        "s2": "Créez une récompense, fixez son coût et désactivez-la quand vous le souhaitez."
+      },
+      "tiers": {
+        "title": "Niveaux et paliers",
+        "s1": "Les niveaux distinguent vos clients les plus fidèles dès qu’ils franchissent un palier de points.",
+        "s2": "Créez un niveau avec un nom et le minimum de points requis pour l’atteindre."
+      },
+      "enrollment": {
+        "title": "Adhésion des clients",
+        "s1": "Les clients adhèrent à votre programme en scannant le code QR d’adhésion d’un établissement.",
+        "s2": "Ouvrez le code QR d’un établissement pour l’imprimer ou l’afficher à votre comptoir."
+      },
+      "serve": {
+        "title": "Servir les clients",
+        "s1": "Commencez ici pour chaque client : trouvez-le par téléphone ou scannez sa carte.",
+        "s2": "Un nouveau client peut adhérer depuis le même écran après avoir donné son consentement.",
+        "s3": "Attribuez des points pour un achat ou une visite, puis confirmez le montant avec le client.",
+        "s4": "Échangez une récompense uniquement lorsque le client a assez de points et la demande.",
+        "s5": "Si une action est bloquée, le message en explique la raison. Rien ne change avant votre confirmation."
+      },
+      "profile": {
+        "title": "Profil et fiche de l’entreprise",
+        "s1": "Votre profil est ce que les clients voient de votre entreprise.",
+        "s2": "Tenez à jour votre nom, votre logo et vos informations pour que les clients vous reconnaissent."
+      },
+      "branches": {
+        "title": "Gestion des établissements",
+        "s1": "Ajoutez un établissement pour chaque lieu où vous servez des clients.",
+        "s2": "Ouvrez un établissement pour modifier ses informations, ses caissiers et son code d’adhésion."
+      },
+      "team": {
+        "title": "Équipe et autorisations",
+        "s1": "Invitez des responsables et des caissiers à travailler dans votre entreprise.",
+        "s2": "Chaque rôle ne voit que ce dont il a besoin. Les caissiers servent uniquement les clients."
+      },
+      "community": {
+        "title": "Communauté",
+        "s1": "La Communauté est l’endroit où votre entreprise participe aux échanges avec les clients.",
+        "s2": "Utilisez les onglets pour passer des publications à la participation, aux statistiques et aux avis."
+      },
+      "publishing": {
+        "title": "Publications dans la Communauté",
+        "s1": "Rédigez ici une publication pour vos clients.",
+        "s2": "Les publications sont vérifiées avant d’être vues par les clients, et vous êtes informé du résultat."
+      },
+      "notices": {
+        "title": "Avis de modération et recours",
+        "s1": "Les avis expliquent toute décision de modération concernant vos publications.",
+        "s2": "Si vous contestez une décision, vous pouvez faire un recours depuis l’avis."
+      },
+      "network": {
+        "title": "Réseau d’entreprises",
+        "s1": "Le Réseau d’entreprises met votre entreprise en relation avec d’autres entreprises.",
+        "s2": "Votre catalogue commercial présente ce que vous proposez aux autres entreprises.",
+        "s3": "Les demandes viennent d’autres entreprises. Les coordonnées ne sont partagées qu’avec consentement."
+      },
+      "messages": {
+        "title": "Messages",
+        "s1": "Les messages regroupent vos conversations avec les clients.",
+        "s2": "Ouvrez une conversation pour la lire et répondre."
+      },
+      "feedback": {
+        "title": "Avis clients",
+        "s1": "Les avis clients recueillent ce que les clients vous disent de leur visite.",
+        "s2": "Ouvrez un élément pour le lire en entier."
+      },
+      "surveys": {
+        "title": "Enquêtes",
+        "s1": "Les enquêtes posent aux clients les questions que vous choisissez.",
+        "s2": "Créez ici une enquête et suivez ses réponses."
+      },
+      "analytics": {
+        "title": "Analyses",
+        "s1": "Les analyses montrent les tendances des avis de vos clients.",
+        "s2": "Un chiffre illisible est affiché comme indisponible, jamais comme zéro."
+      },
+      "billing": {
+        "title": "Facturation et abonnements",
+        "s1": "La facturation présente votre offre et ses détails.",
+        "s2": "Consultez votre offre ici avant toute modification."
+      },
+      "settings": {
+        "title": "Paramètres de l’entreprise",
+        "s1": "Les paramètres regroupent les informations de votre entreprise et la sécurité du compte.",
+        "s2": "Les actions définitives, comme la fermeture d’une entreprise, demandent toujours confirmation."
+      },
+      "myLoyalty": {
+        "title": "Ma fidélité",
+        "s1": "Ma fidélité regroupe toutes les entreprises auxquelles vous avez adhéré, avec vos points et récompenses.",
+        "s2": "Les récompenses utilisables maintenant y figurent aussi.",
+        "s3": "Ouvrez une entreprise pour voir votre historique avec elle et gérer votre adhésion."
+      },
+      "join": {
+        "title": "Adhérer à des programmes de fidélité",
+        "s1": "Pour adhérer à une entreprise, scannez son code QR au comptoir.",
+        "s2": "Avant d’adhérer, vous voyez ce que vous partagez avec l’entreprise et choisissez de consentir ou non."
+      },
+      "card": {
+        "title": "Carte de fidélité et points",
+        "s1": "Voici votre carte de fidélité. Présentez-la lors de vos achats pour cumuler des points.",
+        "s2": "L’activité récente montre les points cumulés et les récompenses utilisées."
+      },
+      "discover": {
+        "title": "Découvrir des entreprises",
+        "s1": "Découvrir vous suggère des entreprises susceptibles de vous plaire.",
+        "s2": "Passez d’un mode de suggestion à l’autre. Aucune entreprise ne peut payer pour sa position."
+      },
+      "customerCommunity": {
+        "title": "Communauté",
+        "s1": "La Communauté affiche les publications des entreprises et des autres membres.",
+        "s2": "Signalez tout ce qui enfreint les règles pour que les modérateurs l’examinent."
+      },
+      "customerMessages": {
+        "title": "Messages",
+        "s1": "Les messages sont vos conversations avec les entreprises.",
+        "s2": "Ouvrez une conversation pour la lire et répondre."
+      },
+      "activity": {
+        "title": "Activité",
+        "s1": "L’activité liste les récompenses et les nouvelles de vos entreprises.",
+        "s2": "Marquez les éléments comme lus une fois consultés."
+      },
+      "privacy": {
+        "title": "Confidentialité, consentement et paramètres",
+        "s1": "Les paramètres regroupent les informations de votre compte, la connexion et vos choix de confidentialité.",
+        "s2": "Le Centre juridique du menu présente les conditions et avis qui vous concernent."
+      },
+      "customerProfile": {
+        "title": "Profil",
+        "s1": "Votre profil est la façon dont les autres vous voient dans la Communauté.",
+        "s2": "Modifiez votre nom affiché et votre photo à tout moment."
+      }
+    },
+    "nav": {
+      "insights": "Avis, enquêtes et analyses",
+      "businessManagement": "Gestion de l’entreprise",
+      "settingsBilling": "Paramètres et facturation"
+    }
   }
 }

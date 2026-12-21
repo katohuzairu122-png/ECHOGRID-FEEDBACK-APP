@@ -22,7 +22,11 @@ vi.mock('@/lib/session', () => ({
   hasSession: async () => identity.staff,
   isImpersonating: async () => false,
 }));
-vi.mock('@/lib/customer-session', () => ({ hasCustomerSession: async () => identity.customer }));
+vi.mock('@/lib/customer-session', () => ({
+  hasCustomerSession: async () => identity.customer,
+  // A synthetic unsigned token: guidance only reads its subject to scope browser-local tutorial progress.
+  getCustomerToken: async () => (identity.customer ? 'e30.' + btoa(JSON.stringify({ sub: 'synthetic-customer' })) + '.sig' : undefined),
+}));
 vi.mock('@/lib/business', () => ({
   getBusinesses: vi.fn(async () => []),
   getActiveBusinessQuiet: async () => null,
@@ -59,7 +63,7 @@ describe('authenticated workspace layout boundaries', () => {
     const { container } = renderWithIntl(await CustomerLayout({ children: <p>Customer content</p> }));
     const sidebar = container.querySelector('aside')!;
     for (const href of [
-      '/loyalty/dashboard',
+      '/loyalty/dashboard/loyalties',
       '/loyalty/dashboard/community',
       '/loyalty/dashboard/surveys',
       '/loyalty/dashboard/qr',
@@ -84,11 +88,14 @@ describe('authenticated workspace layout boundaries', () => {
     const paths = (root: Element) => [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     const prefix = '/loyalty/dashboard';
     expect(paths(sidebar)).toEqual([
-      ...['community', 'messages', 'notifications', 'profile', 'qr', 'loyalties', 'surveys', 'settlements'].map((part) => `${prefix}/${part}`),
+      // UGS-01D loyalty-first order: loyalty, discovery and community first; account, tools and Help after.
+      ...['loyalties', 'discover', 'community', 'messages', 'notifications', 'profile', 'settings', 'qr', 'surveys', 'settlements', 'help']
+        .map((part) => `${prefix}/${part}`),
       '/support',
       '/legal',
     ]);
-    expect(paths(mobile)).toEqual(['community', 'messages', 'profile', 'qr'].map((part) => `${prefix}/${part}`));
+    // Loyalty-first on mobile: the card and the join QR sit beside My loyalties, then Community and Messages.
+    expect(paths(mobile)).toEqual(['loyalties', 'qr', 'community', 'messages'].map((part) => `${prefix}/${part}`));
     for (const nav of [sidebar, mobile]) {
       expect(nav.querySelector('a[aria-current="page"]')).toHaveAttribute('href', `${prefix}/messages`);
     }

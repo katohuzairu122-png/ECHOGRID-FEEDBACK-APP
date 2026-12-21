@@ -10,8 +10,8 @@ test('Business Overview uses empty API data honestly and keeps navigation respon
   await page.getByLabel('Business name').fill(`Workspace ${unique}`);
   await page.getByRole('button', { name: 'Create business' }).click();
   await skipProgrammeSetup(page);
-  // BCOMM-01: a new owner lands on the Community hub; these specs exercise the Business Overview, which keeps its own destination.
-  await expect(page.getByRole('heading', { name: 'Community', exact: true })).toBeVisible();
+  // UGS-01: new owners start in Loyalty; Business Overview retains its direct route.
+  await expect(page).toHaveURL('/dashboard/loyalty');
   await page.goto('/dashboard/overview');
   await expect(page.getByRole('heading', { name: 'Business Overview', exact: true })).toBeVisible();
   await expect(page.getByText('No feedback to display yet.', { exact: true })).toBeVisible();
@@ -34,9 +34,10 @@ test('Business Overview uses empty API data honestly and keeps navigation respon
     });
     if (width < 1024) {
       const bottom = page.getByRole('navigation', { name: 'Business workspace', exact: true });
-      // BCOMM-01 + NAV-D02: the bar shows Community, Loyalty and Messages, then the dedicated Menu; the Overview is in the Menu.
+      // BCOMM-01 + NAV-D02: the bar shows Loyalty, Serve customers and Messages, then the dedicated Menu; the Overview is in the Menu.
       await expect(bottom.getByRole('link')).toHaveCount(3);
-      await expect(bottom.getByRole('link', { name: 'Community', exact: true })).toBeVisible();
+      await expect(bottom.getByRole('link', { name: 'Loyalty', exact: true })).toBeVisible();
+      await expect(bottom.getByRole('link', { name: 'Serve customers', exact: true })).toBeVisible();
       const more = bottom.getByRole('button', { name: 'Menu', exact: true });
       await more.click();
       const sheet = page.getByRole('dialog', { name: 'Menu' });

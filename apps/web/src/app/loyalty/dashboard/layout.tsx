@@ -1,6 +1,10 @@
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { hasCustomerSession } from '@/lib/customer-session';
+import { getCustomerToken, hasCustomerSession } from '@/lib/customer-session';
+import { GuidanceProvider } from '@/components/guidance/guidance-provider';
+import { GuidanceLauncher } from '@/components/guidance/guidance-launcher';
+import { customerGuidance } from '@/lib/guidance/server';
+import { HELP_ROUTES } from '@/lib/guidance/routes';
 import { customerLogoutAction } from '@/lib/actions/customer-auth';
 import { Button } from '@/components/ui';
 import { LanguageSelector } from '@/components/language-selector';
@@ -42,7 +46,17 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
   const shell = await getTranslations('common.workspace');
   const profile = await loadGlobalProfile();
   const legal = await getTranslations('legal.footer');
+  const guide = await getTranslations('loyalty.guidance');
+  const discovery = await getTranslations('common.discovery.customer');
+  const settings = await getTranslations('loyalty.customer.settings');
+  // UGS-01D: My Loyalty, Discover, Community, Messages, Activity, Profile and Settings, then the remaining destinations. Routes are unchanged.
   const items: WorkspaceNavItem[] = [
+    {
+      href: '/loyalty/dashboard/loyalties',
+      label: t('brand'),
+      icon: 'star',
+    },
+    { href: '/loyalty/dashboard/discover', label: discovery('title'), icon: 'store' },
     {
       href: '/loyalty/dashboard/community',
       label: shell('community'),
@@ -62,52 +76,55 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
       badgeSource: 'customer-rewards',
     },
     { href: '/loyalty/dashboard/profile', label: t('myProfile'), icon: 'users' },
+    { href: '/loyalty/dashboard/settings', label: settings('title'), icon: 'settings' },
     { href: '/loyalty/dashboard/qr', label: shell('qr'), icon: 'qr' },
-    {
-      href: '/loyalty/dashboard/loyalties',
-      label: t('brand'),
-      icon: 'star',
-    },
     { href: '/loyalty/dashboard/surveys', label: shell('surveys'), icon: 'chart' },
     { href: '/loyalty/dashboard/settlements', label: shell('settlements'), icon: 'gift' },
+    { href: HELP_ROUTES.customer, label: guide('launcher.center'), icon: 'check' },
     { href: '/support', label: shell('support'), icon: 'chat' },
   ];
   items.push({ href: '/legal', label: legal('center'), icon: 'shield' });
   const roots = [
     '/loyalty/dashboard',
+    '/loyalty/dashboard/loyalties',
     '/loyalty/dashboard/community',
     '/loyalty/dashboard/messages',
     '/loyalty/dashboard/profile',
     '/loyalty/dashboard/qr',
   ];
 
-  return (
+  // UGS-01A: customer guidance context. Optional: a failure never makes the account unavailable.
+  const guidance = await (async () => customerGuidance(await getCustomerToken(), items.map((item) => item.href)))().catch(() => null);
+  const shellNode = (
     <WorkspaceShell
       density="compact"
       wrapToolbar
       themeInMenu
-      back={{ home: '/loyalty/dashboard', label: shell('back'), roots }}
+      back={{ home: '/loyalty/dashboard/loyalties', label: shell('back'), roots }}
       footer={null}
       skipLabel={shell('skip')}
       context={
-        <ContextTitle
-          items={items.map(({ href, label }) => ({ href, label }))}
-          fallback={shell('customer')}
-        />
+        <>
+          <ContextTitle
+            items={items.map(({ href, label }) => ({ href, label }))}
+            fallback={shell('customer')}
+          />
+          {guidance && <GuidanceLauncher />}
+        </>
       }
       navigation={
         <WorkspaceNavigation
-          home="/loyalty/dashboard"
+          home="/loyalty/dashboard/loyalties"
           label={shell('customer')}
           menuLabel={shell('menu')}
           moreLabel={shell('more')}
           closeLabel={shell('close')}
           persistentDarkChrome
           primaryHrefs={[
+            '/loyalty/dashboard/loyalties',
+            '/loyalty/dashboard/qr',
             '/loyalty/dashboard/community',
             '/loyalty/dashboard/messages',
-            '/loyalty/dashboard/profile',
-            '/loyalty/dashboard/qr',
           ]}
           menuHeader={
             <SignedInAs
@@ -139,4 +156,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
       {children}
     </WorkspaceShell>
   );
+  return guidance ? (
+    <GuidanceProvider key={guidance.scope} workspace="customer" {...guidance}>{shellNode}</GuidanceProvider>
+  ) : shellNode;
 }

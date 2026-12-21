@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getActiveBusiness } from '@/lib/business';
-import { canViewCommunityHub, getMyAccess } from '@/lib/permissions';
-import { COMMUNITY_HOME, OVERVIEW_HOME, managementGate } from '@/lib/workspace-guard';
+import { businessLanding, getMyAccess } from '@/lib/permissions';
+import { managementGate } from '@/lib/workspace-guard';
 import { CreateBusinessForm } from './create-business-form';
 import { loadBusinessAgreementRequirement } from '@/lib/legal/business-agreement-api';
 
@@ -11,7 +11,7 @@ import { loadBusinessAgreementRequirement } from '@/lib/legal/business-agreement
  *   - no business yet            -> mandatory onboarding stays right here (never bypassed);
  *   - counter staff (cashier)    -> Serve customers (managementGate redirects, unchanged);
  *   - permissions unconfirmed    -> the restricted "unavailable" state (unchanged);
- *   - owner / manager            -> the Community hub;
+ *   - owner / manager            -> Loyalty, when permitted;
  *   - any other management user  -> the Business Overview.
  * No destination here redirects back to /dashboard except the onboarding fallbacks of the pages themselves, which render, never redirect, at /dashboard.
  */
@@ -21,5 +21,5 @@ export default async function DashboardEntryPage() {
   if (!business) return <CreateBusinessForm agreement={await loadBusinessAgreementRequirement()} />;
   const blocked = await managementGate();
   if (blocked) return blocked;
-  redirect(canViewCommunityHub(await getMyAccess()) ? COMMUNITY_HOME : OVERVIEW_HOME);
+  redirect(businessLanding(await getMyAccess()));
 }

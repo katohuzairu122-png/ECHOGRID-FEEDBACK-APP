@@ -8,7 +8,7 @@ import { safeCustomerAuthPath, safeInternalPath } from '@/lib/safe-redirect';
  */
 export const ACCOUNT_CHOOSER_PATH = '/account/choose';
 export const BUSINESS_HOME = '/dashboard';
-export const CUSTOMER_HOME = '/loyalty/dashboard/community';
+export const CUSTOMER_HOME = '/loyalty/dashboard/loyalties';
 
 export interface SignInOutcome {
   /** The business (staff) credential for this email and password was verified. */
@@ -42,7 +42,7 @@ export function postSignInRoute(outcome: SignInOutcome, requestedNext: unknown, 
     // Both workspaces were verified and no entry was chosen: let the person choose, keeping a safe return path for whichever they pick.
     return next ? `${ACCOUNT_CHOOSER_PATH}?next=${encodeURIComponent(next)}` : ACCOUNT_CHOOSER_PATH;
   }
-  // A contextual enrolment destination (business QR) is kept for a customer; anything else opens the Community homepage.
+  // A contextual enrolment destination (business QR) is kept for a customer; anything else opens the My Loyalty homepage.
   if (outcome.customer) return customerRoute();
   if (outcome.business) return businessRoute();
   return null;
