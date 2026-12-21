@@ -3054,7 +3054,10 @@
             "noBranch": "请先添加一家门店。每家门店都有自己的加入码。",
             "addBranch": "添加门店",
             "show": "显示加入码",
-            "unavailable": "此门店的加入码不可用。请检查门店的二维码设置。"
+            "unavailable": "此门店的加入码不可用。请检查门店的二维码设置。",
+            "link": "也可以分享你的加入链接。打开链接的顾客登录后，即可在入门指南中加入。",
+            "copyLink": "复制加入链接",
+            "copied": "已复制加入链接。"
           },
           "activation": {
             "title": "检查并启用",
@@ -3307,6 +3310,10 @@
         "insights": "反馈、问卷与分析",
         "businessManagement": "商家管理",
         "settingsBilling": "设置与账单"
+      },
+      "discover": {
+        "join": "加入你常去的商家",
+        "joinHint": "在柜台扫描其二维码，或打开其加入链接。"
       }
     }
   },

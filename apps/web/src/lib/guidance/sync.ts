@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import type { GuidanceProgressDto } from '@echo-grid-feedback/shared-types';
 import { GUIDANCE_TUTORIAL_ID, type GuidanceProgress } from '@echo-grid-feedback/shared-types';
 import { loadGuidanceProgressAction, saveGuidanceProgressAction } from '@/lib/actions/guidance-progress';
 import { GUIDANCE_VERSION, type GuidanceWorkspace } from './registry';
@@ -80,8 +81,28 @@ function same(a: GuidanceProgress, b: GuidanceProgress) {
   return canonical(a) === canonical(b);
 }
 
+/**
+ * Brings the account's saved copy into this browser. Returns whether this browser holds progress the account has not saved yet.
+ * Safe to call before the page's own effects run (the provider seeds it during its first client render), so a guide paused on another
+ * device does not open here first.
+ */
+export function applyRemoteProgress(scope: string, remote: GuidanceProgressDto): boolean {
+  const meta = readMeta(scope);
+  // A copy older than one this browser already holds (for example a page rendered before this browser's last save) changes nothing.
+  if (remote.revision !== null && meta.revision !== null && remote.revision < meta.revision) return meta.dirty;
+  if (remote.state && remote.revision !== null) {
+    const remoteState = remote.state;
+    writeGuidance(scope, (current) => mergeProgress(current, remoteState, meta.dirty));
+    const dirty = meta.dirty || !same(toProgress(readGuidance(scope)), remoteState);
+    writeMeta(scope, { revision: remote.revision, dirty });
+    return dirty;
+  }
+  writeMeta(scope, { revision: remote.revision, dirty: true }); // nothing usable saved yet for this account: save this browser's progress
+  return true;
+}
+
 /** Background synchronization for one guidance scope; does nothing when `enabled` is false (for example while viewing as someone else). */
-export function useGuidanceSync(scope: string, workspace: GuidanceWorkspace, enabled: boolean) {
+export function useGuidanceSync(scope: string, workspace: GuidanceWorkspace, enabled: boolean, seeded = false) {
   useEffect(() => {
     if (!enabled) return;
     let cancelled = false;
@@ -124,21 +145,15 @@ export function useGuidanceSync(scope: string, workspace: GuidanceWorkspace, ena
     const unsubscribe = subscribeGuidance(onChange);
 
     void (async () => {
-      const remote = await loadGuidanceProgressAction(workspace);
+      // A copy the server already supplied with the page was applied during the first render; otherwise read it now.
+      const remote = seeded ? { state: null, revision: readMeta(scope).revision } : await loadGuidanceProgressAction(workspace);
       if (cancelled) return;
-      const meta = readMeta(scope);
-      if (remote?.state && remote.revision !== null) {
-        writeGuidance(scope, (current) => mergeProgress(current, remote.state!, meta.dirty));
-        writeMeta(scope, { revision: remote.revision, dirty: meta.dirty || !same(toProgress(readGuidance(scope)), remote.state) });
-        last = remote.state;
-      } else if (remote) {
-        writeMeta(scope, { revision: remote.revision, dirty: true }); // nothing usable saved yet for this account: save this browser's progress
-        last = toProgress(readGuidance(scope));
-      }
+      if (!seeded && remote) applyRemoteProgress(scope, remote);
+      last = toProgress(readGuidance(scope));
       ready = true;
-      if (remote) await save();
+      if (seeded || remote) await save();
     })();
 
     return () => { cancelled = true; clearTimeout(timer); unsubscribe(); };
-  }, [scope, workspace, enabled]);
+  }, [scope, workspace, enabled, seeded]);
 }

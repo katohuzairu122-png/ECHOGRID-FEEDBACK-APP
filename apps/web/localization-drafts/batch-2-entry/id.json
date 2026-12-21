@@ -3054,7 +3054,10 @@
             "noBranch": "Tambahkan cabang terlebih dahulu. Setiap cabang punya kode pendaftarannya sendiri.",
             "addBranch": "Tambahkan cabang",
             "show": "Tampilkan kode pendaftaran",
-            "unavailable": "Kode pendaftaran cabang ini tidak tersedia. Periksa pengaturan QR cabang."
+            "unavailable": "Kode pendaftaran cabang ini tidak tersedia. Periksa pengaturan QR cabang.",
+            "link": "Atau bagikan tautan pendaftaran Anda. Pelanggan yang membukanya masuk dan bergabung dari panduan memulai mereka.",
+            "copyLink": "Salin tautan pendaftaran",
+            "copied": "Tautan pendaftaran disalin."
           },
           "activation": {
             "title": "Tinjau dan aktifkan",
@@ -3307,6 +3310,10 @@
         "insights": "Masukan, survei, dan analitik",
         "businessManagement": "Pengelolaan bisnis",
         "settingsBilling": "Pengaturan dan tagihan"
+      },
+      "discover": {
+        "join": "Bergabung dengan bisnis yang Anda kunjungi",
+        "joinHint": "Pindai kode QR-nya di kasir atau buka tautan pendaftarannya."
       }
     }
   },

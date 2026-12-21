@@ -3054,7 +3054,10 @@
             "noBranch": "Magdagdag muna ng sangay. May sariling code sa pagsali ang bawat sangay.",
             "addBranch": "Magdagdag ng sangay",
             "show": "Ipakita ang code sa pagsali",
-            "unavailable": "Hindi available ang code sa pagsali ng sangay na ito. Tingnan ang mga setting ng QR ng sangay."
+            "unavailable": "Hindi available ang code sa pagsali ng sangay na ito. Tingnan ang mga setting ng QR ng sangay.",
+            "link": "O ibahagi ang iyong link sa pagsali. Ang mga customer na magbubukas nito ay magsa-sign in at sasali mula sa kanilang gabay sa pagsisimula.",
+            "copyLink": "Kopyahin ang link sa pagsali",
+            "copied": "Nakopya ang link sa pagsali."
           },
           "activation": {
             "title": "Suriin at i-activate",
@@ -3307,6 +3310,10 @@
         "insights": "Feedback, mga survey at analytics",
         "businessManagement": "Pamamahala ng negosyo",
         "settingsBilling": "Mga setting at billing"
+      },
+      "discover": {
+        "join": "Sumali sa negosyong pinupuntahan mo",
+        "joinHint": "I-scan ang QR code nito sa counter o buksan ang link nito sa pagsali."
       }
     }
   },

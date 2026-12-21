@@ -2752,7 +2752,10 @@
           "noBranch": "Añade primero una sucursal. Cada sucursal tiene su propio código de alta.",
           "addBranch": "Añadir una sucursal",
           "show": "Mostrar código de alta",
-          "unavailable": "El código de alta de esta sucursal no está disponible. Revisa la configuración QR de la sucursal."
+          "unavailable": "El código de alta de esta sucursal no está disponible. Revisa la configuración QR de la sucursal.",
+          "link": "O comparte tu enlace de alta. Los clientes que lo abren inician sesión y se unen desde su guía de inicio.",
+          "copyLink": "Copiar enlace de alta",
+          "copied": "Enlace de alta copiado."
         },
         "activation": {
           "title": "Revisa y activa",
@@ -3005,6 +3008,10 @@
       "insights": "Opiniones, encuestas y analítica",
       "businessManagement": "Gestión del negocio",
       "settingsBilling": "Ajustes y facturación"
+    },
+    "discover": {
+      "join": "Únete a un negocio que visitas",
+      "joinHint": "Escanea su código QR en el mostrador o abre su enlace de alta."
     }
   }
 }

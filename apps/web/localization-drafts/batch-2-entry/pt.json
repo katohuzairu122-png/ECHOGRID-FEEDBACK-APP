@@ -3054,7 +3054,10 @@
             "noBranch": "Adicione uma filial primeiro. Cada filial tem seu próprio código de adesão.",
             "addBranch": "Adicionar uma filial",
             "show": "Mostrar código de adesão",
-            "unavailable": "O código de adesão desta filial não está disponível. Verifique as configurações de QR da filial."
+            "unavailable": "O código de adesão desta filial não está disponível. Verifique as configurações de QR da filial.",
+            "link": "Ou compartilhe seu link de adesão. Os clientes que o abrem entram e aderem pelo guia de introdução.",
+            "copyLink": "Copiar link de adesão",
+            "copied": "Link de adesão copiado."
           },
           "activation": {
             "title": "Revise e ative",
@@ -3307,6 +3310,10 @@
         "insights": "Opiniões, pesquisas e análises",
         "businessManagement": "Gestão da empresa",
         "settingsBilling": "Configurações e cobrança"
+      },
+      "discover": {
+        "join": "Participe de um negócio que você frequenta",
+        "joinHint": "Escaneie o código QR no balcão ou abra o link de adesão."
       }
     }
   },

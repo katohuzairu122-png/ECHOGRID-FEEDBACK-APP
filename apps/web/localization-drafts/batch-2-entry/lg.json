@@ -3054,7 +3054,10 @@
             "noBranch": "Sooka oyongereko ettabi. Buli ttabi lirina koodi yaalyo ey’okwegatta.",
             "addBranch": "Yongerako ettabi",
             "show": "Laga koodi ey’okwegatta",
-            "unavailable": "Koodi ey’okwegatta ey’ettabi lino tefunika. Kebera enteekateeka za QR ez’ettabi."
+            "unavailable": "Koodi ey’okwegatta ey’ettabi lino tefunika. Kebera enteekateeka za QR ez’ettabi.",
+            "link": "Oba gabana linki yo ey’okwegatta. Bakasitoma abagiggulawo bayingira ne beegatta okuva mu kitabo kyabwe eky’okutandika.",
+            "copyLink": "Koppa linki ey’okwegatta",
+            "copied": "Linki ey’okwegatta ekoppeddwa."
           },
           "activation": {
             "title": "Kebera era okole",
@@ -3307,6 +3310,10 @@
         "insights": "Endowooza, okunoonyereza n’okwekenneenya",
         "businessManagement": "Okuddukanya bizinensi",
         "settingsBilling": "Enteekateeka n’okusasula"
+      },
+      "discover": {
+        "join": "Yeegatte ku bizineesi gy’ogenda",
+        "joinHint": "Sikaani koodi yaayo eya QR ku mmeeza oba ggulawo linki yaayo ey’okwegatta."
       }
     }
   },

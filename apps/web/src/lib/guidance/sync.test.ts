@@ -3,7 +3,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 vi.mock('@/lib/actions/guidance-progress', () => ({ loadGuidanceProgressAction: vi.fn(async () => null), saveGuidanceProgressAction: vi.fn(async () => null) }));
 import { guidanceProgressSchema } from '@echo-grid-feedback/shared-types';
 import { emptyGuidanceState, type GuidanceState } from './store';
-import { mergeProgress, toProgress, useGuidanceSync } from './sync';
+import { applyRemoteProgress, mergeProgress, toProgress, useGuidanceSync } from './sync';
 import { readGuidance, writeGuidance } from './store';
 import { loadGuidanceProgressAction, saveGuidanceProgressAction } from '@/lib/actions/guidance-progress';
 
@@ -79,5 +79,18 @@ describe('UGS-02 background sync hook', () => {
     renderHook(() => useGuidanceSync('scope-d', 'business', true));
     await waitFor(() => expect(saveGuidanceProgressAction).toHaveBeenCalledTimes(2));
     expect(vi.mocked(saveGuidanceProgressAction).mock.calls[1]).toEqual(['business', expect.objectContaining({ tutorials: expect.objectContaining({ rewards: expect.anything(), team: expect.anything() }) }), 7]);
+  });
+});
+
+describe('UGS-02 copy supplied with the page', () => {
+  beforeEach(() => { localStorage.clear(); });
+  it('applies the account copy before any guide decides, and ignores a copy older than one this browser already holds', () => {
+    const remote = (revision: number, paused: boolean) => ({ revision, state: { version: 2, activation: { paused, lastStep: 1 }, suggestions: true, offered: [], tutorials: {} } });
+    expect(applyRemoteProgress('scope-p', remote(3, true))).toBe(false);
+    expect(readGuidance('scope-p').activation.paused).toBe(true);
+    localStorage.setItem('tentaship:guidance:sync:scope-p', JSON.stringify({ revision: 5, dirty: false }));
+    writeGuidance('scope-p', (s) => ({ ...s, activation: { ...s.activation, paused: false } }));
+    applyRemoteProgress('scope-p', remote(4, true)); // a page rendered before this browser's revision-5 save
+    expect(readGuidance('scope-p').activation.paused).toBe(false);
   });
 });

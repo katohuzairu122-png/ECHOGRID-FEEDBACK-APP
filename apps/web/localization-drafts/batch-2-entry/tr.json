@@ -3054,7 +3054,10 @@
             "noBranch": "Önce bir şube ekleyin. Her şubenin kendi katılım kodu vardır.",
             "addBranch": "Şube ekle",
             "show": "Katılım kodunu göster",
-            "unavailable": "Bu şubenin katılım kodu kullanılamıyor. Şubenin QR ayarlarını kontrol edin."
+            "unavailable": "Bu şubenin katılım kodu kullanılamıyor. Şubenin QR ayarlarını kontrol edin.",
+            "link": "Veya katılım bağlantınızı paylaşın. Bağlantıyı açan müşteriler oturum açar ve başlangıç rehberinden katılır.",
+            "copyLink": "Katılım bağlantısını kopyala",
+            "copied": "Katılım bağlantısı kopyalandı."
           },
           "activation": {
             "title": "Gözden geçirin ve etkinleştirin",
@@ -3307,6 +3310,10 @@
         "insights": "Geri bildirim, anketler ve analizler",
         "businessManagement": "İşletme yönetimi",
         "settingsBilling": "Ayarlar ve faturalandırma"
+      },
+      "discover": {
+        "join": "Ziyaret ettiğiniz bir işletmeye katılın",
+        "joinHint": "Tezgâhtaki QR kodunu tarayın veya katılım bağlantısını açın."
       }
     }
   },

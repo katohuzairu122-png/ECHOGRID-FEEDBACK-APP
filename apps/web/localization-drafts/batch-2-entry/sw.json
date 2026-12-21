@@ -3054,7 +3054,10 @@
             "noBranch": "Ongeza tawi kwanza. Kila tawi lina msimbo wake wa kujiunga.",
             "addBranch": "Ongeza tawi",
             "show": "Onyesha msimbo wa kujiunga",
-            "unavailable": "Msimbo wa kujiunga wa tawi hili haupatikani. Angalia mipangilio ya QR ya tawi."
+            "unavailable": "Msimbo wa kujiunga wa tawi hili haupatikani. Angalia mipangilio ya QR ya tawi.",
+            "link": "Au shiriki kiungo chako cha kujiunga. Wateja wanaokifungua huingia na kujiunga kupitia mwongozo wao wa kuanza.",
+            "copyLink": "Nakili kiungo cha kujiunga",
+            "copied": "Kiungo cha kujiunga kimenakiliwa."
           },
           "activation": {
             "title": "Kagua na uwashe",
@@ -3307,6 +3310,10 @@
         "insights": "Maoni, tafiti na uchanganuzi",
         "businessManagement": "Usimamizi wa biashara",
         "settingsBilling": "Mipangilio na malipo"
+      },
+      "discover": {
+        "join": "Jiunge na biashara unayoitembelea",
+        "joinHint": "Changanua msimbo wake wa QR kwenye kaunta au fungua kiungo chake cha kujiunga."
       }
     }
   },

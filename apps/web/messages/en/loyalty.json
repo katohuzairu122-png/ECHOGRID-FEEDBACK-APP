@@ -2752,7 +2752,10 @@
           "noBranch": "Add a branch first. Each branch has its own join code.",
           "addBranch": "Add a branch",
           "show": "Show join code",
-          "unavailable": "This branch's join code isn't available. Check the branch's QR settings."
+          "unavailable": "This branch's join code isn't available. Check the branch's QR settings.",
+          "link": "Or share your join link. Customers who open it sign in and join from their getting-started guide.",
+          "copyLink": "Copy join link",
+          "copied": "Join link copied."
         },
         "activation": {
           "title": "Review and activate",
@@ -3005,6 +3008,10 @@
       "insights": "Feedback, surveys and analytics",
       "businessManagement": "Business management",
       "settingsBilling": "Settings and billing"
+    },
+    "discover": {
+      "join": "Join a business you visit",
+      "joinHint": "Scan its QR code at the counter or open its join link."
     }
   }
 }

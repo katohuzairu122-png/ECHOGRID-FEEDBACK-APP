@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { ActivationDialog } from './activation-dialog';
@@ -20,7 +20,11 @@ type Context = Exclude<GuidedQrResult, { status: 'unavailable' }>;
  * retrieval. No synthetic records, no client assertion of joining, no auto-enroll.
  * A protected verification flow or updated legal disclosure can still require
  * the established enrollment route. */
-export function CustomerActivation({ scope, automatic = true }: { scope: string; automatic?: boolean }) {
+export function CustomerActivation({ scope, automatic = true, joinToken }: {
+  scope: string; automatic?: boolean;
+  /** UGS-02: a business's join link opens the guide with that business found. The token is resolved by the API like a scanned code. */
+  joinToken?: string | undefined;
+}) {
   const t = useTranslations();
   const g = useTranslations('loyalty.guidance.customer');
   const guide = useTranslations('loyalty.guidance');
@@ -48,6 +52,12 @@ export function CustomerActivation({ scope, automatic = true }: { scope: string;
     } catch (e) { rethrowControlFlow(e); setError(true); }
     finally { setPending(false); inFlight.current = false; }
   }
+  const opened = useRef(false);
+  useEffect(() => {
+    if (!joinToken || opened.current) return;
+    opened.current = true;
+    void resolve(joinToken);
+  }, [joinToken]); // resolve the link once, on arrival
   async function openSearch() {
     setSearch((value) => ({ ...value, open: true, picked: null }));
     if (search.names) return;
@@ -86,6 +96,7 @@ export function CustomerActivation({ scope, automatic = true }: { scope: string;
     steps={ids.map((id, index) => ({ id, label: g(`steps.${id}.title`), done: index + 1 < step || (id === 'card' && context?.status === 'member') }))}
     testId="ugs-customer-activation-dialog"
     pauseLabel={g('browse')}
+    forceOpen={Boolean(joinToken)}
   >
     {!online && <p role="status" className="text-sm">{guide('offline')}</p>}
     <h3 className="text-base font-semibold">{context?.status === 'member' ? g('done') : g(`steps.${ids[step - 1]}.title`)}</h3>

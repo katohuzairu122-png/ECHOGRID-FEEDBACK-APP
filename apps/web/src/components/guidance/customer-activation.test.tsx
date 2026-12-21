@@ -88,4 +88,14 @@ describe('customer activation single modal', () => {
     await user.click(within(modal).getByRole('button', { name: 'Browse first' }));
     expect(JSON.parse(localStorage.getItem('tentaship:guidance:v2:browse')!).activation.paused).toBe(true);
   });
+  it('opens from a business join link with that business found, even for a returning customer, and joins only after consent', async () => {
+    m.resolve.mockResolvedValue({ ...base, status: 'join', disclosure: null });
+    localStorage.setItem('tentaship:guidance:v2:link', JSON.stringify({ version: 1, activation: { paused: true, lastStep: 0, complete: false }, tutorials: {}, suggestions: true, offered: [] }));
+    render(<CustomerActivation scope="link" automatic={false} joinToken={token} />);
+    const modal = await screen.findByRole('dialog');
+    expect(await within(modal).findByRole('checkbox')).not.toBeChecked();
+    expect(m.resolve).toHaveBeenCalledTimes(1);
+    expect(m.resolve).toHaveBeenCalledWith(token);
+    expect(m.join).not.toHaveBeenCalled();
+  });
 });
