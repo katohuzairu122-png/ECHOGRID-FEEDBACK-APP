@@ -1,0 +1,73 @@
+name: Tentaship self-hosted runner smoke
+
+# Opt-in only. Do not route required PR checks here until a permanent host
+# has been registered and this exact workflow has passed. No release secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tentaship-self-hosted-smoke
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    name: Isolated runner verification
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, tentaship-ci]
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: mirror.gcr.io/library/postgres:16
+        env:
+          POSTGRES_USER: smoke
+          POSTGRES_PASSWORD: disposable-smoke-only
+          POSTGRES_DB: runner_smoke
+        # No host port or shared database URL; use the service container ID.
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Verify runner identity and platform
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = self-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          docker info --format '{{.ServerVersion}}'
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          clean: true
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify isolated PostgreSQL service
+        shell: bash
+        env:
+          SERVICE_ID: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          test -n "$SERVICE_ID"
+          result="$(docker exec "$SERVICE_ID" psql -X -v ON_ERROR_STOP=1 -U smoke -d runner_smoke -Atc 'SELECT 1')"
+          test "$result" = 1
+      - name: Install repository dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Verify navigation unit tests
+        run: pnpm --filter @echo-grid-feedback/web exec vitest run src/components/workspace/workspace-navigation.test.tsx
+      - name: Verify Chromium runtime
+        working-directory: apps/web
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm exec playwright install chromium
+          node --input-type=module -e "import { chromium } from '@playwright/test'; const browser = await chromium.launch(); try { const page = await browser.newPage(); await page.setContent('<title>Tentaship runner smoke</title>'); if (await page.title() !== 'Tentaship runner smoke') throw new Error('Chromium smoke failed'); } finally { await browser.close(); }"
