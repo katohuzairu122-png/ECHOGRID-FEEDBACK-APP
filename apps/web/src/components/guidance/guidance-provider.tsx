@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { tutorialById, tutorialForPath, tutorialRevision, type GuidanceWorkspace } from '@/lib/guidance/registry';
 import { tutorialStatus, useGuidanceState, type GuidanceState } from '@/lib/guidance/store';
@@ -23,10 +23,25 @@ interface GuidanceContextValue {
   hydrated: boolean;
 }
 
-const GuidanceContext = createContext<GuidanceContextValue | null>(null);
+/**
+ * The context carries only values that do not change while the page hydrates (scope, eligibility and stable actions). Browser-local state is
+ * read by each consumer itself: a context value that changed during hydration would force React to re-render page content still streaming
+ * in, which makes it client-render that content and briefly show it twice.
+ */
+type StableGuidance = Omit<GuidanceContextValue, 'state' | 'hydrated' | 'gettingStarted'> & { gettingStarted: GettingStarted | null };
+const GuidanceContext = createContext<StableGuidance | null>(null);
+
+const subscribeNothing = () => () => {};
+const onClient = () => true;
+const onServer = () => false;
 
 export function useGuidance(): GuidanceContextValue | null {
-  return useContext(GuidanceContext);
+  const stable = useContext(GuidanceContext);
+  const [state] = useGuidanceState(stable?.scope ?? '');
+  const hydrated = useSyncExternalStore(subscribeNothing, onClient, onServer);
+  if (!stable) return null;
+  const complete = hydrated && state.activation.complete;
+  return { ...stable, state, hydrated, gettingStarted: stable.gettingStarted ? { href: stable.gettingStarted.href, complete } : null };
 }
 
 /**
@@ -68,11 +83,9 @@ export function GuidanceProvider({ scope, workspace, eligible, gettingStarted = 
   }, [candidateId, offerId, update]);
   const dismissOffer = useCallback(() => setOfferId(null), []);
 
-  const complete = hydrated && state.activation.complete;
-  const started = useMemo(() => (gettingStarted ? { href: gettingStarted.href, complete } : null), [gettingStarted, complete]);
-  const value = useMemo<GuidanceContextValue>(() => ({
-    scope, workspace, eligible, state, update, start, gettingStarted: started, setActivationOpen, hydrated,
-  }), [scope, workspace, eligible, state, update, start, started, hydrated]);
+  const value = useMemo<StableGuidance>(() => ({
+    scope, workspace, eligible, update, start, gettingStarted, setActivationOpen,
+  }), [scope, workspace, eligible, update, start, gettingStarted]);
 
   return (
     <GuidanceContext.Provider value={value}>
