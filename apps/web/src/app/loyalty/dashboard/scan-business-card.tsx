@@ -17,7 +17,7 @@ export const OPEN_SLOW_AFTER_MS = 12_000;
  * Text that is not a business QR code is refused and nothing is opened. The hardware input is a single ordinary field that only
  * receives keys while the customer has focused it: nothing captures the keyboard globally, and the value is cleared at once and never logged.
  */
-export function ScanBusinessCard() {
+export function ScanBusinessCard({ onTarget, disabled = false }: { onTarget?: (path: string) => void; disabled?: boolean } = {}) {
   const t = useTranslations('loyalty.customer.scanBusiness');
   const id = useId();
   const [rejected, setRejected] = useState(false);
@@ -42,13 +42,13 @@ export function ScanBusinessCard() {
 
   function handleDetect(value: string) {
     // One navigation per scan: a duplicate detection (camera frame, scanner echo) while opening is ignored.
-    if (opening) return;
+    if (opening || disabled) return;
     const target = businessQrTarget(value);
     if (!target) {
       setRejected(true);
       return;
     }
-    open(target);
+    if (onTarget) { setRejected(false); onTarget(target); } else open(target);
   }
 
   function cancel() {
@@ -100,7 +100,7 @@ export function ScanBusinessCard() {
               aria-describedby={id + "-hint"}
               className="min-w-0 flex-1 rounded-md border border-neutral-300 px-3 py-2 text-sm"
             />
-            <Button type="submit" variant="outline" disabled={!typed.trim() || Boolean(opening)}>
+            <Button type="submit" variant="outline" disabled={disabled || !typed.trim() || Boolean(opening)}>
               {t('scannerInputSubmit')}
             </Button>
           </div>

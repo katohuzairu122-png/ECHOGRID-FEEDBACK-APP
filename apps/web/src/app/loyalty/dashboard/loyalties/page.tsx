@@ -25,11 +25,11 @@ export default async function CustomerLoyaltiesPage({
     const wallet = await customerApiFetch<CustomerRewardWalletDto>(
       `/loyalty/me/reward-wallet?offset=${offset}`, { cache: 'no-store' }, walletHref(tab, offset),
     );
-    // An API error never produces an onboarding prompt. A QR join follows the
-    // authoritative disclosure/consent route; the wallet then shows the membership.
+    // An API error never produces an onboarding prompt. Only an empty wallet
+    // opens automatically; returning customers can choose to join another business.
     const token = await getCustomerToken();
     const scope = token ? await guidanceScope('customer-session', token) : undefined;
-    return <>{scope && offset === 0 && wallet.businesses.length === 0 && !wallet.hasMore && <CustomerActivation key={scope} scope={scope} />}{scope && <PageTutorial key={scope} topic="customerLoyalty" scope={scope} />}<div data-ugs-topic="customerLoyalty"><RewardWalletView wallet={wallet} tab={tab} offset={offset} /></div></>;
+    return <>{scope && offset === 0 && <CustomerActivation key={scope} scope={scope} automatic={wallet.businesses.length === 0 && !wallet.hasMore} />}{scope && <PageTutorial key={scope} topic="customerLoyalty" scope={scope} />}<div data-ugs-topic="customerLoyalty"><RewardWalletView wallet={wallet} tab={tab} offset={offset} /></div></>;
   } catch (error) {
     rethrowControlFlow(error);
     // A rolling web/API upgrade must show a retry, not pretend the customer has no rewards.
