@@ -29,7 +29,7 @@ export async function LoyaltySubnav() {
     ...(reverse ? [{ href: '/dashboard/loyalty/purchases', label: t('purchases') }] : []),
     { href: '/dashboard/loyalty/redeem', label: t('redeem') },
     { href: '/dashboard/loyalty/scan', label: t('customerQr') },
-    { href: '/dashboard/settlements', label: t('settlements') },
+    ...(access.permissions.has('settlement:view') ? [{ href: '/dashboard/settlements', label: t('settlements') }] : []),
     { href: '/dashboard/loyalty/settings', label: t('settings') },
   ];
   return (

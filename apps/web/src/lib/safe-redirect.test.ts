@@ -60,14 +60,14 @@ describe('safeInternalPath', () => {
 
 describe('safeCustomerAuthPath', () => {
   it.each([
-    ['/loyalty/dashboard', '/loyalty/dashboard/community'],
-    ['/dashboard', '/loyalty/dashboard/community'],
-    ['/loyalty', '/loyalty/dashboard/community'],
-    ['/loyalty/dashboard?tab=feed', '/loyalty/dashboard/community?tab=feed'],
+    ['/loyalty/dashboard', '/loyalty/dashboard/loyalties'],
+    ['/dashboard', '/loyalty/dashboard/loyalties'],
+    ['/loyalty', '/loyalty/dashboard/loyalties'],
+    ['/loyalty/dashboard?tab=feed', '/loyalty/dashboard/loyalties?tab=feed'],
     ['/loyalty/dashboard/settings', '/loyalty/dashboard/settings'],
     ['/loyalty/qr/branch-token', '/loyalty/qr/branch-token'],
-    ['https://evil.test', '/loyalty/dashboard/community'],
-    [undefined, '/loyalty/dashboard/community'],
+    ['https://evil.test', '/loyalty/dashboard/loyalties'],
+    [undefined, '/loyalty/dashboard/loyalties'],
   ])('normalizes %s to %s', (value, expected) => {
     expect(safeCustomerAuthPath(value)).toBe(expected);
   });

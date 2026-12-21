@@ -157,10 +157,10 @@ describe('DashboardNav presentation', () => {
     const sidebar = container.querySelector('aside nav')!;
     const user = userEvent.setup();
     const bar = container.querySelector('nav[class*="bottomNav"]')!;
-    // NAV-D02: the mobile bar reads Community, Loyalty, Messages (directly reachable), then the dedicated Menu.
+    // NAV-D02: the mobile bar reads Loyalty, Serve customers, Messages (directly reachable), then the dedicated Menu.
     expect(Array.from(bar.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual([
-      '/dashboard/community',
       '/dashboard/loyalty',
+      '/dashboard/loyalty/scan',
       '/dashboard/messages',
     ]);
     await user.click(screen.getByRole('button', { name: 'nav.menuTitle' }));
@@ -172,7 +172,6 @@ describe('DashboardNav presentation', () => {
       '/dashboard/feedback',
       '/dashboard/loyalty',
       '/dashboard/loyalty/scan',
-      '/dashboard/settlements',
       '/dashboard/messages',
       '/dashboard/analytics',
       '/dashboard/notifications',
@@ -201,13 +200,13 @@ describe('DashboardNav presentation', () => {
     const manager = { known: true, permissions: new Set(['business:view', 'branches:view', 'feedback:view', 'feedback:manage', 'analytics:view', 'loyalty:view']) };
     const viewer = { known: true, permissions: new Set(['business:view', 'branches:view', 'feedback:view', 'messages:view']) };
 
-    it('owner: Community is the FIRST primary entry and appears exactly once; the Overview has its own destination', async () => {
+    it('owner: Loyalty is first, Community appears once, and Overview has its own destination', async () => {
       const { container, hrefs: links } = await sidebarHrefs(owner);
-      expect(links[0]).toBe('/dashboard/community');
+      expect(links[0]).toBe('/dashboard/loyalty');
       expect(links.filter((h) => h === '/dashboard/community')).toHaveLength(1);
       expect(links.filter((h) => h === '/dashboard/overview')).toHaveLength(1);
       expect(links).not.toContain('/dashboard'); // the entry route is not a second, duplicate destination
-      expect(container.querySelector('aside a[href="/dashboard/community"]')).toBeInTheDocument(); // the workspace home link
+      expect(container.querySelector('aside a[href="/dashboard/loyalty"]')).toBeInTheDocument(); // the workspace home link
       expect(new Set(links).size).toBe(links.length); // no duplicate entries anywhere
     });
 

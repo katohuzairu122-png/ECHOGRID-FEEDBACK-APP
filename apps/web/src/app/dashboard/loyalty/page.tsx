@@ -4,11 +4,19 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
 import { managementGate } from '@/lib/workspace-guard';
 import { apiFetch } from '@/lib/api-client';
-import type { LoyaltyAccountWithCustomerDto } from '@echo-grid-feedback/shared-types';
+import type { BranchDto, LoyaltyRewardDto, LoyaltyAccountWithCustomerDto } from '@echo-grid-feedback/shared-types';
 import { Button, buttonVariants } from '@/components/ui';
 import { LoyaltySubnav } from './loyalty-subnav';
 import { LoyaltyAccountCard } from './loyalty-account-card';
 import { startConversationAction } from '@/lib/actions/messaging';
+import { canConfigureProgramme, getMyAccess } from '@/lib/permissions';
+import { getCurrentUser } from '@/lib/platform';
+import { isImpersonating } from '@/lib/session';
+import { PageTutorial } from '@/components/guidance/page-tutorial';
+import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
+import { BusinessActivation } from '@/components/guidance/business-activation';
+import { guidanceScope } from '@/lib/guidance/scope';
+import type { ProgrammesOverviewDto } from '@/lib/loyalty-programmes';
 import styles from './loyalty-visual.module.css';
 
 /** Staff landing page for Loyalty; the first 20 authorized business accounts
@@ -30,15 +38,37 @@ export default async function LoyaltyDashboardPage() {
     { businessId: business.id },
   );
 
+  // Guidance is optional and never makes an existing loyalty workspace unavailable.
+  let guide: React.ReactNode = null;
+  let tutorial: React.ReactNode = null;
+  if (canConfigureProgramme(await getMyAccess()) && !(await isImpersonating())) {
+    try {
+      const user = await getCurrentUser();
+      const overview = await apiFetch<ProgrammesOverviewDto>('/loyalty/programmes', { businessId: business.id });
+      if (user) {
+        const active = overview.programmes.some((p) => p.status === 'active');
+        const [rewards, branches] = active ? [[], []] : await Promise.all([
+          apiFetch<LoyaltyRewardDto[]>('/loyalty/rewards', { businessId: business.id }),
+          apiFetch<BranchDto[]>('/branches', { businessId: business.id }),
+        ]);
+        const scope = await guidanceScope('business', user.id, business.id);
+        tutorial = <PageTutorial key={scope} topic="businessLoyalty" scope={scope} />;
+        guide = <BusinessActivation key={scope} scope={scope} businessId={business.id} currency={business.defaultCurrency} overview={overview} rewards={rewards} branches={branches.filter((b) => b.status === 'active')} />;
+      }
+    } catch (error) { rethrowControlFlow(error); /* Existing workspace remains usable if the optional guide cannot load. */ }
+  }
+
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
+      <header className={styles.header} data-ugs-topic="businessLoyalty">
         <p data-business-eyebrow="" className={styles.eyebrow}>{business.name}</p>
         <h1 className="text-2xl font-semibold">{t('title')}</h1>
         <p className={styles.muted}>{t('accounts.description')}</p>
       </header>
 
       <LoyaltySubnav />
+      {guide}
+      {tutorial}
 
       {accounts.length === 0 ? (
         <section className={styles.empty}>

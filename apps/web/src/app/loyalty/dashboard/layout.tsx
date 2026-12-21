@@ -44,6 +44,11 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
   const legal = await getTranslations('legal.footer');
   const items: WorkspaceNavItem[] = [
     {
+      href: '/loyalty/dashboard/loyalties',
+      label: t('brand'),
+      icon: 'star',
+    },
+    {
       href: '/loyalty/dashboard/community',
       label: shell('community'),
       icon: 'users',
@@ -63,11 +68,6 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
     },
     { href: '/loyalty/dashboard/profile', label: t('myProfile'), icon: 'users' },
     { href: '/loyalty/dashboard/qr', label: shell('qr'), icon: 'qr' },
-    {
-      href: '/loyalty/dashboard/loyalties',
-      label: t('brand'),
-      icon: 'star',
-    },
     { href: '/loyalty/dashboard/surveys', label: shell('surveys'), icon: 'chart' },
     { href: '/loyalty/dashboard/settlements', label: shell('settlements'), icon: 'gift' },
     { href: '/support', label: shell('support'), icon: 'chat' },
@@ -75,6 +75,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
   items.push({ href: '/legal', label: legal('center'), icon: 'shield' });
   const roots = [
     '/loyalty/dashboard',
+    '/loyalty/dashboard/loyalties',
     '/loyalty/dashboard/community',
     '/loyalty/dashboard/messages',
     '/loyalty/dashboard/profile',
@@ -86,7 +87,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
       density="compact"
       wrapToolbar
       themeInMenu
-      back={{ home: '/loyalty/dashboard', label: shell('back'), roots }}
+      back={{ home: '/loyalty/dashboard/loyalties', label: shell('back'), roots }}
       footer={null}
       skipLabel={shell('skip')}
       context={
@@ -97,16 +98,16 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
       }
       navigation={
         <WorkspaceNavigation
-          home="/loyalty/dashboard"
+          home="/loyalty/dashboard/loyalties"
           label={shell('customer')}
           menuLabel={shell('menu')}
           moreLabel={shell('more')}
           closeLabel={shell('close')}
           persistentDarkChrome
           primaryHrefs={[
+            '/loyalty/dashboard/loyalties',
             '/loyalty/dashboard/community',
             '/loyalty/dashboard/messages',
-            '/loyalty/dashboard/profile',
             '/loyalty/dashboard/qr',
           ]}
           menuHeader={

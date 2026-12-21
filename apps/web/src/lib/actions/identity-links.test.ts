@@ -121,12 +121,12 @@ describe('identity link actions (CX-27/30)', () => {
       expect(mocks.business).toHaveBeenCalledWith('biz@example.com', 'pw');
     });
 
-    it('switches business to customer, opening Community', async () => {
+    it('switches business to customer, opening My Loyalty', async () => {
       mocks.apiFetch.mockResolvedValue({ linked: true, otherLoginEmail: 'c@example.com' });
       mocks.customer.mockResolvedValue('ok');
       expect(await switchAccountAction({}, form({ target: 'customer', password: 'pw' }))).toEqual({
         done: true,
-        next: '/loyalty/dashboard/community',
+        next: '/loyalty/dashboard/loyalties',
       });
       expect(mocks.customer).toHaveBeenCalledWith('c@example.com', 'pw');
     });

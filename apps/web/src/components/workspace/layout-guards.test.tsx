@@ -59,7 +59,7 @@ describe('authenticated workspace layout boundaries', () => {
     const { container } = renderWithIntl(await CustomerLayout({ children: <p>Customer content</p> }));
     const sidebar = container.querySelector('aside')!;
     for (const href of [
-      '/loyalty/dashboard',
+      '/loyalty/dashboard/loyalties',
       '/loyalty/dashboard/community',
       '/loyalty/dashboard/surveys',
       '/loyalty/dashboard/qr',
@@ -84,11 +84,11 @@ describe('authenticated workspace layout boundaries', () => {
     const paths = (root: Element) => [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     const prefix = '/loyalty/dashboard';
     expect(paths(sidebar)).toEqual([
-      ...['community', 'messages', 'notifications', 'profile', 'qr', 'loyalties', 'surveys', 'settlements'].map((part) => `${prefix}/${part}`),
+      ...['loyalties', 'community', 'messages', 'notifications', 'profile', 'qr', 'surveys', 'settlements'].map((part) => `${prefix}/${part}`),
       '/support',
       '/legal',
     ]);
-    expect(paths(mobile)).toEqual(['community', 'messages', 'profile', 'qr'].map((part) => `${prefix}/${part}`));
+    expect(paths(mobile)).toEqual(['loyalties', 'community', 'messages', 'qr'].map((part) => `${prefix}/${part}`));
     for (const nav of [sidebar, mobile]) {
       expect(nav.querySelector('a[aria-current="page"]')).toHaveAttribute('href', `${prefix}/messages`);
     }

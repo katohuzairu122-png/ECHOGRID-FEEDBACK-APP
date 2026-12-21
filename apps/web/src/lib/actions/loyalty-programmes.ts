@@ -2,11 +2,11 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { isProgramAvailable, validateProgramConfig, type LoyaltyProgramType } from '@echo-grid-feedback/shared-types';
+import { isProgramAvailable, validateProgramConfig, type LoyaltyProgramType, type QrCodeDto } from '@echo-grid-feedback/shared-types';
 import { ApiError } from '@/lib/api-error';
 import { apiFetch } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
-import { buildProgrammeConfig, earningPreview, type FieldIssue, type ProgrammeDto } from '@/lib/loyalty-programmes';
+import { buildProgrammeConfig, earningPreview, type FieldIssue, type ProgrammeDto, type ProgrammesOverviewDto } from '@/lib/loyalty-programmes';
 
 export interface ProgrammeFormState {
   /** A stable code the screen translates; never raw server text. */
@@ -38,10 +38,28 @@ export async function programmeAction(_prev: ProgrammeFormState, formData: FormD
   const business = await getActiveBusiness();
   if (!business) return { errorCode: 'NO_BUSINESS' };
   const intent = String(formData.get('intent') ?? '');
+  const guidanceBusinessId = formData.get('guidanceBusinessId');
+  if (guidanceBusinessId && guidanceBusinessId !== business.id) return { errorCode: 'NOT_ALLOWED' };
   const type = String(formData.get('type') ?? '') as LoyaltyProgramType;
   const programmeId = String(formData.get('programmeId') ?? '');
 
   try {
+    if (intent === 'activate-guided') {
+      if (guidanceBusinessId !== business.id || formData.get('confirm') !== 'yes') return { errorCode: 'CONFIRM_REQUIRED' };
+      const overview = await apiFetch<ProgrammesOverviewDto>('/loyalty/programmes', { businessId: business.id });
+      const target = overview.programmes.find((p) => p.id === programmeId);
+      // The guided first activation is not a programme switch. Existing management workflow handles switching.
+      if (overview.programmes.some((p) => p.status === 'active') || !target || !['draft', 'validated'].includes(target.status)) return { errorCode: 'NOT_ALLOWED' };
+      const branchId = String(formData.get('branchId') ?? '');
+      if (!/^[0-9a-f-]{36}$/i.test(branchId)) return { errorCode: 'INVALID' };
+      const qr = await apiFetch<QrCodeDto>(`/branches/${branchId}/qr-code`, { businessId: business.id, branchId });
+      if (qr.status !== 'active' || !qr.token) return { errorCode: 'NOT_ALLOWED' };
+      if (target.status === 'draft') await apiFetch(`/loyalty/programmes/${programmeId}/validate`, { method: 'POST', businessId: business.id, body: '{}' });
+      await apiFetch(`/loyalty/programmes/${programmeId}/activate`, { method: 'POST', businessId: business.id, body: JSON.stringify({ confirm: true }) });
+      revalidatePath(PATH);
+      revalidatePath('/dashboard/loyalty');
+      return { saved: 'activated', programmeId };
+    }
     if (intent === 'pause' || intent === 'retire' || intent === 'activate-existing') {
       if (formData.get('confirm') !== 'yes') return { errorCode: 'CONFIRM_REQUIRED' };
       const action = intent === 'pause' ? 'deactivate' : intent === 'retire' ? 'retire' : 'activate';
@@ -72,6 +90,7 @@ export async function programmeAction(_prev: ProgrammeFormState, formData: FormD
       return { saved: 'activated', programmeId: id };
     }
     revalidatePath(PATH);
+    if (guidanceBusinessId) revalidatePath('/dashboard/loyalty');
     return { saved: 'draft', programmeId: id };
   } catch (error) {
     if (error instanceof Error && error.message === 'NEXT_REDIRECT') throw error;

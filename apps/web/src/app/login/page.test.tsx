@@ -123,13 +123,13 @@ describe('LoginPage', () => {
     const assign = vi.fn();
     const original = window.location;
     Object.defineProperty(window, 'location', { configurable: true, value: { ...original, search: '', assign } });
-    vi.mocked(unifiedSignInAction).mockResolvedValue({ success: true, next: '/loyalty/dashboard/community' });
+    vi.mocked(unifiedSignInAction).mockResolvedValue({ success: true, next: '/loyalty/dashboard/loyalties' });
     const user = userEvent.setup();
     renderWithIntl(<LoginPage />);
     await user.type(screen.getByLabelText('Email'), 'user@example.com');
     await user.type(screen.getByLabelText('Password'), 'password');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
-    await waitFor(() => expect(assign).toHaveBeenCalledWith('/loyalty/dashboard/community'));
+    await waitFor(() => expect(assign).toHaveBeenCalledWith('/loyalty/dashboard/loyalties'));
     Object.defineProperty(window, 'location', { configurable: true, value: original });
   });
 

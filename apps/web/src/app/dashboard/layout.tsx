@@ -8,8 +8,8 @@ import { DashboardNav, authorizedBusinessItems } from './dashboard-nav';
 import { ContextTitle } from '@/components/workspace/context-title';
 import { ImpersonationBanner } from './impersonation-banner';
 import { getCurrentUser } from '@/lib/platform';
-import { canViewCommunityHub, classifyWorkspace, getMyAccess } from '@/lib/permissions';
-import { COMMUNITY_HOME, OVERVIEW_HOME, CASHIER_HOME } from '@/lib/workspace-guard';
+import { businessLanding, classifyWorkspace, getMyAccess } from '@/lib/permissions';
+import { COMMUNITY_HOME } from '@/lib/workspace-guard';
 import { OperationalInboxBadge } from '@/components/workspace/operational-inbox-badge';
 
 /**
@@ -41,8 +41,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   // NAV-D03: Console routes by authenticated account: platform admins to /platform, business staff to the business console.
   const kind = classifyWorkspace(access);
   const platformConsole = Boolean(user?.platformRole);
-  const home =
-    kind === 'cashier' ? CASHIER_HOME : canViewCommunityHub(access) ? COMMUNITY_HOME : OVERVIEW_HOME;
+  const home = businessLanding(access);
 
   const { items: registry } = await authorizedBusinessItems(platformConsole);
   const roots = [home, COMMUNITY_HOME, '/dashboard/loyalty', '/dashboard/messages'];

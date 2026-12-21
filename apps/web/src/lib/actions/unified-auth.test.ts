@@ -26,10 +26,10 @@ describe('unifiedSignInAction (CX-25/26)', () => {
     mocks.customerWebEnabled.mockReturnValue(true);
   });
 
-  it('customer only: opens Community', async () => {
+  it('customer only: opens My Loyalty', async () => {
     mocks.business.mockResolvedValue('invalid');
     mocks.customer.mockResolvedValue('ok');
-    expect(await submit()).toEqual({ success: true, next: '/loyalty/dashboard/community' });
+    expect(await submit()).toEqual({ success: true, next: '/loyalty/dashboard/loyalties' });
   });
   it('business only: opens the dashboard', async () => {
     mocks.business.mockResolvedValue('ok');
@@ -51,7 +51,7 @@ describe('unifiedSignInAction (CX-25/26)', () => {
   it('the chosen entry never opens a workspace whose credential did not verify', async () => {
     mocks.business.mockResolvedValue('invalid');
     mocks.customer.mockResolvedValue('ok');
-    expect(await submit({ role: 'business' })).toEqual({ success: true, next: '/loyalty/dashboard/community' });
+    expect(await submit({ role: 'business' })).toEqual({ success: true, next: '/loyalty/dashboard/loyalties' });
   });
   it('asks each domain with the normalised email and the password, independently', async () => {
     mocks.business.mockResolvedValue('invalid');

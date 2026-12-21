@@ -53,18 +53,18 @@ export function safeInternalPath(value: unknown, fallback: string): string {
 
 /**
  * Customer sign-in used to send customers to the dashboard root. Treat that
- * legacy home target as Community while leaving specific destinations intact.
+ * legacy home target as My Loyalty while leaving specific destinations intact.
  */
 export function safeCustomerAuthPath(value: unknown): string {
-  const safe = safeInternalPath(value, '/loyalty/dashboard/community');
-  if (!safe.startsWith('/loyalty/')) return '/loyalty/dashboard/community';
+  const safe = safeInternalPath(value, '/loyalty/dashboard/loyalties');
+  if (!safe.startsWith('/loyalty/')) return '/loyalty/dashboard/loyalties';
   try {
     const parsed = new URL(safe, PLACEHOLDER_ORIGIN);
     if (parsed.pathname === '/loyalty/dashboard') {
-      return `/loyalty/dashboard/community${parsed.search}${parsed.hash}`;
+      return `/loyalty/dashboard/loyalties${parsed.search}${parsed.hash}`;
     }
   } catch {
-    return '/loyalty/dashboard/community';
+    return '/loyalty/dashboard/loyalties';
   }
   return safe;
 }

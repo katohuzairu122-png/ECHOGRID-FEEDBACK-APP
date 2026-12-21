@@ -4,6 +4,10 @@ import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { classifyWalletFailure } from '@/lib/loyalty-wallet';
 import { ApiError } from '@/lib/api-error';
 import { LoyaltyWalletUnavailable } from '../wallet-view';
+import { PageTutorial } from '@/components/guidance/page-tutorial';
+import { CustomerActivation } from '@/components/guidance/customer-activation';
+import { getCustomerToken } from '@/lib/customer-session';
+import { guidanceScope } from '@/lib/guidance/scope';
 import { RewardWalletView, walletHref, walletTab } from './reward-wallet-view';
 
 export const dynamic = 'force-dynamic';
@@ -21,7 +25,11 @@ export default async function CustomerLoyaltiesPage({
     const wallet = await customerApiFetch<CustomerRewardWalletDto>(
       `/loyalty/me/reward-wallet?offset=${offset}`, { cache: 'no-store' }, walletHref(tab, offset),
     );
-    return <RewardWalletView wallet={wallet} tab={tab} offset={offset} />;
+    // An API error never produces an onboarding prompt. A QR join follows the
+    // authoritative disclosure/consent route; the wallet then shows the membership.
+    const token = await getCustomerToken();
+    const scope = token ? await guidanceScope('customer-session', token) : undefined;
+    return <>{scope && offset === 0 && wallet.businesses.length === 0 && !wallet.hasMore && <CustomerActivation key={scope} scope={scope} />}{scope && <PageTutorial key={scope} topic="customerLoyalty" scope={scope} />}<div data-ugs-topic="customerLoyalty"><RewardWalletView wallet={wallet} tab={tab} offset={offset} /></div></>;
   } catch (error) {
     rethrowControlFlow(error);
     // A rolling web/API upgrade must show a retry, not pretend the customer has no rewards.

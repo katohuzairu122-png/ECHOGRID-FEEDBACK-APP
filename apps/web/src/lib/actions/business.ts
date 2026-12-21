@@ -51,7 +51,7 @@ export async function createBusinessAction(
   revalidatePath('/dashboard');
   // LOYALTY-PROGRAMME-COMPLETION: registration continues into the loyalty programme step (with a "Configure later" exit); the business
   // already earns nothing until a programme is active, so skipping it never applies an earning policy silently.
-  redirect('/dashboard/loyalty/programme?setup=1');
+  redirect('/dashboard/loyalty');
 }
 
 // ---- Settings (i18n & Multi-Currency Block 3) ------------------------------
