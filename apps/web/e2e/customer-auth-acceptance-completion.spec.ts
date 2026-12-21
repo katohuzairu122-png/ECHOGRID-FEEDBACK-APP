@@ -1,4 +1,5 @@
 import { test, expect, type Page, type BrowserContext } from '@playwright/test';
+import { pauseCustomerGuideIfShown } from './helpers/guidance';
 
 // Synthetic identities only. The configuration and API fixture independently
 // refuse shared databases, non-loopback hosts and absent CI/test-only guards.
@@ -195,7 +196,7 @@ test('D — concurrent refresh has one winner, stale replay revokes that session
 
 test('D — logout with an expired but present access cookie revokes the refresh-backed session', async ({ page, context }) => {
   await login(page);
-  await page.goto('/loyalty/dashboard/settings');
+  await pauseCustomerGuideIfShown(page);
   const expired = await (await helper(page, 'acceptance-clock', { recipient: email, kind: 'access' })).json();
   const original = await context.cookies();
   const access = original.find(c => c.name === '__Host-ff_customer_access')!;

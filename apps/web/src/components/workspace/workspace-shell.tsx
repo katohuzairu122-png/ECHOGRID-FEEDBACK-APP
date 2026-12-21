@@ -57,7 +57,7 @@ export function WorkspaceShell({
           {context}
           {!themeInMenu && <ThemeToggle className="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" />}
         </header>
-        <main id="workspace-content" tabIndex={-1} className={styles.content}>
+        <main id="workspace-content" data-guide="workspace-content" tabIndex={-1} className={styles.content}>
           {back && density !== 'compact' && <BackButton home={back.home} label={back.label} />}
           {children}
         </main>

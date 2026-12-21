@@ -45,3 +45,17 @@ export async function resolveGuidedQrAction(scanned: string): Promise<GuidedQrRe
     return { status: 'unavailable' };
   }
 }
+
+/**
+ * UGS-01C: participating business names for the guide's search, from the same public directory the join hub uses. Names only: a search
+ * identifies a business, it never creates a membership (that still needs the business's own QR code and explicit consent).
+ */
+export async function listParticipatingBusinessesAction(): Promise<{ status: 'ok'; names: string[] } | { status: 'unavailable' }> {
+  try {
+    const data = await publicApiFetch<{ businesses: { name: string }[] }>('/public/businesses');
+    return { status: 'ok', names: [...new Set(data.businesses.map((business) => business.name))].slice(0, 500) };
+  } catch (error) {
+    rethrowControlFlow(error);
+    return { status: 'unavailable' };
+  }
+}

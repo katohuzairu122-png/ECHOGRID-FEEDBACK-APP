@@ -3006,6 +3006,308 @@
         "programme": "Using the programme default.",
         "anytime": "No schedule is configured."
       }
+    },
+    "guidance": {
+      "identity": "One account. Every loyalty.",
+      "stepOf": "Step {current} of {total}",
+      "pause": "Finish later",
+      "resume": "Continue getting started",
+      "back": "Back",
+      "next": "Next",
+      "skip": "Skip tutorial",
+      "done": "Done",
+      "close": "Close",
+      "restart": "Restart",
+      "start": "Start tutorial",
+      "retry": "Try again",
+      "working": "Checking with the server",
+      "offline": "You're offline. Nothing is confirmed until you're back online.",
+      "failed": "That didn't work. Nothing was changed. Try again.",
+      "business": {
+        "title": "Set up your loyalty programme",
+        "intro": "Five short steps take you from sign-up to serving loyal customers.",
+        "steps": {
+          "programme": {
+            "title": "Choose your programme",
+            "body": "Pick how customers earn. Amounts use your business currency, {currency}.",
+            "drafts": "You have saved drafts. Continue one, or choose a new type.",
+            "none": "No programme type can be set up for this business right now."
+          },
+          "earning": {
+            "title": "Set earning rules",
+            "body": "Decide how customers earn. Saving checks every rule with the server before anything is kept.",
+            "prizeFirst": "This programme gives customers a prize, so create that reward first.",
+            "saved": "Earning rules saved."
+          },
+          "rewards": {
+            "title": "Add rewards",
+            "body": "Rewards are what customers save up for.",
+            "required": "This programme needs at least one active free item, discount or voucher reward.",
+            "optional": "Rewards are optional for this programme, but customers join more readily when they can see one.",
+            "count": "Active rewards: {count}",
+            "create": "Create reward",
+            "continueWithout": "Continue without a reward"
+          },
+          "enrollment": {
+            "title": "Get your join QR code",
+            "body": "Customers scan this code at your counter to join. Print it or show it on a screen.",
+            "noBranch": "Add a branch first. Each branch has its own join code.",
+            "addBranch": "Add a branch",
+            "show": "Show join code",
+            "unavailable": "This branch's join code isn't available. Check the branch's QR settings."
+          },
+          "activation": {
+            "title": "Review and activate",
+            "body": "Check the summary. Activation starts earning for your customers straight away.",
+            "programme": "Programme",
+            "rewards": "Rewards",
+            "enrollment": "Join code",
+            "complete": "Complete",
+            "missing": "Missing",
+            "notRequired": "Not required",
+            "outstanding": "Finish the missing items before you activate.",
+            "ownerOnly": "Only the business owner can activate a programme. Ask the owner to finish this step."
+          }
+        },
+        "done": {
+          "title": "Your loyalty programme is ready.",
+          "body": "Customers can now join and start earning.",
+          "showQr": "Show enrollment QR code",
+          "serve": "Serve your first customer",
+          "workspace": "Open loyalty workspace"
+        }
+      },
+      "customer": {
+        "title": "Join your first loyalty programme",
+        "intro": "Keep every loyalty card in one place.",
+        "browse": "Browse first",
+        "steps": {
+          "find": {
+            "title": "Find a business",
+            "body": "Scan the business's QR code at the counter, or search for it by name.",
+            "search": "Search businesses",
+            "searchLabel": "Business name",
+            "noResults": "No participating business matches that name.",
+            "scanToJoin": "To join {name}, scan its QR code at the counter. This keeps your membership with the right business.",
+            "loadFailed": "Businesses can't be listed right now."
+          },
+          "join": {
+            "title": "Join the programme",
+            "body": "Review what you share with this business, then choose whether to consent."
+          },
+          "card": {
+            "title": "Your loyalty card",
+            "body": "Show this card when you buy. You'll always find it in My Loyalty."
+          }
+        },
+        "done": "You're a member. Your card is ready."
+      },
+      "launcher": {
+        "label": "Help and tutorials",
+        "learnPage": "Learn this page",
+        "noTutorial": "There's no tutorial for this page yet.",
+        "center": "Help & Tutorials"
+      },
+      "offer": {
+        "body": "New here? Take a short tour of this page.",
+        "start": "Show me",
+        "later": "Not now"
+      },
+      "tour": {
+        "region": "Tutorial",
+        "missingTarget": "This part of the page isn't showing right now, so here's the explanation on its own.",
+        "readOnly": "Tutorials only explain. They never change your data."
+      },
+      "center": {
+        "title": "Help & Tutorials",
+        "intro": "Learn at your own pace. Tutorials only explain; anything that changes your data uses the normal screen and asks you to confirm.",
+        "gettingStarted": "Getting started",
+        "setupComplete": "Getting started is complete.",
+        "learnPage": "Learn this page",
+        "learnPageHint": "Open the page you want to learn, then choose Learn this page from the help button at the top.",
+        "all": "All tutorials",
+        "completed": "Completed tutorials",
+        "noneCompleted": "You haven't completed a tutorial yet.",
+        "status": {
+          "new": "Not started",
+          "inProgress": "In progress",
+          "completed": "Completed",
+          "dismissed": "Skipped"
+        },
+        "faq": {
+          "title": "Frequently asked questions",
+          "dataQ": "Do tutorials change my data?",
+          "dataA": "No. Tutorials only highlight and explain. Anything that changes your data uses the normal screen and asks you to confirm.",
+          "restartQ": "Does restarting a tutorial reset my setup?",
+          "restartA": "No. Programmes, memberships, rewards and points stay exactly as they are.",
+          "laterQ": "Can I finish getting started later?",
+          "laterA": "Yes. Close the window at any time and continue from here. Steps you saved stay saved.",
+          "devicesQ": "Does my tutorial progress follow me to other devices?",
+          "devicesA": "Not yet. Tutorial progress is kept in this browser. Your setup itself is saved to your account and shows everywhere."
+        },
+        "support": {
+          "title": "Get help",
+          "contact": "Contact support",
+          "report": "Report an issue"
+        },
+        "preferences": {
+          "title": "Tutorial suggestions",
+          "suggest": "Suggest a tutorial the first time I open a page",
+          "saved": "Saved in this browser."
+        }
+      },
+      "tutorials": {
+        "loyaltyProgrammes": {
+          "title": "Loyalty programmes",
+          "s1": "Your programme decides how customers earn: points, stamps, visits or missions.",
+          "s2": "Only one programme is active at a time. Drafts let you prepare changes before you activate them."
+        },
+        "earningRules": {
+          "title": "Earning rules",
+          "s1": "Earning rules set how much customers earn for each check-in or purchase.",
+          "s2": "Change a value and save. New earnings follow the saved rules."
+        },
+        "rewards": {
+          "title": "Rewards",
+          "s1": "Rewards are what customers spend their points on.",
+          "s2": "Create a reward, set what it costs, and deactivate it whenever you need to."
+        },
+        "tiers": {
+          "title": "Tiers and milestones",
+          "s1": "Tiers recognise your most loyal customers once they pass a points milestone.",
+          "s2": "Create a tier with a name and the minimum points needed to reach it."
+        },
+        "enrollment": {
+          "title": "Customer enrollment",
+          "s1": "Customers join your programme by scanning a branch's join QR code.",
+          "s2": "Open a branch's QR code to print it or show it at your counter."
+        },
+        "serve": {
+          "title": "Serve customers",
+          "s1": "Start here for every customer: find them by phone or scan their card.",
+          "s2": "A new customer can join from the same screen after they consent.",
+          "s3": "Give points for a purchase or visit, then confirm the amount with the customer.",
+          "s4": "Redeem a reward only when the customer has enough points and asks for it.",
+          "s5": "If an action is blocked, the message explains why. Nothing changes until you confirm."
+        },
+        "profile": {
+          "title": "Business profile and listing",
+          "s1": "Your profile is what customers see about your business.",
+          "s2": "Keep your name, logo and details current so customers recognise you."
+        },
+        "branches": {
+          "title": "Branch management",
+          "s1": "Add a branch for each location where you serve customers.",
+          "s2": "Open a branch to edit its details, cashiers and join code."
+        },
+        "team": {
+          "title": "Team and permissions",
+          "s1": "Invite managers and cashiers to work in your business.",
+          "s2": "Each role sees only what it needs. Cashiers only serve customers."
+        },
+        "community": {
+          "title": "Community",
+          "s1": "Community is where your business takes part in conversations with customers.",
+          "s2": "Use the tabs to move between posts, participation, insights and notices."
+        },
+        "publishing": {
+          "title": "Community publishing",
+          "s1": "Write a post for your customers here.",
+          "s2": "Posts are checked before customers see them, and you're told the outcome."
+        },
+        "notices": {
+          "title": "Moderation notices and appeals",
+          "s1": "Notices explain any moderation decision about your posts.",
+          "s2": "If you disagree with a decision, you can appeal it from the notice."
+        },
+        "network": {
+          "title": "Business Network",
+          "s1": "The Business Network connects your business with other businesses.",
+          "s2": "Your commercial catalogue lists what you offer other businesses.",
+          "s3": "Inquiries are requests from other businesses. Contact details are shared only with consent."
+        },
+        "messages": {
+          "title": "Messages",
+          "s1": "Messages hold your conversations with customers.",
+          "s2": "Open a conversation to read it and reply."
+        },
+        "feedback": {
+          "title": "Feedback",
+          "s1": "Feedback collects what customers tell you about their visit.",
+          "s2": "Open an item to read it in full."
+        },
+        "surveys": {
+          "title": "Surveys",
+          "s1": "Surveys ask customers the questions you choose.",
+          "s2": "Create a survey here and follow its responses."
+        },
+        "analytics": {
+          "title": "Analytics",
+          "s1": "Analytics shows trends in your customers' feedback.",
+          "s2": "A figure that can't be read is shown as unavailable, never as zero."
+        },
+        "billing": {
+          "title": "Billing and subscriptions",
+          "s1": "Billing shows your plan and its details.",
+          "s2": "Review your plan here before you make any change."
+        },
+        "settings": {
+          "title": "Business settings",
+          "s1": "Settings holds your business details and account security.",
+          "s2": "Permanent actions, such as closing a business, always ask you to confirm."
+        },
+        "myLoyalty": {
+          "title": "My Loyalty",
+          "s1": "My Loyalty holds every business you've joined, with your points and rewards.",
+          "s2": "Rewards you can use now are listed here too.",
+          "s3": "Open a business to see your history with it and manage your membership."
+        },
+        "join": {
+          "title": "Joining loyalty programmes",
+          "s1": "To join a business, scan its QR code at the counter.",
+          "s2": "Before you join, you see what you share with the business and choose whether to consent."
+        },
+        "card": {
+          "title": "Loyalty card and points",
+          "s1": "This is your loyalty card. Show it when you buy so you collect points.",
+          "s2": "Recent activity shows the points you've collected and the rewards you've used."
+        },
+        "discover": {
+          "title": "Discover businesses",
+          "s1": "Discover suggests businesses you might like.",
+          "s2": "Switch between suggestion modes. No business can pay for its position."
+        },
+        "customerCommunity": {
+          "title": "Community",
+          "s1": "Community shows posts from businesses and other members.",
+          "s2": "Report anything that breaks the rules so moderators can review it."
+        },
+        "customerMessages": {
+          "title": "Messages",
+          "s1": "Messages are your conversations with businesses.",
+          "s2": "Open a conversation to read it and reply."
+        },
+        "activity": {
+          "title": "Activity",
+          "s1": "Activity lists rewards and updates from your businesses.",
+          "s2": "Mark items as read once you've seen them."
+        },
+        "privacy": {
+          "title": "Privacy, consent and settings",
+          "s1": "Settings holds your account details, sign-in and privacy choices.",
+          "s2": "The Legal Center in the menu shows the terms and notices that apply to you."
+        },
+        "customerProfile": {
+          "title": "Profile",
+          "s1": "Your profile is how you appear to others in Community.",
+          "s2": "Change your display name and picture at any time."
+        }
+      },
+      "nav": {
+        "insights": "Feedback, surveys and analytics",
+        "businessManagement": "Business management",
+        "settingsBilling": "Settings and billing"
+      }
     }
   },
   "messaging": {

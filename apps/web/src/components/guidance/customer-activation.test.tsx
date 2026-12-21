@@ -4,8 +4,9 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithIntl as render } from '@/test-utils';
 
-const m = vi.hoisted(() => ({ resolve: vi.fn(), join: vi.fn() }));
-vi.mock('@/lib/actions/guidance-customer', () => ({ resolveGuidedQrAction: m.resolve }));
+const m = vi.hoisted(() => ({ resolve: vi.fn(), join: vi.fn(), list: vi.fn() }));
+vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(''), usePathname: () => '/loyalty/dashboard/loyalties', useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
+vi.mock('@/lib/actions/guidance-customer', () => ({ resolveGuidedQrAction: m.resolve, listParticipatingBusinessesAction: m.list }));
 vi.mock('@/lib/actions/loyalty-customer', () => ({ enrollFromQrAction: m.join }));
 vi.mock('@/app/loyalty/dashboard/scan-business-card', () => ({
   ScanBusinessCard: ({ onTarget }: { onTarget: (target: string) => void }) => <button onClick={() => onTarget('/loyalty/abcdefgh.ijklmnop.qrstuvwx')}>Scan test code</button>,
@@ -47,7 +48,7 @@ describe('customer activation single modal', () => {
     m.resolve.mockResolvedValueOnce({ ...base, status: 'member', points: 10, rewards: [], card: { token: 'card', expiresAt: '2026-12-22T00:00:00Z' } });
     render(<CustomerActivation scope="returning" automatic={false} />);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Resume' }));
+    await user.click(screen.getByRole('button', { name: 'Continue getting started' }));
     await user.click(await screen.findByRole('button', { name: 'Scan test code' }));
     expect(await screen.findByText('Confirmed customer card')).toBeInTheDocument();
     expect(m.join).not.toHaveBeenCalled();
@@ -62,5 +63,28 @@ describe('customer activation single modal', () => {
     await user.click(screen.getByRole('button', { name: /join loyalty/i }));
     expect(await screen.findByRole('alert')).toBeInTheDocument();
     expect(screen.queryByText('Confirmed customer card')).not.toBeInTheDocument();
+  });
+  it('searches participating businesses in the same window without creating a membership', async () => {
+    const user = userEvent.setup();
+    m.list.mockResolvedValueOnce({ status: 'ok', names: ['Synthetic Bakery', 'Synthetic Barber', 'Other Shop'] });
+    render(<CustomerActivation scope="search" />);
+    const modal = await screen.findByRole('dialog');
+    expect(within(modal).getByText(/One account\. Every loyalty\./)).toBeInTheDocument();
+    await user.click(within(modal).getByRole('button', { name: 'Search businesses' }));
+    await user.type(within(modal).getByLabelText('Business name'), 'synthetic ba');
+    await user.click(await within(modal).findByRole('button', { name: 'Synthetic Bakery' }));
+    expect(within(modal).getByText(/To join Synthetic Bakery, scan its QR code/)).toBeInTheDocument();
+    expect(m.join).not.toHaveBeenCalled();
+    expect(m.resolve).not.toHaveBeenCalled();
+    await user.clear(within(modal).getByLabelText('Business name'));
+    await user.type(within(modal).getByLabelText('Business name'), 'nothing like it');
+    expect(within(modal).getByText('No participating business matches that name.')).toBeInTheDocument();
+  });
+  it('lets the customer browse first and remembers it', async () => {
+    const user = userEvent.setup();
+    render(<CustomerActivation scope="browse" />);
+    const modal = await screen.findByRole('dialog');
+    await user.click(within(modal).getByRole('button', { name: 'Browse first' }));
+    expect(JSON.parse(localStorage.getItem('tentaship:guidance:v2:browse')!).activation.paused).toBe(true);
   });
 });

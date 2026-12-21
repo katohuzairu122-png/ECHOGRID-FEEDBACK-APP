@@ -3006,6 +3006,308 @@
         "programme": "Es gilt die Standardeinstellung des Programms.",
         "anytime": "Es ist kein Zeitplan eingerichtet."
       }
+    },
+    "guidance": {
+      "identity": "Ein Konto. Jede Treue.",
+      "stepOf": "Schritt {current} von {total}",
+      "pause": "Später abschließen",
+      "resume": "Mit dem Einstieg fortfahren",
+      "back": "Zurück",
+      "next": "Weiter",
+      "skip": "Anleitung überspringen",
+      "done": "Fertig",
+      "close": "Schließen",
+      "restart": "Neu starten",
+      "start": "Anleitung starten",
+      "retry": "Erneut versuchen",
+      "working": "Wird mit dem Server geprüft",
+      "offline": "Sie sind offline. Nichts ist bestätigt, bis Sie wieder online sind.",
+      "failed": "Das hat nicht funktioniert. Es wurde nichts geändert. Versuchen Sie es erneut.",
+      "business": {
+        "title": "Treueprogramm einrichten",
+        "intro": "Fünf kurze Schritte führen Sie von der Anmeldung bis zum Bedienen treuer Kunden.",
+        "steps": {
+          "programme": {
+            "title": "Programm auswählen",
+            "body": "Wählen Sie, wie Kunden sammeln. Beträge verwenden die Währung Ihres Unternehmens, {currency}.",
+            "drafts": "Sie haben gespeicherte Entwürfe. Setzen Sie einen fort oder wählen Sie einen neuen Typ.",
+            "none": "Für dieses Unternehmen kann derzeit kein Programmtyp eingerichtet werden."
+          },
+          "earning": {
+            "title": "Sammelregeln festlegen",
+            "body": "Legen Sie fest, wie Kunden sammeln. Beim Speichern prüft der Server jede Regel, bevor etwas übernommen wird.",
+            "prizeFirst": "Dieses Programm vergibt einen Preis an Kunden. Erstellen Sie zuerst diese Prämie.",
+            "saved": "Sammelregeln gespeichert."
+          },
+          "rewards": {
+            "title": "Prämien hinzufügen",
+            "body": "Prämien sind das, worauf Kunden hinsparen.",
+            "required": "Dieses Programm braucht mindestens eine aktive Prämie als Gratisartikel, Rabatt oder Gutschein.",
+            "optional": "Prämien sind bei diesem Programm optional, aber Kunden machen eher mit, wenn sie eine sehen.",
+            "count": "Aktive Prämien: {count}",
+            "create": "Prämie erstellen",
+            "continueWithout": "Ohne Prämie fortfahren"
+          },
+          "enrollment": {
+            "title": "Beitritts-QR-Code abrufen",
+            "body": "Kunden scannen diesen Code an Ihrer Theke, um beizutreten. Drucken Sie ihn aus oder zeigen Sie ihn auf einem Bildschirm.",
+            "noBranch": "Fügen Sie zuerst eine Filiale hinzu. Jede Filiale hat ihren eigenen Beitrittscode.",
+            "addBranch": "Filiale hinzufügen",
+            "show": "Beitrittscode anzeigen",
+            "unavailable": "Der Beitrittscode dieser Filiale ist nicht verfügbar. Prüfen Sie die QR-Einstellungen der Filiale."
+          },
+          "activation": {
+            "title": "Prüfen und aktivieren",
+            "body": "Prüfen Sie die Zusammenfassung. Mit der Aktivierung beginnen Ihre Kunden sofort zu sammeln.",
+            "programme": "Programm",
+            "rewards": "Prämien",
+            "enrollment": "Beitrittscode",
+            "complete": "Erledigt",
+            "missing": "Fehlt",
+            "notRequired": "Nicht erforderlich",
+            "outstanding": "Erledigen Sie die fehlenden Punkte, bevor Sie aktivieren.",
+            "ownerOnly": "Nur der Inhaber des Unternehmens kann ein Programm aktivieren. Bitten Sie den Inhaber, diesen Schritt abzuschließen."
+          }
+        },
+        "done": {
+          "title": "Ihr Treueprogramm ist bereit.",
+          "body": "Kunden können jetzt beitreten und mit dem Sammeln beginnen.",
+          "showQr": "Beitritts-QR-Code anzeigen",
+          "serve": "Ersten Kunden bedienen",
+          "workspace": "Treuebereich öffnen"
+        }
+      },
+      "customer": {
+        "title": "Ihrem ersten Treueprogramm beitreten",
+        "intro": "Bewahren Sie alle Treuekarten an einem Ort auf.",
+        "browse": "Erst umsehen",
+        "steps": {
+          "find": {
+            "title": "Unternehmen finden",
+            "body": "Scannen Sie den QR-Code des Unternehmens an der Theke oder suchen Sie es nach Namen.",
+            "search": "Unternehmen suchen",
+            "searchLabel": "Name des Unternehmens",
+            "noResults": "Kein teilnehmendes Unternehmen passt zu diesem Namen.",
+            "scanToJoin": "Um {name} beizutreten, scannen Sie dessen QR-Code an der Theke. So bleibt Ihre Mitgliedschaft beim richtigen Unternehmen.",
+            "loadFailed": "Unternehmen können gerade nicht angezeigt werden."
+          },
+          "join": {
+            "title": "Dem Programm beitreten",
+            "body": "Prüfen Sie, was Sie mit diesem Unternehmen teilen, und entscheiden Sie, ob Sie zustimmen."
+          },
+          "card": {
+            "title": "Ihre Treuekarte",
+            "body": "Zeigen Sie diese Karte beim Einkauf. Sie finden sie immer unter Meine Treueprogramme."
+          }
+        },
+        "done": "Sie sind Mitglied. Ihre Karte ist bereit."
+      },
+      "launcher": {
+        "label": "Hilfe und Anleitungen",
+        "learnPage": "Diese Seite kennenlernen",
+        "noTutorial": "Für diese Seite gibt es noch keine Anleitung.",
+        "center": "Hilfe und Anleitungen"
+      },
+      "offer": {
+        "body": "Neu hier? Machen Sie eine kurze Tour durch diese Seite.",
+        "start": "Zeig es mir",
+        "later": "Nicht jetzt"
+      },
+      "tour": {
+        "region": "Anleitung",
+        "missingTarget": "Dieser Teil der Seite wird gerade nicht angezeigt, daher hier die Erklärung allein.",
+        "readOnly": "Anleitungen erklären nur. Sie ändern niemals Ihre Daten."
+      },
+      "center": {
+        "title": "Hilfe und Anleitungen",
+        "intro": "Lernen Sie in Ihrem Tempo. Anleitungen erklären nur; alles, was Ihre Daten ändert, läuft über den normalen Bildschirm und fragt nach Ihrer Bestätigung.",
+        "gettingStarted": "Einstieg",
+        "setupComplete": "Der Einstieg ist abgeschlossen.",
+        "learnPage": "Diese Seite kennenlernen",
+        "learnPageHint": "Öffnen Sie die Seite, die Sie kennenlernen möchten, und wählen Sie oben über die Hilfe-Schaltfläche Diese Seite kennenlernen.",
+        "all": "Alle Anleitungen",
+        "completed": "Abgeschlossene Anleitungen",
+        "noneCompleted": "Sie haben noch keine Anleitung abgeschlossen.",
+        "status": {
+          "new": "Nicht begonnen",
+          "inProgress": "In Bearbeitung",
+          "completed": "Abgeschlossen",
+          "dismissed": "Übersprungen"
+        },
+        "faq": {
+          "title": "Häufige Fragen",
+          "dataQ": "Ändern Anleitungen meine Daten?",
+          "dataA": "Nein. Anleitungen heben nur hervor und erklären. Alles, was Ihre Daten ändert, läuft über den normalen Bildschirm und fragt nach Ihrer Bestätigung.",
+          "restartQ": "Setzt ein Neustart einer Anleitung meine Einrichtung zurück?",
+          "restartA": "Nein. Programme, Mitgliedschaften, Prämien und Punkte bleiben genau so, wie sie sind.",
+          "laterQ": "Kann ich den Einstieg später abschließen?",
+          "laterA": "Ja. Schließen Sie das Fenster jederzeit und machen Sie hier weiter. Gespeicherte Schritte bleiben gespeichert.",
+          "devicesQ": "Folgt mir mein Fortschritt in den Anleitungen auf andere Geräte?",
+          "devicesA": "Noch nicht. Der Fortschritt in den Anleitungen wird in diesem Browser gespeichert. Ihre Einrichtung selbst wird in Ihrem Konto gespeichert und ist überall sichtbar."
+        },
+        "support": {
+          "title": "Hilfe erhalten",
+          "contact": "Support kontaktieren",
+          "report": "Problem melden"
+        },
+        "preferences": {
+          "title": "Vorschläge für Anleitungen",
+          "suggest": "Beim ersten Öffnen einer Seite eine Anleitung vorschlagen",
+          "saved": "In diesem Browser gespeichert."
+        }
+      },
+      "tutorials": {
+        "loyaltyProgrammes": {
+          "title": "Treueprogramme",
+          "s1": "Ihr Programm bestimmt, wie Kunden sammeln: Punkte, Stempel, Besuche oder Missionen.",
+          "s2": "Es ist immer nur ein Programm aktiv. Mit Entwürfen bereiten Sie Änderungen vor, bevor Sie sie aktivieren."
+        },
+        "earningRules": {
+          "title": "Sammelregeln",
+          "s1": "Sammelregeln legen fest, wie viel Kunden pro Besuch oder Einkauf erhalten.",
+          "s2": "Ändern Sie einen Wert und speichern Sie. Neue Gutschriften folgen den gespeicherten Regeln."
+        },
+        "rewards": {
+          "title": "Prämien",
+          "s1": "Prämien sind das, wofür Kunden ihre Punkte einlösen.",
+          "s2": "Erstellen Sie eine Prämie, legen Sie die Kosten fest und deaktivieren Sie sie bei Bedarf."
+        },
+        "tiers": {
+          "title": "Stufen und Meilensteine",
+          "s1": "Stufen würdigen Ihre treuesten Kunden, sobald sie einen Punkte-Meilenstein erreichen.",
+          "s2": "Erstellen Sie eine Stufe mit einem Namen und der Mindestpunktzahl, die dafür nötig ist."
+        },
+        "enrollment": {
+          "title": "Kundenbeitritt",
+          "s1": "Kunden treten Ihrem Programm bei, indem sie den Beitritts-QR-Code einer Filiale scannen.",
+          "s2": "Öffnen Sie den QR-Code einer Filiale, um ihn auszudrucken oder an Ihrer Theke zu zeigen."
+        },
+        "serve": {
+          "title": "Kunden bedienen",
+          "s1": "Beginnen Sie hier bei jedem Kunden: Suchen Sie ihn per Telefonnummer oder scannen Sie seine Karte.",
+          "s2": "Ein neuer Kunde kann nach seiner Zustimmung direkt auf diesem Bildschirm beitreten.",
+          "s3": "Vergeben Sie Punkte für einen Einkauf oder Besuch und bestätigen Sie den Betrag mit dem Kunden.",
+          "s4": "Lösen Sie eine Prämie nur ein, wenn der Kunde genug Punkte hat und darum bittet.",
+          "s5": "Ist eine Aktion gesperrt, erklärt die Meldung den Grund. Nichts ändert sich, bevor Sie bestätigen."
+        },
+        "profile": {
+          "title": "Unternehmensprofil und Eintrag",
+          "s1": "Ihr Profil ist das, was Kunden über Ihr Unternehmen sehen.",
+          "s2": "Halten Sie Namen, Logo und Angaben aktuell, damit Kunden Sie wiedererkennen."
+        },
+        "branches": {
+          "title": "Filialverwaltung",
+          "s1": "Fügen Sie für jeden Standort, an dem Sie Kunden bedienen, eine Filiale hinzu.",
+          "s2": "Öffnen Sie eine Filiale, um ihre Angaben, Kassierer und ihren Beitrittscode zu bearbeiten."
+        },
+        "team": {
+          "title": "Team und Berechtigungen",
+          "s1": "Laden Sie Manager und Kassierer ein, in Ihrem Unternehmen mitzuarbeiten.",
+          "s2": "Jede Rolle sieht nur, was sie braucht. Kassierer bedienen nur Kunden."
+        },
+        "community": {
+          "title": "Gemeinschaft",
+          "s1": "In der Community nimmt Ihr Unternehmen an Gesprächen mit Kunden teil.",
+          "s2": "Wechseln Sie über die Reiter zwischen Beiträgen, Beteiligung, Auswertungen und Hinweisen."
+        },
+        "publishing": {
+          "title": "Beiträge in der Community",
+          "s1": "Schreiben Sie hier einen Beitrag für Ihre Kunden.",
+          "s2": "Beiträge werden geprüft, bevor Kunden sie sehen, und Sie erfahren das Ergebnis."
+        },
+        "notices": {
+          "title": "Moderationshinweise und Einsprüche",
+          "s1": "Hinweise erklären jede Moderationsentscheidung zu Ihren Beiträgen.",
+          "s2": "Wenn Sie mit einer Entscheidung nicht einverstanden sind, können Sie über den Hinweis Einspruch einlegen."
+        },
+        "network": {
+          "title": "Unternehmensnetzwerk",
+          "s1": "Das Unternehmensnetzwerk verbindet Ihr Unternehmen mit anderen Unternehmen.",
+          "s2": "Ihr Geschäftskatalog zeigt, was Sie anderen Unternehmen anbieten.",
+          "s3": "Anfragen kommen von anderen Unternehmen. Kontaktdaten werden nur mit Zustimmung geteilt."
+        },
+        "messages": {
+          "title": "Nachrichten",
+          "s1": "Unter Nachrichten finden Sie Ihre Gespräche mit Kunden.",
+          "s2": "Öffnen Sie ein Gespräch, um es zu lesen und zu antworten."
+        },
+        "feedback": {
+          "title": "Kundenmeinungen",
+          "s1": "Hier sammeln sich die Rückmeldungen der Kunden zu ihrem Besuch.",
+          "s2": "Öffnen Sie einen Eintrag, um ihn vollständig zu lesen."
+        },
+        "surveys": {
+          "title": "Umfragen",
+          "s1": "Umfragen stellen Kunden die Fragen, die Sie auswählen.",
+          "s2": "Erstellen Sie hier eine Umfrage und verfolgen Sie die Antworten."
+        },
+        "analytics": {
+          "title": "Analysen",
+          "s1": "Analysen zeigen Trends in den Rückmeldungen Ihrer Kunden.",
+          "s2": "Ein Wert, der nicht gelesen werden kann, wird als nicht verfügbar angezeigt, nie als null."
+        },
+        "billing": {
+          "title": "Abrechnung und Abonnements",
+          "s1": "Unter Abrechnung sehen Sie Ihren Tarif und seine Details.",
+          "s2": "Prüfen Sie hier Ihren Tarif, bevor Sie etwas ändern."
+        },
+        "settings": {
+          "title": "Unternehmenseinstellungen",
+          "s1": "In den Einstellungen finden Sie Ihre Unternehmensangaben und die Kontosicherheit.",
+          "s2": "Dauerhafte Aktionen, etwa das Schließen eines Unternehmens, verlangen immer eine Bestätigung."
+        },
+        "myLoyalty": {
+          "title": "Meine Treueprogramme",
+          "s1": "Hier finden Sie jedes Unternehmen, dem Sie beigetreten sind, mit Ihren Punkten und Prämien.",
+          "s2": "Prämien, die Sie jetzt einlösen können, stehen ebenfalls hier.",
+          "s3": "Öffnen Sie ein Unternehmen, um Ihren Verlauf zu sehen und Ihre Mitgliedschaft zu verwalten."
+        },
+        "join": {
+          "title": "Treueprogrammen beitreten",
+          "s1": "Um einem Unternehmen beizutreten, scannen Sie dessen QR-Code an der Theke.",
+          "s2": "Vor dem Beitritt sehen Sie, was Sie mit dem Unternehmen teilen, und entscheiden, ob Sie zustimmen."
+        },
+        "card": {
+          "title": "Treuekarte und Punkte",
+          "s1": "Das ist Ihre Treuekarte. Zeigen Sie sie beim Einkauf, um Punkte zu sammeln.",
+          "s2": "Die letzten Aktivitäten zeigen gesammelte Punkte und eingelöste Prämien."
+        },
+        "discover": {
+          "title": "Unternehmen entdecken",
+          "s1": "Entdecken schlägt Ihnen Unternehmen vor, die Ihnen gefallen könnten.",
+          "s2": "Wechseln Sie zwischen den Vorschlagsarten. Kein Unternehmen kann für seine Position bezahlen."
+        },
+        "customerCommunity": {
+          "title": "Gemeinschaft",
+          "s1": "Die Community zeigt Beiträge von Unternehmen und anderen Mitgliedern.",
+          "s2": "Melden Sie alles, was gegen die Regeln verstößt, damit die Moderation es prüfen kann."
+        },
+        "customerMessages": {
+          "title": "Nachrichten",
+          "s1": "Unter Nachrichten finden Sie Ihre Gespräche mit Unternehmen.",
+          "s2": "Öffnen Sie ein Gespräch, um es zu lesen und zu antworten."
+        },
+        "activity": {
+          "title": "Aktivität",
+          "s1": "Die Aktivität listet Prämien und Neuigkeiten Ihrer Unternehmen auf.",
+          "s2": "Markieren Sie Einträge als gelesen, sobald Sie sie gesehen haben."
+        },
+        "privacy": {
+          "title": "Datenschutz, Einwilligung und Einstellungen",
+          "s1": "In den Einstellungen finden Sie Ihre Kontodaten, die Anmeldung und Ihre Datenschutzoptionen.",
+          "s2": "Das Rechtszentrum im Menü zeigt die Bedingungen und Hinweise, die für Sie gelten."
+        },
+        "customerProfile": {
+          "title": "Profil",
+          "s1": "Ihr Profil zeigt, wie andere Sie in der Community sehen.",
+          "s2": "Ändern Sie Ihren Anzeigenamen und Ihr Bild jederzeit."
+        }
+      },
+      "nav": {
+        "insights": "Kundenmeinungen, Umfragen und Analysen",
+        "businessManagement": "Unternehmensverwaltung",
+        "settingsBilling": "Einstellungen und Abrechnung"
+      }
     }
   },
   "messaging": {

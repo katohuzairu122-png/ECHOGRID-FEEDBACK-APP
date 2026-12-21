@@ -2704,5 +2704,307 @@
       "programme": "Se usa el valor predeterminado del programa.",
       "anytime": "No hay un horario configurado."
     }
+  },
+  "guidance": {
+    "identity": "Una cuenta. Toda tu fidelidad.",
+    "stepOf": "Paso {current} de {total}",
+    "pause": "Terminar más tarde",
+    "resume": "Continuar con la configuración inicial",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "skip": "Omitir tutorial",
+    "done": "Listo",
+    "close": "Cerrar",
+    "restart": "Reiniciar",
+    "start": "Iniciar tutorial",
+    "retry": "Reintentar",
+    "working": "Comprobando con el servidor",
+    "offline": "No tienes conexión. Nada se confirma hasta que vuelvas a estar en línea.",
+    "failed": "No funcionó. No se cambió nada. Inténtalo de nuevo.",
+    "business": {
+      "title": "Configura tu programa de fidelidad",
+      "intro": "Cinco pasos breves te llevan del registro a atender a clientes fieles.",
+      "steps": {
+        "programme": {
+          "title": "Elige tu programa",
+          "body": "Elige cómo acumulan los clientes. Los importes usan la moneda de tu negocio, {currency}.",
+          "drafts": "Tienes borradores guardados. Continúa uno o elige un tipo nuevo.",
+          "none": "Ahora mismo no se puede configurar ningún tipo de programa para este negocio."
+        },
+        "earning": {
+          "title": "Define las reglas de acumulación",
+          "body": "Decide cómo acumulan los clientes. Al guardar, el servidor comprueba cada regla antes de conservar nada.",
+          "prizeFirst": "Este programa da un premio a los clientes, así que crea primero esa recompensa.",
+          "saved": "Reglas de acumulación guardadas."
+        },
+        "rewards": {
+          "title": "Añade recompensas",
+          "body": "Las recompensas son aquello por lo que ahorran los clientes.",
+          "required": "Este programa necesita al menos una recompensa activa de artículo gratis, descuento o vale.",
+          "optional": "Las recompensas son opcionales en este programa, pero los clientes se unen con más ganas cuando ven una.",
+          "count": "Recompensas activas: {count}",
+          "create": "Crear recompensa",
+          "continueWithout": "Continuar sin recompensa"
+        },
+        "enrollment": {
+          "title": "Obtén tu código QR de alta",
+          "body": "Los clientes escanean este código en tu mostrador para unirse. Imprímelo o muéstralo en una pantalla.",
+          "noBranch": "Añade primero una sucursal. Cada sucursal tiene su propio código de alta.",
+          "addBranch": "Añadir una sucursal",
+          "show": "Mostrar código de alta",
+          "unavailable": "El código de alta de esta sucursal no está disponible. Revisa la configuración QR de la sucursal."
+        },
+        "activation": {
+          "title": "Revisa y activa",
+          "body": "Revisa el resumen. La activación empieza a acumular para tus clientes de inmediato.",
+          "programme": "Programa",
+          "rewards": "Recompensas",
+          "enrollment": "Código de alta",
+          "complete": "Completo",
+          "missing": "Falta",
+          "notRequired": "No es necesario",
+          "outstanding": "Completa los elementos que faltan antes de activar.",
+          "ownerOnly": "Solo el propietario del negocio puede activar un programa. Pide al propietario que termine este paso."
+        }
+      },
+      "done": {
+        "title": "Tu programa de fidelidad está listo.",
+        "body": "Los clientes ya pueden unirse y empezar a acumular.",
+        "showQr": "Mostrar el código QR de alta",
+        "serve": "Atiende a tu primer cliente",
+        "workspace": "Abrir el espacio de fidelidad"
+      }
+    },
+    "customer": {
+      "title": "Únete a tu primer programa de fidelidad",
+      "intro": "Guarda todas tus tarjetas de fidelidad en un solo lugar.",
+      "browse": "Explorar primero",
+      "steps": {
+        "find": {
+          "title": "Encuentra un negocio",
+          "body": "Escanea el código QR del negocio en el mostrador o búscalo por su nombre.",
+          "search": "Buscar negocios",
+          "searchLabel": "Nombre del negocio",
+          "noResults": "Ningún negocio participante coincide con ese nombre.",
+          "scanToJoin": "Para unirte a {name}, escanea su código QR en el mostrador. Así tu membresía queda con el negocio correcto.",
+          "loadFailed": "No se pueden mostrar los negocios en este momento."
+        },
+        "join": {
+          "title": "Únete al programa",
+          "body": "Revisa lo que compartes con este negocio y decide si das tu consentimiento."
+        },
+        "card": {
+          "title": "Tu tarjeta de fidelidad",
+          "body": "Muestra esta tarjeta al comprar. Siempre la encontrarás en Mi fidelidad."
+        }
+      },
+      "done": "Ya eres miembro. Tu tarjeta está lista."
+    },
+    "launcher": {
+      "label": "Ayuda y tutoriales",
+      "learnPage": "Aprende esta página",
+      "noTutorial": "Todavía no hay un tutorial para esta página.",
+      "center": "Ayuda y tutoriales"
+    },
+    "offer": {
+      "body": "¿Eres nuevo? Haz un recorrido breve por esta página.",
+      "start": "Muéstrame",
+      "later": "Ahora no"
+    },
+    "tour": {
+      "region": "Tutorial guiado",
+      "missingTarget": "Esta parte de la página no se muestra ahora, así que aquí tienes la explicación por separado.",
+      "readOnly": "Los tutoriales solo explican. Nunca cambian tus datos."
+    },
+    "center": {
+      "title": "Ayuda y tutoriales",
+      "intro": "Aprende a tu ritmo. Los tutoriales solo explican; todo lo que cambia tus datos usa la pantalla habitual y te pide confirmación.",
+      "gettingStarted": "Primeros pasos",
+      "setupComplete": "Los primeros pasos están completos.",
+      "learnPage": "Aprende esta página",
+      "learnPageHint": "Abre la página que quieras aprender y elige Aprende esta página en el botón de ayuda de arriba.",
+      "all": "Todos los tutoriales",
+      "completed": "Tutoriales completados",
+      "noneCompleted": "Todavía no has completado ningún tutorial.",
+      "status": {
+        "new": "Sin empezar",
+        "inProgress": "En curso",
+        "completed": "Completado",
+        "dismissed": "Omitido"
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "dataQ": "¿Los tutoriales cambian mis datos?",
+        "dataA": "No. Los tutoriales solo resaltan y explican. Todo lo que cambia tus datos usa la pantalla habitual y te pide confirmación.",
+        "restartQ": "¿Reiniciar un tutorial restablece mi configuración?",
+        "restartA": "No. Los programas, las membresías, las recompensas y los puntos quedan exactamente como están.",
+        "laterQ": "¿Puedo terminar la configuración inicial más tarde?",
+        "laterA": "Sí. Cierra la ventana cuando quieras y continúa desde aquí. Los pasos guardados siguen guardados.",
+        "devicesQ": "¿Mi progreso en los tutoriales me sigue a otros dispositivos?",
+        "devicesA": "Todavía no. El progreso de los tutoriales se guarda en este navegador. Tu configuración se guarda en tu cuenta y se ve en todas partes."
+      },
+      "support": {
+        "title": "Obtener ayuda",
+        "contact": "Contactar con soporte",
+        "report": "Informar de un problema"
+      },
+      "preferences": {
+        "title": "Sugerencias de tutoriales",
+        "suggest": "Sugerir un tutorial la primera vez que abra una página",
+        "saved": "Guardado en este navegador."
+      }
+    },
+    "tutorials": {
+      "loyaltyProgrammes": {
+        "title": "Programas de fidelidad",
+        "s1": "Tu programa decide cómo acumulan los clientes: puntos, sellos, visitas o misiones.",
+        "s2": "Solo hay un programa activo a la vez. Los borradores te permiten preparar cambios antes de activarlos."
+      },
+      "earningRules": {
+        "title": "Reglas de acumulación",
+        "s1": "Las reglas de acumulación fijan cuánto ganan los clientes por cada visita o compra.",
+        "s2": "Cambia un valor y guarda. Lo que se gane a partir de entonces sigue las reglas guardadas."
+      },
+      "rewards": {
+        "title": "Recompensas",
+        "s1": "Las recompensas son aquello en lo que los clientes gastan sus puntos.",
+        "s2": "Crea una recompensa, fija su coste y desactívala cuando lo necesites."
+      },
+      "tiers": {
+        "title": "Niveles e hitos",
+        "s1": "Los niveles reconocen a tus clientes más fieles cuando superan un hito de puntos.",
+        "s2": "Crea un nivel con un nombre y los puntos mínimos necesarios para alcanzarlo."
+      },
+      "enrollment": {
+        "title": "Alta de clientes",
+        "s1": "Los clientes se unen a tu programa escaneando el código QR de alta de una sucursal.",
+        "s2": "Abre el código QR de una sucursal para imprimirlo o mostrarlo en tu mostrador."
+      },
+      "serve": {
+        "title": "Atender clientes",
+        "s1": "Empieza aquí con cada cliente: búscalo por teléfono o escanea su tarjeta.",
+        "s2": "Un cliente nuevo puede unirse desde esta misma pantalla después de dar su consentimiento.",
+        "s3": "Da puntos por una compra o visita y confirma la cantidad con el cliente.",
+        "s4": "Canjea una recompensa solo cuando el cliente tenga puntos suficientes y la pida.",
+        "s5": "Si una acción está bloqueada, el mensaje explica por qué. Nada cambia hasta que confirmes."
+      },
+      "profile": {
+        "title": "Perfil y ficha del negocio",
+        "s1": "Tu perfil es lo que los clientes ven de tu negocio.",
+        "s2": "Mantén al día tu nombre, logotipo y datos para que los clientes te reconozcan."
+      },
+      "branches": {
+        "title": "Gestión de sucursales",
+        "s1": "Añade una sucursal por cada lugar donde atiendes a clientes.",
+        "s2": "Abre una sucursal para editar sus datos, cajeros y código de alta."
+      },
+      "team": {
+        "title": "Equipo y permisos",
+        "s1": "Invita a gerentes y cajeros a trabajar en tu negocio.",
+        "s2": "Cada función ve solo lo que necesita. Los cajeros solo atienden clientes."
+      },
+      "community": {
+        "title": "Comunidad",
+        "s1": "La Comunidad es donde tu negocio participa en conversaciones con los clientes.",
+        "s2": "Usa las pestañas para moverte entre publicaciones, participación, estadísticas y avisos."
+      },
+      "publishing": {
+        "title": "Publicaciones en la Comunidad",
+        "s1": "Escribe aquí una publicación para tus clientes.",
+        "s2": "Las publicaciones se revisan antes de que los clientes las vean, y se te informa del resultado."
+      },
+      "notices": {
+        "title": "Avisos de moderación y apelaciones",
+        "s1": "Los avisos explican cualquier decisión de moderación sobre tus publicaciones.",
+        "s2": "Si no estás de acuerdo con una decisión, puedes apelarla desde el aviso."
+      },
+      "network": {
+        "title": "Red de negocios",
+        "s1": "La Red de negocios conecta tu negocio con otros negocios.",
+        "s2": "Tu catálogo comercial muestra lo que ofreces a otros negocios.",
+        "s3": "Las consultas son solicitudes de otros negocios. Los datos de contacto solo se comparten con consentimiento."
+      },
+      "messages": {
+        "title": "Mensajes",
+        "s1": "Los mensajes reúnen tus conversaciones con los clientes.",
+        "s2": "Abre una conversación para leerla y responder."
+      },
+      "feedback": {
+        "title": "Opiniones",
+        "s1": "Las opiniones recogen lo que los clientes te cuentan sobre su visita.",
+        "s2": "Abre un elemento para leerlo completo."
+      },
+      "surveys": {
+        "title": "Encuestas",
+        "s1": "Las encuestas hacen a los clientes las preguntas que elijas.",
+        "s2": "Crea aquí una encuesta y sigue sus respuestas."
+      },
+      "analytics": {
+        "title": "Analítica",
+        "s1": "La analítica muestra las tendencias de las opiniones de tus clientes.",
+        "s2": "Una cifra que no se puede leer se muestra como no disponible, nunca como cero."
+      },
+      "billing": {
+        "title": "Facturación y suscripciones",
+        "s1": "La facturación muestra tu plan y sus detalles.",
+        "s2": "Revisa aquí tu plan antes de hacer cualquier cambio."
+      },
+      "settings": {
+        "title": "Ajustes del negocio",
+        "s1": "Los ajustes reúnen los datos de tu negocio y la seguridad de la cuenta.",
+        "s2": "Las acciones permanentes, como cerrar un negocio, siempre piden confirmación."
+      },
+      "myLoyalty": {
+        "title": "Mi fidelidad",
+        "s1": "Mi fidelidad reúne todos los negocios a los que te has unido, con tus puntos y recompensas.",
+        "s2": "Las recompensas que puedes usar ahora también aparecen aquí.",
+        "s3": "Abre un negocio para ver tu historial con él y gestionar tu membresía."
+      },
+      "join": {
+        "title": "Unirse a programas de fidelidad",
+        "s1": "Para unirte a un negocio, escanea su código QR en el mostrador.",
+        "s2": "Antes de unirte, ves lo que compartes con el negocio y decides si das tu consentimiento."
+      },
+      "card": {
+        "title": "Tarjeta de fidelidad y puntos",
+        "s1": "Esta es tu tarjeta de fidelidad. Muéstrala al comprar para acumular puntos.",
+        "s2": "La actividad reciente muestra los puntos que has acumulado y las recompensas que has usado."
+      },
+      "discover": {
+        "title": "Descubrir negocios",
+        "s1": "Descubrir te sugiere negocios que podrían gustarte.",
+        "s2": "Cambia entre modos de sugerencia. Ningún negocio puede pagar por su posición."
+      },
+      "customerCommunity": {
+        "title": "Comunidad",
+        "s1": "La Comunidad muestra publicaciones de negocios y de otros miembros.",
+        "s2": "Denuncia todo lo que incumpla las normas para que los moderadores lo revisen."
+      },
+      "customerMessages": {
+        "title": "Mensajes",
+        "s1": "Los mensajes son tus conversaciones con los negocios.",
+        "s2": "Abre una conversación para leerla y responder."
+      },
+      "activity": {
+        "title": "Actividad",
+        "s1": "La actividad muestra recompensas y novedades de tus negocios.",
+        "s2": "Marca los elementos como leídos cuando los hayas visto."
+      },
+      "privacy": {
+        "title": "Privacidad, consentimiento y ajustes",
+        "s1": "Los ajustes reúnen los datos de tu cuenta, el inicio de sesión y tus opciones de privacidad.",
+        "s2": "El Centro legal del menú muestra los términos y avisos que se aplican a ti."
+      },
+      "customerProfile": {
+        "title": "Perfil",
+        "s1": "Tu perfil es cómo te ven los demás en la Comunidad.",
+        "s2": "Cambia tu nombre visible y tu foto cuando quieras."
+      }
+    },
+    "nav": {
+      "insights": "Opiniones, encuestas y analítica",
+      "businessManagement": "Gestión del negocio",
+      "settingsBilling": "Ajustes y facturación"
+    }
   }
 }

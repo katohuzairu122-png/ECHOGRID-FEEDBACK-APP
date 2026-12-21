@@ -144,7 +144,7 @@ test('an owner lands in Loyalty and can open the Community hub; it is honest whi
   await page.reload();
   await expect(page).toHaveURL('/dashboard/loyalty');
   await expect(page.getByTestId('ugs-activation-dialog')).toBeHidden();
-  await page.getByRole('button', { name: 'Resume', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue getting started', exact: true }).click();
   await pauseActivationGuide(page);
   expect(errors).toEqual([]);
 });

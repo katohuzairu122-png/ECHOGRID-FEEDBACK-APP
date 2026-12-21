@@ -3,8 +3,6 @@ import { getActiveBusiness } from '@/lib/business';
 import { StaffQrMenu } from './staff-qr-menu';
 import { apiFetch } from '@/lib/api-client';
 import { getTranslations } from 'next-intl/server';
-import { PageTutorial } from '@/components/guidance/page-tutorial';
-import { guidanceScope } from '@/lib/guidance/scope';
 import { getCurrentUser } from '@/lib/platform';
 
 export default async function StaffQrPage() {
@@ -28,8 +26,7 @@ export default async function StaffQrPage() {
         <p className="pt-2 text-sm text-neutral-600">{t('scanHint')}</p>
         <p className="sr-only">{t('title')}. {t('subtitle')}</p>
       </header>
-      {user && <PageTutorial topic="serveCustomers" scope={await guidanceScope("staff", user.id, business.id)} />}
-      <div data-ugs-topic="serveCustomers"><StaffQrMenu contexts={contexts} /></div>
+      <div data-guide="serve-menu"><StaffQrMenu contexts={contexts} /></div>
       <p className="text-center text-sm">
         <Link href="/dashboard/cashier" className="underline">{t('cashierAppLink')}</Link>
       </p>

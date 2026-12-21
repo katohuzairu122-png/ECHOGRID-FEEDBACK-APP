@@ -1,4 +1,4 @@
-import { pauseActivationGuide } from './helpers/guidance';
+import { pauseCustomerGuide } from './helpers/guidance';
 import { test, expect, type Page } from '@playwright/test';
 import { INTENDED_UI_LOCALES, SUPPORTED_LOCALES, BATCH_2_DRAFT_LOCALES, textDirection } from '@echo-grid-feedback/shared-types';
 
@@ -24,7 +24,7 @@ async function register(page: Page) {
   await page.goto(link);
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/, { timeout: 30_000 });
-  await pauseActivationGuide(page);
+  await pauseCustomerGuide(page);
 }
 
 async function requestPreference(page: Page, method: 'GET' | 'PUT' = 'GET', locale?: string) {

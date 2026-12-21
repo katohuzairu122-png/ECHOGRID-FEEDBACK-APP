@@ -11,6 +11,9 @@ import { getCurrentUser } from '@/lib/platform';
 import { businessLanding, classifyWorkspace, getMyAccess } from '@/lib/permissions';
 import { COMMUNITY_HOME } from '@/lib/workspace-guard';
 import { OperationalInboxBadge } from '@/components/workspace/operational-inbox-badge';
+import { GuidanceProvider } from '@/components/guidance/guidance-provider';
+import { GuidanceLauncher } from '@/components/guidance/guidance-launcher';
+import { businessGuidance } from '@/lib/guidance/server';
 
 /**
  * Defense-in-depth: middleware.ts already redirects unauthenticated
@@ -45,8 +48,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   const { items: registry } = await authorizedBusinessItems(platformConsole);
   const roots = [home, COMMUNITY_HOME, '/dashboard/loyalty', '/dashboard/messages'];
+  // UGS-01A: guidance context (opaque scope, eligible tutorials). Optional: a failure never makes the workspace unavailable.
+  const guidance = await businessGuidance({
+    userId: user?.id, businessId: business?.id, access, authorizedHrefs: registry.map((item) => item.href), impersonating,
+  }).catch(() => null);
 
-  return (
+  const shell = (
     <WorkspaceShell
       density="compact"
       wrapToolbar
@@ -66,6 +73,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           {business && !impersonating && kind === 'management' && access.permissions.has('notifications:view') && access.permissions.has('loyalty:accounts:view') && (
             <OperationalInboxBadge key={business.id} scope="business" businessId={business.id} compact />
           )}
+          {guidance && <GuidanceLauncher />}
         </>
       }
     >
@@ -73,4 +81,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       {children}
     </WorkspaceShell>
   );
+  return guidance ? (
+    <GuidanceProvider key={guidance.scope} workspace="business" {...guidance}>{shell}</GuidanceProvider>
+  ) : shell;
 }

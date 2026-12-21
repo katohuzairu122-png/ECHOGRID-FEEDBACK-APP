@@ -3006,6 +3006,308 @@
         "programme": "Está em vigor a configuração predefinida do programa.",
         "anytime": "Não foi definido nenhum calendário."
       }
+    },
+    "guidance": {
+      "identity": "Uma conta. Toda a sua fidelidade.",
+      "stepOf": "Etapa {current} de {total}",
+      "pause": "Concluir depois",
+      "resume": "Continuar os primeiros passos",
+      "back": "Voltar",
+      "next": "Avançar",
+      "skip": "Pular tutorial",
+      "done": "Concluído",
+      "close": "Fechar",
+      "restart": "Recomeçar",
+      "start": "Iniciar tutorial",
+      "retry": "Tentar novamente",
+      "working": "Verificando com o servidor",
+      "offline": "Você está sem conexão. Nada é confirmado até você voltar a ficar on-line.",
+      "failed": "Não funcionou. Nada foi alterado. Tente novamente.",
+      "business": {
+        "title": "Configure seu programa de fidelidade",
+        "intro": "Cinco etapas curtas levam você do cadastro ao atendimento de clientes fiéis.",
+        "steps": {
+          "programme": {
+            "title": "Escolha seu programa",
+            "body": "Escolha como os clientes acumulam. Os valores usam a moeda da sua empresa, {currency}.",
+            "drafts": "Você tem rascunhos salvos. Continue um ou escolha um novo tipo.",
+            "none": "Nenhum tipo de programa pode ser configurado para esta empresa agora."
+          },
+          "earning": {
+            "title": "Defina as regras de acúmulo",
+            "body": "Decida como os clientes acumulam. Ao salvar, o servidor verifica cada regra antes de guardar qualquer coisa.",
+            "prizeFirst": "Este programa dá um prêmio aos clientes, então crie essa recompensa primeiro.",
+            "saved": "Regras de acúmulo salvas."
+          },
+          "rewards": {
+            "title": "Adicione recompensas",
+            "body": "Recompensas são aquilo pelo que os clientes juntam pontos.",
+            "required": "Este programa precisa de pelo menos uma recompensa ativa de item grátis, desconto ou vale.",
+            "optional": "As recompensas são opcionais neste programa, mas os clientes aderem com mais vontade quando veem uma.",
+            "count": "Recompensas ativas: {count}",
+            "create": "Criar recompensa",
+            "continueWithout": "Continuar sem recompensa"
+          },
+          "enrollment": {
+            "title": "Obtenha seu código QR de adesão",
+            "body": "Os clientes escaneiam este código no seu balcão para aderir. Imprima ou mostre em uma tela.",
+            "noBranch": "Adicione uma filial primeiro. Cada filial tem seu próprio código de adesão.",
+            "addBranch": "Adicionar uma filial",
+            "show": "Mostrar código de adesão",
+            "unavailable": "O código de adesão desta filial não está disponível. Verifique as configurações de QR da filial."
+          },
+          "activation": {
+            "title": "Revise e ative",
+            "body": "Revise o resumo. A ativação começa o acúmulo para seus clientes imediatamente.",
+            "programme": "Programa",
+            "rewards": "Recompensas",
+            "enrollment": "Código de adesão",
+            "complete": "Concluído",
+            "missing": "Faltando",
+            "notRequired": "Não obrigatório",
+            "outstanding": "Conclua os itens que faltam antes de ativar.",
+            "ownerOnly": "Somente o proprietário da empresa pode ativar um programa. Peça ao proprietário para concluir esta etapa."
+          }
+        },
+        "done": {
+          "title": "Seu programa de fidelidade está pronto.",
+          "body": "Os clientes já podem aderir e começar a acumular.",
+          "showQr": "Mostrar código QR de adesão",
+          "serve": "Atenda seu primeiro cliente",
+          "workspace": "Abrir área de fidelidade"
+        }
+      },
+      "customer": {
+        "title": "Participe do seu primeiro programa de fidelidade",
+        "intro": "Mantenha todos os cartões de fidelidade em um só lugar.",
+        "browse": "Explorar primeiro",
+        "steps": {
+          "find": {
+            "title": "Encontre uma empresa",
+            "body": "Escaneie o código QR da empresa no balcão ou pesquise pelo nome.",
+            "search": "Pesquisar empresas",
+            "searchLabel": "Nome da empresa",
+            "noResults": "Nenhuma empresa participante corresponde a esse nome.",
+            "scanToJoin": "Para aderir a {name}, escaneie o código QR no balcão. Assim sua adesão fica com a empresa certa.",
+            "loadFailed": "Não é possível listar as empresas agora."
+          },
+          "join": {
+            "title": "Participe do programa",
+            "body": "Revise o que você compartilha com esta empresa e escolha se dá seu consentimento."
+          },
+          "card": {
+            "title": "Seu cartão de fidelidade",
+            "body": "Mostre este cartão ao comprar. Você sempre o encontra em Meus programas de fidelidade."
+          }
+        },
+        "done": "Você é membro. Seu cartão está pronto."
+      },
+      "launcher": {
+        "label": "Ajuda e tutoriais",
+        "learnPage": "Conhecer esta página",
+        "noTutorial": "Ainda não há tutorial para esta página.",
+        "center": "Ajuda e tutoriais"
+      },
+      "offer": {
+        "body": "Novo por aqui? Faça um tour rápido por esta página.",
+        "start": "Mostrar",
+        "later": "Agora não"
+      },
+      "tour": {
+        "region": "Tutorial guiado",
+        "missingTarget": "Esta parte da página não está aparecendo agora, então aqui está a explicação sozinha.",
+        "readOnly": "Os tutoriais só explicam. Eles nunca alteram seus dados."
+      },
+      "center": {
+        "title": "Ajuda e tutoriais",
+        "intro": "Aprenda no seu ritmo. Os tutoriais só explicam; tudo que altera seus dados usa a tela normal e pede sua confirmação.",
+        "gettingStarted": "Primeiros passos",
+        "setupComplete": "Os primeiros passos estão concluídos.",
+        "learnPage": "Conhecer esta página",
+        "learnPageHint": "Abra a página que quer conhecer e escolha Conhecer esta página no botão de ajuda no topo.",
+        "all": "Todos os tutoriais",
+        "completed": "Tutoriais concluídos",
+        "noneCompleted": "Você ainda não concluiu nenhum tutorial.",
+        "status": {
+          "new": "Não iniciado",
+          "inProgress": "Em andamento",
+          "completed": "Concluído",
+          "dismissed": "Pulado"
+        },
+        "faq": {
+          "title": "Perguntas frequentes",
+          "dataQ": "Os tutoriais alteram meus dados?",
+          "dataA": "Não. Os tutoriais só destacam e explicam. Tudo que altera seus dados usa a tela normal e pede sua confirmação.",
+          "restartQ": "Recomeçar um tutorial redefine minha configuração?",
+          "restartA": "Não. Programas, adesões, recompensas e pontos continuam exatamente como estão.",
+          "laterQ": "Posso concluir os primeiros passos depois?",
+          "laterA": "Sim. Feche a janela a qualquer momento e continue daqui. As etapas salvas continuam salvas.",
+          "devicesQ": "Meu progresso nos tutoriais me acompanha em outros dispositivos?",
+          "devicesA": "Ainda não. O progresso dos tutoriais fica neste navegador. Sua configuração em si é salva na sua conta e aparece em todo lugar."
+        },
+        "support": {
+          "title": "Obter ajuda",
+          "contact": "Falar com o suporte",
+          "report": "Relatar um problema"
+        },
+        "preferences": {
+          "title": "Sugestões de tutoriais",
+          "suggest": "Sugerir um tutorial na primeira vez que eu abrir uma página",
+          "saved": "Salvo neste navegador."
+        }
+      },
+      "tutorials": {
+        "loyaltyProgrammes": {
+          "title": "Programas de fidelidade",
+          "s1": "Seu programa decide como os clientes acumulam: pontos, selos, visitas ou missões.",
+          "s2": "Só um programa fica ativo por vez. Os rascunhos permitem preparar mudanças antes de ativá-las."
+        },
+        "earningRules": {
+          "title": "Regras de acúmulo",
+          "s1": "As regras de acúmulo definem quanto os clientes ganham em cada visita ou compra.",
+          "s2": "Altere um valor e salve. Os novos ganhos seguem as regras salvas."
+        },
+        "rewards": {
+          "title": "Recompensas",
+          "s1": "Recompensas são aquilo em que os clientes gastam seus pontos.",
+          "s2": "Crie uma recompensa, defina o custo e desative quando precisar."
+        },
+        "tiers": {
+          "title": "Níveis e marcos",
+          "s1": "Os níveis reconhecem seus clientes mais fiéis quando eles passam de um marco de pontos.",
+          "s2": "Crie um nível com um nome e o mínimo de pontos necessário para alcançá-lo."
+        },
+        "enrollment": {
+          "title": "Adesão de clientes",
+          "s1": "Os clientes aderem ao seu programa escaneando o código QR de adesão de uma filial.",
+          "s2": "Abra o código QR de uma filial para imprimir ou mostrar no seu balcão."
+        },
+        "serve": {
+          "title": "Atender clientes",
+          "s1": "Comece aqui com cada cliente: encontre-o pelo telefone ou escaneie o cartão dele.",
+          "s2": "Um novo cliente pode aderir na mesma tela depois de dar consentimento.",
+          "s3": "Dê pontos por uma compra ou visita e confirme o valor com o cliente.",
+          "s4": "Resgate uma recompensa só quando o cliente tiver pontos suficientes e pedir.",
+          "s5": "Se uma ação for bloqueada, a mensagem explica o motivo. Nada muda até você confirmar."
+        },
+        "profile": {
+          "title": "Perfil e anúncio da empresa",
+          "s1": "Seu perfil é o que os clientes veem sobre sua empresa.",
+          "s2": "Mantenha nome, logotipo e dados atualizados para que os clientes reconheçam você."
+        },
+        "branches": {
+          "title": "Gestão de filiais",
+          "s1": "Adicione uma filial para cada local onde você atende clientes.",
+          "s2": "Abra uma filial para editar dados, caixas e código de adesão."
+        },
+        "team": {
+          "title": "Equipe e permissões",
+          "s1": "Convide gerentes e caixas para trabalhar na sua empresa.",
+          "s2": "Cada função vê só o que precisa. Os caixas só atendem clientes."
+        },
+        "community": {
+          "title": "Comunidade",
+          "s1": "A Comunidade é onde sua empresa participa de conversas com os clientes.",
+          "s2": "Use as abas para alternar entre publicações, participação, estatísticas e avisos."
+        },
+        "publishing": {
+          "title": "Publicações na Comunidade",
+          "s1": "Escreva aqui uma publicação para seus clientes.",
+          "s2": "As publicações são verificadas antes de os clientes as verem, e você é informado do resultado."
+        },
+        "notices": {
+          "title": "Avisos de moderação e recursos",
+          "s1": "Os avisos explicam qualquer decisão de moderação sobre suas publicações.",
+          "s2": "Se discordar de uma decisão, você pode recorrer pelo aviso."
+        },
+        "network": {
+          "title": "Rede de empresas",
+          "s1": "A Rede de empresas conecta sua empresa a outras empresas.",
+          "s2": "Seu catálogo comercial mostra o que você oferece a outras empresas.",
+          "s3": "Consultas são pedidos de outras empresas. Os dados de contato só são compartilhados com consentimento."
+        },
+        "messages": {
+          "title": "Mensagens",
+          "s1": "As mensagens reúnem suas conversas com os clientes.",
+          "s2": "Abra uma conversa para ler e responder."
+        },
+        "feedback": {
+          "title": "Opiniões",
+          "s1": "As opiniões reúnem o que os clientes contam sobre a visita.",
+          "s2": "Abra um item para ler na íntegra."
+        },
+        "surveys": {
+          "title": "Pesquisas",
+          "s1": "As pesquisas fazem aos clientes as perguntas que você escolher.",
+          "s2": "Crie uma pesquisa aqui e acompanhe as respostas."
+        },
+        "analytics": {
+          "title": "Análises",
+          "s1": "As análises mostram tendências nas opiniões dos seus clientes.",
+          "s2": "Um número que não pode ser lido aparece como indisponível, nunca como zero."
+        },
+        "billing": {
+          "title": "Cobrança e assinaturas",
+          "s1": "A cobrança mostra seu plano e os detalhes dele.",
+          "s2": "Revise seu plano aqui antes de fazer qualquer mudança."
+        },
+        "settings": {
+          "title": "Configurações da empresa",
+          "s1": "As configurações reúnem os dados da empresa e a segurança da conta.",
+          "s2": "Ações permanentes, como encerrar uma empresa, sempre pedem confirmação."
+        },
+        "myLoyalty": {
+          "title": "Meus programas de fidelidade",
+          "s1": "Aqui ficam todas as empresas a que você aderiu, com seus pontos e recompensas.",
+          "s2": "As recompensas que você pode usar agora também aparecem aqui.",
+          "s3": "Abra uma empresa para ver seu histórico com ela e gerenciar sua adesão."
+        },
+        "join": {
+          "title": "Aderir a programas de fidelidade",
+          "s1": "Para aderir a uma empresa, escaneie o código QR dela no balcão.",
+          "s2": "Antes de aderir, você vê o que compartilha com a empresa e escolhe se dá consentimento."
+        },
+        "card": {
+          "title": "Cartão de fidelidade e pontos",
+          "s1": "Este é seu cartão de fidelidade. Mostre ao comprar para acumular pontos.",
+          "s2": "A atividade recente mostra os pontos acumulados e as recompensas usadas."
+        },
+        "discover": {
+          "title": "Descobrir empresas",
+          "s1": "Descobrir sugere empresas de que você pode gostar.",
+          "s2": "Alterne entre os modos de sugestão. Nenhuma empresa pode pagar pela posição."
+        },
+        "customerCommunity": {
+          "title": "Comunidade",
+          "s1": "A Comunidade mostra publicações de empresas e de outros membros.",
+          "s2": "Denuncie o que violar as regras para que os moderadores analisem."
+        },
+        "customerMessages": {
+          "title": "Mensagens",
+          "s1": "As mensagens são suas conversas com as empresas.",
+          "s2": "Abra uma conversa para ler e responder."
+        },
+        "activity": {
+          "title": "Atividade",
+          "s1": "A atividade lista recompensas e novidades das suas empresas.",
+          "s2": "Marque os itens como lidos depois de vê-los."
+        },
+        "privacy": {
+          "title": "Privacidade, consentimento e configurações",
+          "s1": "As configurações reúnem os dados da conta, o login e suas escolhas de privacidade.",
+          "s2": "A Central jurídica no menu mostra os termos e avisos que se aplicam a você."
+        },
+        "customerProfile": {
+          "title": "Perfil",
+          "s1": "Seu perfil é como os outros veem você na Comunidade.",
+          "s2": "Altere seu nome de exibição e sua foto quando quiser."
+        }
+      },
+      "nav": {
+        "insights": "Opiniões, pesquisas e análises",
+        "businessManagement": "Gestão da empresa",
+        "settingsBilling": "Configurações e cobrança"
+      }
     }
   },
   "messaging": {

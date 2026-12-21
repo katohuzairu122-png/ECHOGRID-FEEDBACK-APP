@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { pauseCustomerGuide } from './helpers/guidance';
 
 /**
  * CUSTOMER-AUTH-R5 isolated Chromium acceptance slice.
@@ -189,7 +190,7 @@ test('D — refresh rotates credentials; logout revokes the issued session', asy
   expect(rotatedRefresh).not.toBe(oldRefresh);
 
   const issued = afterRefresh;
-  await page.goto('/loyalty/dashboard/settings');
+  await pauseCustomerGuide(page);
   await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page).toHaveURL(url => url.pathname === '/');
   await context.clearCookies();
