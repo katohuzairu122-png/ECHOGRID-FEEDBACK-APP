@@ -7,6 +7,7 @@ import { tutorialStatus, useGuidanceState, type GuidanceState } from '@/lib/guid
 import { GuidedTour } from './guided-tour';
 import { requestTourNavigation } from '@/lib/guidance/navigation';
 import { FirstVisitOffer } from './first-visit-offer';
+import { useGuidanceSync } from '@/lib/guidance/sync';
 
 export interface GettingStarted { href: string }
 
@@ -49,10 +50,13 @@ export function useGuidance(): GuidanceContextValue | null {
  * and the tutorials the existing permission-filtered navigation authorizes; this provider runs at most one tour at a time and offers each
  * page's tutorial at most once.
  */
-export function GuidanceProvider({ scope, workspace, eligible, gettingStarted = null, children }: {
-  scope: string; workspace: GuidanceWorkspace; eligible: readonly string[]; gettingStarted?: GettingStarted | null; children: ReactNode;
+export function GuidanceProvider({ scope, workspace, eligible, gettingStarted = null, sync = true, children }: {
+  scope: string; workspace: GuidanceWorkspace; eligible: readonly string[]; gettingStarted?: GettingStarted | null;
+  /** UGS-02: keep progress in step with the account's saved copy across devices. */
+  sync?: boolean; children: ReactNode;
 }) {
   const [state, update] = useGuidanceState(scope);
+  useGuidanceSync(scope, workspace, sync);
   const [activationOpen, setActivationOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const pathname = usePathname() ?? '/';

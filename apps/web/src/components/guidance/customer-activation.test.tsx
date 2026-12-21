@@ -15,6 +15,7 @@ vi.mock('@/app/loyalty/dashboard/qr/customer-qr-display', () => ({
   CustomerQrDisplay: () => <div>Confirmed customer card</div>,
 }));
 import { CustomerActivation } from './customer-activation';
+vi.mock('@/lib/actions/guidance-progress', () => ({ loadGuidanceProgressAction: vi.fn(async () => null), saveGuidanceProgressAction: vi.fn(async () => null) }));
 
 const token = 'abcdefgh.ijklmnop.qrstuvwx';
 const base = { token, businessName: 'Synthetic business', branchName: 'Synthetic branch' };

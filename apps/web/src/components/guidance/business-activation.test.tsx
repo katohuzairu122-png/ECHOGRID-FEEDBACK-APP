@@ -15,6 +15,7 @@ vi.mock('@/components/loyalty-programmes/programme-form', () => ({
   ProgrammeForm: ({ type, rewards }: { type: string; rewards: { name: string }[] }) => <div data-testid="programme-form">{type}:{rewards.map((r) => r.name).join(',')}</div>,
 }));
 import { BusinessActivation, businessActivationStep } from './business-activation';
+vi.mock('@/lib/actions/guidance-progress', () => ({ loadGuidanceProgressAction: vi.fn(async () => null), saveGuidanceProgressAction: vi.fn(async () => null) }));
 
 const branch = { id: '11111111-1111-4111-8111-111111111111', name: 'Synthetic Branch', status: 'active' } as BranchDto;
 const reward = (type: LoyaltyRewardDto['type'], status: LoyaltyRewardDto['status'] = 'active') => ({ id: `r-${type}`, name: `Synthetic ${type}`, type, status } as LoyaltyRewardDto);

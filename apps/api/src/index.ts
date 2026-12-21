@@ -45,6 +45,7 @@ import { customerSessionLifecycleComposition } from './customer-auth/customer-se
 import { customerDeletionComposition } from './customer-account/customer-deletion.composition';
 import { customerMembershipRoutes } from './customer-relationships/customer-membership.routes';
 import { customerLanguageRoutes } from './customer-language/customer-language.routes';
+import { customerGuidanceProgressRoutes, staffGuidanceProgressRoutes } from './guidance/guidance-progress.routes';
 import { customerSanctionAppealRoutes } from './platform/customer-appeal.routes';
 import { customerAppealAccessRoutes } from './platform/customer-appeal-access.routes';
 import { customerDiscoveryRoutes, businessDiscoveryRoutes } from './shuffle-discovery/discovery.routes';
@@ -269,6 +270,9 @@ api.route('/customer-account', customerDeletionComposition);
 api.route('/customer-recovery', customerRecoveryRoutes);
 api.route('/customer-memberships', customerMembershipRoutes);
 api.route('/customer-language', customerLanguageRoutes);
+// UGS-02: the caller's own guidance progress (staff per user and business; customer per customer). UI state only.
+api.route('/customer-guidance-progress', customerGuidanceProgressRoutes);
+api.route('/staff-guidance-progress', staffGuidanceProgressRoutes);
 api.route('/customer-sanction-appeals', customerSanctionAppealRoutes);
 api.route('/customer-appeal-access', customerAppealAccessRoutes);
 // TSH-OD-02: redesigned Tentaship Shuffle (non-prize discovery). DISABLED BY DEFAULT: generic 404 unless TENTASHIP_SHUFFLE_DISCOVERY_ENABLED is exactly "true".

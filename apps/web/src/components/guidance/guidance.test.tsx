@@ -16,6 +16,7 @@ import { GuidanceProvider, useGuidance } from './guidance-provider';
 import { GuidanceLauncher } from './guidance-launcher';
 import { HelpCenter } from './help-center';
 import { readGuidance } from '@/lib/guidance/store';
+vi.mock('@/lib/actions/guidance-progress', () => ({ loadGuidanceProgressAction: vi.fn(async () => null), saveGuidanceProgressAction: vi.fn(async () => null) }));
 
 beforeEach(() => {
   localStorage.clear();

@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import en from '../../../messages/en/loyalty.json';
 import { TUTORIALS, stepRoute, tutorialForPath } from './registry';
 import { eligibleTutorialIds, expandAuthorized } from './eligibility';
 import { placeCard } from '@/components/guidance/guided-tour';
+vi.mock('@/lib/actions/guidance-progress', () => ({ loadGuidanceProgressAction: vi.fn(async () => null), saveGuidanceProgressAction: vi.fn(async () => null) }));
 
 const copy = (en as { guidance: { tutorials: Record<string, Record<string, string>> } }).guidance.tutorials;
 const managementHrefs = ['/dashboard/loyalty', '/dashboard/loyalty/scan', '/dashboard/community', '/dashboard/network', '/dashboard/messages', '/dashboard/feedback',
