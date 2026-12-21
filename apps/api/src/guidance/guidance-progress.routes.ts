@@ -116,7 +116,9 @@ export function createStaffGuidanceProgressRoutes(
 
 export function createCustomerGuidanceProgressRoutes(customerAuthenticate = defaultCustomerAuthenticate, openDatabase = createDb) {
   const routes = new Hono<{ Bindings: Bindings; Variables: CustomerAuthVariables }>();
-  routes.use('*', customerAuthenticate, rateLimitByCustomer());
+  // The read runs with every customer page the layout renders, so it does not spend the per-customer request budget other customer features
+  // share (the global API limit still applies); only writes do.
+  routes.use('*', customerAuthenticate);
 
   routes.get('/', async (c) => {
     const { db, close } = await openDatabase(c.env.HYPERDRIVE);
@@ -127,7 +129,7 @@ export function createCustomerGuidanceProgressRoutes(customerAuthenticate = defa
     }
   });
 
-  routes.put('/', async (c) => {
+  routes.put('/', rateLimitByCustomer(), async (c) => {
     const input = await parseJsonBody(c.req.raw, saveGuidanceProgressSchema);
     const { db, close } = await openDatabase(c.env.HYPERDRIVE);
     try {
