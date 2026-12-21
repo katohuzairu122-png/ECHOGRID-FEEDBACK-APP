@@ -51,18 +51,21 @@ export function useGuidance(): GuidanceContextValue | null {
  * and the tutorials the existing permission-filtered navigation authorizes; this provider runs at most one tour at a time and offers each
  * page's tutorial at most once.
  */
-export function GuidanceProvider({ scope, workspace, eligible, gettingStarted = null, sync = true, initialProgress = null, children }: {
+export function GuidanceProvider({ scope, workspace, eligible, gettingStarted = null, sync = true, initialProgress, children }: {
   scope: string; workspace: GuidanceWorkspace; eligible: readonly string[]; gettingStarted?: GettingStarted | null;
   /** UGS-02: keep progress in step with the account's saved copy across devices. */
   sync?: boolean;
-  /** The account's saved copy, read on the server with the page so it applies before any guide decides whether to open. */
-  initialProgress?: GuidanceProgressDto | null;
+  /**
+   * The account's saved copy, read on the server with the page so it applies before any guide decides whether to open. `null` means the
+   * server tried and could not read it (the browser copy keeps working and is not read again here); leave it out to read it from the client.
+   */
+  initialProgress?: GuidanceProgressDto | null | undefined;
   children: ReactNode;
 }) {
   // Applied once, during the first client render (before child effects run); never on the server, where there is no browser copy.
   const [seeded] = useState(() => {
-    if (!sync || !initialProgress || typeof window === 'undefined') return false;
-    applyRemoteProgress(scope, initialProgress);
+    if (!sync || initialProgress === undefined || typeof window === 'undefined') return false;
+    if (initialProgress) applyRemoteProgress(scope, initialProgress);
     return true;
   });
   const [state, update] = useGuidanceState(scope);

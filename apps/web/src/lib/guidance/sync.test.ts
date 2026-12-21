@@ -60,14 +60,29 @@ describe('UGS-02 background sync hook', () => {
     expect(saveGuidanceProgressAction).toHaveBeenCalledWith('business', expect.objectContaining({ suggestions: false, offered: ['tiers'] }), 4);
   });
 
-  it('saves this browser\'s progress when the account has none yet, and does nothing while disabled', async () => {
+  it('writes nothing for mere viewing; saves this browser\'s progress, offered pages included, once a choice is made; does nothing while disabled', async () => {
     writeGuidance('scope-b', (s) => ({ ...s, offered: ['rewards'] }));
     vi.mocked(loadGuidanceProgressAction).mockResolvedValue({ state: null, revision: null });
     vi.mocked(saveGuidanceProgressAction).mockImplementation(async (_w, state) => ({ saved: true, state, revision: 1 }));
     renderHook(() => useGuidanceSync('scope-b', 'customer', true));
-    await waitFor(() => expect(saveGuidanceProgressAction).toHaveBeenCalledWith('customer', expect.objectContaining({ offered: ['rewards'] }), null));
+    await waitFor(() => expect(loadGuidanceProgressAction).toHaveBeenCalledTimes(1));
+    vi.useFakeTimers();
+    act(() => writeGuidance('scope-b', (s) => ({ ...s, offered: ['rewards', 'tiers'] }))); // another page offered a tutorial: still no write
+    await act(async () => { await vi.advanceTimersByTimeAsync(900); });
+    expect(saveGuidanceProgressAction).not.toHaveBeenCalled();
+    act(() => writeGuidance('scope-b', (s) => ({ ...s, activation: { ...s.activation, paused: true } }))); // a choice
+    await act(async () => { await vi.advanceTimersByTimeAsync(900); });
+    vi.useRealTimers();
+    expect(saveGuidanceProgressAction).toHaveBeenCalledWith('customer', expect.objectContaining({ offered: ['rewards', 'tiers'], activation: expect.objectContaining({ paused: true }) }), null);
     renderHook(() => useGuidanceSync('scope-c', 'customer', false));
     expect(loadGuidanceProgressAction).toHaveBeenCalledTimes(1);
+  });
+
+  it('never reads from the client when the page already tried on the server, even when that read failed', async () => {
+    renderHook(() => useGuidanceSync('scope-s', 'customer', true, true));
+    await act(async () => { await Promise.resolve(); });
+    expect(loadGuidanceProgressAction).not.toHaveBeenCalled();
+    expect(saveGuidanceProgressAction).not.toHaveBeenCalled();
   });
 
   it('merges another device\'s newer copy when a save is refused, then saves the merged copy', async () => {

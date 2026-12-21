@@ -34,6 +34,19 @@ async function api<T>(page: Page, method: 'GET' | 'POST', path: string, options:
   }
 }
 
+/**
+ * Opens a page once any navigation the previous click started has finished. Firefox and WebKit abort a new navigation that overlaps one
+ * still in flight, so an overlapping attempt is repeated once the page has settled; any other failure is not.
+ */
+async function gotoSettled(page: Page, path: string) {
+  for (let attempt = 1; ; attempt += 1) {
+    try { await page.goto(path); return; } catch (error) {
+      if (attempt >= 3 || !/NS_BINDING_ABORTED|ERR_ABORTED|frame was detached|interrupted by another navigation/.test(String(error))) throw error;
+      await page.waitForLoadState('load');
+    }
+  }
+}
+
 /** The owner's own session, for setup steps the Settings and Branches pages perform through the same API. */
 async function ownerApi(page: Page) {
   const access = (await page.context().cookies('http://localhost:3000')).find((c) => c.name === 'ff_access_token')?.value;
@@ -69,7 +82,9 @@ test('a new business completes guided activation end to end and is told its loya
   await page.getByRole('button', { name: 'Review branch details' }).click();
   await page.getByRole('button', { name: 'Create branch' }).click();
   await page.getByRole('button', { name: 'Not now' }).click();
-  await page.goto('/dashboard/loyalty');
+  // The branch list shows the new branch once the page has finished its own navigation after creation.
+  await expect(page.getByText('/main')).toBeVisible({ timeout: 30_000 });
+  await gotoSettled(page, '/dashboard/loyalty');
   await expect(dialog.getByRole('heading', { name: 'Get your join QR code' })).toBeVisible({ timeout: 30_000 });
   await dialog.getByRole('button', { name: 'Show join code' }).click();
 
@@ -133,7 +148,8 @@ test('guidance progress follows the account: a guide paused in one browser stays
   const other = await browser.newContext();
   const second = await other.newPage();
   await signInThroughForm(second, email, PASSWORD);
-  await second.goto('/dashboard/loyalty');
+  // An owner's sign-in lands on Loyalty by itself; wait for that rather than racing it with a second navigation.
+  await second.waitForURL('**/dashboard/loyalty', { timeout: 30_000 });
   await expect(second.getByRole('button', { name: 'Continue getting started', exact: true })).toBeVisible({ timeout: 30_000 });
   await expect(second.getByTestId('ugs-activation-dialog')).toBeHidden();
   // Resuming in the second browser still works, and starts where the account left off.

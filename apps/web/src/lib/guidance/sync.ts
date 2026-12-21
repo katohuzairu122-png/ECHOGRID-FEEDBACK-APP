@@ -5,7 +5,7 @@ import type { GuidanceProgressDto } from '@echo-grid-feedback/shared-types';
 import { GUIDANCE_TUTORIAL_ID, type GuidanceProgress } from '@echo-grid-feedback/shared-types';
 import { loadGuidanceProgressAction, saveGuidanceProgressAction } from '@/lib/actions/guidance-progress';
 import { GUIDANCE_VERSION, type GuidanceWorkspace } from './registry';
-import { readGuidance, subscribeGuidance, writeGuidance, type GuidanceState, type TutorialRecord } from './store';
+import { emptyGuidanceState, readGuidance, subscribeGuidance, writeGuidance, type GuidanceState, type TutorialRecord } from './store';
 
 /**
  * UGS-02: keeps the browser copy of guidance progress and the account's saved copy in step, so a person picks up on another device where
@@ -15,6 +15,10 @@ import { readGuidance, subscribeGuidance, writeGuidance, type GuidanceState, typ
  * progress on one device and the last activation state a page observed stay in that browser (activation is always re-read from the
  * programme records). Two devices merge rather than overwrite: completed beats skipped beats in progress, suggested tutorials are a union,
  * and the newest saved switches win unless this browser has changes it has not saved yet.
+ *
+ * Viewing pages writes nothing: a save happens only when a choice changes (a tutorial step, the paused guide, the suggestions switch). Which
+ * pages have offered a tutorial travels with the next such save rather than causing one, and an account with nothing saved is not written
+ * until the person has made a choice.
  */
 const META = 'tentaship:guidance:sync:';
 const RANK: Record<TutorialRecord['status'], number> = { in_progress: 1, dismissed: 2, completed: 3 };
@@ -77,8 +81,9 @@ function canonical(p: GuidanceProgress): string {
   const tutorials = Object.keys(p.tutorials).sort().map((id) => [id, p.tutorials[id]!.status, p.tutorials[id]!.step, p.tutorials[id]!.revision]);
   return JSON.stringify([p.version, p.activation.paused, p.activation.lastStep, p.suggestions, [...p.offered].sort(), tutorials]);
 }
-function same(a: GuidanceProgress, b: GuidanceProgress) {
-  return canonical(a) === canonical(b);
+/** Whether `a` holds a choice `b` lacks, ignoring which pages have offered a tutorial (that list rides along with the next choice). */
+function changed(a: GuidanceProgress, b: GuidanceProgress) {
+  return canonical({ ...a, offered: [] }) !== canonical({ ...b, offered: [] });
 }
 
 /**
@@ -93,12 +98,14 @@ export function applyRemoteProgress(scope: string, remote: GuidanceProgressDto):
   if (remote.state && remote.revision !== null) {
     const remoteState = remote.state;
     writeGuidance(scope, (current) => mergeProgress(current, remoteState, meta.dirty));
-    const dirty = meta.dirty || !same(toProgress(readGuidance(scope)), remoteState);
+    const dirty = meta.dirty || changed(toProgress(readGuidance(scope)), remoteState);
     writeMeta(scope, { revision: remote.revision, dirty });
     return dirty;
   }
-  writeMeta(scope, { revision: remote.revision, dirty: true }); // nothing usable saved yet for this account: save this browser's progress
-  return true;
+  // Nothing usable saved yet for this account: save this browser's progress only once it holds a choice.
+  const dirty = meta.dirty || changed(toProgress(readGuidance(scope)), toProgress(emptyGuidanceState()));
+  writeMeta(scope, { revision: remote.revision, dirty });
+  return dirty;
 }
 
 /** Background synchronization for one guidance scope; does nothing when `enabled` is false (for example while viewing as someone else). */
@@ -115,14 +122,14 @@ export function useGuidanceSync(scope: string, workspace: GuidanceWorkspace, ena
       if (cancelled || saving) return;
       const progress = toProgress(readGuidance(scope));
       const meta = readMeta(scope);
-      if (!meta.dirty && same(progress, last)) return;
+      if (!meta.dirty && !changed(progress, last)) return;
       saving = true;
       try {
         const result = await saveGuidanceProgressAction(workspace, progress, meta.revision);
         if (cancelled || !result) return; // offline or signed out: stays dirty and is retried on the next change or visit
         if (result.saved) {
           last = progress;
-          writeMeta(scope, { revision: result.revision, dirty: !same(toProgress(readGuidance(scope)), progress) });
+          writeMeta(scope, { revision: result.revision, dirty: changed(toProgress(readGuidance(scope)), progress) });
         } else if (result.state && result.revision !== null && attempt < 2) {
           // Another device saved first: merge its copy, keep this browser's unsaved switches, and save the merged copy.
           writeGuidance(scope, (current) => mergeProgress(current, result.state!, true));
@@ -137,7 +144,7 @@ export function useGuidanceSync(scope: string, workspace: GuidanceWorkspace, ena
 
     const onChange = () => {
       if (!ready || cancelled) return;
-      if (same(toProgress(readGuidance(scope)), last) && !readMeta(scope).dirty) return;
+      if (!changed(toProgress(readGuidance(scope)), last) && !readMeta(scope).dirty) return;
       writeMeta(scope, { ...readMeta(scope), dirty: true });
       clearTimeout(timer);
       timer = setTimeout(() => { void save(); }, 800);
