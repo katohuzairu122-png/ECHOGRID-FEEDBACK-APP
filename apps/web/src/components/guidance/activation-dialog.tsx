@@ -25,7 +25,7 @@ export function ActivationDialog({ scope, step, total, title, children, automati
     <>
       <Button type="button" variant="outline" onClick={() => change(true)}>{t('loyalty.programmes.actions.resume')}</Button>
       <Dialog open={open} onOpenChange={change}>
-        <DialogContent className="max-w-[min(36rem,calc(100vw-2rem))] space-y-4">
+        <DialogContent data-testid="ugs-activation-dialog" className="max-w-[min(36rem,calc(100vw-2rem))] space-y-4">
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{t('landing.lp.live.step') + ' ' + format.number(step) + ' / ' + format.number(total)}</DialogDescription>
           <Progress value={step / total * 100} />

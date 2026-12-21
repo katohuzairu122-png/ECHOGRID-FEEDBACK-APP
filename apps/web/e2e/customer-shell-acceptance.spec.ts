@@ -1,3 +1,4 @@
+import { pauseActivationGuide } from './helpers/guidance';
 import { test, expect, type Page } from '@playwright/test';
 import { measure } from '../ux-acceptance/measure';
 
@@ -63,7 +64,8 @@ test('customer workspace: all routes, ten widths, light/dark, RTL, 200% text', a
   await expect(page.getByRole('heading', { name: 'Check your email' })).toBeVisible();
   await page.goto(await confirmationLink(page, recipient));
   await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
+  await pauseActivationGuide(page);
 
   const failures: string[] = [];
   const hydration: string[] = [];

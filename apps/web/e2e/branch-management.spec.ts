@@ -24,8 +24,8 @@ test('signup, create a business, create a branch, see it listed', async ({ page 
   await page.getByRole('button', { name: 'Create business' }).click();
   await skipProgrammeSetup(page);
 
-  // BCOMM-01: a new owner lands on the Community hub; these specs exercise the Business Overview, which keeps its own destination.
-  await expect(page.getByRole('heading', { name: 'Community', exact: true })).toBeVisible();
+  // UGS-01: new owners start in Loyalty; Business Overview retains its direct route.
+  await expect(page).toHaveURL('/dashboard/loyalty');
   await page.goto('/dashboard/overview');
   await expect(page.getByRole('heading', { name: 'Business Overview', exact: true })).toBeVisible();
   await expect(page.getByText(`E2E Business ${unique}`, { exact: true }).first()).toBeVisible();

@@ -311,8 +311,9 @@ for (const locale of ['en', 'ar'] as const) {
     await page.goto(inbox);
     const sidebar = page.locator('aside nav');
     expect(await sidebar.locator('a').evaluateAll((links) => links.slice(0, 4).map((a) => a.getAttribute('href')))).toEqual([
-      '/loyalty/dashboard/community', inbox, '/loyalty/dashboard/notifications', '/loyalty/dashboard/profile',
+      '/loyalty/dashboard/loyalties', '/loyalty/dashboard/community', inbox, '/loyalty/dashboard/notifications',
     ]);
+    await expect(sidebar.locator('a[href="/loyalty/dashboard/profile"]')).toHaveCount(1);
     const navLink = page.locator(`nav a[href="${inbox}"][aria-current="page"]:visible`);
     await expect(navLink.locator('[data-unread-badge]')).toHaveText('1');
     const threadLink = page.getByRole('link', { name: /W4 زيارة.*Synthetic W4 رسالة/ });

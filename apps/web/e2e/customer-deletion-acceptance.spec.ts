@@ -38,7 +38,7 @@ test('CUST-DEL-02 — password step-up, request, revocation, restricted dashboar
   await expect(page.getByRole('heading', { name: 'Check your email' })).toBeVisible();
   await page.goto(await registrationLink(page));
   await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard\/community(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
 
   await page.goto('/loyalty/dashboard/profile/manage');
   await expect(page.getByRole('heading', { name: 'Delete my account data' })).toBeVisible();

@@ -27,7 +27,7 @@ test('owner creates, shares and revokes a customer invitation inside the Cashier
   await page.getByLabel('Business name').fill(`Invite ${unique.replace(/[0-9]/g, (d) => 'ghijklmnop'[Number(d)] as string)}`);
   await page.getByRole('button', { name: 'Create business' }).click();
   await skipProgrammeSetup(page);
-  await page.waitForURL('**/dashboard/community');
+  await expect(page).toHaveURL('/dashboard/loyalty');
   await collapseDevelopmentBadge(page);
   const { auth, businessId } = await ownerAuth(page);
   const branch = await page.request.post(`${API}/branches`, { headers: { ...auth, 'x-business-id': businessId, 'content-type': 'application/json' }, data: { name: 'Main Counter' } });
