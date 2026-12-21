@@ -121,7 +121,12 @@ test('a cashier signed in with a business code lands on Serve customers and sees
   const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
   const cashier = await context.newPage();
   await cashier.goto('/cashier/login');
-  await cashier.getByRole('button', { name: 'Sign in with a business code instead' }).click();
+  // A tap that lands before the form has hydrated switches nothing (seen on the slower mobile WebKit run), so tap until the code form shows.
+  const useCode = cashier.getByRole('button', { name: 'Sign in with a business code instead' });
+  await expect(async () => {
+    if (await useCode.isVisible()) await useCode.click();
+    await expect(cashier.getByLabel('Business code')).toBeVisible({ timeout: 3_000 });
+  }).toPass({ timeout: 60_000 });
   await cashier.getByLabel('Business code').fill(code!);
   await cashier.getByLabel('Username').fill(username);
   await cashier.getByLabel('Password').fill(cashierPassword);
