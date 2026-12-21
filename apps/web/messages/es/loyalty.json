@@ -96,6 +96,7 @@
       "branchIdAllOption": "Todas las sucursales",
       "typeLabel": "Tipo de recompensa",
       "typePoints": "Puntos",
+      "typePointsHint": "Una recompensa de puntos no puede elegirse como premio del programa. Para premios de misiones, retos o rachas, elige Artículo gratis, Descuento o Cupón.",
       "typeDiscount": "Descuento",
       "typeFreeItem": "Artículo gratis",
       "typeVoucher": "Vale",
@@ -1696,7 +1697,7 @@
     },
     "form": {
       "chooseReward": "Elige una recompensa",
-      "noRewards": "Crea primero una recompensa activa de artículo gratis, descuento o cupón (Fidelidad, Recompensas); los premios se eligen de tu catálogo.",
+      "noRewards": "Aún no hay ninguna recompensa elegible. Los premios del programa deben ser recompensas activas de artículo gratis, descuento o cupón; las recompensas de puntos no se ofrecen aquí. Crea una primero (Fidelidad, Recompensas).",
       "createRewardLink": "Crear una recompensa",
       "pointsPerUnit": "Puntos por {currency} gastado",
       "pointsPerUnitHint": "Entero o decimal, por ejemplo 1,5. Las fracciones de punto se descartan.",

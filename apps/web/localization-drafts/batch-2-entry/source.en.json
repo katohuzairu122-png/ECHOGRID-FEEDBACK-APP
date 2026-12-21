@@ -1744,6 +1744,7 @@
         "branchIdAllOption": "All branches",
         "typeLabel": "Reward type",
         "typePoints": "Points",
+        "typePointsHint": "A Points reward cannot be chosen as a programme prize. For mission, challenge or streak prizes, choose Free item, Discount or Voucher.",
         "typeDiscount": "Discount",
         "typeFreeItem": "Free item",
         "typeVoucher": "Voucher",
@@ -1998,7 +1999,7 @@
       },
       "form": {
         "chooseReward": "Choose a reward",
-        "noRewards": "Create an active free-item, discount or voucher reward first (Loyalty, Rewards); prizes are chosen from your catalogue.",
+        "noRewards": "No eligible reward yet. Programme prizes must be active Free item, Discount or Voucher rewards; Points rewards are not offered here. Create one first (Loyalty, Rewards).",
         "createRewardLink": "Create a reward",
         "pointsPerUnit": "Points per {currency} spent",
         "pointsPerUnitHint": "Whole or decimal, for example 1.5. Fractions of a point are dropped.",
