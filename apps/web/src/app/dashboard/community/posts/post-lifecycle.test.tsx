@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import business from '../../../../../messages/en/businessCommunity.json';
 import dashboard from '../../../../../messages/en/dashboard.json';
 import loyalty from '../../../../../messages/en/loyalty.json';
@@ -20,6 +20,7 @@ vi.mock('@/lib/actions/business-posts', () => ({
 vi.mock('@/components/legal-center/legal-context-link', () => ({ LegalContextLink: () => null }));
 
 import { PostsManager } from './posts-manager';
+import { submitPostAction } from '@/lib/actions/business-posts';
 import type { BusinessPost } from '@/lib/business-posts';
 
 const base: BusinessPost = {
@@ -55,5 +56,13 @@ describe('OPS-COR-01B post lifecycle in the workspace', () => {
     show({ stage: 'draft', publishedAt: null, editableUntil: null, editRemainingSeconds: 0, canArchive: false });
     expect(screen.queryByTestId('edit-window')).toBeNull();
     expect(screen.getByRole('button', { name: 'Edit' })).toBeTruthy();
+  });
+  it('an accepted submission opens the sent-for-review confirmation', async () => {
+    vi.mocked(submitPostAction).mockResolvedValue({ ok: true, handle: base.handle });
+    show({ stage: 'draft', publishedAt: null });
+    fireEvent.click(screen.getByRole('button', { name: /Submit for review/ }));
+    const dialog = await screen.findByTestId('post-sent-dialog');
+    expect(dialog.textContent).toMatch(/Awaiting review/);
+    expect(dialog.textContent).toMatch(/Waiting for the platform's review/);
   });
 });
