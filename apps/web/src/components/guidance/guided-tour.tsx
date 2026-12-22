@@ -173,6 +173,16 @@ export function GuidedTour() {
     return () => document.removeEventListener('keydown', onKey);
   }, [finish]);
 
+  // Arrow keys step through (reading direction aware); only when focus is inside the card, so typing elsewhere is never intercepted.
+  const onArrow = (event: React.KeyboardEvent) => {
+    if (!tutorial || (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft')) return;
+    if (!cardRef.current?.contains(event.target as Node)) return;
+    const forward = (event.key === 'ArrowRight') === !(document.documentElement.dir === 'rtl' || getComputedStyle(document.documentElement).direction === 'rtl');
+    event.preventDefault();
+    if (forward) { if (index < tutorial.steps.length - 1) go(index + 1); else finish('completed'); }
+    else if (index > 0) go(index - 1);
+  };
+
   // Focus management: remember where focus was, move it into the card on every step, restore it on close.
   useEffect(() => {
     restoreFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -197,7 +207,7 @@ export function GuidedTour() {
   };
 
   return createPortal(
-    <div data-testid="guided-tour" data-tutorial={tutorial.id} data-step={index + 1} className="fixed inset-0 z-[70]" onKeyDown={onKeyDown}>
+    <div data-testid="guided-tour" data-tutorial={tutorial.id} data-step={index + 1} className="fixed inset-0 z-[70]" onKeyDown={(event) => { onKeyDown(event); onArrow(event); }}>
       {/* The dimmed page: inert to the pointer while the tutorial is open (modal behaviour). */}
       <div className="absolute inset-0 bg-neutral-950/40" aria-hidden="true" onClick={() => finish('paused')} />
       {box ? (

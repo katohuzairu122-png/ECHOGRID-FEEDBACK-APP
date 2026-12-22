@@ -91,6 +91,28 @@ describe('UGS-01 activation window', () => {
 });
 
 describe('UGS-01 interactive tutorials', () => {
+  it('steps with the arrow keys (reading direction aware) while focus is inside the card', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem('tentaship:guidance:v2:s', JSON.stringify({ suggestions: false }));
+    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><Page /><Starter id="rewards" /></GuidanceProvider>);
+    await user.click(screen.getByRole('button', { name: 'Start rewards' }));
+    const tour = await screen.findByRole('dialog', { name: 'Rewards' });
+    await user.click(within(tour).getByRole('button', { name: 'Next' }));
+    const inside = () => waitFor(() => expect(tour.contains(document.activeElement)).toBe(true));
+    await within(tour).findByText('Step 2 of 2');
+    await inside();
+    await user.keyboard('{ArrowLeft}');
+    expect(await within(tour).findByText('Step 1 of 2')).toBeInTheDocument();
+    await inside();
+    await user.keyboard('{ArrowRight}');
+    expect(await within(tour).findByText('Step 2 of 2')).toBeInTheDocument();
+    await inside();
+    document.documentElement.setAttribute('dir', 'rtl');
+    await user.keyboard('{ArrowRight}');
+    expect(await within(tour).findByText('Step 1 of 2')).toBeInTheDocument();
+    document.documentElement.removeAttribute('dir');
+  });
+
   it('highlights the real target, moves with Next and Back, and completes without touching activation', async () => {
     const user = userEvent.setup();
     localStorage.setItem('tentaship:guidance:v2:s', JSON.stringify({ activation: { paused: true, lastStep: 3, complete: false }, suggestions: false }));
@@ -186,6 +208,25 @@ describe('UGS-01G help launcher and Help & Tutorials', () => {
     expect(screen.getByRole('link', { name: 'Help & Tutorials' })).toHaveAttribute('href', '/dashboard/help');
     await user.click(screen.getByRole('button', { name: 'Learn this page' }));
     expect(await screen.findByTestId('guided-tour')).toHaveAttribute('data-tutorial', 'rewards');
+  });
+
+  it('offers Report an issue in the help menu only where the panel is mounted, and asks it to open', async () => {
+    const user = userEvent.setup();
+    localStorage.setItem('tentaship:guidance:v2:s', JSON.stringify({ suggestions: false }));
+    const asked = vi.fn();
+    window.addEventListener('tentaship:open-report-issue', asked);
+    const { unmount } = render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><GuidanceLauncher /></GuidanceProvider>);
+    await user.click(screen.getByRole('button', { name: 'Help and tutorials' }));
+    expect(screen.queryByRole('button', { name: 'Report an issue' })).not.toBeInTheDocument();
+    unmount();
+    const mount = document.body.appendChild(document.createElement('div'));
+    mount.setAttribute('data-testid', 'report-issue');
+    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><GuidanceLauncher /></GuidanceProvider>);
+    await user.click(screen.getByRole('button', { name: 'Help and tutorials' }));
+    await user.click(await screen.findByRole('button', { name: 'Report an issue' }));
+    expect(asked).toHaveBeenCalledTimes(1);
+    window.removeEventListener('tentaship:open-report-issue', asked);
+    mount.remove();
   });
 
   it('says so when the page has no tutorial', async () => {

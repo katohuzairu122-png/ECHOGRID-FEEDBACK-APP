@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { tutorialForPath } from '@/lib/guidance/registry';
 import { HELP_ROUTES, RESUME_QUERY } from '@/lib/guidance/routes';
+import { OPEN_REPORT_EVENT } from '@/lib/quality-report-routes';
 import { useGuidance } from './guidance-provider';
 
 const item = 'flex min-h-11 w-full items-center rounded-md px-3 text-start text-sm hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-brand-600';
@@ -17,13 +18,17 @@ const item = 'flex min-h-11 w-full items-center rounded-md px-3 text-start text-
 export function GuidanceLauncher() {
   const guidance = useGuidance();
   const t = useTranslations('loyalty.guidance');
+  const report = useTranslations('common.reportIssue');
   const pathname = usePathname() ?? '/';
   const [open, setOpen] = useState(false);
+  const [canReport, setCanReport] = useState(false);
   const menuId = useId();
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => { setOpen(false); }, [pathname]);
+  // Offered only where the panel is actually mounted (control on, not an excluded page).
+  useEffect(() => { if (open) setCanReport(!!document.querySelector('[data-testid="report-issue"]')); }, [open]);
   useEffect(() => {
     if (!open) return;
     const onPointer = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -59,6 +64,9 @@ export function GuidanceLauncher() {
           )}
           {resume ? <Link className={item} href={`${resume.href}?${RESUME_QUERY}`}>{t('resume')}</Link> : null}
           <Link className={item} href={HELP_ROUTES[guidance.workspace]}>{t('launcher.center')}</Link>
+          {canReport ? (
+            <button type="button" className={item} onClick={() => { setOpen(false); window.dispatchEvent(new Event(OPEN_REPORT_EVENT)); }}>{report('title')}</button>
+          ) : null}
         </div>
       ) : null}
     </div>

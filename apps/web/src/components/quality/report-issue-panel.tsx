@@ -8,6 +8,7 @@ import { QUALITY_ANONYMOUS_DESCRIPTION_MAX, QUALITY_DESCRIPTION_MAX, QUALITY_REP
 import { Button, Select, Textarea } from '@/components/ui';
 import { isAnonymousReportRoute, isReportPanelExcludedRoute } from '@/lib/quality-report-routes';
 import { submitQualityReportAction, type QualityReportState } from '@/lib/actions/quality-report';
+import { OPEN_REPORT_EVENT } from '@/lib/quality-report-routes';
 
 const INITIAL: QualityReportState = {};
 
@@ -40,6 +41,12 @@ export function ReportIssuePanel({ anonymous = false, attachments = false }: { a
   const wasOpen = useRef(false);
   const id = useId();
 
+  // The help menu (UGS-01G) can ask for the panel to open, so there is one help entry point on a phone.
+  useEffect(() => {
+    const onRequest = () => setOpen(true);
+    window.addEventListener(OPEN_REPORT_EVENT, onRequest);
+    return () => window.removeEventListener(OPEN_REPORT_EVENT, onRequest);
+  }, []);
   useEffect(() => { if (open) { setDevice(detectDevice()); headingRef.current?.focus(); } }, [open]);
   // Focus returns to the trigger after the panel closes (the trigger is not mounted while the panel is open).
   useEffect(() => { if (!open && wasOpen.current) triggerRef.current?.focus(); wasOpen.current = open; }, [open]);
@@ -55,8 +62,9 @@ export function ReportIssuePanel({ anonymous = false, attachments = false }: { a
     : state.error === 'invalid' ? t('invalid') : state.error === 'limit' ? t('limit') : state.error === 'unavailable' ? t('unavailable') : null;
   const close = () => setOpen(false);
 
+  // Below 1024 px the workspace bottom bar is fixed at the bottom edge: sit above it (and the safe area) so the button never covers its last tab.
   return (
-    <div className="fixed bottom-3 end-3 z-40 print:hidden" data-testid="report-issue">
+    <div className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] end-3 z-40 print:hidden lg:bottom-3" data-testid="report-issue">
       {!open ? (
         <button ref={triggerRef} type="button" onClick={() => setOpen(true)} aria-expanded={false} aria-controls={`${id}-panel`}
           className="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-900 shadow-sm hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
@@ -64,7 +72,7 @@ export function ReportIssuePanel({ anonymous = false, attachments = false }: { a
         </button>
       ) : (
         <section id={`${id}-panel`} aria-labelledby={`${id}-title`} onKeyDown={(e) => { if (e.key === 'Escape') close(); }}
-          className="w-[min(22rem,calc(100vw-1.5rem))] max-h-[80vh] overflow-y-auto rounded-lg border border-neutral-300 bg-white p-4 text-neutral-900 shadow-lg">
+          className="w-[min(22rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-9rem)] overflow-y-auto lg:max-h-[80vh] rounded-lg border border-neutral-300 bg-white p-4 text-neutral-900 shadow-lg">
           <div className="flex items-start justify-between gap-2">
             <h2 id={`${id}-title`} ref={headingRef} tabIndex={-1} className="text-base font-semibold focus:outline-none">{t('title')}</h2>
             <button type="button" onClick={close} className="rounded px-2 py-1 text-sm text-neutral-700 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">{t('close')}</button>
