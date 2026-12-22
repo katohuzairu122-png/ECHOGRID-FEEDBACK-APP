@@ -232,5 +232,7 @@ test('manager and staff: dashboard routes are clean and permission-filtered', as
     const extra = dash(set).filter((l) => !ownerNav.has(l));
     expect(extra, `${role} sees destinations the owner does not`).toEqual([]);
   }
+  // Staff keep Serve customers as their own entry; for managers it lives inside Loyalty, so it is not a menu link of its own.
+  navByRole.Manager!.add('/dashboard/loyalty/scan');
   expect(dash(navByRole.Staff!).filter((l) => !navByRole.Manager!.has(l))).toEqual([]);
 });
