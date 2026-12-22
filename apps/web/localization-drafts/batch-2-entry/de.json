@@ -3315,6 +3315,158 @@
         "join": "Einem Unternehmen beitreten, das Sie besuchen",
         "joinHint": "Scannen Sie den QR-Code an der Theke oder öffnen Sie den Beitrittslink."
       }
+    },
+    "surveyFormats": {
+      "gallery": {
+        "heading": "Umfrageformat wählen",
+        "hint": "Wählen Sie die Antwortform, die am besten zu dem passt, was Sie erfahren möchten. Jede Umfrage verwendet ein Format.",
+        "step": "Format"
+      },
+      "multiple_choice": {
+        "name": "Mehrfachauswahl",
+        "description": "Lassen Sie eine Antwort auswählen."
+      },
+      "yes_no": {
+        "name": "Ja / Nein",
+        "description": "Eine schnelle Ja-Nein-Antwort einholen."
+      },
+      "rating_scale": {
+        "name": "Bewertungsskala",
+        "description": "Eine Meinung auf einer Skala messen."
+      },
+      "open_ended": {
+        "name": "Offene Frage",
+        "description": "Schriftliche Rückmeldungen sammeln."
+      },
+      "checklist": {
+        "name": "Checkliste",
+        "description": "Mehrere Antworten auswählen lassen."
+      },
+      "visual_reaction": {
+        "name": "Visuelle Reaktion",
+        "description": "Ein schnelles Gefühl oder eine Reaktion erfassen."
+      },
+      "ranking": {
+        "name": "Rangfolge",
+        "description": "Herausfinden, was am meisten bevorzugt wird."
+      },
+      "defaults": {
+        "yes": "Ja",
+        "no": "Nein",
+        "notSure": "Nicht sicher",
+        "ratingLow": "Sehr schlecht",
+        "ratingHigh": "Ausgezeichnet",
+        "rankTop": "Am liebsten",
+        "rankBottom": "Am wenigsten gern",
+        "reaction1": "Sehr unzufrieden",
+        "reaction2": "Unzufrieden",
+        "reaction3": "Neutral",
+        "reaction4": "Zufrieden",
+        "reaction5": "Sehr zufrieden"
+      },
+      "editor": {
+        "questionN": "Frage {n}",
+        "required": "Pflichtfeld",
+        "addQuestion": "Frage hinzufügen",
+        "removeQuestion": "Frage entfernen",
+        "moveUp": "Nach oben",
+        "moveDown": "Nach unten",
+        "optionN": "Option {n}",
+        "addOption": "Option hinzufügen",
+        "removeOption": "Entfernen",
+        "randomize": "Optionen in zufälliger Reihenfolge zeigen",
+        "labelYes": "Beschriftung für Ja",
+        "labelNo": "Beschriftung für Nein",
+        "includeNotSure": "Neutrale Antwort „Nicht sicher“ hinzufügen",
+        "labelNotSure": "Beschriftung für „Nicht sicher“",
+        "min": "Niedrigster Wert",
+        "max": "Höchster Wert",
+        "step": "Schrittweite",
+        "lowLabel": "Beschriftung unteres Ende",
+        "highLabel": "Beschriftung oberes Ende",
+        "display": "Darstellung",
+        "displayNumber": "Zahlen",
+        "displayStar": "Sterne",
+        "mode": "Antwortlänge",
+        "modeShort": "Kurzer Text",
+        "modeLong": "Langer Text",
+        "minLength": "Mindestzeichen",
+        "maxLength": "Höchstzeichen",
+        "placeholder": "Platzhalter (optional)",
+        "minSelections": "Mindestauswahl",
+        "maxSelections": "Höchstauswahl",
+        "reactionHint": "Jede Reaktion hat ein Bild und eine Textbeschriftung. Die Beschriftung wird immer angezeigt und vorgelesen, die Bedeutung hängt also nie allein vom Bild ab.",
+        "symbol": "Bild",
+        "reactionLabel": "Beschriftung {n}",
+        "addReaction": "Reaktion hinzufügen",
+        "rankAll": "Teilnehmende ordnen alle Optionen",
+        "maxRanked": "Anzahl der obersten Optionen zum Ordnen",
+        "topLabel": "Beschriftung oben",
+        "bottomLabel": "Beschriftung unten"
+      },
+      "issue": {
+        "formatRequired": "Wählen Sie ein Umfrageformat.",
+        "generic": "Prüfen Sie die Einstellungen dieser Frage",
+        "textRequired": "Formulieren Sie die Frage",
+        "labelRequired": "Jede Option braucht eine Beschriftung",
+        "optionsDuplicate": "Die Optionen müssen sich voneinander unterscheiden",
+        "notSureLabelRequired": "Geben Sie die Beschriftung für „Nicht sicher“ ein",
+        "maxAboveMin": "Der höchste Wert muss über dem niedrigsten liegen",
+        "stepNotAligned": "Die Schrittweite muss den Bereich gleichmäßig teilen",
+        "pointsRange": "Eine Skala braucht zwischen 2 und 10 Punkte",
+        "starsIncompatible": "Sterne brauchen eine Skala ab 1 in Schritten von 1, bis höchstens 7",
+        "maxBelowMin": "Das Maximum darf nicht unter dem Minimum liegen",
+        "shortTooLong": "Kurzer Text ist auf 300 Zeichen begrenzt",
+        "selectionsExceedOptions": "Die Auswahl darf die Zahl der Optionen nicht übersteigen",
+        "partialNeedsFewer": "Um nur die obersten Optionen zu ordnen, wählen Sie eine Zahl unter der Zahl der Optionen",
+        "questionRef": "Frage {n}"
+      },
+      "respond": {
+        "required": "Pflichtfeld",
+        "optional": "Optional",
+        "previewBlocked": "Vervollständigen Sie die markierten Einstellungen, um die Vorschau zu sehen.",
+        "charCount": "{count} / {max}",
+        "scalePoint": "{value} von {max}",
+        "rankTop": "Oben: {label}",
+        "rankTopDefault": "Setzen Sie Ihre erste Wahl nach oben.",
+        "rankBottom": "Unten: {label}",
+        "rankTopN": "Nur Ihre obersten {count} werden gezählt.",
+        "rankPosition": "Platz {position} von {total}",
+        "rankNotCounted": "Nicht gezählt",
+        "moveUp": "{option} nach oben",
+        "moveDown": "{option} nach unten",
+        "rankConfirm": "Diese Reihenfolge verwenden",
+        "rankConfirmed": "Reihenfolge gespeichert",
+        "rankSet": "Ihre Reihenfolge wird gesendet.",
+        "rankNotSet": "Verwenden Sie die Pfeile oder bestätigen Sie die angezeigte Reihenfolge.",
+        "selectedOfMax": "{count} von {max} ausgewählt",
+        "selectedCount": "{count} ausgewählt",
+        "selectAtLeast": "mindestens {min} wählen"
+      },
+      "summary": {
+        "noData": "Noch keine Antworten.",
+        "multiNote": "{count} Teilnehmende. Mehrere Antworten sind erlaubt, daher können die Prozentwerte zusammen mehr als 100 % ergeben.",
+        "choiceNote": "{count} Antworten. Die Prozentwerte beziehen sich auf die abgegebenen Antworten.",
+        "unlisted": "{count} Antworten entsprachen einer Option, die nicht mehr aufgeführt ist.",
+        "mean": "Durchschnitt",
+        "median": "Median",
+        "sample": "Antworten",
+        "showingLatest": "Die letzten {shown} von {total} Antworten werden angezeigt.",
+        "option": "Option",
+        "meanRank": "Mittlerer Rang",
+        "timesRanked": "Anzahl Rangvergaben",
+        "positionN": "Rang {n}",
+        "rankMethod": "Methode: mittlerer Rang aus {count} Rangfolgen. Jede teilnehmende Person ordnet die Optionen; Platz 1 ist „{top}“. Ein niedrigerer mittlerer Rang bedeutet näher an der Spitze. Eine Option, die jemand nicht geordnet hat, fließt nicht in ihren Durchschnitt ein.",
+        "rankTopDefault": "am liebsten",
+        "rankPartial": "Die Teilnehmenden haben nur ihre obersten Optionen geordnet, daher unterscheidet sich die Zahl der Rangfolgen je Option.",
+        "truncated": "Es gibt mehr Antworten, als auf einmal zusammengefasst werden können. Diese Zahlen beschreiben nur die neuesten Antworten.",
+        "textRedacted": "Einzelne Antworten erscheinen unter „Antworten“, wofür die Berechtigung für Antworten nötig ist.",
+        "textRedactedLink": "Antworten öffnen"
+      },
+      "nav": {
+        "create": "Umfrage erstellen",
+        "insights": "Auswertung"
+      }
     }
   },
   "messaging": {

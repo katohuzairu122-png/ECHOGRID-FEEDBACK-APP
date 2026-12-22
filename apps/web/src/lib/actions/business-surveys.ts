@@ -2,7 +2,7 @@
 
 import { getActiveBusiness } from '@/lib/business';
 import { apiFetch, ApiError } from '@/lib/api-client';
-import { parseDraft, toCampaignPayload, toVersionPayload, validateDraft } from '@/lib/survey-builder';
+import { parseDraft, toCampaignPayload, toFormatVersionPayload, toVersionPayload, validateDraft } from '@/lib/survey-builder';
 
 /**
  * SURVEYS-FINAL-01 business survey actions. Authorization is the API's (survey:manage on every write, business-scoped); these only
@@ -44,10 +44,10 @@ export async function saveSurveyAction(_prev: SurveyActionState, form: FormData)
   let surveyId = draft.surveyId;
   try {
     if (!surveyId) {
-      const created = await apiFetch<{ id: string }>('/surveys', { ...opts, method: 'POST', body: JSON.stringify({ name: draft.name.trim() }) });
+      const created = await apiFetch<{ id: string }>('/surveys', { ...opts, method: 'POST', body: JSON.stringify({ name: draft.name.trim(), ...(draft.mode === 'format' && draft.format ? { format: draft.format } : {}) }) });
       surveyId = created.id;
     }
-    const created = await apiFetch<{ version: { id: string } }>(`/surveys/${surveyId}/versions`, { ...opts, method: 'POST', body: JSON.stringify(toVersionPayload(draft)) });
+    const created = await apiFetch<{ version: { id: string } }>(`/surveys/${surveyId}/versions`, { ...opts, method: 'POST', body: JSON.stringify(draft.mode === 'format' ? toFormatVersionPayload(draft) : toVersionPayload(draft)) });
     const version = created.version;
     if (!draft.publishNow) return { ok: true, surveyId };
     await apiFetch(`/surveys/${surveyId}/versions/${version.id}/publish`, { ...opts, method: 'POST' });

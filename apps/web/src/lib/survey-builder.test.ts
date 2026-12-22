@@ -64,3 +64,27 @@ describe('templates', () => {
     }
   });
 });
+
+describe('SURVEY-01 format mode', () => {
+  it('requires a chosen format and a valid configuration before saving', async () => {
+    const { defaultFormatConfig } = await import('@echo-grid-feedback/shared-types');
+    const draft = { ...emptyDraft(), mode: 'format' as const, name: 'N', title: 'T' };
+    expect(validateDraft(draft).map((i) => i.code)).toContain('formatRequired');
+    const withFormat = { ...draft, format: 'ranking' as const, formatConfig: defaultFormatConfig('ranking') };
+    expect(validateDraft(withFormat).some((i) => i.code === 'formatInvalid')).toBe(true);
+    const cfg = defaultFormatConfig('yes_no');
+    (cfg.questions[0] as { text: string }).text = 'Recommend us?';
+    expect(validateDraft({ ...draft, format: 'yes_no' as const, formatConfig: cfg })).toEqual([]);
+  });
+
+  it('round-trips format fields through the posted draft and refuses a format draft without configuration', async () => {
+    const { defaultFormatConfig } = await import('@echo-grid-feedback/shared-types');
+    const cfg = defaultFormatConfig('checklist');
+    const draft = { ...emptyDraft(), mode: 'format' as const, format: 'checklist' as const, formatConfig: cfg, name: 'N', title: 'T' };
+    const parsed = parseDraft(JSON.stringify(draft));
+    expect(parsed?.mode).toBe('format');
+    expect(parsed?.format).toBe('checklist');
+    expect(parseDraft(JSON.stringify({ ...draft, formatConfig: null }))).toBeNull();
+    expect(parseDraft(JSON.stringify({ ...draft, format: 'bogus' }))).toBeNull();
+  });
+});

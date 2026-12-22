@@ -68,7 +68,7 @@ const invariantBrandCopy = new Map([
   [`${community}.feed.eyebrow`, 'Tentaship Community'],
   [`${community}.feed.official`, 'Tentaship'],
 ]);
-const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+']]);
+const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+'], ['loyalty.surveyFormats.respond.charCount', '{count} / {max}']]);
 const displayNameCharacterCopy = new Set([
   `${customer}.profile.displayNameHint`,
   `${customer}.profile.errors.invalid_name`,
@@ -120,6 +120,27 @@ const structuredCopy = new Map([
   ['b2b.termsConsole.confirmActivation', ['version']],
   ['b2b.termsConsole.confirmActivationSupersedes', ['version', 'previous']],
   ['loyalty.richEditor.logoAlt', ['name']],
+  ['loyalty.surveyFormats.editor.questionN', ['n']],
+  ['loyalty.surveyFormats.editor.optionN', ['n']],
+  ['loyalty.surveyFormats.editor.reactionLabel', ['n']],
+  ['loyalty.surveyFormats.issue.questionRef', ['n']],
+  ['loyalty.surveyFormats.respond.charCount', ['count', 'max']],
+  ['loyalty.surveyFormats.respond.scalePoint', ['value', 'max']],
+  ['loyalty.surveyFormats.respond.rankTop', ['label']],
+  ['loyalty.surveyFormats.respond.rankBottom', ['label']],
+  ['loyalty.surveyFormats.respond.rankTopN', ['count']],
+  ['loyalty.surveyFormats.respond.rankPosition', ['position', 'total']],
+  ['loyalty.surveyFormats.respond.moveUp', ['option']],
+  ['loyalty.surveyFormats.respond.moveDown', ['option']],
+  ['loyalty.surveyFormats.respond.selectedOfMax', ['count', 'max']],
+  ['loyalty.surveyFormats.respond.selectedCount', ['count']],
+  ['loyalty.surveyFormats.respond.selectAtLeast', ['min']],
+  ['loyalty.surveyFormats.summary.multiNote', ['count']],
+  ['loyalty.surveyFormats.summary.choiceNote', ['count']],
+  ['loyalty.surveyFormats.summary.unlisted', ['count']],
+  ['loyalty.surveyFormats.summary.showingLatest', ['shown', 'total']],
+  ['loyalty.surveyFormats.summary.positionN', ['n']],
+  ['loyalty.surveyFormats.summary.rankMethod', ['count', 'top']],
   ['loyalty.guidance.stepOf', ['current', 'total']],
   ['loyalty.guidance.business.steps.programme.body', ['currency']],
   ['loyalty.guidance.business.steps.rewards.count', ['count']],
@@ -491,7 +512,9 @@ export function validateDraft(locale, draft, source) {
       }
       if (!validCopy(key, original, 'en')) errors.push(`en:${key}: source does not match the offline message contract`);
       if (!validCopy(key, value, locale)) errors.push(`${locale}:${key}: ${structuredCopy.has(key) ? 'invalid structured message' : 'invalid plain-text message'}`);
-      if (value === original.trim()) errors.push(`${locale}:${key}: unchanged English`);
+      // Short loan words and cognates ("Format", "Median", "Neutral") are legitimately identical in some languages; only the survey-format catalogue is exempt.
+      const cognateOk = key.startsWith('loyalty.surveyFormats.') && value.length <= 24 && /^[\p{Script=Latin}\s]+$/u.test(value.replace(/\{\w+\}/g, ""));
+      if (value === original.trim() && !cognateOk) errors.push(`${locale}:${key}: unchanged English`);
       if (original.includes(brand) && !value.includes(brand)) errors.push(`${locale}:${key}: missing product name`);
       if (key === 'loyalty.programmes.types.LP-03.example' && !/\bKWD\b/u.test(value)) errors.push(`${locale}:${key}: currency example changed`);
       if (/^loyalty\.programmes\.types\.LP-0[58]\.example$/.test(key) &&
@@ -642,7 +665,7 @@ export function readEntryReview() {
     kioskTerminals: messages.loyalty.kioskTerminals, kioskOperational: messages.loyalty.kioskOperational,
     loyaltyAnalytics: messages.loyalty.loyaltyAnalytics, directory: messages.loyalty.directory,
     redemptionSchedule: messages.loyalty.redemptionSchedule,
-    guidance: messages.loyalty.guidance,
+    guidance: messages.loyalty.guidance, surveyFormats: messages.loyalty.surveyFormats,
     programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,

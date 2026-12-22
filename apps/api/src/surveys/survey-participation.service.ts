@@ -1,8 +1,8 @@
+import { checkAnswer } from '@echo-grid-feedback/shared-types';
 import type {
   StartSurveyParticipationInput,
   SubmitSurveyParticipationInput,
   SurveyAnswerInput,
-  SurveyQuestionValidation,
 } from '@echo-grid-feedback/shared-types';
 import { sql } from 'drizzle-orm';
 import type { Database, Transaction } from '../db/client';
@@ -41,84 +41,13 @@ async function hashSubmission(answers: SurveyAnswerInput[]): Promise<string> {
   return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export function assertAnswerValue(question: SurveyQuestion, value: SurveyAnswerInput['value']): void {
-  const validation = (question.validation ?? {}) as SurveyQuestionValidation;
-  const fail = (message: string): never => {
-    throw new AppError(message, 422, 'SURVEY_ANSWER_INVALID', {
-      questionId: question.id,
-      questionKey: question.key,
-    });
-  };
-
-  if (question.type === 'text' || question.type === 'textarea') {
-    if (typeof value !== 'string') fail('This survey answer must be text.');
-    const textValue = value as string;
-    // DEV-68: a required answer must carry meaningful content even if the
-    // published question did not specify a minimum character length.
-    if (question.required && textValue.trim().length === 0) {
-      fail('A required survey text answer cannot be blank.');
-    }
-    if (validation.minLength !== undefined && textValue.length < validation.minLength) {
-      fail('This survey answer is shorter than allowed.');
-    }
-    if (validation.maxLength !== undefined && textValue.length > validation.maxLength) {
-      fail('This survey answer is longer than allowed.');
-    }
-    return;
+export function assertAnswerValue(question: SurveyQuestion, value: SurveyAnswerInput['value']): SurveyAnswerInput['value'] {
+  // SURVEY-01: one shared validator (shared-types `checkAnswer`) serves every legacy type and every format module.
+  const result = checkAnswer(question, value);
+  if (!result.ok) {
+    throw new AppError(result.message, 422, 'SURVEY_ANSWER_INVALID', { questionId: question.id, questionKey: question.key });
   }
-
-  if (question.type === 'number' || question.type === 'rating') {
-    if (typeof value !== 'number' || !Number.isFinite(value)) {
-      fail('This survey answer must be a number.');
-    }
-    const numericValue = value as number;
-    if (question.type === 'rating' && !Number.isInteger(numericValue)) {
-      fail('This survey rating must be an integer.');
-    }
-    if (validation.min !== undefined && numericValue < validation.min) {
-      fail('This survey answer is below the allowed minimum.');
-    }
-    if (validation.max !== undefined && numericValue > validation.max) {
-      fail('This survey answer is above the allowed maximum.');
-    }
-    return;
-  }
-
-  if (question.type === 'boolean') {
-    if (typeof value !== 'boolean') fail('This survey answer must be true or false.');
-    return;
-  }
-
-  const options = question.options ?? [];
-  if (question.type === 'single_choice') {
-    if (typeof value !== 'string') {
-      fail('This survey answer is not one of the allowed options.');
-    }
-    const selected = value as string;
-    if (!options.includes(selected)) {
-      fail('This survey answer is not one of the allowed options.');
-    }
-    return;
-  }
-
-  if (question.type === 'multi_choice') {
-    if (!Array.isArray(value) || value.some((item) => typeof item !== 'string')) {
-      fail('This survey answer must be a list of allowed options.');
-    }
-    const selected = value as string[];
-    if (question.required && selected.length === 0) {
-      fail('A required survey choice answer cannot be empty.');
-    }
-    if (
-      new Set(selected).size !== selected.length ||
-      selected.some((item: string) => !options.includes(item))
-    ) {
-      fail('This survey answer contains duplicate or invalid options.');
-    }
-    return;
-  }
-
-  fail('Unsupported survey question type.');
+  return result.value;
 }
 
 export async function assertSurveyAudienceEligible(
@@ -413,6 +342,7 @@ export class SurveyParticipationService {
       const questions = await repos.surveys.listQuestions(version.id);
       const byId = new Map(questions.map((question) => [question.id, question]));
       const seen = new Set<string>();
+      const normalizedValues = new Map<string, SurveyAnswerInput['value']>();
 
       for (const answer of input.answers) {
         if (seen.has(answer.questionId)) {
@@ -433,7 +363,7 @@ export class SurveyParticipationService {
             { questionId: answer.questionId },
           );
         }
-        assertAnswerValue(question, answer.value);
+        normalizedValues.set(answer.questionId, assertAnswerValue(question, answer.value));
       }
 
       const missingRequired = questions.find(
@@ -473,7 +403,10 @@ export class SurveyParticipationService {
             questionKey: question.key,
             questionLabel: question.label,
             questionType: question.type,
-            value: normalizeAnswerValue(answer.value),
+            // Checklist answers are stored sorted (a set); a ranking keeps the respondent's order (it IS the answer).
+            value: question.type === 'ranking'
+              ? (normalizedValues.get(answer.questionId) ?? answer.value)
+              : normalizeAnswerValue(normalizedValues.get(answer.questionId) ?? answer.value),
           };
         }),
         submissionPayloadHash,

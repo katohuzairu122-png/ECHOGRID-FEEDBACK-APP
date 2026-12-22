@@ -3315,6 +3315,158 @@
         "join": "Bergabung dengan bisnis yang Anda kunjungi",
         "joinHint": "Pindai kode QR-nya di kasir atau buka tautan pendaftarannya."
       }
+    },
+    "surveyFormats": {
+      "gallery": {
+        "heading": "Pilih format survei",
+        "hint": "Pilih pengalaman menjawab yang paling sesuai dengan apa yang ingin Anda ketahui. Setiap survei memakai satu format.",
+        "step": "Format"
+      },
+      "multiple_choice": {
+        "name": "Pilihan ganda",
+        "description": "Biarkan orang memilih satu jawaban."
+      },
+      "yes_no": {
+        "name": "Ya / Tidak",
+        "description": "Kumpulkan jawaban biner dengan cepat."
+      },
+      "rating_scale": {
+        "name": "Skala penilaian",
+        "description": "Ukur pendapat pada sebuah skala."
+      },
+      "open_ended": {
+        "name": "Jawaban terbuka",
+        "description": "Kumpulkan masukan tertulis."
+      },
+      "checklist": {
+        "name": "Daftar centang",
+        "description": "Biarkan orang memilih beberapa jawaban."
+      },
+      "visual_reaction": {
+        "name": "Reaksi visual",
+        "description": "Tangkap perasaan atau reaksi cepat."
+      },
+      "ranking": {
+        "name": "Peringkat",
+        "description": "Cari tahu apa yang paling disukai orang."
+      },
+      "defaults": {
+        "yes": "Ya",
+        "no": "Tidak",
+        "notSure": "Tidak yakin",
+        "ratingLow": "Sangat buruk",
+        "ratingHigh": "Luar biasa",
+        "rankTop": "Paling disukai",
+        "rankBottom": "Paling tidak disukai",
+        "reaction1": "Sangat tidak puas",
+        "reaction2": "Tidak puas",
+        "reaction3": "Netral",
+        "reaction4": "Puas",
+        "reaction5": "Sangat puas"
+      },
+      "editor": {
+        "questionN": "Pertanyaan {n}",
+        "required": "Wajib",
+        "addQuestion": "Tambah pertanyaan",
+        "removeQuestion": "Hapus pertanyaan",
+        "moveUp": "Naikkan",
+        "moveDown": "Turunkan",
+        "optionN": "Opsi {n}",
+        "addOption": "Tambah opsi",
+        "removeOption": "Hapus",
+        "randomize": "Tampilkan opsi dalam urutan acak",
+        "labelYes": "Label untuk ya",
+        "labelNo": "Label untuk tidak",
+        "includeNotSure": "Tambahkan jawaban netral “tidak yakin”",
+        "labelNotSure": "Label untuk tidak yakin",
+        "min": "Nilai terendah",
+        "max": "Nilai tertinggi",
+        "step": "Langkah",
+        "lowLabel": "Label ujung bawah",
+        "highLabel": "Label ujung atas",
+        "display": "Tampilan",
+        "displayNumber": "Angka",
+        "displayStar": "Bintang",
+        "mode": "Panjang jawaban",
+        "modeShort": "Teks pendek",
+        "modeLong": "Teks panjang",
+        "minLength": "Jumlah karakter minimum",
+        "maxLength": "Jumlah karakter maksimum",
+        "placeholder": "Teks contoh (opsional)",
+        "minSelections": "Pilihan minimum",
+        "maxSelections": "Pilihan maksimum",
+        "reactionHint": "Setiap reaksi memiliki gambar dan label teks. Label selalu ditampilkan dan dibacakan, sehingga maknanya tidak pernah bergantung pada gambar saja.",
+        "symbol": "Gambar",
+        "reactionLabel": "Label {n}",
+        "addReaction": "Tambah reaksi",
+        "rankAll": "Responden meranking semua opsi",
+        "maxRanked": "Jumlah opsi teratas yang diranking",
+        "topLabel": "Label ujung atas",
+        "bottomLabel": "Label ujung bawah"
+      },
+      "issue": {
+        "formatRequired": "Pilih format survei.",
+        "generic": "Periksa pengaturan pertanyaan ini",
+        "textRequired": "Tulis pertanyaannya",
+        "labelRequired": "Setiap opsi membutuhkan label",
+        "optionsDuplicate": "Opsi harus berbeda satu sama lain",
+        "notSureLabelRequired": "Tulis label untuk jawaban tidak yakin",
+        "maxAboveMin": "Nilai tertinggi harus di atas nilai terendah",
+        "stepNotAligned": "Langkah harus membagi rentang secara merata",
+        "pointsRange": "Skala membutuhkan 2 sampai 10 poin",
+        "starsIncompatible": "Bintang membutuhkan skala mulai dari 1 dengan langkah 1, hingga 7",
+        "maxBelowMin": "Maksimum tidak boleh di bawah minimum",
+        "shortTooLong": "Teks pendek dibatasi 300 karakter",
+        "selectionsExceedOptions": "Pilihan tidak boleh melebihi jumlah opsi",
+        "partialNeedsFewer": "Untuk meranking hanya opsi teratas, pilih angka yang lebih kecil dari jumlah opsi",
+        "questionRef": "pertanyaan {n}"
+      },
+      "respond": {
+        "required": "Wajib",
+        "optional": "Opsional",
+        "previewBlocked": "Lengkapi pengaturan yang ditandai untuk melihat pratinjau.",
+        "charCount": "{count} / {max}",
+        "scalePoint": "{value} dari {max}",
+        "rankTop": "Atas: {label}",
+        "rankTopDefault": "Taruh pilihan pertama Anda di atas.",
+        "rankBottom": "Bawah: {label}",
+        "rankTopN": "Hanya {count} teratas Anda yang dihitung.",
+        "rankPosition": "Posisi {position} dari {total}",
+        "rankNotCounted": "Tidak dihitung",
+        "moveUp": "Naikkan {option}",
+        "moveDown": "Turunkan {option}",
+        "rankConfirm": "Gunakan urutan ini",
+        "rankConfirmed": "Urutan disimpan",
+        "rankSet": "Urutan Anda akan dikirim.",
+        "rankNotSet": "Gunakan tanda panah, atau konfirmasi urutan yang ditampilkan.",
+        "selectedOfMax": "{count} dari {max} dipilih",
+        "selectedCount": "{count} dipilih",
+        "selectAtLeast": "pilih minimal {min}"
+      },
+      "summary": {
+        "noData": "Belum ada jawaban.",
+        "multiNote": "{count} responden. Beberapa jawaban diperbolehkan, sehingga persentase bisa berjumlah lebih dari 100%.",
+        "choiceNote": "{count} jawaban. Persentase dihitung dari jawaban yang diberikan.",
+        "unlisted": "{count} jawaban cocok dengan opsi yang tidak lagi tercantum.",
+        "mean": "Rata-rata",
+        "median": "Median",
+        "sample": "Jawaban",
+        "showingLatest": "Menampilkan {shown} jawaban terbaru dari {total}.",
+        "option": "Opsi",
+        "meanRank": "Peringkat rata-rata",
+        "timesRanked": "Jumlah diranking",
+        "positionN": "Peringkat {n}",
+        "rankMethod": "Metode: peringkat rata-rata dari {count} peringkat. Setiap responden mengurutkan opsi; posisi 1 adalah “{top}”. Peringkat rata-rata yang lebih rendah berarti lebih dekat ke atas. Opsi yang tidak diranking oleh seorang responden tidak dihitung dalam rata-ratanya.",
+        "rankTopDefault": "paling disukai",
+        "rankPartial": "Responden hanya meranking opsi teratas mereka, sehingga jumlah peringkat berbeda untuk setiap opsi.",
+        "truncated": "Jawabannya lebih banyak daripada yang dapat diringkas sekaligus. Angka-angka ini hanya menggambarkan jawaban terbaru.",
+        "textRedacted": "Jawaban individual ditampilkan di Jawaban, yang memerlukan izin jawaban.",
+        "textRedactedLink": "Buka Jawaban"
+      },
+      "nav": {
+        "create": "Buat survei",
+        "insights": "Wawasan"
+      }
     }
   },
   "messaging": {
