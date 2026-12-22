@@ -213,7 +213,7 @@
   position: sticky;
   bottom: 0;
   z-index: 30;
-  background: var(--ws-chrome);
+  background: var(--ws-canvas);
   border-top: 1px solid var(--ws-border);
   max-height: 60svh;
   overflow-y: auto;
