@@ -38,6 +38,7 @@ export function loyaltySubnavEntries(access: MyAccess): { href: string; key: Sub
 /** Shared staff navigation across account, tier, campaign, QR and settings screens. */
 export async function LoyaltySubnav() {
   const t = await getTranslations('loyalty.staff.subnav');
+  const nav = await getTranslations('dashboard.nav');
   const access = await getMyAccess();
   // Counter staff work from Serve customers; the administrative sub-navigation is not shown to them.
   if (classifyWorkspace(access) === 'cashier') return null;

@@ -159,12 +159,14 @@ describe('DashboardNav presentation', () => {
     const sidebar = container.querySelector('aside nav')!;
     const user = userEvent.setup();
     const bar = container.querySelector('nav[class*="bottomNav"]')!;
-    // NAV-D02: the mobile bar reads Loyalty, Serve customers, Messages (directly reachable), then the dedicated Menu.
+    // The mobile bar reads Loyalty, Messages, Community (directly reachable), then the dedicated Menu. Serve customers lives INSIDE Loyalty for
+    // owners and managers (the Loyalty sub-navigation), so it is not a separate entry here; the cashier keeps it as the home.
     expect(Array.from(bar.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual([
       '/dashboard/loyalty',
-      '/dashboard/loyalty/scan',
       '/dashboard/messages',
+      '/dashboard/community',
     ]);
+    expect(sidebar.querySelector('a[href="/dashboard/loyalty/scan"]')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'nav.menuTitle' }));
     const sheet = screen.getByRole('dialog');
     for (const href of [
@@ -173,7 +175,6 @@ describe('DashboardNav presentation', () => {
       '/dashboard/branches',
       '/dashboard/feedback',
       '/dashboard/loyalty',
-      '/dashboard/loyalty/scan',
       '/dashboard/messages',
       '/dashboard/analytics',
       '/dashboard/notifications',
