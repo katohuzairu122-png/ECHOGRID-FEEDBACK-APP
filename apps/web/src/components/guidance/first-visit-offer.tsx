@@ -17,7 +17,7 @@ export function FirstVisitOffer({ tutorialId, onClose }: { tutorialId: string; o
       role="region"
       aria-label={t('launcher.label')}
       data-testid="guidance-offer"
-      className="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md flex-wrap items-center gap-2 rounded-lg border border-neutral-200 bg-white p-3 text-sm text-neutral-900 shadow-lg lg:bottom-6"
+      className="fixed inset-x-3 bottom-[calc(12rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md flex-wrap items-center gap-2 rounded-lg border border-neutral-200 bg-white p-3 text-sm text-neutral-900 shadow-lg lg:bottom-6"
     >
       <p className="min-w-0 flex-1 basis-48">{t('offer.body')}</p>
       <div className="flex gap-2">
