@@ -18,10 +18,12 @@ export function LoyaltySubnavLinks({ items, label }: { items: LoyaltyNavItem[]; 
     .filter((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href;
   return (
+    <div data-tutorial-target="loyalty-subnav">
     <ResponsiveNav
       label={label}
       variant="pills"
       items={items.map((item) => ({ ...item, current: item.href === activeHref, hard: isCameraPath(item.href) }))}
     />
+    </div>
   );
 }

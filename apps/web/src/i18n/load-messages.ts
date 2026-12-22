@@ -26,6 +26,7 @@ const NAMESPACES = [
   'businessCommunity',
   'b2b',
   'legal',
+  'guidance',
 ] as const;
 
 type Messages = Record<string, unknown>;

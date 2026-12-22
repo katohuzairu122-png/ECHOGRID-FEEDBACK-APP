@@ -1,0 +1,186 @@
+{
+  "nav": {
+    "help": "Help & Tutorials",
+    "discover": "Discover"
+  },
+  "overlay": {
+    "progress": "Step {current} of {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Finish",
+    "skip": "Skip",
+    "close": "Close",
+    "goToPage": "Go to this page",
+    "targetMissing": "This item is not on screen right now, so here is the explanation without a highlight."
+  },
+  "wizard": {
+    "stepCounter": "Step {current} of {total}",
+    "later": "Continue later",
+    "done": "Done",
+    "resume": "Resume setup",
+    "resumeNote": "Loyalty setup: {done} of {total} steps done.",
+    "state": {
+      "done": "done",
+      "current": "next",
+      "todo": "to do"
+    }
+  },
+  "businessWizard": {
+    "title": "Set up your loyalty programme",
+    "intro": "Five short steps. Each one opens the real screen, and progress is read from your business so you can stop and resume at any time.",
+    "steps": {
+      "programme": {
+        "title": "Create the programme",
+        "body": "Choose a programme type and name it.",
+        "cta": "Choose a programme"
+      },
+      "earning": {
+        "title": "Set the earning rules",
+        "body": "Say how customers earn. The rules are checked and saved with the programme.",
+        "cta": "Set earning rules"
+      },
+      "rewards": {
+        "title": "Add a reward",
+        "body": "Add at least one reward customers can work towards.",
+        "cta": "Add a reward"
+      },
+      "enrolment": {
+        "title": "Enrol customers",
+        "body": "Create a branch, then show its enrolment QR code so customers can join.",
+        "cta": "Open branches"
+      },
+      "activation": {
+        "title": "Activate the programme",
+        "body": "Review the programme and confirm activation. It is active only when your business shows it as active.",
+        "cta": "Review and activate"
+      }
+    },
+    "completeTitle": "Your loyalty programme is ready.",
+    "completeBody": "Customers can now join and earn. You can change any setting later.",
+    "completeQr": "Show enrollment QR code",
+    "completeServe": "Serve your first customer",
+    "completeWorkspace": "Open loyalty workspace"
+  },
+  "customerWizard": {
+    "title": "Join your first loyalty programme",
+    "intro": "Find a business, join with your consent, then open your loyalty card. You can keep browsing at any time.",
+    "steps": {
+      "find": {
+        "title": "Find a business",
+        "body": "Search for a business, scan its QR code or open its enrolment link.",
+        "cta": "Find a business"
+      },
+      "join": {
+        "title": "Join the programme",
+        "body": "Read the terms and give your consent to join. Nothing is joined without it.",
+        "cta": "Join a programme"
+      },
+      "card": {
+        "title": "Open your loyalty card",
+        "body": "Your balance, rewards and card are in My Loyalty.",
+        "cta": "Open My Loyalty"
+      }
+    }
+  },
+  "help": {
+    "title": "Help & Tutorials",
+    "subtitle": "Learn the parts of the platform you can use.",
+    "gettingStarted": "Getting started",
+    "continueSetup": "Continue getting started",
+    "tutorials": "Tutorials",
+    "none": "No tutorials are available for your role yet.",
+    "start": "Start",
+    "continue": "Continue",
+    "restart": "Restart",
+    "preferences": "Preferences",
+    "disableSuggestions": "Do not suggest tutorials",
+    "restartNote": "Restarting a tutorial never changes your programme, customers or settings.",
+    "status": {
+      "new": "Not started",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "dismissed": "Skipped"
+    },
+    "faq": "Frequently asked questions",
+    "faq1q": "Does a tutorial change my data?",
+    "faq1a": "No. Tutorials only point things out. You always perform actions yourself.",
+    "faq2q": "Who can see the setup steps?",
+    "faq2a": "Only the people in your business who may configure the loyalty programme.",
+    "support": "Contact support",
+    "report": "Report an issue"
+  },
+  "tutorials": {
+    "business-loyalty-tour": {
+      "title": "Tour the loyalty workspace",
+      "steps": {
+        "loyalty": {
+          "title": "Loyalty is your home",
+          "body": "Your customers, programme and rewards live here."
+        },
+        "serve": {
+          "title": "Serve customers",
+          "body": "Use this at the counter to find a customer and record a purchase or redemption."
+        },
+        "sections": {
+          "title": "Loyalty management",
+          "body": "Switch between customers, programme, rewards, tiers and settings. Orphan settlement is here too."
+        },
+        "messages": {
+          "title": "Messages",
+          "body": "Talk to customers and your team."
+        },
+        "analytics": {
+          "title": "Analytics",
+          "body": "See how your programme is performing."
+        }
+      }
+    },
+    "business-programme": {
+      "title": "Choose a loyalty programme",
+      "steps": {
+        "choose": {
+          "title": "Programme types",
+          "body": "Pick the programme that fits your business. You see a preview before anything is saved."
+        },
+        "rewards": {
+          "title": "Rewards and settings",
+          "body": "Rewards, tiers and settings are one tap away in this bar."
+        }
+      }
+    },
+    "cashier-serve": {
+      "title": "Serve a customer",
+      "steps": {
+        "serve": {
+          "title": "Serve customers",
+          "body": "This is your workspace. Everything you need at the counter is here."
+        },
+        "confirm": {
+          "title": "Confirm before you act",
+          "body": "Check the customer on screen before you record anything. Points and redemptions are only recorded when you confirm."
+        }
+      }
+    },
+    "customer-loyalty": {
+      "title": "Find your way around",
+      "steps": {
+        "wallet": {
+          "title": "My Loyalty",
+          "body": "Your cards, balances and rewards."
+        },
+        "discover": {
+          "title": "Discover",
+          "body": "Find businesses and set what you want to hear about."
+        },
+        "community": {
+          "title": "Community",
+          "body": "See news and posts from businesses you follow."
+        },
+        "profile": {
+          "title": "Profile and settings",
+          "body": "Your details, privacy and preferences."
+        }
+      }
+    }
+  }
+}

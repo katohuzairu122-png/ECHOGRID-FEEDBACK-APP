@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2500,
+  "sourceKeysInNamespaces": 2604,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,14 +35,15 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2432,
+  "inScope": 2536,
   "byBatch": {
     "b1-shared-ui": 336,
     "b2-dashboard": 642,
     "b3-branches": 187,
     "b4-landing": 320,
     "b5-platform": 750,
-    "b6-legal": 197
+    "b6-legal": 197,
+    "b7-guidance": 104
   },
   "keys": [
     {
@@ -12204,6 +12205,526 @@
       "key": "legal.viewVersion",
       "namespace": "legal",
       "batch": "b6-legal"
+    },
+    {
+      "key": "guidance.businessWizard.completeBody",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.completeQr",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.completeServe",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.completeTitle",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.completeWorkspace",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.intro",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.activation.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.activation.cta",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.activation.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.earning.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.earning.cta",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.earning.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.enrolment.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.enrolment.cta",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.enrolment.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.programme.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.programme.cta",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.programme.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.rewards.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.rewards.cta",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.steps.rewards.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.businessWizard.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.customerWizard.intro",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.customerWizard.steps.card.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.customerWizard.steps.card.cta",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.customerWizard.steps.card.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.customerWizard.steps.find.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.customerWizard.steps.find.cta",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.customerWizard.steps.find.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.customerWizard.steps.join.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.customerWizard.steps.join.cta",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.customerWizard.steps.join.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.customerWizard.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.continue",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.continueSetup",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.disableSuggestions",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.faq",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.faq1a",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.faq1q",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.faq2a",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.faq2q",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.gettingStarted",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.none",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.preferences",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.report",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.restart",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.restartNote",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.start",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.status.completed",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.status.dismissed",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.status.in_progress",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.status.new",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.subtitle",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.support",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.help.tutorials",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.nav.discover",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.nav.help",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.overlay.close",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.overlay.finish",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.overlay.goToPage",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.overlay.next",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.overlay.previous",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.overlay.progress",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.overlay.skip",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.overlay.targetMissing",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-loyalty-tour.steps.analytics.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-loyalty-tour.steps.analytics.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-loyalty-tour.steps.loyalty.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-loyalty-tour.steps.loyalty.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-loyalty-tour.steps.messages.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-loyalty-tour.steps.messages.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-loyalty-tour.steps.sections.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-loyalty-tour.steps.sections.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-loyalty-tour.steps.serve.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-loyalty-tour.steps.serve.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-loyalty-tour.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-programme.steps.choose.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-programme.steps.choose.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-programme.steps.rewards.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-programme.steps.rewards.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.business-programme.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.cashier-serve.steps.confirm.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.cashier-serve.steps.confirm.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.cashier-serve.steps.serve.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.cashier-serve.steps.serve.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.cashier-serve.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.customer-loyalty.steps.community.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.customer-loyalty.steps.community.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.customer-loyalty.steps.discover.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.customer-loyalty.steps.discover.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.customer-loyalty.steps.profile.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.customer-loyalty.steps.profile.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.customer-loyalty.steps.wallet.body",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.customer-loyalty.steps.wallet.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.tutorials.customer-loyalty.title",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.wizard.done",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.wizard.later",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.wizard.resume",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.wizard.resumeNote",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.wizard.state.current",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.wizard.state.done",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.wizard.state.todo",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
+    },
+    {
+      "key": "guidance.wizard.stepCounter",
+      "namespace": "guidance",
+      "batch": "b7-guidance"
     }
   ]
 }

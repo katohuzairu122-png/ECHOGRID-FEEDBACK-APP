@@ -1,0 +1,186 @@
+{
+  "nav": {
+    "help": "Ayuda y tutoriales",
+    "discover": "Descubrir"
+  },
+  "overlay": {
+    "progress": "Paso {current} de {total}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "finish": "Finalizar",
+    "skip": "Omitir",
+    "close": "Cerrar",
+    "goToPage": "Ir a esta página",
+    "targetMissing": "Este elemento no está en pantalla ahora, así que aquí tienes la explicación sin resaltado."
+  },
+  "wizard": {
+    "stepCounter": "Paso {current} de {total}",
+    "later": "Continuar más tarde",
+    "done": "Listo",
+    "resume": "Reanudar configuración",
+    "resumeNote": "Configuración de fidelidad: {done} de {total} pasos completados.",
+    "state": {
+      "done": "hecho",
+      "current": "siguiente",
+      "todo": "pendiente"
+    }
+  },
+  "businessWizard": {
+    "title": "Configura tu programa de fidelidad",
+    "intro": "Cinco pasos breves. Cada uno abre la pantalla real y el progreso se lee de tu negocio, así que puedes parar y retomar cuando quieras.",
+    "steps": {
+      "programme": {
+        "title": "Crear el programa",
+        "body": "Elige un tipo de programa y ponle nombre.",
+        "cta": "Elegir un programa"
+      },
+      "earning": {
+        "title": "Definir las reglas de acumulación",
+        "body": "Indica cómo ganan los clientes. Las reglas se validan y se guardan con el programa.",
+        "cta": "Definir reglas de acumulación"
+      },
+      "rewards": {
+        "title": "Añadir una recompensa",
+        "body": "Añade al menos una recompensa por la que los clientes puedan trabajar.",
+        "cta": "Añadir una recompensa"
+      },
+      "enrolment": {
+        "title": "Inscribir clientes",
+        "body": "Crea una sucursal y muestra su código QR de inscripción para que los clientes se unan.",
+        "cta": "Abrir sucursales"
+      },
+      "activation": {
+        "title": "Activar el programa",
+        "body": "Revisa el programa y confirma la activación. Solo está activo cuando tu negocio lo muestra como activo.",
+        "cta": "Revisar y activar"
+      }
+    },
+    "completeTitle": "Tu programa de fidelidad está listo.",
+    "completeBody": "Los clientes ya pueden unirse y acumular. Puedes cambiar cualquier ajuste más tarde.",
+    "completeQr": "Mostrar código QR de inscripción",
+    "completeServe": "Atender a tu primer cliente",
+    "completeWorkspace": "Abrir el espacio de fidelidad"
+  },
+  "customerWizard": {
+    "title": "Únete a tu primer programa de fidelidad",
+    "intro": "Encuentra un negocio, únete con tu consentimiento y abre tu tarjeta de fidelidad. Puedes seguir explorando en cualquier momento.",
+    "steps": {
+      "find": {
+        "title": "Encontrar un negocio",
+        "body": "Busca un negocio, escanea su código QR o abre su enlace de inscripción.",
+        "cta": "Encontrar un negocio"
+      },
+      "join": {
+        "title": "Unirte al programa",
+        "body": "Lee los términos y da tu consentimiento para unirte. Sin él no te unes a nada.",
+        "cta": "Unirme a un programa"
+      },
+      "card": {
+        "title": "Abrir tu tarjeta de fidelidad",
+        "body": "Tu saldo, recompensas y tarjeta están en Mi fidelidad.",
+        "cta": "Abrir Mi fidelidad"
+      }
+    }
+  },
+  "help": {
+    "title": "Ayuda y tutoriales",
+    "subtitle": "Aprende las partes de la plataforma que puedes usar.",
+    "gettingStarted": "Primeros pasos",
+    "continueSetup": "Continuar primeros pasos",
+    "tutorials": "Tutoriales",
+    "none": "Aún no hay tutoriales disponibles para tu rol.",
+    "start": "Empezar",
+    "continue": "Continuar",
+    "restart": "Reiniciar",
+    "preferences": "Preferencias",
+    "disableSuggestions": "No sugerir tutoriales",
+    "restartNote": "Reiniciar un tutorial nunca cambia tu programa, clientes ni ajustes.",
+    "status": {
+      "new": "Sin empezar",
+      "in_progress": "En curso",
+      "completed": "Completado",
+      "dismissed": "Omitido"
+    },
+    "faq": "Preguntas frecuentes",
+    "faq1q": "¿Un tutorial cambia mis datos?",
+    "faq1a": "No. Los tutoriales solo señalan elementos. Tú realizas siempre las acciones.",
+    "faq2q": "¿Quién ve los pasos de configuración?",
+    "faq2a": "Solo las personas de tu negocio que pueden configurar el programa de fidelidad.",
+    "support": "Contactar con soporte",
+    "report": "Informar de un problema"
+  },
+  "tutorials": {
+    "business-loyalty-tour": {
+      "title": "Recorrido por el espacio de fidelidad",
+      "steps": {
+        "loyalty": {
+          "title": "La fidelidad es tu inicio",
+          "body": "Tus clientes, programa y recompensas viven aquí."
+        },
+        "serve": {
+          "title": "Atender clientes",
+          "body": "Úsalo en el mostrador para encontrar a un cliente y registrar una compra o canje."
+        },
+        "sections": {
+          "title": "Gestión de fidelidad",
+          "body": "Cambia entre clientes, programa, recompensas, niveles y ajustes. La liquidación huérfana también está aquí."
+        },
+        "messages": {
+          "title": "Mensajes",
+          "body": "Habla con clientes y con tu equipo."
+        },
+        "analytics": {
+          "title": "Analítica",
+          "body": "Mira cómo rinde tu programa."
+        }
+      }
+    },
+    "business-programme": {
+      "title": "Elegir un programa de fidelidad",
+      "steps": {
+        "choose": {
+          "title": "Tipos de programa",
+          "body": "Elige el programa que encaje con tu negocio. Ves una vista previa antes de guardar nada."
+        },
+        "rewards": {
+          "title": "Recompensas y ajustes",
+          "body": "Recompensas, niveles y ajustes están a un toque en esta barra."
+        }
+      }
+    },
+    "cashier-serve": {
+      "title": "Atender a un cliente",
+      "steps": {
+        "serve": {
+          "title": "Atender clientes",
+          "body": "Este es tu espacio de trabajo. Todo lo que necesitas en el mostrador está aquí."
+        },
+        "confirm": {
+          "title": "Confirma antes de actuar",
+          "body": "Comprueba al cliente en pantalla antes de registrar nada. Los puntos y canjes solo se registran cuando confirmas."
+        }
+      }
+    },
+    "customer-loyalty": {
+      "title": "Orientarte",
+      "steps": {
+        "wallet": {
+          "title": "Mi fidelidad",
+          "body": "Tus tarjetas, saldos y recompensas."
+        },
+        "discover": {
+          "title": "Descubrir",
+          "body": "Encuentra negocios y elige de qué quieres enterarte."
+        },
+        "community": {
+          "title": "Comunidad",
+          "body": "Mira novedades y publicaciones de los negocios que sigues."
+        },
+        "profile": {
+          "title": "Perfil y ajustes",
+          "body": "Tus datos, privacidad y preferencias."
+        }
+      }
+    }
+  }
+}

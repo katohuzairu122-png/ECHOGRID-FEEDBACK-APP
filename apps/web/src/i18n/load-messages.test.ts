@@ -18,6 +18,7 @@ const EXPECTED_NAMESPACES = [
   'businessCommunity',
   'b2b',
   'legal',
+  'guidance',
 ];
 
 /**

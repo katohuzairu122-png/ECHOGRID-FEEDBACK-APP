@@ -7,7 +7,7 @@ import { resolve } from 'node:path';
 
 const web = resolve(import.meta.dirname, '..');
 const read = (p) => JSON.parse(readFileSync(resolve(web, p), 'utf8'));
-const NAMESPACES = ['analytics', 'auth', 'b2b', 'branches', 'businessCommunity', 'cashier', 'common', 'dashboard', 'feedback', 'landing', 'legal', 'loyalty', 'messaging', 'notifications', 'platform'];
+const NAMESPACES = ['analytics', 'auth', 'b2b', 'branches', 'businessCommunity', 'cashier', 'common', 'dashboard', 'feedback', 'guidance', 'landing', 'legal', 'loyalty', 'messaging', 'notifications', 'platform'];
 export const REVIEWED = ['ar', 'es', 'fr'];
 export const DRAFTED = ['hi', 'ur', 'fil', 'bn', 'sw', 'lg', 'tr', 'de', 'pt', 'ru', 'id', 'zh-Hans'];
 const RTL = new Set(['ar', 'ur']);

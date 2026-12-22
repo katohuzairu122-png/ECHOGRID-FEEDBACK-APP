@@ -18,7 +18,7 @@ export default async function StaffQrPage() {
     { cache: 'no-store' },
   );
   return (
-    <section className="mx-auto max-w-2xl space-y-5 px-4 py-8">
+    <section data-tutorial-target="serve-main" className="mx-auto max-w-2xl space-y-5 px-4 py-8">
       <header className="space-y-1 text-center">
         <p className="text-sm text-neutral-500">{t('loggedInAs')}</p>
         <h1 className="text-3xl font-bold">{business.name}</h1>

@@ -1,0 +1,186 @@
+{
+  "nav": {
+    "help": "Aide et tutoriels",
+    "discover": "Découvrir"
+  },
+  "overlay": {
+    "progress": "Étape {current} sur {total}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "skip": "Passer",
+    "close": "Fermer",
+    "goToPage": "Aller à cette page",
+    "targetMissing": "Cet élément n'est pas à l'écran pour le moment ; voici donc l'explication sans surbrillance."
+  },
+  "wizard": {
+    "stepCounter": "Étape {current} sur {total}",
+    "later": "Continuer plus tard",
+    "done": "Terminé",
+    "resume": "Reprendre la configuration",
+    "resumeNote": "Configuration de la fidélité : {done} étapes sur {total} terminées.",
+    "state": {
+      "done": "fait",
+      "current": "suivante",
+      "todo": "à faire"
+    }
+  },
+  "businessWizard": {
+    "title": "Configurez votre programme de fidélité",
+    "intro": "Cinq courtes étapes. Chacune ouvre l'écran réel et la progression est lue depuis votre entreprise : vous pouvez vous arrêter et reprendre à tout moment.",
+    "steps": {
+      "programme": {
+        "title": "Créer le programme",
+        "body": "Choisissez un type de programme et donnez-lui un nom.",
+        "cta": "Choisir un programme"
+      },
+      "earning": {
+        "title": "Définir les règles de gain",
+        "body": "Indiquez comment les clients gagnent. Les règles sont vérifiées et enregistrées avec le programme.",
+        "cta": "Définir les règles de gain"
+      },
+      "rewards": {
+        "title": "Ajouter une récompense",
+        "body": "Ajoutez au moins une récompense que les clients pourront viser.",
+        "cta": "Ajouter une récompense"
+      },
+      "enrolment": {
+        "title": "Inscrire des clients",
+        "body": "Créez une succursale, puis affichez son QR code d'inscription pour que les clients rejoignent.",
+        "cta": "Ouvrir les succursales"
+      },
+      "activation": {
+        "title": "Activer le programme",
+        "body": "Vérifiez le programme et confirmez l'activation. Il n'est actif que lorsque votre entreprise l'affiche comme actif.",
+        "cta": "Vérifier et activer"
+      }
+    },
+    "completeTitle": "Votre programme de fidélité est prêt.",
+    "completeBody": "Les clients peuvent maintenant rejoindre et gagner. Vous pouvez modifier chaque réglage plus tard.",
+    "completeQr": "Afficher le QR code d'inscription",
+    "completeServe": "Servir votre premier client",
+    "completeWorkspace": "Ouvrir l'espace fidélité"
+  },
+  "customerWizard": {
+    "title": "Rejoignez votre premier programme de fidélité",
+    "intro": "Trouvez une entreprise, rejoignez-la avec votre consentement, puis ouvrez votre carte de fidélité. Vous pouvez continuer à naviguer à tout moment.",
+    "steps": {
+      "find": {
+        "title": "Trouver une entreprise",
+        "body": "Recherchez une entreprise, scannez son QR code ou ouvrez son lien d'inscription.",
+        "cta": "Trouver une entreprise"
+      },
+      "join": {
+        "title": "Rejoindre le programme",
+        "body": "Lisez les conditions et donnez votre consentement pour rejoindre. Rien n'est rejoint sans lui.",
+        "cta": "Rejoindre un programme"
+      },
+      "card": {
+        "title": "Ouvrir votre carte de fidélité",
+        "body": "Votre solde, vos récompenses et votre carte sont dans Ma fidélité.",
+        "cta": "Ouvrir Ma fidélité"
+      }
+    }
+  },
+  "help": {
+    "title": "Aide et tutoriels",
+    "subtitle": "Découvrez les parties de la plateforme que vous pouvez utiliser.",
+    "gettingStarted": "Premiers pas",
+    "continueSetup": "Continuer les premiers pas",
+    "tutorials": "Tutoriels",
+    "none": "Aucun tutoriel n'est encore disponible pour votre rôle.",
+    "start": "Démarrer",
+    "continue": "Continuer",
+    "restart": "Recommencer",
+    "preferences": "Préférences",
+    "disableSuggestions": "Ne pas suggérer de tutoriels",
+    "restartNote": "Recommencer un tutoriel ne modifie jamais votre programme, vos clients ni vos réglages.",
+    "status": {
+      "new": "Non commencé",
+      "in_progress": "En cours",
+      "completed": "Terminé",
+      "dismissed": "Passé"
+    },
+    "faq": "Questions fréquentes",
+    "faq1q": "Un tutoriel modifie-t-il mes données ?",
+    "faq1a": "Non. Les tutoriels se contentent de montrer. Vous effectuez toujours les actions vous-même.",
+    "faq2q": "Qui voit les étapes de configuration ?",
+    "faq2a": "Seulement les personnes de votre entreprise autorisées à configurer le programme de fidélité.",
+    "support": "Contacter le support",
+    "report": "Signaler un problème"
+  },
+  "tutorials": {
+    "business-loyalty-tour": {
+      "title": "Visite de l'espace fidélité",
+      "steps": {
+        "loyalty": {
+          "title": "La fidélité est votre accueil",
+          "body": "Vos clients, votre programme et vos récompenses sont ici."
+        },
+        "serve": {
+          "title": "Servir les clients",
+          "body": "À utiliser au comptoir pour trouver un client et enregistrer un achat ou une utilisation."
+        },
+        "sections": {
+          "title": "Gestion de la fidélité",
+          "body": "Passez des clients au programme, aux récompenses, aux niveaux et aux réglages. Le règlement orphelin est aussi ici."
+        },
+        "messages": {
+          "title": "Messages",
+          "body": "Échangez avec vos clients et votre équipe."
+        },
+        "analytics": {
+          "title": "Analytique",
+          "body": "Voyez les résultats de votre programme."
+        }
+      }
+    },
+    "business-programme": {
+      "title": "Choisir un programme de fidélité",
+      "steps": {
+        "choose": {
+          "title": "Types de programme",
+          "body": "Choisissez le programme adapté à votre entreprise. Un aperçu s'affiche avant tout enregistrement."
+        },
+        "rewards": {
+          "title": "Récompenses et réglages",
+          "body": "Les récompenses, niveaux et réglages sont à un toucher dans cette barre."
+        }
+      }
+    },
+    "cashier-serve": {
+      "title": "Servir un client",
+      "steps": {
+        "serve": {
+          "title": "Servir les clients",
+          "body": "Voici votre espace de travail. Tout ce dont vous avez besoin au comptoir est ici."
+        },
+        "confirm": {
+          "title": "Confirmez avant d'agir",
+          "body": "Vérifiez le client à l'écran avant d'enregistrer quoi que ce soit. Les points et utilisations ne sont enregistrés qu'à votre confirmation."
+        }
+      }
+    },
+    "customer-loyalty": {
+      "title": "Vous repérer",
+      "steps": {
+        "wallet": {
+          "title": "Ma fidélité",
+          "body": "Vos cartes, soldes et récompenses."
+        },
+        "discover": {
+          "title": "Découvrir",
+          "body": "Trouvez des entreprises et choisissez ce que vous voulez recevoir."
+        },
+        "community": {
+          "title": "Communauté",
+          "body": "Voyez les actualités et publications des entreprises que vous suivez."
+        },
+        "profile": {
+          "title": "Profil et réglages",
+          "body": "Vos informations, votre confidentialité et vos préférences."
+        }
+      }
+    }
+  }
+}

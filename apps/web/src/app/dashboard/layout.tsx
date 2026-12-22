@@ -8,8 +8,10 @@ import { DashboardNav, authorizedBusinessItems } from './dashboard-nav';
 import { ContextTitle } from '@/components/workspace/context-title';
 import { ImpersonationBanner } from './impersonation-banner';
 import { getCurrentUser } from '@/lib/platform';
-import { canViewCommunityHub, classifyWorkspace, getMyAccess } from '@/lib/permissions';
-import { COMMUNITY_HOME, OVERVIEW_HOME, CASHIER_HOME } from '@/lib/workspace-guard';
+import { classifyWorkspace, getMyAccess } from '@/lib/permissions';
+import { managementHome } from '@/lib/workspace-access';
+import { COMMUNITY_HOME, CASHIER_HOME } from '@/lib/workspace-guard';
+import { GuidanceProvider } from '@/components/guidance/guidance-provider';
 import { OperationalInboxBadge } from '@/components/workspace/operational-inbox-badge';
 
 /**
@@ -42,12 +44,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const kind = classifyWorkspace(access);
   const platformConsole = Boolean(user?.platformRole);
   const home =
-    kind === 'cashier' ? CASHIER_HOME : canViewCommunityHub(access) ? COMMUNITY_HOME : OVERVIEW_HOME;
+    kind === 'cashier' ? CASHIER_HOME : managementHome(access);
 
   const { items: registry } = await authorizedBusinessItems(platformConsole);
   const roots = [home, COMMUNITY_HOME, '/dashboard/loyalty', '/dashboard/messages'];
 
-  return (
+  const guidanceViewer = { audience: kind === 'cashier' ? ('cashier' as const) : ('management' as const), permissions: [...access.permissions] };
+  const shell = (
     <WorkspaceShell
       density="compact"
       wrapToolbar
@@ -74,4 +77,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
       {children}
     </WorkspaceShell>
   );
+  // UGS-01A: guidance state is scoped to this account, business and workspace kind; an unconfirmed-permission session gets no guidance at all.
+  return business && user && kind !== 'unavailable' ? (
+    <GuidanceProvider scope={`business:${user.id}:${business.id}:${kind}`} viewer={guidanceViewer}>{shell}</GuidanceProvider>
+  ) : shell;
 }

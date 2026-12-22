@@ -77,3 +77,13 @@ export function canConfigureProgramme(access: MyAccess): boolean {
 export function canViewCommunityHub(access: MyAccess): boolean {
   return access.known && classifyWorkspace(access) === 'management' && holdsCommunityHubPermission(access.permissions);
 }
+
+/**
+ * UGS-01D: the loyalty-first home of a management user. Owners and managers (loyalty accounts permission) open the Loyalty workspace, where the
+ * guided activation starts for a new business and the loyalty overview shows for an operational one; otherwise the Community hub, then the
+ * Business Overview. Presentation only: every destination re-checks its own permission.
+ */
+export function managementHome(access: MyAccess): string {
+  if (access.known && classifyWorkspace(access) === 'management' && access.permissions.has('loyalty:accounts:view')) return '/dashboard/loyalty';
+  return canViewCommunityHub(access) ? '/dashboard/community' : '/dashboard/overview';
+}

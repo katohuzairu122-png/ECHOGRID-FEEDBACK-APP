@@ -157,10 +157,10 @@ describe('DashboardNav presentation', () => {
     const sidebar = container.querySelector('aside nav')!;
     const user = userEvent.setup();
     const bar = container.querySelector('nav[class*="bottomNav"]')!;
-    // NAV-D02: the mobile bar reads Community, Loyalty, Messages (directly reachable), then the dedicated Menu.
+    // UGS-01D: the mobile bar reads Loyalty, Community, Messages (directly reachable), then the dedicated Menu.
     expect(Array.from(bar.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual([
-      '/dashboard/community',
       '/dashboard/loyalty',
+      '/dashboard/community',
       '/dashboard/messages',
     ]);
     await user.click(screen.getByRole('button', { name: 'nav.menuTitle' }));
@@ -172,8 +172,8 @@ describe('DashboardNav presentation', () => {
       '/dashboard/feedback',
       '/dashboard/loyalty',
       '/dashboard/loyalty/scan',
-      '/dashboard/settlements',
       '/dashboard/messages',
+      '/dashboard/help',
       '/dashboard/analytics',
       '/dashboard/notifications',
       '/dashboard/settings',
@@ -203,7 +203,10 @@ describe('DashboardNav presentation', () => {
 
     it('owner: Community is the FIRST primary entry and appears exactly once; the Overview has its own destination', async () => {
       const { container, hrefs: links } = await sidebarHrefs(owner);
-      expect(links[0]).toBe('/dashboard/community');
+      expect(links[0]).toBe('/dashboard/loyalty'); // UGS-01D: loyalty-first
+      expect(links.indexOf('/dashboard/loyalty/scan')).toBe(1);
+      expect(links.indexOf('/dashboard/community')).toBe(2);
+      expect(links).not.toContain('/dashboard/settlements'); // reached from Loyalty management
       expect(links.filter((h) => h === '/dashboard/community')).toHaveLength(1);
       expect(links.filter((h) => h === '/dashboard/overview')).toHaveLength(1);
       expect(links).not.toContain('/dashboard'); // the entry route is not a second, duplicate destination
@@ -211,9 +214,9 @@ describe('DashboardNav presentation', () => {
       expect(new Set(links).size).toBe(links.length); // no duplicate entries anywhere
     });
 
-    it('manager (existing management permissions, no escalation): Community first, billing and team still hidden', async () => {
+    it('manager (existing management permissions, no escalation): billing and team still hidden', async () => {
       const { hrefs: links } = await sidebarHrefs(manager);
-      expect(links[0]).toBe('/dashboard/community');
+      expect(links).toContain('/dashboard/community');
       expect(links).toContain('/dashboard/analytics');
       expect(links).not.toContain('/dashboard/billing');
       expect(links).not.toContain('/dashboard/settings/team');

@@ -24,10 +24,12 @@ const destination = async () => {
 beforeEach(() => { vi.clearAllMocks(); m.business.mockResolvedValue({ id: 'biz-1', name: 'Hub' }); });
 
 describe('/dashboard: the role-aware business entry (BCOMM-01)', () => {
-  it('owner and manager land on the Community hub', async () => {
-    as(true, 'business:view', 'business:manage_settings', 'analytics:view', 'loyalty:serve'); // owner
-    expect(await destination()).toBe('/dashboard/community');
-    as(true, 'business:view', 'feedback:manage', 'analytics:view'); // manager
+  it('owner and manager with the loyalty permission land on the Loyalty workspace (UGS-01D); without it, on the Community hub', async () => {
+    as(true, 'business:view', 'business:manage_settings', 'analytics:view', 'loyalty:serve', 'loyalty:accounts:view'); // owner
+    expect(await destination()).toBe('/dashboard/loyalty');
+    as(true, 'business:view', 'feedback:manage', 'analytics:view', 'loyalty:accounts:view'); // manager
+    expect(await destination()).toBe('/dashboard/loyalty');
+    as(true, 'business:view', 'business:manage_settings', 'analytics:view'); // no loyalty permission
     expect(await destination()).toBe('/dashboard/community');
   });
 

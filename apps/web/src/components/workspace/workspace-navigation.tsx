@@ -205,11 +205,11 @@ export function WorkspaceNavigation({
       );
       const current = active === item.href ? ('page' as const) : undefined;
       return item.hardNavigation || crossesCameraBoundary(pathname, item.href) ? (
-        <a key={item.href} href={item.href} aria-current={current} {...(onNavigate ? { onClick: onNavigate } : {})}>
+        <a key={item.href} href={item.href} data-tutorial-target={`nav:${item.href}`} aria-current={current} {...(onNavigate ? { onClick: onNavigate } : {})}>
           {content}
         </a>
       ) : (
-        <Link key={item.href} href={item.href} aria-current={current} {...(onNavigate ? { onClick: onNavigate } : {})}>
+        <Link key={item.href} href={item.href} data-tutorial-target={`nav:${item.href}`} aria-current={current} {...(onNavigate ? { onClick: onNavigate } : {})}>
           {content}
         </Link>
       );

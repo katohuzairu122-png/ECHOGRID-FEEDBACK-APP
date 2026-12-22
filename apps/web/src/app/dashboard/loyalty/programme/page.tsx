@@ -69,7 +69,7 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
         <Link href="/dashboard/community/posts" className="self-start text-sm font-medium underline">{redemptionLocale('announce')}</Link>
       ) : null}
 
-      <section aria-labelledby="choose-title" className="flex flex-col gap-3">
+      <section aria-labelledby="choose-title" data-tutorial-target="programme-choose" className="flex flex-col gap-3">
         <h2 id="choose-title" className="font-semibold">{active ? t('switch.title') : t('choose.title')}</h2>
         <p className="text-sm text-neutral-600">{active ? t('switch.body') : t('choose.body')}</p>
         <ProgrammeCards registry={overview.registry} activeType={active?.type} setup={isSetup} />

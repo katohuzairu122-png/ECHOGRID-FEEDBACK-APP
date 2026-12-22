@@ -1,3 +1,4 @@
+import { GuidanceProvider } from '@/components/guidance/guidance-provider';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { hasCustomerSession } from '@/lib/customer-session';
@@ -42,12 +43,12 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
   const shell = await getTranslations('common.workspace');
   const profile = await loadGlobalProfile();
   const legal = await getTranslations('legal.footer');
+  const guidanceNav = await getTranslations('guidance.nav');
+  // UGS-01D: My Loyalty, Discover, Community, Messages, Activity, Profile and Settings; the rest are secondary destinations.
   const items: WorkspaceNavItem[] = [
-    {
-      href: '/loyalty/dashboard/community',
-      label: shell('community'),
-      icon: 'users',
-    },
+    { href: '/loyalty/dashboard/loyalties', label: t('brand'), icon: 'star' },
+    { href: '/loyalty/dashboard/discover', label: guidanceNav('discover'), icon: 'store' },
+    { href: '/loyalty/dashboard/community', label: shell('community'), icon: 'users' },
     {
       href: '/loyalty/dashboard/messages',
       label: messages('title'),
@@ -63,13 +64,9 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
     },
     { href: '/loyalty/dashboard/profile', label: t('myProfile'), icon: 'users' },
     { href: '/loyalty/dashboard/qr', label: shell('qr'), icon: 'qr' },
-    {
-      href: '/loyalty/dashboard/loyalties',
-      label: t('brand'),
-      icon: 'star',
-    },
     { href: '/loyalty/dashboard/surveys', label: shell('surveys'), icon: 'chart' },
     { href: '/loyalty/dashboard/settlements', label: shell('settlements'), icon: 'gift' },
+    { href: '/loyalty/dashboard/help', label: guidanceNav('help'), icon: 'chat' },
     { href: '/support', label: shell('support'), icon: 'chat' },
   ];
   items.push({ href: '/legal', label: legal('center'), icon: 'shield' });
@@ -81,7 +78,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
     '/loyalty/dashboard/qr',
   ];
 
-  return (
+  const shellNode = (
     <WorkspaceShell
       density="compact"
       wrapToolbar
@@ -104,10 +101,10 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
           closeLabel={shell('close')}
           persistentDarkChrome
           primaryHrefs={[
+            '/loyalty/dashboard/loyalties',
             '/loyalty/dashboard/community',
             '/loyalty/dashboard/messages',
             '/loyalty/dashboard/profile',
-            '/loyalty/dashboard/qr',
           ]}
           menuHeader={
             <SignedInAs
@@ -138,5 +135,9 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
     >
       {children}
     </WorkspaceShell>
+  );
+  // UGS-01A: customer guidance is scoped to this signed-in account; it carries no business or permission context.
+  return (
+    <GuidanceProvider scope={`customer:${profile?.maskedLogin ?? 'account'}`} viewer={{ audience: 'customer', permissions: [] }}>{shellNode}</GuidanceProvider>
   );
 }

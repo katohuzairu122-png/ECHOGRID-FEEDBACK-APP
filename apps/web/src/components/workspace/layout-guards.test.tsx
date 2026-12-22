@@ -73,7 +73,7 @@ describe('authenticated workspace layout boundaries', () => {
     // Surveys is a destination now that a functioning Surveys interface exists (H2).
     expect(sidebar.querySelector('a[href="/loyalty/dashboard/surveys"]')).toBeInTheDocument();
   });
-  it('puts Messages (then reward alerts) between Community and profile on desktop, and pins Messages and QR on mobile', async () => {
+  it('orders the customer navigation My Loyalty, Discover, Community, Messages, Activity, Profile on desktop (UGS-01D) and pins four entries on mobile', async () => {
     identity.customer = true;
     identity.path = '/loyalty/dashboard/example-business/messages';
     const { container } = renderWithIntl(await CustomerLayout({ children: null }));
@@ -84,11 +84,11 @@ describe('authenticated workspace layout boundaries', () => {
     const paths = (root: Element) => [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     const prefix = '/loyalty/dashboard';
     expect(paths(sidebar)).toEqual([
-      ...['community', 'messages', 'notifications', 'profile', 'qr', 'loyalties', 'surveys', 'settlements'].map((part) => `${prefix}/${part}`),
+      ...['loyalties', 'discover', 'community', 'messages', 'notifications', 'profile', 'qr', 'surveys', 'settlements', 'help'].map((part) => `${prefix}/${part}`),
       '/support',
       '/legal',
     ]);
-    expect(paths(mobile)).toEqual(['community', 'messages', 'profile', 'qr'].map((part) => `${prefix}/${part}`));
+    expect(paths(mobile)).toEqual(['loyalties', 'community', 'messages', 'profile'].map((part) => `${prefix}/${part}`));
     for (const nav of [sidebar, mobile]) {
       expect(nav.querySelector('a[aria-current="page"]')).toHaveAttribute('href', `${prefix}/messages`);
     }
