@@ -3086,7 +3086,7 @@
             "title": "Unternehmen finden",
             "body": "Scannen Sie den QR-Code des Unternehmens an der Theke oder suchen Sie es nach Namen.",
             "search": "Unternehmen suchen",
-            "searchLabel": "Name des Unternehmens",
+            "searchLabel": "Unternehmensname",
             "noResults": "Kein teilnehmendes Unternehmen passt zu diesem Namen.",
             "scanToJoin": "Um {name} beizutreten, scannen Sie dessen QR-Code an der Theke. So bleibt Ihre Mitgliedschaft beim richtigen Unternehmen.",
             "loadFailed": "Unternehmen können gerade nicht angezeigt werden."
@@ -3232,7 +3232,7 @@
           "s2": "Öffnen Sie ein Gespräch, um es zu lesen und zu antworten."
         },
         "feedback": {
-          "title": "Kundenmeinungen",
+          "title": "Rückmeldungen",
           "s1": "Hier sammeln sich die Rückmeldungen der Kunden zu ihrem Besuch.",
           "s2": "Öffnen Sie einen Eintrag, um ihn vollständig zu lesen."
         },

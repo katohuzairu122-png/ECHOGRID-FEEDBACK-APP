@@ -3008,7 +3008,7 @@
       }
     },
     "guidance": {
-      "identity": "Uma conta. Toda a sua fidelidade.",
+      "identity": "Uma conta. Todos os programas de fidelidade.",
       "stepOf": "Etapa {current} de {total}",
       "pause": "Concluir depois",
       "resume": "Continuar os primeiros passos",
@@ -3221,7 +3221,7 @@
           "s2": "Se discordar de uma decisão, você pode recorrer pelo aviso."
         },
         "network": {
-          "title": "Rede de empresas",
+          "title": "Rede de Empresas",
           "s1": "A Rede de empresas conecta sua empresa a outras empresas.",
           "s2": "Seu catálogo comercial mostra o que você oferece a outras empresas.",
           "s3": "Consultas são pedidos de outras empresas. Os dados de contato só são compartilhados com consentimento."
@@ -3232,7 +3232,7 @@
           "s2": "Abra uma conversa para ler e responder."
         },
         "feedback": {
-          "title": "Opiniões",
+          "title": "Feedback de clientes",
           "s1": "As opiniões reúnem o que os clientes contam sobre a visita.",
           "s2": "Abra um item para ler na íntegra."
         },
