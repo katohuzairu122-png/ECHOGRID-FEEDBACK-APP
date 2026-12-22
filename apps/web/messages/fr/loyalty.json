@@ -2706,7 +2706,7 @@
     }
   },
   "guidance": {
-    "identity": "Un seul compte. Toute votre fidélité.",
+    "identity": "Un seul compte. Toutes vos fidélités.",
     "stepOf": "Étape {current} sur {total}",
     "pause": "Terminer plus tard",
     "resume": "Continuer la prise en main",
@@ -2922,7 +2922,7 @@
         "s2": "Si vous contestez une décision, vous pouvez faire un recours depuis l’avis."
       },
       "network": {
-        "title": "Réseau d’entreprises",
+        "title": "Réseau professionnel",
         "s1": "Le Réseau d’entreprises met votre entreprise en relation avec d’autres entreprises.",
         "s2": "Votre catalogue commercial présente ce que vous proposez aux autres entreprises.",
         "s3": "Les demandes viennent d’autres entreprises. Les coordonnées ne sont partagées qu’avec consentement."
@@ -2933,7 +2933,7 @@
         "s2": "Ouvrez une conversation pour la lire et répondre."
       },
       "feedback": {
-        "title": "Avis clients",
+        "title": "Avis",
         "s1": "Les avis clients recueillent ce que les clients vous disent de leur visite.",
         "s2": "Ouvrez un élément pour le lire en entier."
       },

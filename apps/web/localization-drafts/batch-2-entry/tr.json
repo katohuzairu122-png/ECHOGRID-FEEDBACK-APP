@@ -3008,7 +3008,7 @@
       }
     },
     "guidance": {
-      "identity": "Tek hesap. Tüm sadakatler.",
+      "identity": "Tek hesap. Tüm sadakat programları.",
       "stepOf": "Adım {current} / {total}",
       "pause": "Daha sonra bitir",
       "resume": "Başlangıca devam et",

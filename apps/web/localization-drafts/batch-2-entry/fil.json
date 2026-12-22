@@ -3036,17 +3036,17 @@
           "earning": {
             "title": "Itakda ang mga patakaran sa pagkita",
             "body": "Pagpasyahan kung paano kumikita ang mga customer. Sa pag-save, sinusuri ng server ang bawat patakaran bago may maitago.",
-            "prizeFirst": "Nagbibigay ang programang ito ng premyo sa mga customer, kaya gawin muna ang reward na iyon.",
+            "prizeFirst": "Nagbibigay ang programang ito ng premyo sa mga customer, kaya gawin muna ang gantimpala na iyon.",
             "saved": "Na-save ang mga patakaran sa pagkita."
           },
           "rewards": {
-            "title": "Magdagdag ng mga reward",
-            "body": "Ang mga reward ang pinag-iipunan ng mga customer.",
-            "required": "Kailangan ng programang ito ng kahit isang aktibong reward na libreng item, diskwento o voucher.",
-            "optional": "Opsyonal ang mga reward sa programang ito, pero mas gustong sumali ng mga customer kapag may nakikita silang reward.",
-            "count": "Mga aktibong reward: {count}",
-            "create": "Gumawa ng reward",
-            "continueWithout": "Ituloy nang walang reward"
+            "title": "Magdagdag ng mga gantimpala",
+            "body": "Ang mga gantimpala ang pinag-iipunan ng mga customer.",
+            "required": "Kailangan ng programang ito ng kahit isang aktibong gantimpala na libreng item, diskwento o voucher.",
+            "optional": "Opsyonal ang mga gantimpala sa programang ito, pero mas gustong sumali ng mga customer kapag may nakikita silang gantimpala.",
+            "count": "Mga aktibong gantimpala: {count}",
+            "create": "Gumawa ng gantimpala",
+            "continueWithout": "Ituloy nang walang gantimpala"
           },
           "enrollment": {
             "title": "Kunin ang iyong QR code sa pagsali",
@@ -3063,7 +3063,7 @@
             "title": "Suriin at i-activate",
             "body": "Suriin ang buod. Agad na sinisimulan ng pag-activate ang pagkita para sa iyong mga customer.",
             "programme": "Programa",
-            "rewards": "Mga reward",
+            "rewards": "Mga gantimpala",
             "enrollment": "Code sa pagsali",
             "complete": "Kumpleto",
             "missing": "Kulang",
@@ -3134,7 +3134,7 @@
         "status": {
           "new": "Hindi pa nasisimulan",
           "inProgress": "Kasalukuyang ginagawa",
-          "completed": "Natapos",
+          "completed": "Nakumpleto",
           "dismissed": "Nilaktawan"
         },
         "faq": {
@@ -3142,7 +3142,7 @@
           "dataQ": "Binabago ba ng mga tutorial ang aking data?",
           "dataA": "Hindi. Nagha-highlight at nagpapaliwanag lang ang mga tutorial. Anumang nagbabago sa iyong data ay gumagamit ng karaniwang screen at humihingi ng kumpirmasyon.",
           "restartQ": "Nire-reset ba ng pag-restart ng tutorial ang aking setup?",
-          "restartA": "Hindi. Nananatiling eksakto ang mga programa, membership, reward at puntos.",
+          "restartA": "Hindi. Nananatiling eksakto ang mga programa, membership, gantimpala at puntos.",
           "laterQ": "Maaari ko bang tapusin ang pagsisimula mamaya?",
           "laterA": "Oo. Isara ang window kahit kailan at ituloy mula rito. Nananatiling naka-save ang mga hakbang na na-save mo.",
           "devicesQ": "Sumusunod ba sa ibang device ang aking progreso sa tutorial?",
@@ -3171,9 +3171,9 @@
           "s2": "Baguhin ang isang halaga at i-save. Susundin ng mga bagong kita ang mga naka-save na patakaran."
         },
         "rewards": {
-          "title": "Mga reward",
-          "s1": "Ang mga reward ang pinagkakagastusan ng mga customer ng kanilang puntos.",
-          "s2": "Gumawa ng reward, itakda ang halaga nito, at i-deactivate ito kapag kailangan."
+          "title": "Mga gantimpala",
+          "s1": "Ang mga gantimpala ang pinagkakagastusan ng mga customer ng kanilang puntos.",
+          "s2": "Gumawa ng gantimpala, itakda ang halaga nito, at i-deactivate ito kapag kailangan."
         },
         "tiers": {
           "title": "Mga antas at milestone",
@@ -3190,7 +3190,7 @@
           "s1": "Magsimula rito para sa bawat customer: hanapin sila sa telepono o i-scan ang kanilang card.",
           "s2": "Maaaring sumali ang bagong customer mula sa parehong screen pagkatapos nilang pumayag.",
           "s3": "Magbigay ng puntos para sa pagbili o pagbisita, saka kumpirmahin ang halaga sa customer.",
-          "s4": "Mag-redeem lang ng reward kapag sapat ang puntos ng customer at hinihiling niya ito.",
+          "s4": "Mag-redeem lang ng gantimpala kapag sapat ang puntos ng customer at hinihiling niya ito.",
           "s5": "Kapag naka-block ang isang aksyon, ipinapaliwanag ng mensahe kung bakit. Walang nagbabago hangga't hindi mo kinukumpirma."
         },
         "profile": {
@@ -3224,7 +3224,7 @@
           "s2": "Kung hindi ka sang-ayon sa isang desisyon, maaari kang umapela mula sa abiso."
         },
         "network": {
-          "title": "Paggamit ng Business Network",
+          "title": "Network ng Negosyo",
           "s1": "Ikinokonekta ng Business Network ang iyong negosyo sa iba pang negosyo.",
           "s2": "Inililista ng iyong commercial catalogue ang iniaalok mo sa ibang negosyo.",
           "s3": "Ang mga inquiry ay mga kahilingan mula sa ibang negosyo. Ibinabahagi lang ang contact details kapag may pahintulot."
@@ -3235,7 +3235,7 @@
           "s2": "Magbukas ng usapan para basahin ito at sumagot."
         },
         "feedback": {
-          "title": "Feedback ng customer",
+          "title": "Puna ng mga customer",
           "s1": "Kinokolekta ng feedback ang sinasabi ng mga customer tungkol sa kanilang pagbisita.",
           "s2": "Magbukas ng item para basahin ito nang buo."
         },
@@ -3245,7 +3245,7 @@
           "s2": "Gumawa ng survey dito at subaybayan ang mga sagot nito."
         },
         "analytics": {
-          "title": "Analytics ng negosyo",
+          "title": "Mga analitika",
           "s1": "Ipinapakita ng analytics ang mga trend sa feedback ng iyong mga customer.",
           "s2": "Ipinapakitang hindi available ang numerong hindi mabasa, hindi kailanman bilang zero."
         },
@@ -3261,8 +3261,8 @@
         },
         "myLoyalty": {
           "title": "Ang aking mga loyalty program",
-          "s1": "Narito ang bawat negosyong sinalihan mo, kasama ang iyong puntos at mga reward.",
-          "s2": "Nakalista rin dito ang mga reward na magagamit mo ngayon.",
+          "s1": "Narito ang bawat negosyong sinalihan mo, kasama ang iyong puntos at mga gantimpala.",
+          "s2": "Nakalista rin dito ang mga gantimpala na magagamit mo ngayon.",
           "s3": "Magbukas ng negosyo para makita ang iyong kasaysayan dito at pamahalaan ang iyong membership."
         },
         "join": {
@@ -3273,7 +3273,7 @@
         "card": {
           "title": "Loyalty card at puntos",
           "s1": "Ito ang iyong loyalty card. Ipakita ito kapag bumibili para makaipon ng puntos.",
-          "s2": "Ipinapakita ng kamakailang aktibidad ang mga puntos na naipon mo at mga reward na ginamit mo."
+          "s2": "Ipinapakita ng kamakailang aktibidad ang mga puntos na naipon mo at mga gantimpala na ginamit mo."
         },
         "discover": {
           "title": "Tumuklas ng mga negosyo",
@@ -3292,7 +3292,7 @@
         },
         "activity": {
           "title": "Aktibidad",
-          "s1": "Inililista ng Aktibidad ang mga reward at balita mula sa iyong mga negosyo.",
+          "s1": "Inililista ng Aktibidad ang mga gantimpala at balita mula sa iyong mga negosyo.",
           "s2": "Markahan bilang nabasa ang mga item kapag nakita mo na."
         },
         "privacy": {

@@ -2706,7 +2706,7 @@
     }
   },
   "guidance": {
-    "identity": "Una cuenta. Toda tu fidelidad.",
+    "identity": "Una cuenta. Todas las fidelidades.",
     "stepOf": "Paso {current} de {total}",
     "pause": "Terminar más tarde",
     "resume": "Continuar con la configuración inicial",
@@ -2922,7 +2922,7 @@
         "s2": "Si no estás de acuerdo con una decisión, puedes apelarla desde el aviso."
       },
       "network": {
-        "title": "Red de negocios",
+        "title": "Red empresarial",
         "s1": "La Red de negocios conecta tu negocio con otros negocios.",
         "s2": "Tu catálogo comercial muestra lo que ofreces a otros negocios.",
         "s3": "Las consultas son solicitudes de otros negocios. Los datos de contacto solo se comparten con consentimiento."
