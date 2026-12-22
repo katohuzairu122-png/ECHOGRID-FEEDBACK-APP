@@ -13,6 +13,7 @@ import { eligiblePrizeRewards, type ProgrammesOverviewDto } from '@/lib/loyalty-
 import { programmeAction, type ProgrammeFormState } from '@/lib/actions/loyalty-programmes';
 import { createRewardAction, type LoyaltyFormState } from '@/lib/actions/loyalty';
 import { getQrCodeAction } from '@/lib/actions/qr-codes';
+import { JoinLinkCopy, guidedJoinLink } from './join-link';
 import { useOnline } from '@/lib/guidance/use-online';
 
 const initial: ProgrammeFormState = {};
@@ -62,7 +63,7 @@ export function BusinessActivation({ scope, businessId, currency, overview, rewa
   const [chosen, setChosen] = useState<LoyaltyProgramType>();
   const [rewardsAcknowledged, setRewardsAcknowledged] = useState(false);
   const [branchId, setBranchId] = useState(branches[0]?.id ?? '');
-  const [qr, setQr] = useState<{ branchId: string; url: string } | null>(null);
+  const [qr, setQr] = useState<{ branchId: string; url: string; joinLink: string } | null>(null);
   const [qrState, setQrState] = useState<'idle' | 'loading' | 'error'>('idle');
   const [state, action, pending] = useActionState(programmeAction, initial);
   const [rewardState, rewardAction, rewardPending] = useActionState(createRewardAction, initialReward);
@@ -90,7 +91,7 @@ export function BusinessActivation({ scope, businessId, currency, overview, rewa
     try {
       const code = await getQrCodeAction(branchId);
       if (code.status !== 'active' || !code.token) throw new Error('unavailable');
-      setQr({ branchId, url: new URL('/loyalty/' + encodeURIComponent(code.token), window.location.origin).href });
+      setQr({ branchId, url: new URL('/loyalty/' + encodeURIComponent(code.token), window.location.origin).href, joinLink: guidedJoinLink(code.token, window.location.origin) });
       setQrState('idle');
     } catch { setQrState('error'); }
   }
@@ -130,6 +131,7 @@ export function BusinessActivation({ scope, businessId, currency, overview, rewa
         <p role="status" className="text-base font-semibold">{g('done.title')}</p>
         <p className="text-sm">{g('done.body')}</p>
         {qr ? <div className="w-fit rounded-md bg-white p-2"><QRCode value={qr.url} size={160} aria-label={g('done.showQr')} /></div> : null}
+        {qr ? <JoinLinkCopy link={qr.joinLink} /> : null}
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           {qr ? null : <Link className="underline" href="/dashboard/branches">{g('done.showQr')}</Link>}
           <a className="underline" href="/dashboard/loyalty/scan">{g('done.serve')}</a>
@@ -214,6 +216,7 @@ export function BusinessActivation({ scope, businessId, currency, overview, rewa
           <dt className="font-medium">{g('steps.activation.enrollment')}</dt><dd>{qrReady ? g('steps.activation.complete') : g('steps.activation.missing')}</dd>
         </dl>
         {qr ? <div className="w-fit rounded-md bg-white p-2"><QRCode value={qr.url} size={128} aria-label={g('steps.enrollment.title')} /></div> : null}
+        {qr ? <JoinLinkCopy link={qr.joinLink} /> : null}
         {missing ? <p role="alert" className="text-sm">{g('steps.activation.outstanding')}</p> : null}
         <p className="text-sm">{p('activation.changes')}</p>
         <p className="text-xs text-neutral-600">{p('activation.ownerOnly')}</p>

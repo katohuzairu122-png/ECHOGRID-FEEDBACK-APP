@@ -1,0 +1,95 @@
+name: UGS guidance cross-browser acceptance
+# TENTASHIP-UGS-02: guided activation, tutorials, cross-device progress, join links and the installed-app checks in Firefox, WebKit and two
+# mobile profiles, besides Chromium (which the main CI already runs). Disposable local stack and synthetic data only: nothing is deployed,
+# no shared database is touched and no secret is used.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/ugs-guidance-browsers.yml'
+      - 'apps/web/playwright.ugs.config.ts'
+      - 'apps/web/playwright.config.ts'
+      - 'apps/web/e2e/guidance*.spec.ts'
+      - 'apps/web/e2e/helpers/**'
+      - 'apps/web/src/components/guidance/**'
+      - 'apps/web/src/lib/guidance/**'
+      - 'apps/web/src/lib/actions/guidance-*.ts'
+      - 'apps/web/src/app/dashboard/loyalty/page.tsx'
+      - 'apps/web/src/app/loyalty/dashboard/**'
+      - 'apps/web/src/app/cashier/**'
+      - 'apps/web/src/app/manifest.ts'
+      - 'apps/web/public/sw.js'
+      - 'apps/web/messages/**'
+      - 'apps/api/src/guidance/**'
+      - 'apps/api/drizzle/**'
+      - 'pnpm-lock.yaml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ugs-guidance-browsers-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit, mobile-chrome, mobile-safari]
+    services:
+      postgres:
+        image: mirror.gcr.io/library/postgres:16
+        env:
+          POSTGRES_USER: echogrid
+          POSTGRES_PASSWORD: echogrid
+          POSTGRES_DB: echogrid_ugs_browser_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U echogrid -d echogrid_ugs_browser_test" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      CI: 'true'
+      DATABASE_URL: postgresql://echogrid:echogrid@localhost:5432/echogrid_ugs_browser_test
+      CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgresql://echogrid:echogrid@localhost:5432/echogrid_ugs_browser_test
+      UGS_BROWSERS: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.9.0
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify disposable identity, migrate and seed
+        run: |
+          set -euo pipefail
+          test "$(psql "$DATABASE_URL" -Atc 'select current_database()')" = echogrid_ugs_browser_test
+          pnpm --filter @echo-grid-feedback/api db:migrate
+          psql -X "$DATABASE_URL" -v ON_ERROR_STOP=1 -f apps/api/scripts/b2b-rel-04-rbac.sql
+          pnpm --filter @echo-grid-feedback/api db:seed
+      - name: Prepare local Worker secrets
+        run: cp apps/api/.dev.vars.example apps/api/.dev.vars
+      - name: Install the browser engine
+        run: |
+          case "$UGS_BROWSERS" in
+            firefox) engine=firefox ;;
+            webkit|mobile-safari) engine=webkit ;;
+            *) engine=chromium ;;
+          esac
+          pnpm --filter @echo-grid-feedback/web exec playwright install --with-deps "$engine"
+      - name: Guidance browser acceptance (${{ matrix.browser }})
+        run: pnpm --filter @echo-grid-feedback/web exec playwright test --config playwright.ugs.config.ts
+      - name: Upload results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ugs-guidance-${{ matrix.browser }}
+          path: apps/web/test-results/
+          if-no-files-found: ignore
+          retention-days: 7

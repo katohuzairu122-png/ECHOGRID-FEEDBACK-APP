@@ -90,7 +90,7 @@ export function writeGuidance(scope: string, update: (state: GuidanceState) => G
   window.dispatchEvent(new CustomEvent(EVENT, { detail: scope }));
 }
 
-function subscribe(callback: () => void) {
+export function subscribeGuidance(callback: () => void) {
   const onStorage = (event: StorageEvent) => { if (!event.key || event.key.startsWith(PREFIX)) callback(); };
   window.addEventListener('storage', onStorage);
   window.addEventListener(EVENT, callback);
@@ -101,7 +101,7 @@ const SERVER_STATE = emptyGuidanceState();
 
 /** Server render and hydration use defaults; the stored state applies after mount, so markup never mismatches. */
 export function useGuidanceState(scope: string): [GuidanceState, (update: (state: GuidanceState) => GuidanceState) => void] {
-  const state = useSyncExternalStore(subscribe, () => readGuidance(scope), () => SERVER_STATE);
+  const state = useSyncExternalStore(subscribeGuidance, () => readGuidance(scope), () => SERVER_STATE);
   const update = useCallback((fn: (state: GuidanceState) => GuidanceState) => writeGuidance(scope, fn), [scope]);
   return [state, update];
 }

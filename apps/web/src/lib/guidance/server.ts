@@ -3,11 +3,26 @@ import { canConfigureProgramme, classifyWorkspace, type MyAccess } from '@/lib/p
 import { loyaltySubnavEntries } from '@/app/dashboard/loyalty/loyalty-subnav';
 import { eligibleTutorialIds } from './eligibility';
 import { customerSubject, guidanceScope } from './scope';
+import type { GuidanceProgressDto } from '@echo-grid-feedback/shared-types';
+import { API_BASE_URL, apiFetch, parseEnvelope } from '@/lib/api-client';
 
 export interface GuidanceContextProps {
   scope: string;
   eligible: string[];
   gettingStarted: { href: string } | null;
+  /** UGS-02: the account's saved progress, or null when it cannot be read (the browser copy then keeps working). */
+  initialProgress: GuidanceProgressDto | null;
+}
+
+async function staffProgress(businessId: string): Promise<GuidanceProgressDto | null> {
+  try { return await apiFetch<GuidanceProgressDto>('/staff-guidance-progress', { businessId, cache: 'no-store' }); } catch { return null; }
+}
+
+async function customerProgress(token: string): Promise<GuidanceProgressDto | null> {
+  try {
+    const response = await fetch(API_BASE_URL + '/api/v1/customer-guidance-progress', { cache: 'no-store', headers: { Authorization: 'Bearer ' + token } });
+    return response.ok ? await parseEnvelope<GuidanceProgressDto>(response) : null;
+  } catch { return null; }
 }
 
 /**
@@ -24,6 +39,7 @@ export async function businessGuidance(input: {
     scope: await guidanceScope('business', input.userId, input.businessId),
     eligible: eligibleTutorialIds('business', kind, hrefs),
     gettingStarted: kind === 'management' && canConfigureProgramme(input.access) ? { href: '/dashboard/loyalty' } : null,
+    initialProgress: await staffProgress(input.businessId),
   };
 }
 
@@ -35,5 +51,6 @@ export async function customerGuidance(token: string | undefined, authorizedHref
     scope: await guidanceScope('customer', subject),
     eligible: eligibleTutorialIds('customer', 'customer', authorizedHrefs),
     gettingStarted: { href: '/loyalty/dashboard/loyalties' },
+    initialProgress: token ? await customerProgress(token) : null,
   };
 }

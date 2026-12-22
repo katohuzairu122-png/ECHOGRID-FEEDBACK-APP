@@ -2752,7 +2752,10 @@
           "noBranch": "Ajoutez d’abord un établissement. Chaque établissement a son propre code d’adhésion.",
           "addBranch": "Ajouter un établissement",
           "show": "Afficher le code d’adhésion",
-          "unavailable": "Le code d’adhésion de cet établissement n’est pas disponible. Vérifiez les paramètres QR de l’établissement."
+          "unavailable": "Le code d’adhésion de cet établissement n’est pas disponible. Vérifiez les paramètres QR de l’établissement.",
+          "link": "Ou partagez votre lien d’adhésion. Les clients qui l’ouvrent se connectent et adhèrent depuis leur guide de démarrage.",
+          "copyLink": "Copier le lien d’adhésion",
+          "copied": "Lien d’adhésion copié."
         },
         "activation": {
           "title": "Vérifiez et activez",
@@ -3005,6 +3008,10 @@
       "insights": "Avis, enquêtes et analyses",
       "businessManagement": "Gestion de l’entreprise",
       "settingsBilling": "Paramètres et facturation"
+    },
+    "discover": {
+      "join": "Adhérez à une entreprise que vous fréquentez",
+      "joinHint": "Scannez son code QR au comptoir ou ouvrez son lien d’adhésion."
     }
   }
 }

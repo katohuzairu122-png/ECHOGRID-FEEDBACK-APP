@@ -143,6 +143,7 @@ DECLARE
     ['customer_auth_events', 'DELETE, INSERT, SELECT'],
     ['customer_credentials', 'INSERT, SELECT, UPDATE'],
     ['customer_deletion_requests', 'INSERT, SELECT, UPDATE'],
+    ['customer_guidance_progress', 'INSERT, SELECT'],
     ['customer_invitations', 'INSERT, SELECT, UPDATE'],
     ['customer_onboarding_events', 'INSERT, SELECT'],
     ['customer_recovery_attempts', 'INSERT, SELECT, UPDATE'],
@@ -278,6 +279,7 @@ DECLARE
     ['shuffle_selection_results', 'INSERT, SELECT'],
     ['sponsor_application_events', 'SELECT'],
     ['sponsor_applications', 'SELECT'],
+    ['staff_guidance_progress', 'INSERT, SELECT'],
     ['stripe_evidence_control_events', 'INSERT, SELECT'],
     ['stripe_evidence_keys', 'INSERT, SELECT'],
     ['stripe_provider_event_conflicts', 'INSERT, SELECT'],
@@ -321,6 +323,7 @@ DECLARE
   cols text[][] := ARRAY[
     ['b2b_inquiries', 'status, closed_by, closed_at'],
     ['b2b_inquiry_preferences', 'updated_at'],
+    ['customer_guidance_progress', 'revision, state, updated_at'],
     ['customer_referrals', 'attributed_at'],
     ['discovery_business_participation', 'consented_at, consented_by, disclosure_version, status, updated_at, withdrawn_at, withdrawn_by'],
     ['discovery_customer_preferences', 'city, country_code, region, updated_at'],
@@ -333,6 +336,7 @@ DECLARE
     ['quality_report_attachments', 'scan_status, scanned_at'],
     ['quality_report_handling', 'assignee_user_id, escalated_at, legal_hold, priority, retention_class, updated_at'],
     ['quality_reports', 'duplicate_of_id, public_message, status, updated_at'],
+    ['staff_guidance_progress', 'revision, state, updated_at'],
     ['translation_corrections', 'approved_by_user_id, release_reference, status, updated_at']
   ];
   i int;

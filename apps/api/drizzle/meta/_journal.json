@@ -1359,6 +1359,13 @@
       "when": 1797613043746,
       "tag": "0193_quality_attachment_truncate",
       "breakpoints": true
+    },
+    {
+      "idx": 194,
+      "version": "7",
+      "when": 1797881371366,
+      "tag": "0194_ugs_guidance_progress",
+      "breakpoints": true
     }
   ]
 }

@@ -15,8 +15,10 @@ export interface ActivationStepLabel { id: string; label: string; done: boolean 
  * It opens by itself only when `automatic` (new or partially configured account) and the person has not paused it, and reopens from the
  * resume button, from Help & Tutorials or with `?guide=activation`.
  */
-export function ActivationDialog({ scope, step, total, title, intro, steps, children, automatic = true, testId = 'ugs-activation-dialog', pauseLabel }: {
+export function ActivationDialog({ scope, step, total, title, intro, steps, children, automatic = true, testId = 'ugs-activation-dialog', pauseLabel, forceOpen = false }: {
   scope: string; step: number; total: number; title: string; intro?: string | undefined; steps?: ActivationStepLabel[] | undefined; children: ReactNode; automatic?: boolean; testId?: string; pauseLabel?: string;
+  /** Opens on arrival, for example from a business's join link, whatever the paused state. */
+  forceOpen?: boolean;
 }) {
   const t = useTranslations('loyalty.guidance');
   const guidance = useGuidance();
@@ -29,7 +31,7 @@ export function ActivationDialog({ scope, step, total, title, intro, steps, chil
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
     if (!mounted) return;
-    if (requested) setOpen(true);
+    if (requested || forceOpen) setOpen(true);
     else if (automatic && !state.activation.paused) setOpen(true);
   // Decided on mount and when a resume is requested only: a later save must not reopen a window the person closed.
   }, [mounted, requested]); // automatic and the paused flag are read once, deliberately

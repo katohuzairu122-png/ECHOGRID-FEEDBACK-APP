@@ -13,9 +13,21 @@ const PAGE = '/loyalty/dashboard/discover';
  * Tentaship Shuffle (non-prize business discovery). Server-rendered; disabled by default (a generic 404 from the API is shown as "not available yet").
  * There is no prize, entry, draw or winner anywhere on this page, and no business can pay for its position.
  */
+/** UGS-02: when discovery is unavailable or finds nothing, point new customers to the join guide instead of a dead end. */
+function JoinFallback({ title, hint }: { title: string; hint: string }) {
+  return (
+    <CardContent className="grid gap-2">
+      <p className="text-sm text-neutral-800">{hint}</p>
+      <Link href="/loyalty/dashboard/loyalties?guide=activation" data-testid="discover-join-fallback"
+        className="inline-flex min-h-11 w-fit items-center rounded-md border border-brand-600 bg-brand-50 px-4 text-sm font-medium text-brand-800">{title}</Link>
+    </CardContent>
+  );
+}
+
 export default async function DiscoverPage({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {
   const mode = normalizeDiscoveryMode((await searchParams).mode);
-  const [t, s, locale] = await Promise.all([getTranslations('common.discovery.customer'), getTranslations('common.discovery.shared'), getLocale()]);
+  const [t, s, guide, locale] = await Promise.all([getTranslations('common.discovery.customer'), getTranslations('common.discovery.shared'), getTranslations('loyalty.guidance.discover'), getLocale()]);
+  const fallback = <JoinFallback title={guide('join')} hint={guide('joinHint')} />;
   let data;
   try { data = await getCustomerDiscovery(mode, locale); } catch (error) {
     rethrowControlFlow(error);
@@ -25,7 +37,7 @@ export default async function DiscoverPage({ searchParams }: { searchParams: Pro
   }
   if (data.state === 'unavailable') {
     return (
-      <Card><CardHeader><CardTitle>{s('unavailableTitle')}</CardTitle><CardDescription>{s('unavailableBody')}</CardDescription></CardHeader></Card>
+      <Card><CardHeader><CardTitle>{s('unavailableTitle')}</CardTitle><CardDescription>{s('unavailableBody')}</CardDescription></CardHeader>{fallback}</Card>
     );
   }
   const needsCountry = mode === 'local' && !data.preferences.countryCode;
@@ -46,7 +58,7 @@ export default async function DiscoverPage({ searchParams }: { searchParams: Pro
       {needsCountry ? (
         <Card><CardHeader><CardTitle>{t('needsCountryTitle')}</CardTitle><CardDescription>{t('needsCountryBody')}</CardDescription></CardHeader></Card>
       ) : data.items.length === 0 ? (
-        <Card><CardHeader><CardTitle>{t('emptyTitle')}</CardTitle><CardDescription>{t('emptyBody')}</CardDescription></CardHeader></Card>
+        <Card><CardHeader><CardTitle>{t('emptyTitle')}</CardTitle><CardDescription>{t('emptyBody')}</CardDescription></CardHeader>{fallback}</Card>
       ) : (
         <ul className="grid min-w-0 gap-3 sm:grid-cols-2" data-testid="discover-list">
           {data.items.map((item) => (

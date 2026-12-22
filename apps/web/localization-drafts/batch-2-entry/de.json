@@ -3054,7 +3054,10 @@
             "noBranch": "Fügen Sie zuerst eine Filiale hinzu. Jede Filiale hat ihren eigenen Beitrittscode.",
             "addBranch": "Filiale hinzufügen",
             "show": "Beitrittscode anzeigen",
-            "unavailable": "Der Beitrittscode dieser Filiale ist nicht verfügbar. Prüfen Sie die QR-Einstellungen der Filiale."
+            "unavailable": "Der Beitrittscode dieser Filiale ist nicht verfügbar. Prüfen Sie die QR-Einstellungen der Filiale.",
+            "link": "Oder teilen Sie Ihren Beitrittslink. Kunden, die ihn öffnen, melden sich an und treten über ihre Einstiegshilfe bei.",
+            "copyLink": "Beitrittslink kopieren",
+            "copied": "Beitrittslink kopiert."
           },
           "activation": {
             "title": "Prüfen und aktivieren",
@@ -3307,6 +3310,10 @@
         "insights": "Kundenmeinungen, Umfragen und Analysen",
         "businessManagement": "Unternehmensverwaltung",
         "settingsBilling": "Einstellungen und Abrechnung"
+      },
+      "discover": {
+        "join": "Einem Unternehmen beitreten, das Sie besuchen",
+        "joinHint": "Scannen Sie den QR-Code an der Theke oder öffnen Sie den Beitrittslink."
       }
     }
   },

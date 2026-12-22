@@ -54,7 +54,9 @@ export default async function LoyaltyDashboardPage() {
         guide = (
           <>
             <ActivationStatus scope={scope} complete={active} />
-            {active ? null : <BusinessActivation scope={scope} businessId={business.id} currency={business.defaultCurrency} overview={overview} rewards={rewards} branches={branches.filter((b) => b.status === 'active')} />}
+            {/* Always mounted: it hides itself once a programme is active, but must survive the refresh that follows its own activation so the
+                owner sees "Your loyalty programme is ready." (UGS-02). */}
+            <BusinessActivation scope={scope} businessId={business.id} currency={business.defaultCurrency} overview={overview} rewards={rewards} branches={branches.filter((b) => b.status === 'active')} />
           </>
         );
       }

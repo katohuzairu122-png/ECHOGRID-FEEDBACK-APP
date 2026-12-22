@@ -976,6 +976,19 @@
       ],
       "reason": "CUST-DEL-01: customer deletion requests; UPDATE is cancel-only, enforced by a database guard; no DELETE/TRUNCATE"
     },
+    "customer_guidance_progress": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "TENTASHIP-UGS-02: guidance progress of a customer, read and written only by that person through the guidance-progress API (insert once, then a revision-checked update); removed by foreign-key cascade, never by the runtime role.",
+      "updateColumns": [
+        "revision",
+        "state",
+        "updated_at"
+      ]
+    },
     "customer_invitations": {
       "class": "RUNTIME",
       "verbs": [
@@ -2273,6 +2286,19 @@
         "SELECT"
       ],
       "reason": "G6: synthetic sponsor application state (read by the runtime; written by privileged tooling only; no route)"
+    },
+    "staff_guidance_progress": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "TENTASHIP-UGS-02: guidance progress of a staff member for one business, read and written only by that person through the guidance-progress API (insert once, then a revision-checked update); removed by foreign-key cascade, never by the runtime role.",
+      "updateColumns": [
+        "revision",
+        "state",
+        "updated_at"
+      ]
     },
     "stripe_evidence_control_events": {
       "class": "RUNTIME",
