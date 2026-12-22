@@ -39,6 +39,8 @@ tag = "v2"
 new_sqlite_classes = ["CustomerEmailRateLimit"]
 
 [vars]
+# QUALITY-01 (Owner-instructed 2026-12-22): the in-app "Report an issue" panel is on in production; must match the web and API Workers. Rollback: remove this line and redeploy.
+QUALITY_REPORTS_ENABLED = "true"
 # Flipped to "production" 2026-08-05 -- Twilio and Resend now have real
 # credentials (see .dev.vars comments / memory), so ConsoleSmsService and
 # ConsoleEmailService should no longer substitute for them. Stripe is
