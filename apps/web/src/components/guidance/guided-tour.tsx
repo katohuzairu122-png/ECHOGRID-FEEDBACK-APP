@@ -42,6 +42,15 @@ function viewportInsets() {
   return { top, bottom };
 }
 
+/** The part of a box that is actually visible between the fixed chrome and the viewport edges, so a tall section is outlined where the person can see it. */
+export function clipBox(box: Box, view: { width: number; height: number; top: number; bottom: number }): Box | null {
+  const top = Math.max(box.top, view.top);
+  const left = Math.max(box.left, 0);
+  const bottom = Math.min(box.top + box.height, view.height - view.bottom);
+  const right = Math.min(box.left + box.width, view.width);
+  return bottom > top && right > left ? { top, left, width: right - left, height: bottom - top } : null;
+}
+
 /** Below the target when it fits, else above, else centred; always inside the visible area between fixed chrome. */
 export function placeCard(target: Box | null, card: { width: number; height: number }, view: { width: number; height: number; top: number; bottom: number }) {
   const minTop = view.top + MARGIN;
@@ -132,7 +141,7 @@ export function GuidedTour() {
         setSearching(false);
         if (found) {
           const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-          found.scrollIntoView?.({ block: 'center', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+          found.scrollIntoView?.({ block: found.getBoundingClientRect().height > window.innerHeight * 0.6 ? 'start' : 'center', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
         }
         return;
       }
@@ -147,11 +156,13 @@ export function GuidedTour() {
     if (searching) return;
     const measure = () => {
       const rect = target?.getBoundingClientRect();
-      const next = rect && rect.width > 0 ? { top: rect.top, left: rect.left, width: rect.width, height: rect.height } : null;
+      const insets = viewportInsets();
+      const view = { width: window.innerWidth, height: window.innerHeight, ...insets };
+      const full = rect && rect.width > 0 ? { top: rect.top, left: rect.left, width: rect.width, height: rect.height } : null;
+      const next = full ? clipBox(full, view) : null;
       setBox(next);
       const card = cardRef.current?.getBoundingClientRect();
-      const insets = viewportInsets();
-      setPosition(placeCard(next, { width: card?.width ?? 320, height: card?.height ?? 200 }, { width: window.innerWidth, height: window.innerHeight, ...insets }));
+      setPosition(placeCard(next, { width: card?.width ?? 320, height: card?.height ?? 200 }, view));
     };
     measure();
     window.addEventListener('resize', measure);

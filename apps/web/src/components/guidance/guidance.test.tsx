@@ -14,6 +14,7 @@ vi.mock('next/navigation', () => ({
 import { ActivationDialog } from './activation-dialog';
 import { GuidanceProvider, useGuidance } from './guidance-provider';
 import { GuidanceLauncher } from './guidance-launcher';
+import { clipBox } from './guided-tour';
 import { HelpCenter } from './help-center';
 import { readGuidance } from '@/lib/guidance/store';
 vi.mock('@/lib/actions/guidance-progress', () => ({ loadGuidanceProgressAction: vi.fn(async () => null), saveGuidanceProgressAction: vi.fn(async () => null) }));
@@ -259,5 +260,16 @@ describe('UGS-01G help launcher and Help & Tutorials', () => {
     expect(readGuidance('s').suggestions).toBe(false);
     expect(screen.queryByRole('link', { name: 'Report an issue' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Contact support' })).toHaveAttribute('href', '/support');
+  });
+});
+
+describe('tutorial highlight boundaries', () => {
+  const view = { width: 400, height: 800, top: 56, bottom: 64 };
+  it('keeps a tall section outline inside the visible area between the fixed header and bottom bar', () => {
+    expect(clipBox({ top: 20, left: -10, width: 500, height: 3000 }, view)).toEqual({ top: 56, left: 0, width: 400, height: 680 });
+  });
+  it('leaves a section that fits unchanged, and has nothing to outline when it is off screen', () => {
+    expect(clipBox({ top: 100, left: 16, width: 300, height: 120 }, view)).toEqual({ top: 100, left: 16, width: 300, height: 120 });
+    expect(clipBox({ top: 900, left: 16, width: 300, height: 120 }, view)).toBeNull();
   });
 });
