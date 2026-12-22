@@ -47,6 +47,11 @@ export function ReportIssuePanel({ anonymous = false, attachments = false }: { a
     window.addEventListener(OPEN_REPORT_EVENT, onRequest);
     return () => window.removeEventListener(OPEN_REPORT_EVENT, onRequest);
   }, []);
+  // While the panel is open the help button steps aside (they share one corner).
+  useEffect(() => {
+    if (open) document.body.dataset.reportOpen = '1'; else delete document.body.dataset.reportOpen;
+    return () => { delete document.body.dataset.reportOpen; };
+  }, [open]);
   useEffect(() => { if (open) { setDevice(detectDevice()); headingRef.current?.focus(); } }, [open]);
   // Focus returns to the trigger after the panel closes (the trigger is not mounted while the panel is open).
   useEffect(() => { if (!open && wasOpen.current) triggerRef.current?.focus(); wasOpen.current = open; }, [open]);
@@ -62,12 +67,12 @@ export function ReportIssuePanel({ anonymous = false, attachments = false }: { a
     : state.error === 'invalid' ? t('invalid') : state.error === 'limit' ? t('limit') : state.error === 'unavailable' ? t('unavailable') : null;
   const close = () => setOpen(false);
 
-  // Below 1024 px the workspace bottom bar is fixed at the bottom edge: sit above it (and the safe area) so the button never covers its last tab.
+  // Below 1024 px the workspace bottom bar and the locked legal footer sit at the bottom edge: sit above both (and the safe area) so the button never covers its last tab.
   return (
-    <div className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] end-3 z-40 print:hidden lg:bottom-3" data-testid="report-issue">
+    <div className="fixed bottom-[calc(8.5rem+env(safe-area-inset-bottom))] end-3 z-40 print:hidden lg:bottom-16" data-testid="report-issue">
       {!open ? (
         <button ref={triggerRef} type="button" onClick={() => setOpen(true)} aria-expanded={false} aria-controls={`${id}-panel`}
-          className="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-900 shadow-sm hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+          className="rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-900 shadow-sm hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 [body[data-help-launcher]_&]:hidden">
           {t('title')}
         </button>
       ) : (

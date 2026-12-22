@@ -130,7 +130,7 @@ it('anonymous mode renders nothing on a signed-in area or a sign-in page, and th
 
 it('sits above the mobile bottom bar and opens when the help menu asks', async () => {
   const { container } = renderWithIntl(<ReportIssuePanel />);
-  expect(container.querySelector('[data-testid="report-issue"]')?.className).toMatch(/bottom-\[calc\(5\.5rem\+env\(safe-area-inset-bottom\)\)\].*lg:bottom-3/);
+  expect(container.querySelector('[data-testid="report-issue"]')?.className).toMatch(/bottom-\[calc\(8\.5rem\+env\(safe-area-inset-bottom\)\)\].*lg:bottom-16/);
   window.dispatchEvent(new Event('tentaship:open-report-issue'));
   expect(await screen.findByLabelText('Describe the issue')).toBeVisible();
 });
