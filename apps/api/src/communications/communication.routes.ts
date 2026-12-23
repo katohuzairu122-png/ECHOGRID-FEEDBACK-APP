@@ -15,6 +15,7 @@ import { ok } from '../lib/response';
 import { AppError } from '../lib/errors';
 import { isCommunicationsEnabled } from './communication-flag';
 import { CommunicationService } from './communication.service';
+import { BusinessSegmentService } from './segment.service';
 import { APPROVED_PLAN_ENTITLEMENTS } from './approved-plans';
 import { CAMPAIGN_CHANNELS, CampaignInputError, parseAudience } from './campaign';
 import { SyntheticMessageProvider } from './message-provider';
@@ -50,6 +51,35 @@ const idParam = (c: Context<Env>) => {
   return parsed.data;
 };
 const audit = (c: Context<Env>, action: string, entityId: string) => c.set('auditMetadata', { action, entityType: 'communication_campaign', entityId });
+
+/** NGMP-04: the business's OWN saved segments (rules over its own members). Same gate, permissions and tenant rule as campaigns; the business id is always the session's. */
+async function withSegments<T>(c: Context<Env>, fn: (s: BusinessSegmentService) => Promise<T>): Promise<T> {
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try { return await fn(new BusinessSegmentService(db as Database)); } finally { c.executionCtx.waitUntil(close()); }
+}
+const auditSegment = (c: Context<Env>, action: string, entityId: string) => c.set('auditMetadata', { action, entityType: 'business_segment', entityId });
+communicationRoutes.get('/segments', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  c.header('Cache-Control', 'no-store');
+  return withSegments(c, async (s) => ok(c, await s.list(c.get('businessId'))));
+});
+communicationRoutes.post('/segments/preview', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  const input = BusinessSegmentService.parse(await c.req.json().catch(() => null));
+  c.header('Cache-Control', 'no-store');
+  return withSegments(c, async (s) => ok(c, { count: await s.count(c.get('businessId'), input.rules) }));
+});
+communicationRoutes.post('/segments', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  const input = BusinessSegmentService.parse(await c.req.json().catch(() => null));
+  return withSegments(c, async (s) => { const row = await s.create(c.get('businessId'), c.get('userId'), input); auditSegment(c, 'communications.segment_created', row.id); return ok(c, row, 201); });
+});
+communicationRoutes.put('/segments/:id', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  const id = idParam(c);
+  const input = BusinessSegmentService.parse(await c.req.json().catch(() => null));
+  return withSegments(c, async (s) => { const row = await s.update(c.get('businessId'), id, input); auditSegment(c, 'communications.segment_updated', row.id); return ok(c, row); });
+});
+communicationRoutes.post('/segments/:id/archive', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  const id = idParam(c);
+  return withSegments(c, async (s) => { const row = await s.archive(c.get('businessId'), id); auditSegment(c, 'communications.segment_archived', row.id); return ok(c, row); });
+});
 
 communicationRoutes.get('/policy', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
   c.header('Cache-Control', 'no-store');

@@ -561,6 +561,15 @@
       ],
       "reason": "CCP-07 RFM configuration versions: drafts are inserted, activation and archiving are status updates; content is immutable and rows are never deleted (trigger) so DELETE is not granted"
     },
+    "business_segments": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "NGMP-04 business-owned saved segments: tenant-scoped service access behind the communications control; archive is a status update, never a delete"
+    },
     "business_subscriptions": {
       "class": "RUNTIME",
       "verbs": [
