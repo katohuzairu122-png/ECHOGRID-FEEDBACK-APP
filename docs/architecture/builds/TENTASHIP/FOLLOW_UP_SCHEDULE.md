@@ -969,3 +969,5 @@ Owner directive 2026-12-23 (product promotions, MEDIA-01 audiences, grants): ans
 Owner directive TCSA-09A-J (commercial grants, campaign distribution governance, MEDIA-01 integration): allowances for Starter/Growth/Business set; Enterprise contractual (no grant); usage endpoint and panel; audience screening and two-approver release; lifecycle states; customer discovery preferences. Status: implemented and tested locally on a disposable database (see `TCSA_09_GRANTS_AUDIENCES_AND_MEDIA01.md`); NOT CI verified, merged, deployed or activated. Open: MEDIA-01 review screen, browser acceptance, campaign_trial/referral_ticket metering, expiry scheduling, migration 0201 on shared databases (Owner).
 
 TCSA-09K (MEDIA-01 campaign review screen, Owner: "Build review screen"): implemented and tested (unit); not browser-tested, CI verified, merged, deployed or activated.
+
+TCSA-09L (Owner: "continue with metering and expiry scheduling"): campaign_trial and referral_ticket metering, and the expiry sweep on the existing 5-minute cron. Implemented and tested (unit and disposable-database integration); not CI verified, merged, deployed or activated.

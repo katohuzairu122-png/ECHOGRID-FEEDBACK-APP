@@ -17,7 +17,7 @@ Status words (strict): implemented, tested (disposable PostgreSQL 16 and unit su
 - A zero allowance means the capability is absent from the plan. Enterprise has NO grant entry: "contractual" is never read as unlimited, so every capability is refused until an individual grant is added.
 - `usage_expansion` is an eligibility flag only (never metered). No expansion price, pack or quantity is invented.
 - Enforcement is the existing atomic metering (subscription row lock, idempotency key `pub:<publicationId>`, one usage event per publication), pinned by `tcsa-grants.test.ts` and the concurrency test in `tcsa-audiences.integration.test.ts`.
-- `campaign_trial` and `referral_ticket` are granted and displayed, but no publication path meters them yet (the template-to-capability mapping in `publication.ts` is unchanged). Recorded as a deferred item.
+- Metering (TCSA-09L): `product_trial` publications consume `campaign_trial`; `referral` and `product_referral` consume `referral_ticket`; product promotions, combined and plain campaigns and surveys are unchanged (`capabilityOf` in `publication.ts`). Consequence of the Owner table: Starter cannot publish referral or trial campaigns.
 - Subscription prices and credits are untouched. Earned tickets, memberships and redemption rights are not tied to the allowance (a downgrade only stops new publication and new claims, as before).
 
 ## 09B usage management
@@ -51,8 +51,8 @@ Native product promotions still work with no Digital Commerce (`tcsa-product-pro
 
 1. (Delivered in TCSA-09K, see below.)
 2. Browser acceptance tests (none run).
-3. Metering of `campaign_trial` and `referral_ticket`.
-4. Scheduling of `expireDue()` (function and tests exist; no scheduler is wired).
+3. (Delivered in TCSA-09L.)
+4. (Delivered in TCSA-09L: `sweepTcsaExpiry` runs on the existing 5-minute cron, a no-op unless `TCSA_COMMERCIAL_ENABLED` is "true"; no new cron registered.)
 5. Claiming an offer from a business the customer has not joined (discovery is read-only by design until the Owner defines the join flow).
 6. Consent basis for non-member audiences beyond the customer's own discovery choice (Owner decision).
 7. Applying migration 0201 (and 0195 to 0200) to shared databases, deployment and activation: Owner only.

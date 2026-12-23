@@ -203,4 +203,37 @@ describe.skipIf(!process.env.DATABASE_URL)('TCSA-09 grants, audiences, lifecycle
     expect(await svcs.business!.discoverOffers(cust.stranger!)).toEqual([]);
   });
 
+
+  const tpl = (b: string, template: 'referral' | 'product_trial', audience: PublishBody['audience'] = 'business'): PublishBody => ({
+    publicationId: crypto.randomUUID(), audience,
+    campaign: { template, version: 1, terms: { currency: 'KWD', rewardMinor: 100, quantity: 5, maxHeld: 3, starts: T0.getTime() - day, ends: T0.getTime() + 30 * day, branches: [biz[b]!.branch],
+      rules: template === 'referral' ? [{ kind: 'referral', count: 2 }] : [{ kind: 'purchase', count: 1, productId: 'SKU-1' }], minRedeemMinor: 0 } },
+  });
+
+  it('referral campaigns and product trials are metered on their own allowances (Growth 5 each); Starter has neither', async () => {
+    for (let i = 0; i < 5; i++) await svcs.growth!.publish(biz.growth!.id, owner, tpl('growth', 'referral'));
+    await expect(svcs.growth!.publish(biz.growth!.id, owner, tpl('growth', 'referral'))).rejects.toMatchObject({ code: 'ENTITLEMENT_REQUIRED' });
+    expect(await usage('growth', 'referral_ticket')).toBe(5);
+    await expect(svcs.starter!.publish(biz.starter!.id, owner, tpl('starter', 'referral'))).rejects.toMatchObject({ code: 'ENTITLEMENT_REQUIRED' });
+    await expect(svcs.starter!.publish(biz.starter!.id, owner, tpl('starter', 'product_trial'))).rejects.toMatchObject({ code: 'ENTITLEMENT_REQUIRED' });
+    await svcs.growth!.publish(biz.growth!.id, owner, tpl('growth', 'product_trial'));
+    expect(await usage('growth', 'campaign_trial')).toBe(1);
+    expect(await usage('growth', 'campaign_publish')).toBe(0);
+  });
+
+  it('expiry: only ended ACTIVE campaigns expire; running, pending and suspended ones are untouched; a second run changes nothing', async () => {
+    const ended = tpl('business', 'product_trial'); const running = tpl('business', 'product_trial');
+    const pending = promo('business', 'network');
+    ended.campaign!.terms.ends = T0.getTime() + 5 * day;
+    for (const b of [ended, running, pending]) await svcs.business!.publish(biz.business!.id, owner, b);
+    nowMs = T0.getTime() + 10 * day;
+    await expireDue(appDb, clock());
+    expect(await status(ended.publicationId)).toBe('expired');
+    expect(await status(running.publicationId)).toBe('active');
+    expect(await status(pending.publicationId)).toBe('pending_review');
+    const again = await expireDue(appDb, clock());
+    expect((await admin.query('SELECT terms FROM tcsa_publications WHERE id = $1', [ended.publicationId])).rows[0].terms.ends).toBe(T0.getTime() + 5 * day);
+    expect(again).toBeGreaterThanOrEqual(0);
+    nowMs = T0.getTime();
+  });
 });

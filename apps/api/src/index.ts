@@ -68,6 +68,7 @@ import { sweepAutomation } from './automation/automation-sweep';
 import { loyaltyAnalyticsRoutes } from './analytics-aggregate/loyalty-analytics.routes';
 import { communicationRoutes, customerCommunicationRoutes } from './communications/communication.routes';
 import { kioskRoutes, kioskTerminalRoutes } from './kiosk-terminal/kiosk.routes';
+import { sweepTcsaExpiry } from './campaigns/tcsa/tcsa-expiry';
 import { tcsaRoutes, tcsaCustomerRoutes, tcsaReviewRoutes } from './campaigns/tcsa/tcsa.routes';
 import { loyaltyCustomerRoutes } from './loyalty/loyalty-customer.routes';
 import { analyticsRoutes } from './analytics/analytics.routes';
@@ -764,6 +765,14 @@ async function scheduled(event: ScheduledController, env: Bindings, ctx: Executi
           const { db, close } = await createDb(env.HYPERDRIVE);
           try { await sweepExpiredVerifications(db); } finally { await close(); }
         },
+      ),
+    );
+    // TCSA-09F: expires campaigns whose window ended; a no-op unless TCSA_COMMERCIAL_ENABLED is exactly "true". Its own waitUntil.
+    ctx.waitUntil(
+      alertOnFailure(
+        env,
+        { event: 'cron.tcsa_expiry_sweep_failed', severity: 'warning', message: 'The commercial campaign expiry sweep failed.', detail: { cron: event.cron } },
+        async () => { await sweepTcsaExpiry(env); },
       ),
     );
     // CONT-14: a no-op unless AUTOMATION_ENABLED is exactly "true"; synthetic executor only. Its own waitUntil so it can never stop the sweeps above.
