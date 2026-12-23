@@ -3309,7 +3309,8 @@
       "nav": {
         "insights": "Kundenmeinungen, Umfragen und Analysen",
         "businessManagement": "Unternehmensverwaltung",
-        "settingsBilling": "Einstellungen und Abrechnung"
+        "settingsBilling": "Einstellungen und Abrechnung",
+        "dashboard": "Übersicht"
       },
       "discover": {
         "join": "Einem Unternehmen beitreten, das Sie besuchen",

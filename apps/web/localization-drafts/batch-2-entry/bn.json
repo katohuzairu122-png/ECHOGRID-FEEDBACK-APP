@@ -3309,7 +3309,8 @@
       "nav": {
         "insights": "মতামত, জরিপ ও বিশ্লেষণ",
         "businessManagement": "ব্যবসা ব্যবস্থাপনা",
-        "settingsBilling": "সেটিংস ও বিলিং"
+        "settingsBilling": "সেটিংস ও বিলিং",
+        "dashboard": "ড্যাশবোর্ড"
       },
       "discover": {
         "join": "আপনি যে ব্যবসায় যান তাতে যোগ দিন",

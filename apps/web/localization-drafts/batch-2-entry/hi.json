@@ -3309,7 +3309,8 @@
       "nav": {
         "insights": "फ़ीडबैक, सर्वेक्षण और एनालिटिक्स",
         "businessManagement": "व्यवसाय प्रबंधन",
-        "settingsBilling": "सेटिंग और बिलिंग"
+        "settingsBilling": "सेटिंग और बिलिंग",
+        "dashboard": "डैशबोर्ड"
       },
       "discover": {
         "join": "जिस व्यवसाय में आप जाते हैं, उससे जुड़ें",

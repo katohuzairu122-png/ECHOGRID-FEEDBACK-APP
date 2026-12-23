@@ -3007,7 +3007,8 @@
     "nav": {
       "insights": "Opiniones, encuestas y analítica",
       "businessManagement": "Gestión del negocio",
-      "settingsBilling": "Ajustes y facturación"
+      "settingsBilling": "Ajustes y facturación",
+      "dashboard": "Panel"
     },
     "discover": {
       "join": "Únete a un negocio que visitas",

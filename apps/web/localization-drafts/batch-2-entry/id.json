@@ -3309,7 +3309,8 @@
       "nav": {
         "insights": "Masukan, survei, dan analitik",
         "businessManagement": "Pengelolaan bisnis",
-        "settingsBilling": "Pengaturan dan tagihan"
+        "settingsBilling": "Pengaturan dan tagihan",
+        "dashboard": "Dasbor"
       },
       "discover": {
         "join": "Bergabung dengan bisnis yang Anda kunjungi",

@@ -3007,7 +3007,8 @@
     "nav": {
       "insights": "الآراء والاستبيانات والتحليلات",
       "businessManagement": "إدارة النشاط التجاري",
-      "settingsBilling": "الإعدادات والفوترة"
+      "settingsBilling": "الإعدادات والفوترة",
+      "dashboard": "لوحة التحكم"
     },
     "discover": {
       "join": "انضم إلى نشاط تجاري تزوره",
