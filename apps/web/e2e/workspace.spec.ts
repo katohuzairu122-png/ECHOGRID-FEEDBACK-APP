@@ -36,7 +36,7 @@ test('Business Overview uses empty API data honestly and keeps navigation respon
       const bottom = page.getByRole('navigation', { name: 'Business workspace', exact: true });
       // Owner order: Home (Business Overview), Loyalty, then the dedicated Menu.
       await expect(bottom.getByRole('link')).toHaveCount(2);
-      await expect(bottom.getByRole('link', { name: 'Business Overview', exact: true })).toHaveAttribute('aria-current', 'page');
+      await expect(bottom.getByRole('link', { name: 'Dashboard', exact: true })).toHaveAttribute('aria-current', 'page');
       await expect(bottom.getByRole('link', { name: 'Loyalty', exact: true })).toBeVisible();
       const more = bottom.getByRole('button', { name: 'Menu', exact: true });
       await more.click();

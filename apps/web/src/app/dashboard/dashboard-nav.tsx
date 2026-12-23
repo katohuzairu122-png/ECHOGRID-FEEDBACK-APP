@@ -59,7 +59,7 @@ export async function authorizedBusinessItems(platformConsole = false) {
     { href: '/dashboard/feedback', label: t('nav.feedback'), icon: 'chat' },
     { href: '/dashboard/surveys', label: t('nav.surveys'), icon: 'chart' },
     { href: '/dashboard/analytics', label: t('nav.analytics'), icon: 'chart' },
-    { href: OVERVIEW_HOME, label: t('overview.title'), icon: 'store' },
+    { href: OVERVIEW_HOME, label: guide('nav.dashboard'), icon: 'store' },
     // NAV-D01: the business profile is its own destination (account menu), not a Settings sub-section.
     { href: '/dashboard/profile', label: t('nav.profile'), icon: 'users' },
     { href: '/dashboard/branches', label: t('nav.branches'), icon: 'store' },
