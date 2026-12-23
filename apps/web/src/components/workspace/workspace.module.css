@@ -1062,3 +1062,8 @@
 .workspace[data-density='compact'] :global([data-business-eyebrow]) {
   display: none;
 }
+/* The floating Help button sits over the page's bottom corner; this clearance (last rule, so it wins over every density and breakpoint) lets the last controls such as Next and Publish scroll above it. */
+.workspace .content,
+.workspace[data-density] .content {
+  padding-bottom: 96px;
+}
