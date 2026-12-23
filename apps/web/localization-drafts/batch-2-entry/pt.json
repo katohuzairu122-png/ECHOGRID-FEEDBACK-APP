@@ -3309,7 +3309,8 @@
       "nav": {
         "insights": "Opiniões, pesquisas e análises",
         "businessManagement": "Gestão da empresa",
-        "settingsBilling": "Configurações e cobrança"
+        "settingsBilling": "Configurações e cobrança",
+        "dashboard": "Painel"
       },
       "discover": {
         "join": "Participe de um negócio que você frequenta",

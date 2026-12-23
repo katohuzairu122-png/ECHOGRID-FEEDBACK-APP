@@ -3309,7 +3309,8 @@
       "nav": {
         "insights": "Feedback, surveys and analytics",
         "businessManagement": "Business management",
-        "settingsBilling": "Settings and billing"
+        "settingsBilling": "Settings and billing",
+        "dashboard": "Dashboard"
       },
       "discover": {
         "join": "Join a business you visit",

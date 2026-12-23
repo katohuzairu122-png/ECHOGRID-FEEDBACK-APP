@@ -17,8 +17,6 @@ import { businessLanding, canViewCommunityHub, classifyWorkspace, getMyAccess } 
 import { CASHIER_HOME, COMMUNITY_HOME, OVERVIEW_HOME } from '@/lib/workspace-guard';
 import { HELP_ROUTES } from '@/lib/guidance/routes';
 
-const SERVE_HREF = '/dashboard/loyalty/scan';
-
 /** Permission each management destination needs to appear. Presentation only: the API enforces each one. */
 const REQUIRED: Record<string, string | undefined> = {
   // '/dashboard/community' is gated by canViewCommunityHub (any of several permissions), not by a single key.
@@ -63,7 +61,7 @@ export async function authorizedBusinessItems(platformConsole = false) {
     { href: '/dashboard/feedback', label: t('nav.feedback'), icon: 'chat' },
     { href: '/dashboard/surveys', label: t('nav.surveys'), icon: 'chart' },
     { href: '/dashboard/analytics', label: t('nav.analytics'), icon: 'chart' },
-    { href: OVERVIEW_HOME, label: t('overview.title'), icon: 'store' },
+    { href: OVERVIEW_HOME, label: guide('nav.dashboard'), icon: 'store' },
     // NAV-D01: the business profile is its own destination (account menu), not a Settings sub-section.
     { href: '/dashboard/profile', label: t('nav.profile'), icon: 'users' },
     { href: '/dashboard/branches', label: t('nav.branches'), icon: 'store' },
@@ -105,11 +103,9 @@ export async function DashboardNav({ platformConsole = false, businessName, busi
   const logoUrl = activeBusinessId && businessName ? await getBusinessLogoUrl(activeBusinessId) : null;
   const t = await getTranslations('dashboard');
   const guide = await getTranslations('loyalty.guidance.nav');
-  const { items: registry, kind, access } = await authorizedBusinessItems(platformConsole);
-  // Serve customers belongs INSIDE Loyalty for owners and managers (Loyalty sub-navigation); the counter (cashier) workspace keeps it as its own home.
-  const items = kind === 'management' ? registry.filter((item) => item.href !== SERVE_HREF) : registry;
+  const { items, kind, access } = await authorizedBusinessItems(platformConsole);
   const groups: WorkspaceNavGroup[] = [
-    { id: 'operations', label: t('overview.loyalty'), hrefs: ['/dashboard/loyalty'] },
+    { id: 'operations', label: t('overview.loyalty'), hrefs: ['/dashboard/loyalty', '/dashboard/loyalty/scan'] },
     { id: 'community', label: t('nav.community'), hrefs: [COMMUNITY_HOME, '/dashboard/network', '/dashboard/messages', '/dashboard/notifications'] },
     { id: 'insights', label: guide('insights'), hrefs: ['/dashboard/feedback', '/dashboard/surveys', '/dashboard/analytics'] },
     { id: 'business', label: guide('businessManagement'), hrefs: [OVERVIEW_HOME, '/dashboard/profile', '/dashboard/branches', '/dashboard/settlements', '/dashboard/settings/team'] },
@@ -131,10 +127,9 @@ export async function DashboardNav({ platformConsole = false, businessName, busi
         ? { primaryCount: 1 }
         : kind === 'management'
           ? {
-              // NAV-D02: Messages is pinned to the bar (when permitted) and everything else lives in the Menu.
-              primaryHrefs: ['/dashboard/loyalty', '/dashboard/messages', COMMUNITY_HOME, '/dashboard/feedback']
-                .filter((href) => items.some((item) => item.href === href))
-                .slice(0, 3),
+              // Owner order (2026-12-23): Home (Business overview), Loyalty, then the Menu; everything else, including Serve customers and Messages, lives in the Menu.
+              primaryHrefs: [OVERVIEW_HOME, '/dashboard/loyalty']
+                .filter((href) => items.some((item) => item.href === href)),
             }
           : {})}
       label={t('overview.workspace')}

@@ -34,16 +34,14 @@ test('Business Overview uses empty API data honestly and keeps navigation respon
     });
     if (width < 1024) {
       const bottom = page.getByRole('navigation', { name: 'Business workspace', exact: true });
-      // BCOMM-01 + NAV-D02: the bar shows Loyalty, Serve customers and Messages, then the dedicated Menu; the Overview is in the Menu.
-      await expect(bottom.getByRole('link')).toHaveCount(3);
+      // Owner order: Home (Business Overview), Loyalty, then the dedicated Menu.
+      await expect(bottom.getByRole('link')).toHaveCount(2);
+      await expect(bottom.getByRole('link', { name: 'Dashboard', exact: true })).toHaveAttribute('aria-current', 'page');
       await expect(bottom.getByRole('link', { name: 'Loyalty', exact: true })).toBeVisible();
-      await expect(bottom.getByRole('link', { name: 'Serve customers', exact: true })).toBeVisible();
       const more = bottom.getByRole('button', { name: 'Menu', exact: true });
       await more.click();
       const sheet = page.getByRole('dialog', { name: 'Menu' });
-      await expect(
-        sheet.getByRole('link', { name: 'Business Overview', exact: true }),
-      ).toHaveAttribute('aria-current', 'page');
+      await expect(sheet.getByRole('link', { name: 'Serve customers', exact: true })).toBeVisible();
       await expect(sheet.getByRole('link', { name: 'Billing', exact: true })).toBeVisible();
       // Logout must stay on screen, inside the viewport, even on a short display.
       await page.setViewportSize({ width, height: 480 });

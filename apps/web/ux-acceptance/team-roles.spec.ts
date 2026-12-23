@@ -128,8 +128,6 @@ test('manager and staff: dashboard routes are clean and permission-filtered', as
   await page.setViewportSize({ width: 1280, height: 900 });
   await gotoSettled(page, '/dashboard/overview');
   const ownerNav = new Set((await measure(page, '/dashboard/overview', 1280, 'light')).navLinks);
-  // Serve customers is inside Loyalty for owners and managers (the Loyalty sub-navigation); counter staff keep it as their own entry.
-  ownerNav.add('/dashboard/loyalty/scan');
 
   const whilePending = async () => {
     // The invitation exists but is not accepted yet: it shows in the shared compact list with its resend and cancel actions.
@@ -232,7 +230,5 @@ test('manager and staff: dashboard routes are clean and permission-filtered', as
     const extra = dash(set).filter((l) => !ownerNav.has(l));
     expect(extra, `${role} sees destinations the owner does not`).toEqual([]);
   }
-  // Staff keep Serve customers as their own entry; for managers it lives inside Loyalty, so it is not a menu link of its own.
-  navByRole.Manager!.add('/dashboard/loyalty/scan');
   expect(dash(navByRole.Staff!).filter((l) => !navByRole.Manager!.has(l))).toEqual([]);
 });
