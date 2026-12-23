@@ -160,3 +160,32 @@ END;
 $$;
 --> statement-breakpoint
 CREATE TRIGGER tcsa_ticket_redemptions_tenant_check_trg BEFORE INSERT ON tcsa_ticket_redemptions FOR EACH ROW EXECUTE FUNCTION tcsa_redemption_tenant_check();
+--> statement-breakpoint
+CREATE OR REPLACE FUNCTION tcsa_truncate_denied() RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = pg_catalog, public
+AS $$
+BEGIN
+  RAISE EXCEPTION 'TCSA_TRUNCATE_DENIED' USING ERRCODE = 'integrity_constraint_violation';
+END;
+$$;
+--> statement-breakpoint
+CREATE TRIGGER tcsa_usage_events_no_truncate BEFORE TRUNCATE ON tcsa_usage_events FOR EACH STATEMENT EXECUTE FUNCTION tcsa_truncate_denied();
+--> statement-breakpoint
+CREATE TRIGGER tcsa_publications_no_truncate BEFORE TRUNCATE ON tcsa_publications FOR EACH STATEMENT EXECUTE FUNCTION tcsa_truncate_denied();
+--> statement-breakpoint
+CREATE TRIGGER tcsa_tickets_no_truncate BEFORE TRUNCATE ON tcsa_tickets FOR EACH STATEMENT EXECUTE FUNCTION tcsa_truncate_denied();
+--> statement-breakpoint
+CREATE TRIGGER tcsa_ticket_redemptions_no_truncate BEFORE TRUNCATE ON tcsa_ticket_redemptions FOR EACH STATEMENT EXECUTE FUNCTION tcsa_truncate_denied();
+--> statement-breakpoint
+CREATE TRIGGER tcsa_evidence_consumptions_no_truncate BEFORE TRUNCATE ON tcsa_evidence_consumptions FOR EACH STATEMENT EXECUTE FUNCTION tcsa_truncate_denied();
+--> statement-breakpoint
+ALTER TABLE tcsa_usage_events ENABLE ALWAYS TRIGGER tcsa_usage_events_no_truncate;
+--> statement-breakpoint
+ALTER TABLE tcsa_publications ENABLE ALWAYS TRIGGER tcsa_publications_no_truncate;
+--> statement-breakpoint
+ALTER TABLE tcsa_tickets ENABLE ALWAYS TRIGGER tcsa_tickets_no_truncate;
+--> statement-breakpoint
+ALTER TABLE tcsa_ticket_redemptions ENABLE ALWAYS TRIGGER tcsa_ticket_redemptions_no_truncate;
+--> statement-breakpoint
+ALTER TABLE tcsa_evidence_consumptions ENABLE ALWAYS TRIGGER tcsa_evidence_consumptions_no_truncate;
