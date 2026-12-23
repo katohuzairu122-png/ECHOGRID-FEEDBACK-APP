@@ -1491,6 +1491,42 @@
           "upheld": "维持原决定",
           "overturned": "决定已撤销"
         }
+      },
+      "offers": {
+        "off": "优惠暂不可用。",
+        "forbidden": "您无权访问优惠。",
+        "unavailable": "无法加载优惠。请稍后重试。",
+        "available": "来自您的商家的优惠",
+        "merchantNote": "每项奖励均由提供该优惠的商家提供并支付。",
+        "none": "目前没有优惠。",
+        "reward": "奖励：{amount}",
+        "window": "{from} 至 {to}",
+        "alreadyClaimed": "您已持有此优惠的票券。",
+        "rule": {
+          "referral": "所需已验证推荐数：{count}",
+          "survey": "需完成的问卷数：{count}",
+          "purchase": "需完成的购买数：{count}",
+          "community": "社区活动数：{count}"
+        },
+        "myTickets": "我的票券",
+        "noTickets": "您还没有票券。",
+        "showAtCounter": "付款时请在柜台出示此券。",
+        "working": "处理中…",
+        "state": {
+          "claimed": "已领取：完成步骤即可激活",
+          "active": "可使用",
+          "redeemed": "已使用",
+          "expired": "已过期",
+          "revoked": "已取消"
+        },
+        "action": {
+          "claim": "领取",
+          "activate": "激活"
+        },
+        "errors": {
+          "unavailable": "目前无法完成此操作。",
+          "unavailableNow": "此项目前对您不可用。"
+        }
       }
     },
     "staff": {
@@ -5068,6 +5104,59 @@
       "points": "{count, plural, other {# 企业会员积分}}",
       "visits": "{count, plural, other {到访 # 次}}",
       "sentimentSummary": "{total, plural, other {# 条已分类反馈}}（此时段）：正面 {positive, number} 条，中性 {neutral, number} 条，负面 {negative, number} 条。"
+    },
+    "campaigns": {
+      "off": "会员活动暂不可用。",
+      "forbidden": "您无权访问会员活动。",
+      "unavailable": "无法加载会员活动。请稍后重试。",
+      "intro": "为您自己的会员设置奖励，奖励您选择的行为，例如推荐或完成问卷。奖励全部由您承担；Tentaship 不予报销，也不承担任何责任。",
+      "empty": "尚未发布任何活动。",
+      "noTemplate": "活动",
+      "counts": "已领取 {claimed} 张，已使用 {redeemed} 张",
+      "status": {
+        "pending_review": "等待审核",
+        "active": "进行中",
+        "closed": "已结束"
+      },
+      "templates": {
+        "referral": "推荐奖励",
+        "survey": "问卷奖励",
+        "purchase_feedback": "购买与反馈奖励",
+        "market_research": "市场调研奖励",
+        "repeat_purchase": "复购奖励",
+        "minimum_spend": "最低消费奖励"
+      },
+      "form": {
+        "title": "发布会员活动",
+        "fundingNote": "仅限您商家的会员。奖励由您的商家支付。",
+        "template": "活动类型",
+        "survey": "问卷",
+        "surveyPick": "选择已发布的问卷",
+        "noSurveys": "请先发布一份问卷。",
+        "count": {
+          "referral": "所需已验证推荐数",
+          "survey": "所需已完成问卷数",
+          "purchase": "所需已确认购买数"
+        },
+        "minSpend": "每次购买的最低消费（{currency}，可选）",
+        "reward": "奖励金额（{currency}）",
+        "minRedeem": "使用所需的最低购买金额（{currency}，可选）",
+        "quantity": "可用票券总数",
+        "maxHeld": "每位会员最多可持有的票券数",
+        "starts": "开始",
+        "ends": "结束",
+        "publish": "发布活动",
+        "publishing": "正在发布…",
+        "published": "活动已发布。",
+        "timeNote": "时间均为 UTC。"
+      },
+      "errors": {
+        "invalid": "请检查数值后重试。",
+        "forbidden": "您无权发布活动。",
+        "entitlement": "您的套餐不包含此功能，或额度已用完。",
+        "unavailable": "目前无法发布。未保存任何内容。",
+        "noBusiness": "未选择商家。"
+      }
     }
   },
   "notifications": {

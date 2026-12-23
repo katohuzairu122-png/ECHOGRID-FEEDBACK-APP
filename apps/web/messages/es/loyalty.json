@@ -1495,6 +1495,42 @@
         "upheld": "Decisión mantenida",
         "overturned": "Decisión anulada"
       }
+    },
+    "offers": {
+      "off": "Las ofertas aún no están disponibles.",
+      "forbidden": "No tienes acceso a las ofertas.",
+      "unavailable": "No se pudieron cargar las ofertas. Inténtalo de nuevo en breve.",
+      "available": "Ofertas de tus negocios",
+      "merchantNote": "Cada recompensa la proporciona y paga el negocio que la ofrece.",
+      "none": "No hay ofertas por ahora.",
+      "reward": "Recompensa: {amount}",
+      "window": "Del {from} al {to}",
+      "alreadyClaimed": "Ya tienes un ticket para esta oferta.",
+      "rule": {
+        "referral": "Recomendaciones verificadas necesarias: {count}",
+        "survey": "Encuestas por completar: {count}",
+        "purchase": "Compras por realizar: {count}",
+        "community": "Actividades en la comunidad: {count}"
+      },
+      "myTickets": "Mis tickets",
+      "noTickets": "Aún no tienes tickets.",
+      "showAtCounter": "Muéstralo en el mostrador cuando pagues.",
+      "working": "Procesando…",
+      "state": {
+        "claimed": "Reclamado: completa los pasos para activarlo",
+        "active": "Listo para usar",
+        "redeemed": "Usado",
+        "expired": "Caducado",
+        "revoked": "Cancelado"
+      },
+      "action": {
+        "claim": "Reclamar",
+        "activate": "Activar"
+      },
+      "errors": {
+        "unavailable": "No se pudo completar ahora.",
+        "unavailableNow": "Esto no está disponible para ti ahora."
+      }
     }
   },
   "programmes": {

@@ -1495,6 +1495,42 @@
         "upheld": "Décision maintenue",
         "overturned": "Décision annulée"
       }
+    },
+    "offers": {
+      "off": "Les offres ne sont pas encore disponibles.",
+      "forbidden": "Vous n'avez pas accès aux offres.",
+      "unavailable": "Impossible de charger les offres. Réessayez dans un instant.",
+      "available": "Offres de vos établissements",
+      "merchantNote": "Chaque récompense est fournie et payée par l'établissement qui la propose.",
+      "none": "Aucune offre pour le moment.",
+      "reward": "Récompense : {amount}",
+      "window": "Du {from} au {to}",
+      "alreadyClaimed": "Vous avez déjà un ticket pour cette offre.",
+      "rule": {
+        "referral": "Parrainages vérifiés nécessaires : {count}",
+        "survey": "Enquêtes à terminer : {count}",
+        "purchase": "Achats à effectuer : {count}",
+        "community": "Activités dans la communauté : {count}"
+      },
+      "myTickets": "Mes tickets",
+      "noTickets": "Vous n'avez pas encore de ticket.",
+      "showAtCounter": "Présentez-le au comptoir au moment de payer.",
+      "working": "En cours…",
+      "state": {
+        "claimed": "Réclamé : terminez les étapes pour l'activer",
+        "active": "Prêt à l'emploi",
+        "redeemed": "Utilisé",
+        "expired": "Expiré",
+        "revoked": "Annulé"
+      },
+      "action": {
+        "claim": "Réclamer",
+        "activate": "Activer"
+      },
+      "errors": {
+        "unavailable": "Impossible de terminer l'opération pour le moment.",
+        "unavailableNow": "Cette option n'est pas disponible pour vous actuellement."
+      }
     }
   },
   "programmes": {

@@ -895,5 +895,58 @@
       "suspended": "Suspendida",
       "archived": "Retirada"
     }
+  },
+  "campaigns": {
+    "off": "Las campañas para miembros aún no están disponibles.",
+    "forbidden": "No tienes acceso a las campañas para miembros.",
+    "unavailable": "No se pudieron cargar las campañas para miembros. Inténtalo de nuevo en breve.",
+    "intro": "Ofrece a tus propios miembros una recompensa por las acciones que elijas, como recomendaciones o encuestas completadas. Tú financias la recompensa por completo; Tentaship no la reembolsa ni asume ninguna responsabilidad.",
+    "empty": "Aún no hay campañas publicadas.",
+    "noTemplate": "Campaña",
+    "counts": "{claimed} reclamados, {redeemed} canjeados",
+    "status": {
+      "pending_review": "En revisión",
+      "active": "Activa",
+      "closed": "Cerrada"
+    },
+    "templates": {
+      "referral": "Recompensa por recomendación",
+      "survey": "Recompensa por encuesta",
+      "purchase_feedback": "Recompensa por compra y opinión",
+      "market_research": "Recompensa por estudio de mercado",
+      "repeat_purchase": "Recompensa por compra repetida",
+      "minimum_spend": "Recompensa por gasto mínimo"
+    },
+    "form": {
+      "title": "Publicar una campaña para miembros",
+      "fundingNote": "Solo para miembros de tu negocio. La recompensa la paga tu negocio.",
+      "template": "Tipo de campaña",
+      "survey": "Encuesta",
+      "surveyPick": "Elige una encuesta publicada",
+      "noSurveys": "Publica primero una encuesta.",
+      "count": {
+        "referral": "Recomendaciones verificadas requeridas",
+        "survey": "Encuestas completadas requeridas",
+        "purchase": "Compras confirmadas requeridas"
+      },
+      "minSpend": "Gasto mínimo por compra ({currency}, opcional)",
+      "reward": "Valor de la recompensa ({currency})",
+      "minRedeem": "Compra mínima para canjear ({currency}, opcional)",
+      "quantity": "Total de tickets disponibles",
+      "maxHeld": "Máximo de tickets que puede tener un miembro",
+      "starts": "Inicio",
+      "ends": "Fin",
+      "publish": "Publicar campaña",
+      "publishing": "Publicando…",
+      "published": "Campaña publicada.",
+      "timeNote": "Las horas están en UTC."
+    },
+    "errors": {
+      "invalid": "Revisa los valores e inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para publicar campañas.",
+      "entitlement": "Tu plan no incluye esto, o ya se agotó su cupo.",
+      "unavailable": "No se pudo publicar ahora. No se guardó nada.",
+      "noBusiness": "No hay ningún negocio seleccionado."
+    }
   }
 }

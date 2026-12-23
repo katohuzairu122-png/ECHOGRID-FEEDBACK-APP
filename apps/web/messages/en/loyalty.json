@@ -1507,10 +1507,10 @@
       "window": "{from} to {to}",
       "alreadyClaimed": "You already hold a ticket for this offer.",
       "rule": {
-        "referral": "Refer {count, plural, one {# friend} other {# friends}}",
-        "survey": "Complete {count, plural, one {# survey} other {# surveys}}",
-        "purchase": "Make {count, plural, one {# purchase} other {# purchases}}",
-        "community": "Take part in the community {count, plural, one {# time} other {# times}}"
+        "referral": "Verified referrals needed: {count}",
+        "survey": "Surveys to complete: {count}",
+        "purchase": "Purchases to make: {count}",
+        "community": "Community activities: {count}"
       },
       "myTickets": "My tickets",
       "noTickets": "You have no tickets yet.",

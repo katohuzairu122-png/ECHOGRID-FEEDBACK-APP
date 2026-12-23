@@ -1491,6 +1491,42 @@
           "upheld": "Keputusan dipertahankan",
           "overturned": "Keputusan dibatalkan"
         }
+      },
+      "offers": {
+        "off": "Penawaran belum tersedia.",
+        "forbidden": "Anda tidak memiliki akses ke penawaran.",
+        "unavailable": "Penawaran tidak dapat dimuat. Coba lagi sebentar lagi.",
+        "available": "Penawaran dari bisnis Anda",
+        "merchantNote": "Setiap hadiah disediakan dan dibayar oleh bisnis yang menawarkannya.",
+        "none": "Belum ada penawaran saat ini.",
+        "reward": "Hadiah: {amount}",
+        "window": "{from} sampai {to}",
+        "alreadyClaimed": "Anda sudah memiliki tiket untuk penawaran ini.",
+        "rule": {
+          "referral": "Referensi terverifikasi yang dibutuhkan: {count}",
+          "survey": "Survei yang harus diselesaikan: {count}",
+          "purchase": "Pembelian yang harus dilakukan: {count}",
+          "community": "Aktivitas komunitas: {count}"
+        },
+        "myTickets": "Tiket saya",
+        "noTickets": "Anda belum memiliki tiket.",
+        "showAtCounter": "Tunjukkan ini di kasir saat membayar.",
+        "working": "Memproses…",
+        "state": {
+          "claimed": "Diklaim: selesaikan langkah untuk mengaktifkan",
+          "active": "Siap digunakan",
+          "redeemed": "Terpakai",
+          "expired": "Kedaluwarsa",
+          "revoked": "Dibatalkan"
+        },
+        "action": {
+          "claim": "Klaim",
+          "activate": "Aktifkan"
+        },
+        "errors": {
+          "unavailable": "Tidak dapat diselesaikan sekarang.",
+          "unavailableNow": "Ini tidak tersedia untuk Anda saat ini."
+        }
       }
     },
     "staff": {
@@ -5068,6 +5104,59 @@
       "points": "{count, plural, other {# poin loyalitas bisnis}}",
       "visits": "{count, plural, other {# kunjungan}}",
       "sentimentSummary": "{total, plural, other {# masukan terklasifikasi}} dalam periode ini: {positive, number} positif, {neutral, number} netral, {negative, number} negatif."
+    },
+    "campaigns": {
+      "off": "Kampanye anggota belum tersedia.",
+      "forbidden": "Anda tidak memiliki akses ke kampanye anggota.",
+      "unavailable": "Kampanye anggota tidak dapat dimuat. Coba lagi sebentar lagi.",
+      "intro": "Berikan hadiah kepada anggota Anda sendiri untuk tindakan yang Anda pilih, seperti referensi atau survei yang diselesaikan. Anda membiayai hadiah sepenuhnya; Tentaship tidak mengganti biayanya dan tidak menanggung tanggung jawab apa pun.",
+      "empty": "Belum ada kampanye yang dipublikasikan.",
+      "noTemplate": "Kampanye",
+      "counts": "{claimed} diklaim, {redeemed} digunakan",
+      "status": {
+        "pending_review": "Menunggu tinjauan",
+        "active": "Aktif",
+        "closed": "Ditutup"
+      },
+      "templates": {
+        "referral": "Hadiah referensi",
+        "survey": "Hadiah survei",
+        "purchase_feedback": "Hadiah pembelian dan masukan",
+        "market_research": "Hadiah riset pasar",
+        "repeat_purchase": "Hadiah pembelian ulang",
+        "minimum_spend": "Hadiah belanja minimum"
+      },
+      "form": {
+        "title": "Publikasikan kampanye anggota",
+        "fundingNote": "Hanya untuk anggota bisnis Anda. Hadiah dibayar oleh bisnis Anda.",
+        "template": "Jenis kampanye",
+        "survey": "Survei",
+        "surveyPick": "Pilih survei yang telah dipublikasikan",
+        "noSurveys": "Publikasikan survei terlebih dahulu.",
+        "count": {
+          "referral": "Referensi terverifikasi yang dibutuhkan",
+          "survey": "Survei selesai yang dibutuhkan",
+          "purchase": "Pembelian terkonfirmasi yang dibutuhkan"
+        },
+        "minSpend": "Belanja minimum per pembelian ({currency}, opsional)",
+        "reward": "Nilai hadiah ({currency})",
+        "minRedeem": "Pembelian minimum untuk menukar ({currency}, opsional)",
+        "quantity": "Total tiket tersedia",
+        "maxHeld": "Jumlah tiket maksimum per anggota",
+        "starts": "Mulai",
+        "ends": "Berakhir",
+        "publish": "Publikasikan kampanye",
+        "publishing": "Mempublikasikan…",
+        "published": "Kampanye dipublikasikan.",
+        "timeNote": "Waktu dalam UTC."
+      },
+      "errors": {
+        "invalid": "Periksa nilainya lalu coba lagi.",
+        "forbidden": "Anda tidak diizinkan mempublikasikan kampanye.",
+        "entitlement": "Paket Anda tidak mencakup ini, atau kuotanya habis.",
+        "unavailable": "Tidak dapat dipublikasikan sekarang. Tidak ada yang disimpan.",
+        "noBusiness": "Tidak ada bisnis yang dipilih."
+      }
     }
   },
   "notifications": {

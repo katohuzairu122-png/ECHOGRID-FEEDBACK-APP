@@ -1491,6 +1491,42 @@
           "upheld": "Decision kept",
           "overturned": "Decision overturned"
         }
+      },
+      "offers": {
+        "off": "Offers are not available yet.",
+        "forbidden": "You do not have access to offers.",
+        "unavailable": "Offers could not be loaded. Try again shortly.",
+        "available": "Offers from your businesses",
+        "merchantNote": "Each reward is provided and paid for by the business that offers it.",
+        "none": "No offers right now.",
+        "reward": "Reward: {amount}",
+        "window": "{from} to {to}",
+        "alreadyClaimed": "You already hold a ticket for this offer.",
+        "rule": {
+          "referral": "Verified referrals needed: {count}",
+          "survey": "Surveys to complete: {count}",
+          "purchase": "Purchases to make: {count}",
+          "community": "Community activities: {count}"
+        },
+        "myTickets": "My tickets",
+        "noTickets": "You have no tickets yet.",
+        "showAtCounter": "Show this at the counter when you pay.",
+        "working": "Working…",
+        "state": {
+          "claimed": "Claimed: finish the steps to activate",
+          "active": "Ready to use",
+          "redeemed": "Used",
+          "expired": "Expired",
+          "revoked": "Cancelled"
+        },
+        "action": {
+          "claim": "Claim",
+          "activate": "Activate"
+        },
+        "errors": {
+          "unavailable": "Could not complete that right now.",
+          "unavailableNow": "This is not available to you right now."
+        }
       }
     },
     "staff": {
@@ -5068,6 +5104,59 @@
       "points": "{count, plural, one {# business loyalty point} other {# business loyalty points}}",
       "visits": "{count, plural, one {# visit} other {# visits}}",
       "sentimentSummary": "{total, plural, one {# classified feedback item} other {# classified feedback items}} in this period: {positive, number} positive, {neutral, number} neutral, {negative, number} negative."
+    },
+    "campaigns": {
+      "off": "Member campaigns are not available yet.",
+      "forbidden": "You do not have access to member campaigns.",
+      "unavailable": "Member campaigns could not be loaded. Try again shortly.",
+      "intro": "Offer your own members a reward for actions you choose, such as referrals or completed surveys. You fund the reward in full; Tentaship does not reimburse it or take on any liability.",
+      "empty": "No campaigns published yet.",
+      "noTemplate": "Campaign",
+      "counts": "{claimed} claimed, {redeemed} redeemed",
+      "status": {
+        "pending_review": "Awaiting review",
+        "active": "Active",
+        "closed": "Closed"
+      },
+      "templates": {
+        "referral": "Referral reward",
+        "survey": "Survey reward",
+        "purchase_feedback": "Purchase and feedback reward",
+        "market_research": "Market research reward",
+        "repeat_purchase": "Repeat purchase reward",
+        "minimum_spend": "Minimum spend reward"
+      },
+      "form": {
+        "title": "Publish a member campaign",
+        "fundingNote": "Members of your business only. The reward is paid by your business.",
+        "template": "Campaign type",
+        "survey": "Survey",
+        "surveyPick": "Choose a published survey",
+        "noSurveys": "Publish a survey first.",
+        "count": {
+          "referral": "Verified referrals required",
+          "survey": "Completed surveys required",
+          "purchase": "Confirmed purchases required"
+        },
+        "minSpend": "Minimum spend per purchase ({currency}, optional)",
+        "reward": "Reward value ({currency})",
+        "minRedeem": "Minimum purchase to redeem ({currency}, optional)",
+        "quantity": "Total tickets available",
+        "maxHeld": "Most tickets one member may hold",
+        "starts": "Starts",
+        "ends": "Ends",
+        "publish": "Publish campaign",
+        "publishing": "Publishing…",
+        "published": "Campaign published.",
+        "timeNote": "Times are in UTC."
+      },
+      "errors": {
+        "invalid": "Check the values and try again.",
+        "forbidden": "You are not allowed to publish campaigns.",
+        "entitlement": "Your plan does not include this, or its allowance is used up.",
+        "unavailable": "Could not publish right now. Nothing was saved.",
+        "noBusiness": "No business selected."
+      }
     }
   },
   "notifications": {

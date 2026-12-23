@@ -934,11 +934,12 @@
       "minRedeem": "Minimum purchase to redeem ({currency}, optional)",
       "quantity": "Total tickets available",
       "maxHeld": "Most tickets one member may hold",
-      "starts": "Starts (UTC)",
-      "ends": "Ends (UTC)",
+      "starts": "Starts",
+      "ends": "Ends",
       "publish": "Publish campaign",
       "publishing": "Publishing…",
-      "published": "Campaign published."
+      "published": "Campaign published.",
+      "timeNote": "Times are in UTC."
     },
     "errors": {
       "invalid": "Check the values and try again.",
