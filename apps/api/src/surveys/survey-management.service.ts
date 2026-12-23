@@ -1,3 +1,4 @@
+import { compileFormatConfig, SURVEY_FORMAT_SCHEMA_VERSION } from '@echo-grid-feedback/shared-types';
 import type {
   CreateSurveyCampaignInput,
   CreateSurveyInput,
@@ -37,6 +38,7 @@ export class SurveyManagementService {
       ownerType: 'business',
       businessId,
       name: input.name,
+      format: input.format ?? null,
       status: 'draft',
       createdBy: actorId,
       updatedBy: actorId,
@@ -58,15 +60,35 @@ export class SurveyManagementService {
       );
     }
 
+    // SURVEY-01: a survey with a format takes its questions ONLY from a validated format configuration; the engine questions are
+    // derived here, on the server, so a client can neither pick engine types nor mix formats. Legacy surveys keep free-form questions.
+    let questions: CreateSurveyVersionInput['questions'] = input.questions;
+    let formatConfig: Record<string, unknown> | null = null;
+    if (survey.format) {
+      if (input.formatConfig === undefined) {
+        throw new AppError('This survey requires a format configuration.', 422, 'SURVEY_FORMAT_CONFIG_REQUIRED');
+      }
+      const compiled = compileFormatConfig(survey.format, input.formatConfig);
+      if (!compiled.ok) {
+        throw new AppError('The survey format configuration is not valid.', 422, 'SURVEY_FORMAT_CONFIG_INVALID', { issues: compiled.issues });
+      }
+      questions = compiled.questions;
+      formatConfig = compiled.config as unknown as Record<string, unknown>;
+    } else if (input.formatConfig !== undefined || input.questions === undefined) {
+      throw new AppError('This survey has no format; provide questions.', 422, 'SURVEY_FORMAT_NOT_SET');
+    }
+
     return this.repos.surveys.createNextVersionWithQuestions(
       survey.id,
       {
         status: 'draft',
         title: input.title,
         description: input.description ?? null,
+        formatConfig,
+        formatSchemaVersion: formatConfig ? SURVEY_FORMAT_SCHEMA_VERSION : null,
         createdBy: actorId,
       },
-      input.questions.map((question, position) => ({
+      (questions ?? []).map((question, position) => ({
         key: question.key,
         label: question.label,
         type: question.type,

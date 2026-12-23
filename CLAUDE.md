@@ -46,6 +46,10 @@ The shared design system in `docs/architecture/builds/TENTASHIP/GLOBAL_UX_02_DES
 
 Permanent requirement: the standard header contains only an icon-only back arrow (non-root pages), the route-derived page or workspace title and contextual action icons. Business names, identity eyebrows, Business Console buttons, standalone language/theme selectors, text Back rows and logo repetition do not belong there; identity, secondary destinations, language, theme, Legal Center, Support and sign-out live in the permission-filtered Menu (same registry, no unauthorized or duplicate destinations). Role-specific bottom navigation is preserved. Details: `GLOBAL_UX_02_DESIGN_SYSTEM.md` section 6.3.
 
+## Survey format engine (SURVEY-01)
+
+Surveys are one engine with seven independent formats (multiple choice, yes/no, rating scale, open-ended, checklist, visual reaction, ranking), one primary format per survey. Format logic (config schemas, config-to-question compilation, the single answer validator and the analytics adapters) lives in `packages/shared-types/src/survey-formats.ts`; the server derives engine questions from a validated configuration and never trusts client-chosen question types. Legacy surveys (no format) keep working. Aggregate analytics never carry respondent text (`survey:responses:view` only), cashiers have no survey access, and the block grants no loyalty points, publishes nothing to Community and sends no notification. Register, migration 0195 gate and deferred items: `docs/architecture/builds/TENTASHIP/SURVEY_01_MODULAR_ENGINE.md`.
+
 ## Standing release rules
 
 - The Owner merges pull requests. Do not merge.

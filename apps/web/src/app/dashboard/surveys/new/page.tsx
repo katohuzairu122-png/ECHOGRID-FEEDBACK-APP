@@ -24,6 +24,7 @@ export default async function NewSurveyPage({ searchParams }: { searchParams: Pr
         name: detail.data.name,
         title: detail.data.latest.title,
         description: detail.data.latest.description ?? '',
+        ...(detail.data.format && detail.data.latest.formatConfig ? { format: detail.data.format as never, formatConfig: detail.data.latest.formatConfig as never } : {}),
         questions: detail.data.latest.questions.map((q) => ({ label: q.label, type: q.type as never, required: q.required, options: q.options ?? [] })),
       };
     }

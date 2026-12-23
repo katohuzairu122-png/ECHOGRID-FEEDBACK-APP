@@ -3315,6 +3315,158 @@
         "join": "Yeegatte ku bizineesi gy’ogenda",
         "joinHint": "Sikaani koodi yaayo eya QR ku mmeeza oba ggulawo linki yaayo ey’okwegatta."
       }
+    },
+    "surveyFormats": {
+      "gallery": {
+        "heading": "Londa engeri y'okunoonyereza",
+        "hint": "Londa engeri y'okuddamu esinga okukwatagana n'ky'oyagala okumanya. Okunoonyereza kwonna kukozesa engeri emu.",
+        "step": "Engeri"
+      },
+      "multiple_choice": {
+        "name": "Okulonda okw'enjawulo",
+        "description": "Leka abantu balonde eky'okuddamu kimu."
+      },
+      "yes_no": {
+        "name": "Yee / Nedda",
+        "description": "Funa eky'okuddamu ekyangu eky'yee oba nedda."
+      },
+      "rating_scale": {
+        "name": "Ekipimo ky'omuwendo",
+        "description": "Pima endowooza ku kipimo."
+      },
+      "open_ended": {
+        "name": "Eky'okuddamu eky'eddembe",
+        "description": "Kung'aanya endowooza ezaawandiikibwa."
+      },
+      "checklist": {
+        "name": "Olukalala lw'okulonda",
+        "description": "Leka abantu balonde eby'okuddamu bingi."
+      },
+      "visual_reaction": {
+        "name": "Okuddamu okulabika",
+        "description": "Kwata enneewulira oba okuddamu okw'amangu."
+      },
+      "ranking": {
+        "name": "Okuteeka ku mutendera",
+        "description": "Manya ekisinga okwagalibwa abantu."
+      },
+      "defaults": {
+        "yes": "Yee",
+        "no": "Nedda",
+        "notSure": "Simanyi bulungi",
+        "ratingLow": "Kibi nnyo",
+        "ratingHigh": "Kirungi nnyo",
+        "rankTop": "Ekisinga okwagalibwa",
+        "rankBottom": "Ekisinga obutaagalibwa",
+        "reaction1": "Tasanyuse nnyo",
+        "reaction2": "Tasanyuse",
+        "reaction3": "Wakati",
+        "reaction4": "Asanyuse",
+        "reaction5": "Asanyuse nnyo"
+      },
+      "editor": {
+        "questionN": "Ekibuuzo {n}",
+        "required": "Kyetaagisa",
+        "addQuestion": "Yongera ekibuuzo",
+        "removeQuestion": "Ggyawo ekibuuzo",
+        "moveUp": "Yimusa waggulu",
+        "moveDown": "Kka wansi",
+        "optionN": "Ekirondwa {n}",
+        "addOption": "Yongera ekirondwa",
+        "removeOption": "Ggyawo",
+        "randomize": "Laga ebirondwa mu nsengeka etali ntegeke",
+        "labelYes": "Erinnya ly'okuddamu yee",
+        "labelNo": "Erinnya ly'okuddamu nedda",
+        "includeNotSure": "Yongera eky'okuddamu ekitali ku ludda “simanyi bulungi”",
+        "labelNotSure": "Erinnya ly'okuddamu simanyi bulungi",
+        "min": "Omuwendo ogusinga okuba wansi",
+        "max": "Omuwendo ogusinga okuba waggulu",
+        "step": "Eddaala",
+        "lowLabel": "Erinnya ly'enkomerero eya wansi",
+        "highLabel": "Erinnya ly'enkomerero eya waggulu",
+        "display": "Okulaga",
+        "displayNumber": "Ennamba",
+        "displayStar": "Emmunyeenye",
+        "mode": "Obuwanvu bw'eky'okuddamu",
+        "modeShort": "Ekiwandiiko ekimpi",
+        "modeLong": "Ekiwandiiko ekiwanvu",
+        "minLength": "Ennukuta ezisinga okuba entono",
+        "maxLength": "Ennukuta ezisinga obungi",
+        "placeholder": "Ekiraga ekifo (si kya buwaze)",
+        "minSelections": "Okulonda okusinga okuba okutono",
+        "maxSelections": "Okulonda okusinga obungi",
+        "reactionHint": "Buli kuddamu kulina ekifaananyi n'erinnya ly'ekiwandiiko. Erinnya liragibwa buli kiseera era ne liyimbibwa, bwe kityo amakulu tegakoma ku kifaananyi bwokka.",
+        "symbol": "Ekifaananyi",
+        "reactionLabel": "Erinnya {n}",
+        "addReaction": "Yongera okuddamu",
+        "rankAll": "Abaddamu bateeka ebirondwa byonna ku mutendera",
+        "maxRanked": "Omuwendo gw'ebirondwa ebisinga okuteekebwa ku mutendera",
+        "topLabel": "Erinnya ly'entikko",
+        "bottomLabel": "Erinnya ly'ekitundu eky'wansi"
+      },
+      "issue": {
+        "formatRequired": "Londa engeri y'okunoonyereza.",
+        "generic": "Kebera enteekateeka z'ekibuuzo kino",
+        "textRequired": "Wandiika ekibuuzo",
+        "labelRequired": "Buli kirondwa kyetaaga erinnya",
+        "optionsDuplicate": "Ebirondwa birina okuba eby'enjawulo",
+        "notSureLabelRequired": "Wandiika erinnya ly'eky'okuddamu simanyi bulungi",
+        "maxAboveMin": "Omuwendo ogusinga okuba waggulu guteekwa okuyisa ogusinga okuba wansi",
+        "stepNotAligned": "Eddaala liteekwa okugabanya ebbanga kyenkanyi",
+        "pointsRange": "Ekipimo kyetaaga ensonga 2 okutuuka ku 10",
+        "starsIncompatible": "Emmunyeenye zeetaaga ekipimo okuva ku 1 n'eddaala 1, okutuuka ku 7",
+        "maxBelowMin": "Ekisinga obungi tekiyinza kuba wansi w'ekisinga obutono",
+        "shortTooLong": "Ekiwandiiko ekimpi kikoma ku nnukuta 300",
+        "selectionsExceedOptions": "Okulonda tekuyinza kusukka muwendo gw'ebirondwa",
+        "partialNeedsFewer": "Okuteeka ku mutendera ebisinga waggulu bokka, londa omuwendo ogusinga okuba omutono okusinga ogw'ebirondwa",
+        "questionRef": "ekibuuzo {n}"
+      },
+      "respond": {
+        "required": "Kyetaagisa",
+        "optional": "Si kya buwaze",
+        "previewBlocked": "Malirizza enteekateeka ezikwatiddwako akabonero olabe okulaba nga tonnaweereza.",
+        "charCount": "{count} / {max}",
+        "scalePoint": "{value} mu {max}",
+        "rankTop": "Waggulu: {label}",
+        "rankTopDefault": "Teeka ky'olonze ekisooka waggulu.",
+        "rankBottom": "Wansi: {label}",
+        "rankTopN": "Ebisinga waggulu {count} byokka by'ebibalirwa.",
+        "rankPosition": "Ekifo {position} mu {total}",
+        "rankNotCounted": "Tekibalibwa",
+        "moveUp": "Yimusa {option} waggulu",
+        "moveDown": "Kka {option} wansi",
+        "rankConfirm": "Kozesa ensengeka eno",
+        "rankConfirmed": "Ensengeka ekuumiddwa",
+        "rankSet": "Ensengeka yo eneeweerezebwa.",
+        "rankNotSet": "Kozesa obusaale, oba kakasa ensengeka eragiddwa.",
+        "selectedOfMax": "{count} mu {max} bironde",
+        "selectedCount": "{count} bironde",
+        "selectAtLeast": "londa ebitakka wansi wa {min}"
+      },
+      "summary": {
+        "noData": "Tewannabaawo bya kuddamu.",
+        "multiNote": "Abaddamu {count}. Eby'okuddamu bingi bikkirizibwa, kale ebitundu ku kikumi biyinza okusukka 100%.",
+        "choiceNote": "Eby'okuddamu {count}. Ebitundu ku kikumi bikwata ku by'okuddamu ebiweereddwa.",
+        "unlisted": "Eby'okuddamu {count} byakwatagana n'ekirondwa ekitakyali ku lukalala.",
+        "mean": "Ekigerageranyo",
+        "median": "Wakati",
+        "sample": "Eby'okuddamu",
+        "showingLatest": "Biraga ebisembyeyo {shown} mu {total} eby'okuddamu.",
+        "option": "Ekirondwa",
+        "meanRank": "Ekifo eky'awamu",
+        "timesRanked": "Emirundi egiteekeddwa ku mutendera",
+        "positionN": "Ekifo {n}",
+        "rankMethod": "Enkola: ekifo eky'awamu mu nsengeka {count}. Buli muddamu ateeka ebirondwa mu nsengeka; ekifo 1 ye “{top}”. Ekifo eky'awamu ekitono kitegeeza okuba okumpi n'entikko. Ekirondwa omuddamu ky'atateeka ku mutendera tekibalirwa mu kigerageranyo kyakyo.",
+        "rankTopDefault": "ekisinga okwagalibwa",
+        "rankPartial": "Abaddamu baateeka ku mutendera ebirondwa byabwe ebisinga waggulu byokka, kale omuwendo gw'ensengeka gwawukana ku buli kirondwa.",
+        "truncated": "Waliwo eby'okuddamu bingi okusinga ebiyinza okukkakkanyizibwa omulundi gumu. Ennamba zino ziraga eby'okuddamu ebisembyeyo byokka.",
+        "textRedacted": "Eby'okuddamu ebya buli omu biragibwa mu Eby'okuddamu, ebyetaaga olukusa lw'eby'okuddamu.",
+        "textRedactedLink": "Ggulawo Eby'okuddamu"
+      },
+      "nav": {
+        "create": "Tondawo okunoonyereza",
+        "insights": "Ebiggyamu"
+      }
     }
   },
   "messaging": {

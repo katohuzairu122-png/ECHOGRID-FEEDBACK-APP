@@ -16,6 +16,10 @@ import { branches } from './branches';
 import { customers } from './customers';
 import { consentGrants } from './consent-grants';
 
+/** SURVEY-01: the seven primary survey formats. A survey has at most one; null = a survey created before the format engine. */
+export const SURVEY_FORMATS = ['multiple_choice', 'yes_no', 'rating_scale', 'open_ended', 'checklist', 'visual_reaction', 'ranking'] as const;
+export type SurveyFormat = (typeof SURVEY_FORMATS)[number];
+
 export const SURVEY_OWNER_TYPES = ['platform', 'business'] as const;
 export type SurveyOwnerType = (typeof SURVEY_OWNER_TYPES)[number];
 
@@ -33,6 +37,7 @@ export const SURVEY_QUESTION_TYPES = [
   'multi_choice',
   'boolean',
   'number',
+  'ranking',
 ] as const;
 export type SurveyQuestionType = (typeof SURVEY_QUESTION_TYPES)[number];
 
@@ -76,6 +81,7 @@ export const surveys = pgTable(
     ownerType: text('owner_type').$type<SurveyOwnerType>().notNull(),
     businessId: uuid('business_id').references(() => businesses.id, { onDelete: 'cascade' }),
     name: text('name').notNull(),
+    format: text('format').$type<SurveyFormat>(),
     status: text('status').$type<SurveyStatus>().notNull().default('draft'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     createdBy: uuid('created_by'),
@@ -89,6 +95,10 @@ export const surveys = pgTable(
     check(
       'surveys_owner_business_check',
       sql`(${table.ownerType} = 'platform' AND ${table.businessId} IS NULL) OR (${table.ownerType} = 'business' AND ${table.businessId} IS NOT NULL)`,
+    ),
+    check(
+      'surveys_format_check',
+      sql`${table.format} IS NULL OR ${table.format} IN ('multiple_choice','yes_no','rating_scale','open_ended','checklist','visual_reaction','ranking')`,
     ),
     check(
       'surveys_status_check',
@@ -106,6 +116,9 @@ export const surveyVersions = pgTable(
     status: text('status').$type<SurveyVersionStatus>().notNull().default('draft'),
     title: text('title').notNull(),
     description: text('description'),
+    /** SURVEY-01: the versioned format configuration this version was derived from (null for free-form legacy versions). */
+    formatConfig: jsonb('format_config').$type<Record<string, unknown>>(),
+    formatSchemaVersion: integer('format_schema_version'),
     publishedAt: timestamp('published_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     createdBy: uuid('created_by'),
@@ -142,7 +155,7 @@ export const surveyQuestions = pgTable(
     uniqueIndex('survey_questions_version_position_key').on(table.versionId, table.position),
     check(
       'survey_questions_type_check',
-      sql`${table.type} IN ('text','textarea','rating','single_choice','multi_choice','boolean','number')`,
+      sql`${table.type} IN ('text','textarea','rating','single_choice','multi_choice','boolean','number','ranking')`,
     ),
     check('survey_questions_position_check', sql`${table.position} >= 0`),
   ],
@@ -287,7 +300,7 @@ export const surveyAnswers = pgTable(
     index('survey_answers_participation_idx').on(table.participationId),
     check(
       'survey_answers_question_type_check',
-      sql`${table.questionType} IN ('text','textarea','rating','single_choice','multi_choice','boolean','number')`,
+      sql`${table.questionType} IN ('text','textarea','rating','single_choice','multi_choice','boolean','number','ranking')`,
     ),
   ],
 );

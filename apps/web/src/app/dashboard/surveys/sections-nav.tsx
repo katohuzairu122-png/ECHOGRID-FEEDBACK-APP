@@ -4,24 +4,36 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
+/**
+ * SURVEY-01: four views. Templates, Distribution and Responses keep their routes (nothing is removed) and are reached from inside
+ * their view as secondary links, so the section does not grow a long tab bar.
+ */
 const SECTIONS = [
-  { key: 'overview', href: '/dashboard/surveys' },
-  { key: 'mySurveys', href: '/dashboard/surveys/my' },
-  { key: 'templates', href: '/dashboard/surveys/templates' },
-  { key: 'distribution', href: '/dashboard/surveys/distribution' },
-  { key: 'responses', href: '/dashboard/surveys/responses' },
-  { key: 'analytics', href: '/dashboard/surveys/analytics' },
+  { key: 'overview', href: '/dashboard/surveys', also: [] as string[] },
+  { key: 'create', href: '/dashboard/surveys/new', also: ['/dashboard/surveys/templates'] },
+  { key: 'mySurveys', href: '/dashboard/surveys/my', also: ['/dashboard/surveys/distribution'] },
+  { key: 'insights', href: '/dashboard/surveys/analytics', also: ['/dashboard/surveys/responses'] },
 ] as const;
+const SECONDARY: Record<string, ReadonlyArray<{ key: 'newSurvey' | 'templates' | 'mySurveys' | 'distribution' | 'analytics' | 'responses'; href: string }>> = {
+  create: [{ key: 'newSurvey', href: '/dashboard/surveys/new' }, { key: 'templates', href: '/dashboard/surveys/templates' }],
+  mySurveys: [{ key: 'mySurveys', href: '/dashboard/surveys/my' }, { key: 'distribution', href: '/dashboard/surveys/distribution' }],
+  insights: [{ key: 'analytics', href: '/dashboard/surveys/analytics' }, { key: 'responses', href: '/dashboard/surveys/responses' }],
+};
 
-/** The six internal Surveys sections under the one top-level Surveys destination. Wraps (no horizontal page scroll) on a phone. */
+/** The four internal Surveys views under the one top-level Surveys destination. Wraps (no horizontal page scroll) on a phone. */
 export function SurveysSectionsNav() {
   const t = useTranslations('dashboard.surveys.nav');
+  const tn = useTranslations('loyalty.surveyFormats.nav');
   const pathname = usePathname() ?? '';
+  const within = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const active = SECTIONS.find((s) => (s.href === '/dashboard/surveys' ? pathname === s.href : within(s.href) || s.also.some(within)));
+  const secondary = active ? (SECONDARY[active.key] ?? []) : [];
   return (
-    <nav aria-label={t('label')}>
+    <nav aria-label={t('label')} className="flex flex-col gap-2">
       <ul className="flex flex-wrap gap-2">
-        {SECTIONS.map(({ key, href }) => {
-          const current = href === '/dashboard/surveys' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+        {SECTIONS.map(({ key }, i) => {
+          const { href } = SECTIONS[i]!;
+          const current = active?.key === key;
           return (
             <li key={key}>
               <Link
@@ -31,21 +43,23 @@ export function SurveysSectionsNav() {
                   current ? 'border-brand-700 bg-brand-50 text-brand-900' : 'border-neutral-200 text-neutral-700 hover:bg-neutral-50'
                 }`}
               >
-                {t(key)}
+                {key === 'create' || key === 'insights' ? tn(key) : t(key)}
               </Link>
             </li>
           );
         })}
-        <li className="ms-auto">
-          <Link
-            href="/dashboard/surveys/new"
-            aria-current={pathname === '/dashboard/surveys/new' ? 'page' : undefined}
-            className="inline-flex min-h-11 items-center rounded-md bg-brand-700 px-3 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
-            {t('newSurvey')}
-          </Link>
-        </li>
       </ul>
+      {secondary.length > 1 ? (
+        <ul className="flex flex-wrap gap-x-4 gap-y-1" data-testid="surveys-secondary-nav">
+          {secondary.map(({ key, href }) => (
+            <li key={href}>
+              <Link href={href} aria-current={pathname === href ? 'page' : undefined} className={`inline-flex min-h-11 items-center text-sm underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 ${pathname === href ? 'font-semibold text-brand-900 underline' : 'text-neutral-700 hover:underline'}`}>
+                {t(key)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </nav>
   );
 }
