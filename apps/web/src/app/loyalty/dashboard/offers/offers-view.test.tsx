@@ -26,4 +26,14 @@ describe('OffersView', () => {
     expect(screen.queryByText('activate-t2')).toBeNull();
     expect(screen.getAllByText('Reward: $5.00')).toHaveLength(2);
   });
+  it('shows a product promotion by name and price, without a generic reward line or a purchase rule', () => {
+    const product = { name: 'Espresso beans', description: 'House blend', regularUnitMinor: 5000, promoUnitMinor: 3500, maxPerCustomer: 2 };
+    wrap(<OffersView offers={{ status: 'ready', data: [{ ...offer, id: 'p1', template: 'product_promotion', rewardMinor: 1500, currency: 'KWD', product, rules: [{ kind: 'purchase' as const, count: 1 }] }] }} tickets={{ status: 'ready', data: [] }} />);
+    const card = screen.getByTestId('product-p1');
+    expect(card).toHaveTextContent('Espresso beans');
+    expect(card).toHaveTextContent('Promotional price');
+    expect(card).toHaveTextContent('Limit per customer: 2');
+    expect(screen.queryByText(/Purchases to make/)).toBeNull();
+  });
 });
+

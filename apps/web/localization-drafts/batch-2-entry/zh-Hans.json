@@ -1527,7 +1527,12 @@
           "unavailable": "目前无法完成此操作。",
           "unavailableNow": "此项目前对您不可用。"
         },
-        "navLabel": "优惠"
+        "navLabel": "优惠",
+        "product": {
+          "promo": "促销价 {amount}",
+          "regular": "原价 {amount}",
+          "limit": "每位顾客限购：{count}"
+        }
       }
     },
     "staff": {
@@ -1665,6 +1670,19 @@
           "applied": "票券已使用。优惠 {discount}；顾客支付 {payable}。",
           "denied": "此票券无法用于本次购买。",
           "unavailable": "无法检查票券。请重试。"
+        },
+        "productPromos": {
+          "title": "商品促销",
+          "note": "由您确认顾客购买了什么。折扣由商家承担；积分不变。",
+          "price": "促销价每件 {promo}（原价 {regular}）",
+          "units": "购买数量",
+          "remaining": "此顾客仍可购买的数量：{count}",
+          "confirm": "确认销售并应用促销",
+          "confirming": "正在确认…",
+          "done": "销售已确认。优惠 {discount}；顾客支付 {payable}。",
+          "exhausted": "此顾客或此活动已无促销数量。",
+          "denied": "此促销无法用于本次销售。",
+          "unavailable": "无法检查促销。请重试。"
         }
       },
       "redeem": {

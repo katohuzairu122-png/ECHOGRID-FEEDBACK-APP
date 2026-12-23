@@ -300,6 +300,7 @@ DECLARE
     ['survey_versions', 'INSERT, SELECT, UPDATE'],
     ['surveys', 'INSERT, SELECT, UPDATE'],
     ['tcsa_evidence_consumptions', 'INSERT, SELECT'],
+    ['tcsa_product_sales', 'INSERT, SELECT'],
     ['tcsa_publications', 'INSERT, SELECT'],
     ['tcsa_ticket_redemptions', 'INSERT, SELECT'],
     ['tcsa_tickets', 'INSERT, SELECT'],

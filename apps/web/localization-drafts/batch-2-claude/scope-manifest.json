@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2542,
+  "sourceKeysInNamespaces": 2555,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,10 +35,10 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2474,
+  "inScope": 2487,
   "byBatch": {
     "b1-shared-ui": 336,
-    "b2-dashboard": 684,
+    "b2-dashboard": 697,
     "b3-branches": 187,
     "b4-landing": 320,
     "b5-platform": 750,
@@ -2341,6 +2341,66 @@
       "batch": "b2-dashboard"
     },
     {
+      "key": "dashboard.campaigns.form.product.branches",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.imageUrl",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.maxPerCustomer",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.noCondition",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.note",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.optionalReferrals",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.optionalSurvey",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.promoPrice",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.reference",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.regularPrice",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
       "key": "dashboard.campaigns.form.publish",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
@@ -2437,6 +2497,11 @@
     },
     {
       "key": "dashboard.campaigns.templates.minimum_spend",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.templates.product_promotion",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },

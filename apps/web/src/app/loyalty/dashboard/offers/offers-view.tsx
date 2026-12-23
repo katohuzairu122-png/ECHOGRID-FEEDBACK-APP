@@ -20,8 +20,16 @@ export function OffersView({ offers, tickets }: { offers: TcsaLoad<TcsaOffer[]>;
           <ul className="flex flex-col gap-3">
             {offers.data.map((o) => (
               <li key={o.id} data-testid={`offer-${o.id}`} className="flex flex-col gap-2 rounded-md border border-neutral-200 p-4">
-                <p className="font-medium">{t('reward', { amount: money(o.rewardMinor, o.currency) })}</p>
-                <ul className="text-sm text-neutral-700">{o.rules.map((r) => <li key={r.kind}>{t(`rule.${r.kind}`, { count: r.count })}</li>)}</ul>
+                {o.product ? (
+                  <div data-testid={`product-${o.id}`} className="flex flex-col gap-1">
+                    <p className="font-medium"><bdi>{o.product.name}</bdi></p>
+                    {o.product.description ? <p className="text-sm text-neutral-700"><bdi>{o.product.description}</bdi></p> : null}
+                    <p className="text-sm">{t('product.promo', { amount: money(o.product.promoUnitMinor, o.currency) })}</p>
+                    <p className="text-sm text-neutral-600">{t('product.regular', { amount: money(o.product.regularUnitMinor, o.currency) })}</p>
+                    <p className="text-xs text-neutral-600">{t('product.limit', { count: o.product.maxPerCustomer })}</p>
+                  </div>
+                ) : <p className="font-medium">{t('reward', { amount: money(o.rewardMinor, o.currency) })}</p>}
+                <ul className="text-sm text-neutral-700">{o.rules.filter((r) => !(o.product && r.kind === 'purchase')).map((r) => <li key={r.kind}>{t(`rule.${r.kind}`, { count: r.count })}</li>)}</ul>
                 <p className="text-xs text-neutral-600">{t('window', { from: format.dateTime(new Date(o.starts), 'short'), to: format.dateTime(new Date(o.ends), 'short') })}</p>
                 {held.has(o.id) ? <span className="text-sm">{t('alreadyClaimed')}</span> : <OfferActionButton kind="claim" id={o.id} />}
               </li>

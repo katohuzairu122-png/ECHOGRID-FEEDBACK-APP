@@ -15,7 +15,7 @@ import { classifyQrFailure, type StaffQrErrorKind } from '@/lib/qr-failure';
 import { classifyCashierInput } from '@/lib/cashier-identifier';
 import { normalizePhone } from '@echo-grid-feedback/shared-types';
 import { isCashierSurface } from '@/lib/cashier/surface';
-import { parseCounterRedemption, parseCounterTickets, type CounterRedemption, type CounterTicket } from '@/lib/tcsa-counter';
+import { parseCounterRedemption, parseCounterTickets, parseProductOffers, parseProductSale, type CounterProductOffer, type CounterProductSale, type CounterRedemption, type CounterTicket } from '@/lib/tcsa-counter';
 
 export type { StaffQrErrorKind };
 
@@ -445,5 +445,34 @@ export async function counterRedeemAction(lookupToken: string, ticketId: string,
   } catch (err) {
     rethrowControlFlow(err);
     return err instanceof ApiError && (err.status === 404 || err.status === 409) ? { status: 'denied' } : { status: 'error' };
+  }
+}
+
+export type ProductOffersState = { status: 'ready'; offers: CounterProductOffer[] } | { status: 'off' } | { status: 'error' };
+export type ProductSaleState = { status: 'idle' } | ({ status: 'confirmed' } & CounterProductSale) | { status: 'exhausted' } | { status: 'denied' } | { status: 'error' };
+
+export async function productOffersAction(lookupToken: string, businessId: string, branchId: string): Promise<ProductOffersState> {
+  try {
+    const scope = await businessScope(branchId, businessId);
+    const body = await apiFetch<unknown>('/loyalty/actions/customer-product-offers', { ...scope, method: 'POST', body: JSON.stringify({ lookupToken }) });
+    const offers = parseProductOffers(body);
+    return offers ? { status: 'ready', offers } : { status: 'error' };
+  } catch (err) {
+    rethrowControlFlow(err);
+    return err instanceof ApiError && err.status === 404 ? { status: 'off' } : { status: 'error' };
+  }
+}
+
+/** The cashier sends only what it can see: the ticket, the units and the promotional price shown on screen. The API compares the price with the campaign and decides everything else. */
+export async function confirmProductSaleAction(lookupToken: string, ticketId: string, units: number, promoUnitMinor: number, idempotencyKey: string, businessId: string, branchId: string): Promise<ProductSaleState> {
+  try {
+    const scope = await businessScope(branchId, businessId);
+    const body = await apiFetch<unknown>('/loyalty/actions/confirm-product-sale', { ...scope, method: 'POST', body: JSON.stringify({ lookupToken, ticketId, units, promoUnitMinor, idempotencyKey }) });
+    const sale = parseProductSale(body);
+    return sale ? { status: 'confirmed', ...sale } : { status: 'error' };
+  } catch (err) {
+    rethrowControlFlow(err);
+    if (err instanceof ApiError && err.code === 'ALLOCATION_EXHAUSTED') return { status: 'exhausted' };
+    return err instanceof ApiError && [404, 409].includes(err.status) ? { status: 'denied' } : { status: 'error' };
   }
 }

@@ -325,6 +325,19 @@
         "applied": "Ticket aplicado. Descuento {discount}; el cliente paga {payable}.",
         "denied": "Este ticket no se puede aplicar a esta compra.",
         "unavailable": "No se pudieron comprobar los tickets. Inténtalo de nuevo."
+      },
+      "productPromos": {
+        "title": "Promociones de producto",
+        "note": "Tú confirmas lo que compró el cliente. El negocio financia el descuento; los puntos no cambian.",
+        "price": "Precio promocional {promo} por unidad (normal {regular})",
+        "units": "Unidades compradas",
+        "remaining": "Unidades aún disponibles para este cliente: {count}",
+        "confirm": "Confirmar venta y aplicar promoción",
+        "confirming": "Confirmando…",
+        "done": "Venta confirmada. Descuento {discount}; el cliente paga {payable}.",
+        "exhausted": "No quedan unidades promocionales para este cliente o esta campaña.",
+        "denied": "Esta promoción no se puede aplicar a esta venta.",
+        "unavailable": "No se pudieron comprobar las promociones. Inténtalo de nuevo."
       }
     }
   },
@@ -1554,7 +1567,12 @@
         "unavailable": "No se pudo completar ahora.",
         "unavailableNow": "Esto no está disponible para ti ahora."
       },
-      "navLabel": "Ofertas"
+      "navLabel": "Ofertas",
+      "product": {
+        "promo": "Precio promocional {amount}",
+        "regular": "Precio normal {amount}",
+        "limit": "Límite por cliente: {count}"
+      }
     }
   },
   "programmes": {

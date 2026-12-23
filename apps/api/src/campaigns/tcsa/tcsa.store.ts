@@ -10,7 +10,7 @@ import type { CommercialCapability, CommercialGrant } from '../../entitlements/t
 import { consumeUsage, type UsageRecord, type UsageStore, type UsageTransaction } from '../../billing/tcsa-usage';
 import type { Evidence, Terms, Ticket } from './policy';
 import type { Publication, PublicationStore, PublicationTransaction } from './publication';
-import type { TicketStore, TicketTransaction } from './ticket-service';
+import type { ProductSale, TicketStore, TicketTransaction } from './ticket-service';
 
 /**
  * TCSA concrete adapters over the existing Drizzle/Postgres transaction layer. Every method runs inside ONE database transaction.
@@ -140,6 +140,11 @@ export function decimalToMinor(text: string, exponent: number): number {
 
 const toTerms = (raw: unknown): Terms => raw as Terms;
 
+type SaleRow = { id: string; business_id: string; publication_id: string; ticket_id: string; customer_id: string; branch_id: string; actor_user_id: string; units: number; regular_unit_minor: string | number; promo_unit_minor: string | number; discount_minor: string | number; payable_minor: string | number; currency: string; idempotency_key: string };
+export function saleFrom(r: SaleRow): ProductSale {
+  return { id: r.id, merchantId: r.business_id, campaignId: r.publication_id, ticketId: r.ticket_id, customerId: r.customer_id, branchId: r.branch_id, actorUserId: r.actor_user_id, units: Number(r.units), regularUnitMinor: Number(r.regular_unit_minor), promoUnitMinor: Number(r.promo_unit_minor), discountMinor: Number(r.discount_minor), payableMinor: Number(r.payable_minor), currency: r.currency, idempotencyKey: r.idempotency_key, evidenceClass: 'MERCHANT_ATTESTED' };
+}
+
 export class TcsaTicketStore implements TicketStore {
   constructor(private readonly db: Database) {}
   transaction<T>(work: (tx: TicketTransaction) => Promise<T>): Promise<T> {
@@ -220,6 +225,25 @@ export class TcsaTicketStore implements TicketStore {
             const rows = await tx.insert(tcsaEvidenceConsumptions).values({ publicationId: ticket.campaignId, ticketId: ticket.id, evidenceKind: kind, evidenceId: e.id }).onConflictDoNothing().returning({ id: tcsaEvidenceConsumptions.id });
             if (rows.length === 0) throw new Error('activation_denied');
           }
+        },
+        async unitsAllocated(campaignId, customerId) {
+          const r = await tx.execute<{ total: number; customer: number }>(sql`
+            select coalesce(sum(case when kind = 'sale' then units else -units end), 0)::int as total,
+                   coalesce(sum(case when customer_id = ${customerId} then (case when kind = 'sale' then units else -units end) else 0 end), 0)::int as customer
+            from tcsa_product_sales where publication_id = ${campaignId}`);
+          return { total: Number(rowsOf(r)[0]?.total ?? 0), customer: Number(rowsOf(r)[0]?.customer ?? 0) };
+        },
+        async findSale(merchantId, key) {
+          const r = await tx.execute<SaleRow>(sql`select * from tcsa_product_sales where business_id = ${merchantId} and idempotency_key = ${key} and kind = 'sale'`);
+          const row = rowsOf(r)[0];
+          return row ? saleFrom(row) : null;
+        },
+        async recordSale(s) {
+          const r = await tx.execute<SaleRow>(sql`
+            insert into tcsa_product_sales (business_id, publication_id, ticket_id, customer_id, branch_id, actor_user_id, kind, units, regular_unit_minor, promo_unit_minor, discount_minor, payable_minor, currency, idempotency_key)
+            values (${s.merchantId}, ${s.campaignId}, ${s.ticketId}, ${s.customerId}, ${s.branchId}, ${s.actorUserId}, 'sale', ${s.units}, ${s.regularUnitMinor}, ${s.promoUnitMinor}, ${s.discountMinor}, ${s.payableMinor}, ${s.currency}, ${s.idempotencyKey})
+            returning *`);
+          return saleFrom(rowsOf(r)[0] as SaleRow);
         },
         async lockPurchase(merchantId, purchaseId) {
           const r = await tx.execute<{ branch_id: string | null; customer_id: string; payment_status: string; amount: string; currency: string }>(sql`

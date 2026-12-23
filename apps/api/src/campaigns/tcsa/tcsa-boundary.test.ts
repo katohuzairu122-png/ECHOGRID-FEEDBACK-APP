@@ -21,7 +21,7 @@ describe('TCSA route boundary', () => {
   it('registers the expected staff and customer routes', () => {
     expect(routes.map((r) => `${r.method} ${r.path}`).sort()).toEqual([
       'GET /api/v1/customer-tcsa/publications', 'GET /api/v1/customer-tcsa/tickets', 'GET /api/v1/tcsa/publications', 'GET /api/v1/tcsa/templates',
-      'POST /api/v1/customer-tcsa/publications/:id/claim', 'POST /api/v1/customer-tcsa/tickets/:id/activate', 'POST /api/v1/tcsa/publications', 'POST /api/v1/tcsa/tickets/:id/redeem',
+      'POST /api/v1/customer-tcsa/publications/:id/claim', 'POST /api/v1/customer-tcsa/tickets/:id/activate', 'POST /api/v1/tcsa/product-sales/:id/reverse', 'POST /api/v1/tcsa/publications', 'POST /api/v1/tcsa/tickets/:id/redeem',
     ]);
   });
 
@@ -59,6 +59,22 @@ describe('TCSA route boundary', () => {
       if (r.path.startsWith(STAFF)) {
         const body = (await res.json().catch(() => ({}))) as { error?: { code?: string } };
         if (res.status !== 403 || body.error?.code !== 'CASHIER_ROUTE_DENIED') wrong.push(`${r.method} ${r.path}: ${res.status} ${body.error?.code}`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('TCSA-06-R01 counter product routes: a generic 404 while closed, 401 for anonymous or malformed callers when open (no confirmation without authentication)', async () => {
+    const paths = ['/api/v1/loyalty/actions/customer-product-offers', '/api/v1/loyalty/actions/confirm-product-sale', '/api/v1/loyalty/actions/customer-tickets', '/api/v1/loyalty/actions/redeem-ticket'];
+    const wrong: string[] = [];
+    for (const path of paths) {
+      for (const value of [undefined, 'false', 'TRUE']) {
+        const res = await call('POST', path, { authorization: 'Bearer forged' }, { TCSA_COMMERCIAL_ENABLED: value });
+        if (res.status !== 401 && res.status !== 404) wrong.push(`${path} ${String(value)}: ${res.status}`);
+      }
+      for (const headers of [{}, { authorization: 'Bearer not.a.token' }]) {
+        const res = await call('POST', path, headers, { TCSA_COMMERCIAL_ENABLED: 'true' });
+        if (res.status !== 401) wrong.push(`${path} open: ${res.status}`);
       }
     }
     expect(wrong).toEqual([]);

@@ -915,7 +915,8 @@
       "purchase_feedback": "Recompensa por compra y opinión",
       "market_research": "Recompensa por estudio de mercado",
       "repeat_purchase": "Recompensa por compra repetida",
-      "minimum_spend": "Recompensa por gasto mínimo"
+      "minimum_spend": "Recompensa por gasto mínimo",
+      "product_promotion": "Promoción de producto"
     },
     "form": {
       "title": "Publicar una campaña para miembros",
@@ -939,7 +940,21 @@
       "publish": "Publicar campaña",
       "publishing": "Publicando…",
       "published": "Campaña publicada.",
-      "timeNote": "Las horas están en UTC."
+      "timeNote": "Las horas están en UTC.",
+      "product": {
+        "note": "Describe aquí el producto; no se necesita catálogo. Tu cajero confirma cada venta en el mostrador (atestiguada por el comercio). El negocio financia todo el descuento.",
+        "name": "Nombre del producto o servicio",
+        "reference": "Referencia (opcional)",
+        "description": "Descripción (opcional)",
+        "imageUrl": "Enlace de imagen (https, opcional)",
+        "regularPrice": "Precio normal ({currency})",
+        "promoPrice": "Precio promocional ({currency})",
+        "maxPerCustomer": "Unidades por cliente",
+        "optionalSurvey": "Exigir también esta encuesta (opcional)",
+        "noCondition": "Sin condición adicional",
+        "optionalReferrals": "Exigir también referidos verificados (0 = ninguno)",
+        "branches": "Sucursales participantes"
+      }
     },
     "errors": {
       "invalid": "Revisa los valores e inténtalo de nuevo.",

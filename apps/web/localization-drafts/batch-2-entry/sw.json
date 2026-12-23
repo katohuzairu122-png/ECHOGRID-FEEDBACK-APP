@@ -1527,7 +1527,12 @@
           "unavailable": "Haikuweza kukamilika sasa.",
           "unavailableNow": "Hii haipatikani kwako kwa sasa."
         },
-        "navLabel": "Ofa"
+        "navLabel": "Ofa",
+        "product": {
+          "promo": "Bei ya ofa {amount}",
+          "regular": "Bei ya kawaida {amount}",
+          "limit": "Kikomo kwa kila mteja: {count}"
+        }
       }
     },
     "staff": {
@@ -1665,6 +1670,19 @@
           "applied": "Tiketi imetumika. Punguzo {discount}; mteja analipa {payable}.",
           "denied": "Tiketi hii haiwezi kutumika kwenye ununuzi huu.",
           "unavailable": "Tiketi hazikuweza kukaguliwa. Jaribu tena."
+        },
+        "productPromos": {
+          "title": "Ofa za bidhaa",
+          "note": "Wewe unathibitisha mteja alichonunua. Biashara inagharamia punguzo; pointi hazibadiliki.",
+          "price": "Bei ya ofa {promo} kwa kila kimoja (kawaida {regular})",
+          "units": "Vipimo vilivyonunuliwa",
+          "remaining": "Vipimo vilivyobaki kwa mteja huyu: {count}",
+          "confirm": "Thibitisha mauzo na tumia ofa",
+          "confirming": "Inathibitisha…",
+          "done": "Mauzo yamethibitishwa. Punguzo {discount}; mteja analipa {payable}.",
+          "exhausted": "Hakuna vipimo vya ofa vilivyobaki kwa mteja huyu au kampeni hii.",
+          "denied": "Ofa hii haiwezi kutumika kwenye mauzo haya.",
+          "unavailable": "Ofa hazikuweza kukaguliwa. Jaribu tena."
         }
       },
       "redeem": {

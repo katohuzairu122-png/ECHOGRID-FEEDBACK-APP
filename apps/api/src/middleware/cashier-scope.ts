@@ -53,6 +53,17 @@ export const CASHIER_ALLOWED_ROUTES: readonly CashierRoute[] = [
     pattern: /^\/loyalty\/actions\/redeem-ticket$/,
     label: 'POST /loyalty/actions/redeem-ticket',
   },
+  // TCSA-06-R01: native product promotions at the counter (flag-gated, `loyalty:serve`, lookup-token bound): offers for the identified customer and a merchant-attested sale. Reversal is NOT here (business-wide staff only).
+  {
+    method: 'POST',
+    pattern: /^\/loyalty\/actions\/customer-product-offers$/,
+    label: 'POST /loyalty/actions/customer-product-offers',
+  },
+  {
+    method: 'POST',
+    pattern: /^\/loyalty\/actions\/confirm-product-sale$/,
+    label: 'POST /loyalty/actions/confirm-product-sale',
+  },
   {
     method: 'POST',
     pattern: /^\/loyalty\/actions\/lookup-customer$/,
