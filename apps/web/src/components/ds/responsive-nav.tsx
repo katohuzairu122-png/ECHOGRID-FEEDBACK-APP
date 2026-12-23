@@ -40,7 +40,7 @@ export function ResponsiveNav({
           <span className="min-w-0 truncate">{current?.label}</span>
           <span aria-hidden="true">▾</span>
         </summary>
-        <ul className="absolute inset-x-0 z-20 mt-1 rounded-[var(--ds-radius)] border border-neutral-300 bg-white p-1 text-neutral-900 shadow-lg dark:bg-neutral-900 dark:text-neutral-100">
+        <ul className="absolute inset-x-0 z-20 mt-1 rounded-[var(--ds-radius)] border border-neutral-300 bg-white p-1 text-neutral-900 shadow-lg max-h-[min(60dvh,24rem)] overflow-y-auto overscroll-contain">
           {items.map((item) => (
             <li key={item.href}>
               <Anchor

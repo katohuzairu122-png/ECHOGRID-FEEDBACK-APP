@@ -11,6 +11,8 @@ import {
   type WorkspaceNavItem,
   type WorkspaceNavGroup,
 } from '@/components/workspace/workspace-navigation';
+import { BusinessAvatar } from '@/components/rich-content/business-avatar';
+import { getBusinessLogoUrl } from '@/lib/business-logo';
 import { businessLanding, canViewCommunityHub, classifyWorkspace, getMyAccess } from '@/lib/permissions';
 import { CASHIER_HOME, COMMUNITY_HOME, OVERVIEW_HOME } from '@/lib/workspace-guard';
 import { HELP_ROUTES } from '@/lib/guidance/routes';
@@ -98,6 +100,7 @@ export async function authorizedBusinessItems(platformConsole = false) {
 }
 
 export async function DashboardNav({ platformConsole = false, businessName, businesses = [], activeBusinessId }: { platformConsole?: boolean; businessName?: string; businesses?: BusinessDto[]; activeBusinessId?: string } = {}) {
+  const logoUrl = activeBusinessId && businessName ? await getBusinessLogoUrl(activeBusinessId) : null;
   const t = await getTranslations('dashboard');
   const guide = await getTranslations('loyalty.guidance.nav');
   const { items, kind, access } = await authorizedBusinessItems(platformConsole);
@@ -112,7 +115,12 @@ export async function DashboardNav({ platformConsole = false, businessName, busi
   return (
     <WorkspaceNavigation
       {...(kind === 'management' ? { groups, ...(businessName ? {
-        menuHeader: <div className="px-3 py-2"><p className="text-base font-semibold break-words">{businessName}</p><p className="text-xs opacity-80">{t('overview.workspace')}</p></div>,
+        menuHeader: (
+          <div className="flex items-center gap-3 px-3 py-2">
+            <BusinessAvatar name={businessName} logoUrl={logoUrl} size={40} alt={businessName} />
+            <div className="min-w-0"><p className="text-base font-semibold break-words">{businessName}</p><p className="text-xs opacity-80">{t('overview.workspace')}</p></div>
+          </div>
+        ),
       } : {}) } : {})}
       home={businessLanding(access)}
       {...(kind === 'cashier'
