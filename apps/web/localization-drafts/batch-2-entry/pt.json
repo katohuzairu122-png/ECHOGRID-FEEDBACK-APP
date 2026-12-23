@@ -5116,59 +5116,6 @@
       "points": "{count, plural, one {# ponto de fidelidade da empresa} many {# pontos de fidelidade da empresa} other {# pontos de fidelidade da empresa}}",
       "visits": "{count, plural, one {# visita} many {# visitas} other {# visitas}}",
       "sentimentSummary": "{total, plural, one {# comentário de feedback classificado} many {# comentários de feedback classificados} other {# comentários de feedback classificados}} neste período: {positive, number} positivos, {neutral, number} neutros, {negative, number} negativos."
-    },
-    "campaigns": {
-      "off": "As campanhas para membros ainda não estão disponíveis.",
-      "forbidden": "Você não tem acesso às campanhas para membros.",
-      "unavailable": "Não foi possível carregar as campanhas para membros. Tente novamente em instantes.",
-      "intro": "Ofereça aos seus próprios membros uma recompensa por ações que você escolher, como indicações ou pesquisas concluídas. Você financia a recompensa por inteiro; a Tentaship não a reembolsa nem assume qualquer responsabilidade.",
-      "empty": "Nenhuma campanha publicada ainda.",
-      "noTemplate": "Campanha",
-      "counts": "{claimed} resgatados, {redeemed} utilizados",
-      "status": {
-        "pending_review": "Aguardando revisão",
-        "active": "Ativa",
-        "closed": "Encerrada"
-      },
-      "templates": {
-        "referral": "Recompensa por indicação",
-        "survey": "Recompensa por pesquisa",
-        "purchase_feedback": "Recompensa por compra e feedback",
-        "market_research": "Recompensa por pesquisa de mercado",
-        "repeat_purchase": "Recompensa por compra recorrente",
-        "minimum_spend": "Recompensa por gasto mínimo"
-      },
-      "form": {
-        "title": "Publicar uma campanha para membros",
-        "fundingNote": "Somente para membros do seu negócio. A recompensa é paga pelo seu negócio.",
-        "template": "Tipo de campanha",
-        "survey": "Pesquisa",
-        "surveyPick": "Escolha uma pesquisa publicada",
-        "noSurveys": "Publique uma pesquisa primeiro.",
-        "count": {
-          "referral": "Indicações verificadas necessárias",
-          "survey": "Pesquisas concluídas necessárias",
-          "purchase": "Compras confirmadas necessárias"
-        },
-        "minSpend": "Gasto mínimo por compra ({currency}, opcional)",
-        "reward": "Valor da recompensa ({currency})",
-        "minRedeem": "Compra mínima para utilizar ({currency}, opcional)",
-        "quantity": "Total de tickets disponíveis",
-        "maxHeld": "Máximo de tickets que um membro pode ter",
-        "starts": "Início",
-        "ends": "Fim",
-        "publish": "Publicar campanha",
-        "publishing": "Publicando…",
-        "published": "Campanha publicada.",
-        "timeNote": "Os horários estão em UTC."
-      },
-      "errors": {
-        "invalid": "Verifique os valores e tente novamente.",
-        "forbidden": "Você não tem permissão para publicar campanhas.",
-        "entitlement": "Seu plano não inclui isto, ou a cota foi esgotada.",
-        "unavailable": "Não foi possível publicar agora. Nada foi salvo.",
-        "noBusiness": "Nenhum negócio selecionado."
-      }
     }
   },
   "notifications": {

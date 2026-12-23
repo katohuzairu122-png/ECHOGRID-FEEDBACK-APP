@@ -5116,59 +5116,6 @@
       "points": "{count, plural, one {# puntos ng loyalty ng negosyo} other {# na puntos ng loyalty ng negosyo}}",
       "visits": "{count, plural, one {# pagbisita} other {# pagbisita}}",
       "sentimentSummary": "{total, plural, one {# nauring puna} other {# nauring puna}} sa panahong ito: {positive, number} na positibo, {neutral, number} na neutral, {negative, number} na negatibo."
-    },
-    "campaigns": {
-      "off": "Hindi pa available ang mga kampanya para sa miyembro.",
-      "forbidden": "Wala kang access sa mga kampanya para sa miyembro.",
-      "unavailable": "Hindi ma-load ang mga kampanya para sa miyembro. Subukan ulit mamaya.",
-      "intro": "Mag-alok sa sarili mong mga miyembro ng gantimpala para sa mga aksyong pipiliin mo, tulad ng mga referral o natapos na survey. Ikaw ang gagastos sa buong gantimpala; hindi ito ibinabalik ng Tentaship at wala itong pananagutan.",
-      "empty": "Wala pang nailathalang kampanya.",
-      "noTemplate": "Kampanya",
-      "counts": "{claimed} ang na-claim, {redeemed} ang nagamit",
-      "status": {
-        "pending_review": "Naghihintay ng review",
-        "active": "Aktibo",
-        "closed": "Sarado"
-      },
-      "templates": {
-        "referral": "Gantimpala sa referral",
-        "survey": "Gantimpala sa survey",
-        "purchase_feedback": "Gantimpala sa pagbili at feedback",
-        "market_research": "Gantimpala sa market research",
-        "repeat_purchase": "Gantimpala sa paulit-ulit na pagbili",
-        "minimum_spend": "Gantimpala sa minimum na gastos"
-      },
-      "form": {
-        "title": "Maglathala ng kampanya para sa miyembro",
-        "fundingNote": "Para lang sa mga miyembro ng negosyo mo. Ang negosyo mo ang magbabayad ng gantimpala.",
-        "template": "Uri ng kampanya",
-        "survey": "Survey",
-        "surveyPick": "Pumili ng nailathalang survey",
-        "noSurveys": "Maglathala muna ng survey.",
-        "count": {
-          "referral": "Kinakailangang beripikadong referral",
-          "survey": "Kinakailangang natapos na survey",
-          "purchase": "Kinakailangang kumpirmadong pagbili"
-        },
-        "minSpend": "Minimum na gastos kada pagbili ({currency}, opsyonal)",
-        "reward": "Halaga ng gantimpala ({currency})",
-        "minRedeem": "Minimum na pagbili para magamit ({currency}, opsyonal)",
-        "quantity": "Kabuuang available na tiket",
-        "maxHeld": "Pinakamaraming tiket na maaaring hawakan ng isang miyembro",
-        "starts": "Simula",
-        "ends": "Wakas",
-        "publish": "Ilathala ang kampanya",
-        "publishing": "Naglalathala…",
-        "published": "Nailathala na ang kampanya.",
-        "timeNote": "Nasa UTC ang mga oras."
-      },
-      "errors": {
-        "invalid": "Suriin ang mga halaga at subukan ulit.",
-        "forbidden": "Hindi ka pinapayagang maglathala ng mga kampanya.",
-        "entitlement": "Hindi kasama sa plano mo ito, o naubos na ang limitasyon.",
-        "unavailable": "Hindi makapaglathala ngayon. Walang nai-save.",
-        "noBusiness": "Walang napiling negosyo."
-      }
     }
   },
   "notifications": {

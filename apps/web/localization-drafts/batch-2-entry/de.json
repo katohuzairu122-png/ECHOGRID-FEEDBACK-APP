@@ -5116,59 +5116,6 @@
       "points": "{count, plural, one {# Treuepunkt des Unternehmens} other {# Treuepunkte des Unternehmens}}",
       "visits": "{count, plural, one {# Besuch} other {# Besuche}}",
       "sentimentSummary": "{total, plural, one {# klassifizierte Rückmeldung} other {# klassifizierte Rückmeldungen}} in diesem Zeitraum: {positive, number} positiv, {neutral, number} neutral, {negative, number} negativ."
-    },
-    "campaigns": {
-      "off": "Mitgliederkampagnen sind noch nicht verfügbar.",
-      "forbidden": "Sie haben keinen Zugriff auf Mitgliederkampagnen.",
-      "unavailable": "Mitgliederkampagnen konnten nicht geladen werden. Versuchen Sie es gleich noch einmal.",
-      "intro": "Bieten Sie Ihren eigenen Mitgliedern eine Belohnung für Aktionen Ihrer Wahl, etwa Empfehlungen oder abgeschlossene Umfragen. Sie finanzieren die Belohnung vollständig; Tentaship erstattet sie nicht und übernimmt keine Haftung.",
-      "empty": "Noch keine Kampagnen veröffentlicht.",
-      "noTemplate": "Kampagne",
-      "counts": "{claimed} angefordert, {redeemed} eingelöst",
-      "status": {
-        "pending_review": "Wartet auf Prüfung",
-        "active": "Aktiv",
-        "closed": "Beendet"
-      },
-      "templates": {
-        "referral": "Empfehlungsbelohnung",
-        "survey": "Umfragebelohnung",
-        "purchase_feedback": "Belohnung für Kauf und Feedback",
-        "market_research": "Belohnung für Marktforschung",
-        "repeat_purchase": "Belohnung für Folgekäufe",
-        "minimum_spend": "Belohnung für Mindestumsatz"
-      },
-      "form": {
-        "title": "Mitgliederkampagne veröffentlichen",
-        "fundingNote": "Nur für Mitglieder Ihres Unternehmens. Die Belohnung zahlt Ihr Unternehmen.",
-        "template": "Kampagnentyp",
-        "survey": "Umfrage",
-        "surveyPick": "Veröffentlichte Umfrage wählen",
-        "noSurveys": "Veröffentlichen Sie zuerst eine Umfrage.",
-        "count": {
-          "referral": "Erforderliche verifizierte Empfehlungen",
-          "survey": "Erforderliche abgeschlossene Umfragen",
-          "purchase": "Erforderliche bestätigte Käufe"
-        },
-        "minSpend": "Mindestumsatz pro Kauf ({currency}, optional)",
-        "reward": "Wert der Belohnung ({currency})",
-        "minRedeem": "Mindestkauf zum Einlösen ({currency}, optional)",
-        "quantity": "Verfügbare Tickets insgesamt",
-        "maxHeld": "Höchstzahl an Tickets pro Mitglied",
-        "starts": "Beginn",
-        "ends": "Ende",
-        "publish": "Kampagne veröffentlichen",
-        "publishing": "Wird veröffentlicht…",
-        "published": "Kampagne veröffentlicht.",
-        "timeNote": "Zeiten in UTC."
-      },
-      "errors": {
-        "invalid": "Prüfen Sie die Werte und versuchen Sie es erneut.",
-        "forbidden": "Sie dürfen keine Kampagnen veröffentlichen.",
-        "entitlement": "Ihr Tarif enthält das nicht, oder das Kontingent ist aufgebraucht.",
-        "unavailable": "Veröffentlichung derzeit nicht möglich. Es wurde nichts gespeichert.",
-        "noBusiness": "Kein Unternehmen ausgewählt."
-      }
     }
   },
   "notifications": {

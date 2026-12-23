@@ -5116,59 +5116,6 @@
       "points": "{count, plural, one {# işletme sadakat puanı} other {# işletme sadakat puanı}}",
       "visits": "{count, plural, one {# ziyaret} other {# ziyaret}}",
       "sentimentSummary": "{total, plural, one {# sınıflandırılmış geri bildirim} other {# sınıflandırılmış geri bildirim}} bu dönemde: {positive, number} olumlu, {neutral, number} nötr, {negative, number} olumsuz."
-    },
-    "campaigns": {
-      "off": "Üye kampanyaları henüz kullanılamıyor.",
-      "forbidden": "Üye kampanyalarına erişiminiz yok.",
-      "unavailable": "Üye kampanyaları yüklenemedi. Biraz sonra tekrar deneyin.",
-      "intro": "Seçtiğiniz eylemler için, örneğin tavsiyeler veya tamamlanan anketler için kendi üyelerinize ödül sunun. Ödülü tamamen siz karşılarsınız; Tentaship bunu geri ödemez ve hiçbir sorumluluk üstlenmez.",
-      "empty": "Henüz yayımlanmış kampanya yok.",
-      "noTemplate": "Kampanya",
-      "counts": "{claimed} talep edildi, {redeemed} kullanıldı",
-      "status": {
-        "pending_review": "İnceleme bekliyor",
-        "active": "Etkin",
-        "closed": "Kapalı"
-      },
-      "templates": {
-        "referral": "Tavsiye ödülü",
-        "survey": "Anket ödülü",
-        "purchase_feedback": "Alışveriş ve geri bildirim ödülü",
-        "market_research": "Pazar araştırması ödülü",
-        "repeat_purchase": "Tekrar alışveriş ödülü",
-        "minimum_spend": "Asgari harcama ödülü"
-      },
-      "form": {
-        "title": "Üye kampanyası yayımla",
-        "fundingNote": "Yalnızca işletmenizin üyeleri için. Ödülü işletmeniz öder.",
-        "template": "Kampanya türü",
-        "survey": "Anket",
-        "surveyPick": "Yayımlanmış bir anket seçin",
-        "noSurveys": "Önce bir anket yayımlayın.",
-        "count": {
-          "referral": "Gereken doğrulanmış tavsiye sayısı",
-          "survey": "Gereken tamamlanmış anket sayısı",
-          "purchase": "Gereken onaylı alışveriş sayısı"
-        },
-        "minSpend": "Alışveriş başına asgari harcama ({currency}, isteğe bağlı)",
-        "reward": "Ödül değeri ({currency})",
-        "minRedeem": "Kullanmak için asgari alışveriş ({currency}, isteğe bağlı)",
-        "quantity": "Toplam kullanılabilir bilet",
-        "maxHeld": "Bir üyenin tutabileceği en fazla bilet",
-        "starts": "Başlangıç",
-        "ends": "Bitiş",
-        "publish": "Kampanyayı yayımla",
-        "publishing": "Yayımlanıyor…",
-        "published": "Kampanya yayımlandı.",
-        "timeNote": "Saatler UTC cinsindendir."
-      },
-      "errors": {
-        "invalid": "Değerleri kontrol edip tekrar deneyin.",
-        "forbidden": "Kampanya yayımlama yetkiniz yok.",
-        "entitlement": "Paketiniz bunu içermiyor veya kotası doldu.",
-        "unavailable": "Şu anda yayımlanamadı. Hiçbir şey kaydedilmedi.",
-        "noBusiness": "İşletme seçilmedi."
-      }
     }
   },
   "notifications": {

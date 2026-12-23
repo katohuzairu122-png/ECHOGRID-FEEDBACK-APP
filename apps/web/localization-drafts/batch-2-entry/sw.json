@@ -5116,59 +5116,6 @@
       "points": "{count, plural, one {pointi # ya uaminifu wa biashara} other {pointi # za uaminifu wa biashara}}",
       "visits": "{count, plural, one {ziara #} other {ziara #}}",
       "sentimentSummary": "{total, plural, one {oni # lililoainishwa} other {maoni # yaliyoainishwa}} katika kipindi hiki: {positive, number} chanya, {neutral, number} yasiyoegemea, {negative, number} hasi."
-    },
-    "campaigns": {
-      "off": "Kampeni za wanachama bado hazipatikani.",
-      "forbidden": "Huna ruhusa ya kufikia kampeni za wanachama.",
-      "unavailable": "Kampeni za wanachama hazikuweza kupakiwa. Jaribu tena baada ya muda mfupi.",
-      "intro": "Wape wanachama wako zawadi kwa hatua unazochagua, kama vile rufaa au tafiti zilizokamilika. Unagharamia zawadi nzima; Tentaship haiirejeshei wala kuchukua dhima yoyote.",
-      "empty": "Bado hakuna kampeni zilizochapishwa.",
-      "noTemplate": "Kampeni",
-      "counts": "{claimed} zimedaiwa, {redeemed} zimetumika",
-      "status": {
-        "pending_review": "Inasubiri ukaguzi",
-        "active": "Inatumika",
-        "closed": "Imefungwa"
-      },
-      "templates": {
-        "referral": "Zawadi ya rufaa",
-        "survey": "Zawadi ya utafiti",
-        "purchase_feedback": "Zawadi ya ununuzi na maoni",
-        "market_research": "Zawadi ya utafiti wa soko",
-        "repeat_purchase": "Zawadi ya ununuzi wa kurudia",
-        "minimum_spend": "Zawadi ya matumizi ya chini kabisa"
-      },
-      "form": {
-        "title": "Chapisha kampeni ya wanachama",
-        "fundingNote": "Kwa wanachama wa biashara yako pekee. Zawadi inalipwa na biashara yako.",
-        "template": "Aina ya kampeni",
-        "survey": "Utafiti",
-        "surveyPick": "Chagua utafiti uliochapishwa",
-        "noSurveys": "Chapisha utafiti kwanza.",
-        "count": {
-          "referral": "Rufaa zilizothibitishwa zinazohitajika",
-          "survey": "Tafiti zilizokamilika zinazohitajika",
-          "purchase": "Ununuzi uliothibitishwa unaohitajika"
-        },
-        "minSpend": "Matumizi ya chini kabisa kwa kila ununuzi ({currency}, hiari)",
-        "reward": "Thamani ya zawadi ({currency})",
-        "minRedeem": "Ununuzi wa chini kabisa ili kutumia ({currency}, hiari)",
-        "quantity": "Jumla ya tiketi zinazopatikana",
-        "maxHeld": "Idadi kubwa zaidi ya tiketi anazoweza kushikilia mwanachama mmoja",
-        "starts": "Mwanzo",
-        "ends": "Mwisho",
-        "publish": "Chapisha kampeni",
-        "publishing": "Inachapisha…",
-        "published": "Kampeni imechapishwa.",
-        "timeNote": "Saa ni kwa UTC."
-      },
-      "errors": {
-        "invalid": "Kagua thamani kisha ujaribu tena.",
-        "forbidden": "Huruhusiwi kuchapisha kampeni.",
-        "entitlement": "Mpango wako haujumuishi hili, au kikomo chake kimeisha.",
-        "unavailable": "Haikuweza kuchapishwa sasa. Hakuna kilichohifadhiwa.",
-        "noBusiness": "Hakuna biashara iliyochaguliwa."
-      }
     }
   },
   "notifications": {

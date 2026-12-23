@@ -5116,59 +5116,6 @@
       "points": "{count, plural, one {akabonero # ak'obwesigwa bwa bizinensi} other {obubonero # obw'obwesigwa bwa bizinensi}}",
       "visits": "{count, plural, one {okukyalayo omulundi #} other {okukyalayo emirundi #}}",
       "sentimentSummary": "{total, plural, one {endowooza # esengekeddwa} other {endowooza # ezisengekeddwa}} mu kiseera kino: {positive, number} ezisanyusa, {neutral, number} ezitali ku ludda, {negative, number} ezitasiima."
-    },
-    "campaigns": {
-      "off": "Kampeyini z'abammemba tezinnaba kubaawo.",
-      "forbidden": "Tolina lukusa kutuuka ku kampeyini z'abammemba.",
-      "unavailable": "Kampeyini z'abammemba tezisobodde kuggulwa. Gezaako nate oluvannyuma lwa kaseera katono.",
-      "intro": "Wa abammemba bo ebirabo olw'ebikolwa by'olonda, nga okwanjula abalala oba okumaliriza okunoonyereza. Ggwe osasula ekirabo kyonna; Tentaship tekizzaayo wadde okuvunaanyizibwa.",
-      "empty": "Tewannaba kuteekebwawo kampeyini.",
-      "noTemplate": "Kampeyini",
-      "counts": "{claimed} ezisabiddwa, {redeemed} ezikozeseddwa",
-      "status": {
-        "pending_review": "Eri mu kuwa okwekebejja",
-        "active": "Ekola",
-        "closed": "Ekomezeddwa"
-      },
-      "templates": {
-        "referral": "Ekirabo ky'okwanjula",
-        "survey": "Ekirabo ky'okunoonyereza",
-        "purchase_feedback": "Ekirabo ky'okugula n'endowooza",
-        "market_research": "Ekirabo ky'okunoonyereza ku katale",
-        "repeat_purchase": "Ekirabo ky'okugula nate",
-        "minimum_spend": "Ekirabo ky'ensaasaanya esinga okuba entono"
-      },
-      "form": {
-        "title": "Teeka kampeyini y'abammemba",
-        "fundingNote": "Y'abammemba b'bizinensi yo bokka. Ekirabo kisasulwa bizinensi yo.",
-        "template": "Ekika kya kampeyini",
-        "survey": "Okunoonyereza",
-        "surveyPick": "Londa okunoonyereza okuteekeddwawo",
-        "noSurveys": "Sooka oteekewo okunoonyereza.",
-        "count": {
-          "referral": "Okwanjula okukakasiddwa okwetaagisa",
-          "survey": "Okunoonyereza okumaliriziddwa okwetaagisa",
-          "purchase": "Okugula okukakasiddwa okwetaagisa"
-        },
-        "minSpend": "Ensaasaanya entono ku buli kugula ({currency}, si kya buwaze)",
-        "reward": "Omuwendo gw'ekirabo ({currency})",
-        "minRedeem": "Okugula okutono okukozesa ({currency}, si kya buwaze)",
-        "quantity": "Ebiwandiiko byonna ebiriwo",
-        "maxHeld": "Ebiwandiiko ebisinga omumemba by'asobola okukwata",
-        "starts": "Entandikwa",
-        "ends": "Enkomerero",
-        "publish": "Teeka kampeyini",
-        "publishing": "Kiteekebwawo…",
-        "published": "Kampeyini eteekeddwawo.",
-        "timeNote": "Ebiseera biri mu UTC."
-      },
-      "errors": {
-        "invalid": "Kebera emiwendo ogezeeko nate.",
-        "forbidden": "Tokkirizibwa kuteeka kampeyini.",
-        "entitlement": "Enteekateeka yo teririmu kino, oba ekkomo lyakyo liweddeko.",
-        "unavailable": "Tekisobose kuteekebwawo kati. Tewali kyaterekeddwa.",
-        "noBusiness": "Tewali bizinensi eyalondeddwa."
-      }
     }
   },
   "notifications": {
