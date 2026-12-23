@@ -12,6 +12,51 @@ Branch `claude/ngmp-01-10` (PR 1020). Status words are strict. Lab measurements 
 ## NGMP-06 kiosk — verification of the existing implementation
 Existing guarantees verified by the existing `kiosk.integration.test.ts` (9 tests, passing locally): credential stored only as a keyed hash and shown once; wrong secret, unknown id and revoked terminal are indistinguishable; check-in is a visit record only (no points, no purchase); replayed nonce and duplicate visit refused; non-member refused with one generic error; revocation immediate and database-enforced; tenant isolation on list/revoke/revoke-all; append-only check-ins. The pure display reducer clears customer data after 30 s. Not built: customer session views of membership and rewards, cashier-assisted redemption from the kiosk (new capability, needs its own design and tests).
 
+## NGMP-07 — Module routing and code splitting (lab measurement)
+
+Status: implemented, tested (local unit + typecheck + production build). CI pending. Field metrics (INP, LCP) NOT measured.
+
+Finding: the module routes were already independent (one Next.js route per workspace, 215 routes). The cost was a shared first-load shell: a ~112 KB validation-library chunk (zod) travelled with the shared shell of ~120 routes because three zod-free helpers lived in modules that also build zod schemas, and client components imported them from the package barrel.
+
+Change (no behaviour change; the original modules re-export everything, so every existing import keeps working):
+- `packages/shared-types/src/i18n-core.ts` (new, zod-free): `textDirection`, `isRtlLocale`, `DEFAULT_LOCALE`, `DEFAULT_TIMEZONE`, `LOCALE_LABELS`, `resolveSupportedLocale` (same outcome as parsing with `localeSchema`), `type Locale`. `i18n.ts` keeps the schemas and re-exports the core.
+- `packages/shared-types/src/guidance-constants.ts` (new, zod-free): `GUIDANCE_TUTORIAL_ID`; `guidance.ts` re-exports it.
+- Client imports switched to the deep zod-free paths: `language-selector`, `preview-language-selector`, `cashier-language-offer`, `i18n/runtime-locales`, `lib/guidance/sync`.
+
+Measured with `next build` (`.next/diagnostics/route-bundle-stats.json`, uncompressed first-load JS per route, 215 routes):
+
+| Stage | Median | Min | Max |
+|---|---|---|---|
+| Programme start (before NGMP-01 work) | 872,772 | 824,651 | 928,893 |
+| After the earlier quality/translation split | 805,795 | 758,098 | 861,731 |
+| Start of NGMP-07 (current main + NGMP-06) | 807,577 | 758,523 | 863,666 |
+| After the locale split | 806,047 | 646,358 | 863,471 |
+| After the guidance split | 695,069 | 646,358 | 859,663 |
+
+Net: median −13.9% in this block, −20.4% since the programme start. The zod chunk is now in the first load of 10 routes (was about 120); those use it from client forms. No route was removed, merged or lazy-loaded on a guess; further splitting of those forms is listed as future work. Lab bytes are not user-perceived performance and no INP/LCP claim is made.
+
+## NGMP-08 — Authentication and authorization reconciliation
+
+Status: implemented, tested (local). CI pending.
+
+`apps/api/src/ngmp-authority-reconciliation.test.ts` drives the REAL composed app (every feature control open) over every registered route under the platform segments, platform announcements, business announcements, communications, automation and kiosk-terminal prefixes (more than 30 routes, discovered from the live route table, so a new route is covered automatically):
+- anonymous and malformed-bearer requests: 401 on every route and method;
+- a cashier-scoped token: 403 `CASHIER_ROUTE_DENIED` on every route (none is on the cashier allow-list);
+- a kiosk terminal credential: 401 on all of them.
+Reconciled with the existing guards: the mutating-route sweep (anonymous/malformed), the exact cashier allow-list (13 routes, including the two NGMP-06 serving routes), the kiosk boundary test, and the official-publishing authority tests (publish and withdraw need `network:publish_direct` resolved from the database under a row lock, behind `NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED`). No authority was widened; administrator, moderation and support roles still never confer publishing.
+## NGMP-04 business communication: own-segment targeting — backend implemented and tested locally
+- Finding: the existing Message Centre and campaign engine already provide enrolled-member targeting (`all_members`), RFM targeting, consent, suppression, frequency cap, plan entitlement and volume gates re-checked at delivery, one delivery row per customer and a synthetic provider. Nothing there was duplicated or changed.
+- Built: business-owned SAVED SEGMENTS (`business_segments`, migration `0198_business_segments.sql`, additive, local disposable database only): named, versioned, allowlisted rules (points balance, visit count, days since last visit, days as a member; AND; at most 8) over the business's own active members. A campaign may now name one with `{kind: 'saved_segment', segmentId}`; the campaign engine and its gate are unchanged, so consent, suppression, frequency and plan checks still decide every delivery. The tenant is always the session's business; a foreign, archived or unknown segment resolves to nobody and cannot be used to create a campaign. Routes under the existing `/communications` router (same COMMUNICATIONS_ENABLED control, same permissions): list, preview count, create, edit, archive. The new table is classified in the runtime-role manifest (no DELETE).
+- Tests (local): 4 unit tests (allowlist, bound parameters and tenant, fail-closed unknown field, audience shape), 5 route tests (404 for every non-"true" control value, 401 without a token), 4 PostgreSQL integration tests (rule semantics and exclusions, tenant isolation, versioning/duplicate/archived, end-to-end campaign reaching only consented segment members). Existing communications (45), communications-runtime and RFM integration tests, runtime-role security, route sweep, type check and lint pass.
+- NOT built and BLOCKED on Owner decisions: an in-app campaign channel in the Message Centre. It needs (1) a gated plan feature and an approved plan entitlement for in-app marketing (approved-plans is Owner-approved), (2) a customer consent scope for in-app marketing and its consent screen, (3) a decision whether a one-to-many in-app message is marketing (consent required) or a service notice (as the one-to-one thread is, per `contact-policy`). The existing delivery gate already lists `in_app` as a channel; only campaigns, policy, suppression and plan data exclude it.
+- Not built: business segments screen and its locale strings.
+
+## NGMP-05 automation — verified and guarded; platform-scope workflows NOT built (blocked on Owner decisions)
+- Finding: the existing engine already provides what the directive asks of a governed workflow: workflow definitions as data (no code, no outbound step), enable, pause, archive and cancel-run controls, run history and step logs, a synthetic dry-run preview that performs nothing, a deterministic idempotency key per workflow version, customer and source event, loop detection, per-customer run limits, bounded retries, and delivery that still passes the consent, frequency and plan gate. Existing tests pass locally (8 unit files, 59 tests; 3 PostgreSQL integration files, 25 tests).
+- Added: `automation-boundaries.test.ts` (4 architectural guards). They fail if the action allowlist gains a publish, post, announcement, webhook or platform action (checked by adding one: the guard failed), if any platform trigger can be defined, if any automation file imports the network (official publishing), community, platform, drops, shuffle or sponsors modules, or if a persisted automation operation loses its business id parameter. This makes "no publishing bypass" a tested property instead of a convention.
+- Why platform-scope workflows are not built: the engine's persistence, runner and events are keyed by business and customer, and every action changes one business's own customers. A platform workflow would act on other tenants' data or on official publishing, which is an Owner decision, not an extension. Decisions needed before any build: (1) which platform events may trigger (for example business registered, verification submitted), (2) which actions are allowed (the only candidate consistent with MEDIA-01 is creating an announcement DRAFT that a person with official authority publishes), (3) whether platform workflows get separate tables and a separate PCC department entry (recommended: yes, same pure core, separate persistence, so a bug in one scope cannot reach the other), (4) approvals and a kill switch.
+- Not built: business-workflow conditions on saved segments (the engine's conditions read facts supplied by the event producer; a saved-segment condition needs membership computed at ingest in every producer), automation screens.
+
 ## NGMP-09 performance — baseline and first measured change (lab)
 Method: `next build` (Turbopack) of the web app, reading `.next/diagnostics/route-bundle-stats.json` (first-load uncompressed JavaScript per route, 215 routes). Same build, same command, before and after.
 - Finding: about 94% of every route's first-load JavaScript is one shared set of 15 chunks (about 825 KB); route-specific code adds under 100 KB. A 186 KB shared chunk contained the validation library on every route including the login page.
@@ -46,36 +91,3 @@ The PG18 integration job on 2e45cc81 failed one test: `runtime-role-security` re
 - Routes: `/platform/announcements` (list, draft, edit draft, audience, publish, withdraw) and `/business-announcements` (list, mark read).
 - Tests (local): 8 route authorization-matrix tests (401, 403 for support, billing and no role on all six routes, publish closed for every non-"true" control value, 400 before data access) and 5 PostgreSQL integration tests (non-owner administrator cannot publish and nothing is delivered; owner publishes to exactly the matching businesses with rules pinned; per-business read state and isolation; no double publish, no edit after publish, withdrawal removes it; a customer segment cannot be targeted). Route sweep, API type check (including test config) and lint pass.
 - Not built: the PCC communications screen and business inbox UI (and their locale strings), customer-facing distribution beyond the existing MEDIA-01 official posts, e-mail or push fan-out, scheduled publishing. Customers receive official content only through the existing MEDIA-01 path, untouched.
-
-## NGMP-07 — Module routing and code splitting (lab measurement)
-
-Status: implemented, tested (local unit + typecheck + production build). CI pending. Field metrics (INP, LCP) NOT measured.
-
-Finding: the module routes were already independent (one Next.js route per workspace, 215 routes). The cost was a shared first-load shell: a ~112 KB validation-library chunk (zod) travelled with the shared shell of ~120 routes because three zod-free helpers lived in modules that also build zod schemas, and client components imported them from the package barrel.
-
-Change (no behaviour change; the original modules re-export everything, so every existing import keeps working):
-- `packages/shared-types/src/i18n-core.ts` (new, zod-free): `textDirection`, `isRtlLocale`, `DEFAULT_LOCALE`, `DEFAULT_TIMEZONE`, `LOCALE_LABELS`, `resolveSupportedLocale` (same outcome as parsing with `localeSchema`), `type Locale`. `i18n.ts` keeps the schemas and re-exports the core.
-- `packages/shared-types/src/guidance-constants.ts` (new, zod-free): `GUIDANCE_TUTORIAL_ID`; `guidance.ts` re-exports it.
-- Client imports switched to the deep zod-free paths: `language-selector`, `preview-language-selector`, `cashier-language-offer`, `i18n/runtime-locales`, `lib/guidance/sync`.
-
-Measured with `next build` (`.next/diagnostics/route-bundle-stats.json`, uncompressed first-load JS per route, 215 routes):
-
-| Stage | Median | Min | Max |
-|---|---|---|---|
-| Programme start (before NGMP-01 work) | 872,772 | 824,651 | 928,893 |
-| After the earlier quality/translation split | 805,795 | 758,098 | 861,731 |
-| Start of NGMP-07 (current main + NGMP-06) | 807,577 | 758,523 | 863,666 |
-| After the locale split | 806,047 | 646,358 | 863,471 |
-| After the guidance split | 695,069 | 646,358 | 859,663 |
-
-Net: median −13.9% in this block, −20.4% since the programme start. The zod chunk is now in the first load of 10 routes (was about 120); those use it from client forms. No route was removed, merged or lazy-loaded on a guess; further splitting of those forms is listed as future work. Lab bytes are not user-perceived performance and no INP/LCP claim is made.
-
-## NGMP-08 — Authentication and authorization reconciliation
-
-Status: implemented, tested (local). CI pending.
-
-`apps/api/src/ngmp-authority-reconciliation.test.ts` drives the REAL composed app (every feature control open) over every registered route under the platform segments, platform announcements, business announcements, communications, automation and kiosk-terminal prefixes (more than 30 routes, discovered from the live route table, so a new route is covered automatically):
-- anonymous and malformed-bearer requests: 401 on every route and method;
-- a cashier-scoped token: 403 `CASHIER_ROUTE_DENIED` on every route (none is on the cashier allow-list);
-- a kiosk terminal credential: 401 on all of them.
-Reconciled with the existing guards: the mutating-route sweep (anonymous/malformed), the exact cashier allow-list (13 routes, including the two NGMP-06 serving routes), the kiosk boundary test, and the official-publishing authority tests (publish and withdraw need `network:publish_direct` resolved from the database under a row lock, behind `NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED`). No authority was widened; administrator, moderation and support roles still never confer publishing.

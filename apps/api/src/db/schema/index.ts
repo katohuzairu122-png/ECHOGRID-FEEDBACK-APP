@@ -158,3 +158,4 @@ export * from './partner-capability';
 export * from './guidance-progress';
 export * from './platform-segments';
 export * from './platform-announcements';
+export * from './business-segments';

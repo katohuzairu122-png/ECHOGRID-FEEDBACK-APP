@@ -95,6 +95,7 @@ DECLARE
     ['business_profile_revisions', 'INSERT, SELECT, UPDATE'],
     ['business_public_profiles', 'INSERT, SELECT, UPDATE'],
     ['business_rfm_configs', 'INSERT, SELECT, UPDATE'],
+    ['business_segments', 'INSERT, SELECT, UPDATE'],
     ['business_subscriptions', 'INSERT, SELECT, UPDATE'],
     ['business_verification_events', 'INSERT, SELECT'],
     ['business_verification_evidence', 'INSERT, SELECT, UPDATE'],
