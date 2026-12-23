@@ -1394,6 +1394,13 @@
       "when": 1798024484070,
       "tag": "0198_business_segments",
       "breakpoints": true
+    },
+    {
+      "idx": 199,
+      "version": "7",
+      "when": 1798028644598,
+      "tag": "0199_kiosk_checkins_recent_idx",
+      "breakpoints": true
     }
   ]
 }
