@@ -244,6 +244,8 @@ DECLARE
     ['partner_program_enrollments', 'INSERT, SELECT'],
     ['password_reset_tokens', 'INSERT, SELECT, UPDATE'],
     ['permissions', 'INSERT, SELECT'],
+    ['platform_announcement_recipients', 'INSERT, SELECT, UPDATE'],
+    ['platform_announcements', 'INSERT, SELECT, UPDATE'],
     ['platform_messaging_policy', 'INSERT, SELECT, UPDATE'],
     ['platform_owner_designations', 'SELECT'],
     ['platform_segment_versions', 'INSERT, SELECT'],

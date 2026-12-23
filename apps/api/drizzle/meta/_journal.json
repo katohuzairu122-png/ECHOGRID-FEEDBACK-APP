@@ -1380,6 +1380,13 @@
       "when": 1798015142259,
       "tag": "0196_platform_segments",
       "breakpoints": true
+    },
+    {
+      "idx": 197,
+      "version": "7",
+      "when": 1798023037979,
+      "tag": "0197_platform_announcements",
+      "breakpoints": true
     }
   ]
 }
