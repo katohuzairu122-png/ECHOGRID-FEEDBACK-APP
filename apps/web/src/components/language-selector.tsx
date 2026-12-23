@@ -3,7 +3,8 @@
 import { useId, useState, useSyncExternalStore, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { DEFAULT_LOCALE, LOCALE_REGISTRY, textDirection } from '@echo-grid-feedback/shared-types';
+import { DEFAULT_LOCALE, textDirection } from '@echo-grid-feedback/shared-types/src/i18n-core';
+import { LOCALE_REGISTRY } from '@echo-grid-feedback/shared-types/src/locale-registry';
 import { Input, Select } from '@/components/ui';
 import { runtimeLocaleChoices, searchRuntimeLocales, selectRuntimeLocale } from '@/i18n/runtime-locales';
 import { useLanguagePreview } from './language-runtime-context';

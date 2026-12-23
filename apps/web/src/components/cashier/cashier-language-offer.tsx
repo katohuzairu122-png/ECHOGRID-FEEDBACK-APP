@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { LOCALE_LABELS, textDirection } from '@echo-grid-feedback/shared-types';
+import { LOCALE_LABELS, textDirection } from '@echo-grid-feedback/shared-types/src/i18n-core';
 import { Button } from '@/components/ui';
 import { acceptCashierLanguageOffer } from '@/lib/cashier/language-handoff-action';
 import { readCashierLanguageOffer } from '@/lib/cashier/language-handoff';

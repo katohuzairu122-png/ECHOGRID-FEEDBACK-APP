@@ -1,6 +1,6 @@
 'use client';
 
-import { hasReleasedPriorityLocales } from '@echo-grid-feedback/shared-types';
+import { hasReleasedPriorityLocales } from '@echo-grid-feedback/shared-types/src/locale-registry';
 import { useLanguagePreview } from './language-runtime-context';
 import { LanguageSelector } from './language-selector';
 

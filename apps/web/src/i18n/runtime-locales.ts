@@ -3,8 +3,8 @@ import {
   INTENDED_UI_LOCALES,
   LOCALE_REGISTRY,
   SUPPORTED_LOCALES,
-  type Locale,
-} from '@echo-grid-feedback/shared-types';
+} from '@echo-grid-feedback/shared-types/src/locale-registry';
+import type { Locale } from '@echo-grid-feedback/shared-types/src/i18n-core';
 
 export type DraftLocale = (typeof BATCH_2_DRAFT_LOCALES)[number];
 export type RuntimeLocale = Locale | DraftLocale;
