@@ -3309,7 +3309,8 @@
       "nav": {
         "insights": "Geri bildirim, anketler ve analizler",
         "businessManagement": "İşletme yönetimi",
-        "settingsBilling": "Ayarlar ve faturalandırma"
+        "settingsBilling": "Ayarlar ve faturalandırma",
+        "dashboard": "Panel"
       },
       "discover": {
         "join": "Ziyaret ettiğiniz bir işletmeye katılın",

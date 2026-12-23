@@ -159,11 +159,10 @@ describe('DashboardNav presentation', () => {
     const sidebar = container.querySelector('aside nav')!;
     const user = userEvent.setup();
     const bar = container.querySelector('nav[class*="bottomNav"]')!;
-    // NAV-D02: the mobile bar reads Loyalty, Serve customers, Messages (directly reachable), then the dedicated Menu.
+    // Owner order: Home (Business overview), Loyalty, then the dedicated Menu.
     expect(Array.from(bar.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual([
+      '/dashboard/overview',
       '/dashboard/loyalty',
-      '/dashboard/loyalty/scan',
-      '/dashboard/messages',
     ]);
     await user.click(screen.getByRole('button', { name: 'nav.menuTitle' }));
     const sheet = screen.getByRole('dialog');

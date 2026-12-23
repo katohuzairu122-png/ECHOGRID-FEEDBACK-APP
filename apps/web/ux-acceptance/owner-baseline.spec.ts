@@ -141,12 +141,11 @@ test('business owner routes: measurements and screenshots', async ({ page }) => 
       }
       await expect(sheet).toBeVisible({ timeout: 2000 });
     }).toPass({ timeout: 20_000 });
-    if (await sheet.getByRole('link', { name: 'Business Overview' }).isVisible()) break;
+    if (await sheet.getByRole('link', { name: 'Branches' }).isVisible()) break;
     console.log(`[ux] Menu without destinations (likely rate limited); waiting 35s, reload ${attempt + 1}`);
     await page.waitForTimeout(35_000);
     await gotoWithRecovery(page, '/dashboard/branches');
   }
-  await expect(sheet.getByRole('link', { name: 'Business Overview' })).toBeVisible();
   await expect(sheet.getByRole('link', { name: 'Branches' })).toBeVisible();
   await expect(sheet.getByRole('link', { name: 'Legal Center' })).toBeVisible();
   await expect(sheet.getByRole('link', { name: 'Support' })).toBeVisible();

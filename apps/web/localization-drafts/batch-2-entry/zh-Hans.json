@@ -3309,7 +3309,8 @@
       "nav": {
         "insights": "反馈、问卷与分析",
         "businessManagement": "商家管理",
-        "settingsBilling": "设置与账单"
+        "settingsBilling": "设置与账单",
+        "dashboard": "仪表板"
       },
       "discover": {
         "join": "加入你常去的商家",

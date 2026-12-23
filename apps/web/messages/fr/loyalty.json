@@ -3007,7 +3007,8 @@
     "nav": {
       "insights": "Avis, enquêtes et analyses",
       "businessManagement": "Gestion de l’entreprise",
-      "settingsBilling": "Paramètres et facturation"
+      "settingsBilling": "Paramètres et facturation",
+      "dashboard": "Tableau de bord"
     },
     "discover": {
       "join": "Adhérez à une entreprise que vous fréquentez",
