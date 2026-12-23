@@ -63,3 +63,4 @@ export * from './redemption-schedule';
 export * from './quality-report';
 export * from './translation-governance';
 export * from './guidance';
+export * from './platform-segments';

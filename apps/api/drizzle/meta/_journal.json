@@ -1373,6 +1373,13 @@
       "when": 1797971666607,
       "tag": "0195_survey_formats",
       "breakpoints": true
+    },
+    {
+      "idx": 196,
+      "version": "7",
+      "when": 1798015142259,
+      "tag": "0196_platform_segments",
+      "breakpoints": true
     }
   ]
 }

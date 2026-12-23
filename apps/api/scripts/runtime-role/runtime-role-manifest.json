@@ -1948,6 +1948,23 @@
       ],
       "reason": "MEDIA-01-RBAC-01: the trusted platform-owner identity. Read-only for the API; the owner is designated only by the migrator through the governed runbook, so no request can create or change ownership."
     },
+    "platform_segment_versions": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "NGMP-02 append-only version history of platform segment rules; no update or delete"
+    },
+    "platform_segments": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "NGMP-02 platform segments: service-layer access behind platform administrator authorization; counts only, archive is a status update, never a delete"
+    },
     "platform_staff_grants": {
       "class": "RUNTIME",
       "verbs": [

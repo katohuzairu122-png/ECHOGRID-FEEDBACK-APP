@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { TRANSLATION_NOTICE_VERSION, TRANSLATION_NOTICE_CLASSES, translationNoticeApplies } from './translation-notice';
+export { TRANSLATION_NOTICE_VERSION, TRANSLATION_NOTICE_CLASSES, translationNoticeApplies };
 import { cleanReportText } from './quality-report';
 import { BATCH_2_DRAFT_LOCALES, INTENDED_UI_LOCALES, type PriorityLocale } from './locale-registry';
 import { AI_VALIDATION_AREAS, classifyTranslation, isValidAiValidation, type AiValidationRecord, type TranslationClass } from './translation-classification';
@@ -55,15 +57,6 @@ export function toAiValidationRecord(sub: AiValidationSubmission, currentRevisio
  * I18N-GOV-02C  Translation acknowledgement notice. The notice TEXT is product copy pending Owner (and, where it touches legal wording, legal) approval:
  * the version below is a draft and the control that shows it stays off until the Owner approves the wording.
  * ------------------------------------------------------------------------------------------------------------------------------------------------------- */
-export const TRANSLATION_NOTICE_VERSION = 'draft-1';
-export const TRANSLATION_NOTICE_CLASSES: readonly TranslationClass[] = ['AI_TRANSLATED', 'AI_VALIDATED', 'COMMUNITY_REVIEWED'];
-
-/** The notice is owed for a released locale whose class is below PROFESSIONALLY_REVIEWED. Existing locales (en, es, fr, ar) never show it. */
-export function translationNoticeApplies(locale: string): boolean {
-  if (!(BATCH_2_DRAFT_LOCALES as readonly string[]).includes(locale)) return false;
-  const c = classifyTranslation(locale as PriorityLocale);
-  return c !== null && TRANSLATION_NOTICE_CLASSES.includes(c.class);
-}
 
 export const translationNoticeAckSchema = z.object({
   locale: z.enum(INTENDED_UI_LOCALES),

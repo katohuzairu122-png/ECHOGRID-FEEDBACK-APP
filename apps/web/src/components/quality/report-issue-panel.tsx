@@ -4,7 +4,7 @@ import { useActionState, useEffect, useId, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { QUALITY_ANONYMOUS_DESCRIPTION_MAX, QUALITY_DESCRIPTION_MAX, QUALITY_REPORT_CATEGORIES, QUALITY_CONFIDENTIAL_CATEGORY, QUALITY_TEXT_CATEGORIES, type QualityDeviceCategory } from '@echo-grid-feedback/shared-types';
+import { QUALITY_ANONYMOUS_DESCRIPTION_MAX, QUALITY_DESCRIPTION_MAX, QUALITY_REPORT_CATEGORIES, QUALITY_CONFIDENTIAL_CATEGORY, QUALITY_TEXT_CATEGORIES, type QualityDeviceCategory } from '@echo-grid-feedback/shared-types/src/quality-report-constants';
 import { Button, Select, Textarea } from '@/components/ui';
 import { isAnonymousReportRoute, isReportPanelExcludedRoute } from '@/lib/quality-report-routes';
 import { submitQualityReportAction, type QualityReportState } from '@/lib/actions/quality-report';
