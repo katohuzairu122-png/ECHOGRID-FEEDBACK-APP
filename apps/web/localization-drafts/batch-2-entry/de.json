@@ -1654,6 +1654,17 @@
           "memberTier": "Mitglied",
           "points": "{points} Punkte",
           "rewards": "Verfügbare Prämien: {count}"
+        },
+        "tickets": {
+          "title": "Kampagnentickets",
+          "fundedNote": "Das Unternehmen finanziert diese Belohnung. Es werden keine Punkte hinzugefügt oder abgezogen.",
+          "reward": "Belohnung {amount}",
+          "minPurchase": "Mindestkauf {amount}",
+          "apply": "Auf diesen Kauf anwenden",
+          "applying": "Wird angewendet…",
+          "applied": "Ticket angewendet. Rabatt {discount}; der Kunde zahlt {payable}.",
+          "denied": "Dieses Ticket kann auf diesen Kauf nicht angewendet werden.",
+          "unavailable": "Tickets konnten nicht geprüft werden. Versuchen Sie es erneut."
         }
       },
       "redeem": {

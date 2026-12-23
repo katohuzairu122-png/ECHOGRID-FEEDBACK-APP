@@ -467,7 +467,7 @@ loyaltyRoutes.post('/actions/resolve-kiosk-checkin', requirePermission('loyalty:
 // TCSA (cashier counter): the identified customer's active campaign tickets, and redeeming one against the purchase just recorded. Flag-gated (generic 404 while
 // TCSA_COMMERCIAL_ENABLED is off), `loyalty:serve`, the customer comes from the signed lookup token and the branch from the cashier session. Nothing here touches points.
 const tcsaCounterBody = z.strictObject({ lookupToken: z.string().min(1).max(2048) });
-const tcsaRedeemBody = z.strictObject({ lookupToken: z.string().min(1).max(2048), ticketId: z.uuid(), purchaseId: z.uuid() });
+const tcsaRedeemBody = z.strictObject({ lookupToken: z.string().min(1).max(2048), ticketId: z.uuid(), purchaseKey: z.string().min(1).max(128) });
 async function tcsaCounter<T>(c: Context<Env>, lookupToken: string, fn: (s: TcsaService, customerId: string) => Promise<T>): Promise<T> {
   if (!isTcsaEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
   const { success } = await c.env.LOOKUP_RATE_LIMITER.limit({ key: `${c.get('businessId')}:${c.get('userId')}` });
@@ -483,7 +483,7 @@ loyaltyRoutes.post('/actions/customer-tickets', requirePermission('loyalty:serve
 });
 loyaltyRoutes.post('/actions/redeem-ticket', requirePermission('loyalty:serve'), async (c) => {
   const body = await parseJsonBody(c.req.raw, tcsaRedeemBody);
-  const result = await tcsaCounter(c, body.lookupToken, (s, customerId) => s.redeemAtCounter(c.get('businessId'), c.get('branchId') ?? null, customerId, body.ticketId, body.purchaseId));
+  const result = await tcsaCounter(c, body.lookupToken, (s, customerId) => s.redeemAtCounterByKey(c.get('businessId'), c.get('branchId') ?? null, customerId, body.ticketId, body.purchaseKey));
   c.set('auditMetadata', { action: 'tcsa.ticket_redeemed', entityType: 'tcsa_ticket', entityId: body.ticketId });
   return ok(c, result);
 });

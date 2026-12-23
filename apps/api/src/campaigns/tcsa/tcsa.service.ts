@@ -153,6 +153,14 @@ export class TcsaService {
    * Redeem at the counter. The ticket must belong to the identified customer and the purchase to this branch; every other rule (state, window, minimum, tenant, one
    * purchase funds one redemption, merchant-funded amount, no points or ledger movement) is the same locked redeem() the staff route uses.
    */
+  /** The cashier app holds the purchase REQUEST KEY it just used, not the row id: resolve it inside this business for the identified customer only. */
+  async redeemAtCounterByKey(businessId: string, branchId: string | null, customerId: string, ticketId: string, purchaseKey: string) {
+    const r = await this.db.execute<{ id: string }>(sql`select id from loyalty_purchase_events where business_id = ${businessId} and customer_id = ${customerId} and idempotency_key = ${purchaseKey} limit 1`);
+    const id = r.rows[0]?.id;
+    if (!id) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    return this.redeemAtCounter(businessId, branchId, customerId, ticketId, id);
+  }
+
   async redeemAtCounter(businessId: string, branchId: string | null, customerId: string, ticketId: string, purchaseId: string) {
     const own = await this.db.execute<{ ok: number }>(sql`
       select 1 as ok from tcsa_tickets t, loyalty_purchase_events e

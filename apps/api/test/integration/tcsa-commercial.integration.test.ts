@@ -206,9 +206,20 @@ describe.skipIf(!process.env.DATABASE_URL)('TCSA-01..08 commercial campaigns (in
       await expect(svc.redeemAtCounter(bizB, branchA, cust.bob!, bobTicket, good)).rejects.toMatchObject({ status: 404 });
       const [r1, r2] = await Promise.allSettled([svc.redeemAtCounter(bizA, branchA, cust.bob!, bobTicket, good), svc2.redeemAtCounter(bizA, branchA, cust.bob!, bobTicket, good)]);
       expect([r1, r2].filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+      await expect(svc.redeemAtCounterByKey(bizA, branchA, cust.bob!, bobTicket, 'no-such-key')).rejects.toMatchObject({ status: 404 });
       expect(await svc.activeTicketsAtCounter(bizA, branchA, cust.bob!)).toEqual([]); // redeemed tickets leave the list
       const tx = (await admin.query('SELECT count(*)::int AS n FROM loyalty_transactions WHERE loyalty_account_id = $1', [cust['bob:account']])).rows[0].n;
       expect(tx).toBe(0);
+    });
+
+    it('cashier counter: the purchase request key the cashier app holds resolves only inside the business and for the identified customer', async () => {
+      const id = await purchase('dee', bizA, branchA, '9.000', new Date(T0.getTime() + 5000));
+      const key = (await admin.query('SELECT idempotency_key AS k FROM loyalty_purchase_events WHERE id = $1', [id])).rows[0].k as string;
+      const dummyTicket = crypto.randomUUID();
+      // ticket does not exist: refused as not found, never as a different customer's purchase
+      await expect(svc.redeemAtCounterByKey(bizA, branchA, cust.dee!, dummyTicket, key)).rejects.toMatchObject({ status: 404 });
+      await expect(svc.redeemAtCounterByKey(bizB, branchA, cust.dee!, dummyTicket, key)).rejects.toMatchObject({ status: 404 });
+      await expect(svc.redeemAtCounterByKey(bizA, branchA, cust.ann!, dummyTicket, key)).rejects.toMatchObject({ status: 404 }); // someone else's key
     });
 
     it('own-segment audience: visible and claimable only by current segment members of that business; segment contents are never returned', async () => {

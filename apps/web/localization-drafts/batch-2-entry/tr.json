@@ -1654,6 +1654,17 @@
           "memberTier": "Üye",
           "points": "{points} puan",
           "rewards": "Kullanılabilir ödüller: {count}"
+        },
+        "tickets": {
+          "title": "Kampanya biletleri",
+          "fundedNote": "Bu ödülü işletme karşılar. Puan eklenmez veya düşülmez.",
+          "reward": "Ödül {amount}",
+          "minPurchase": "Asgari alışveriş {amount}",
+          "apply": "Bu alışverişe uygula",
+          "applying": "Uygulanıyor…",
+          "applied": "Bilet uygulandı. İndirim {discount}; müşteri {payable} öder.",
+          "denied": "Bu bilet bu alışverişe uygulanamaz.",
+          "unavailable": "Biletler kontrol edilemedi. Tekrar deneyin."
         }
       },
       "redeem": {
