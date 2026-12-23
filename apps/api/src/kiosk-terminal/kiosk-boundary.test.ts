@@ -29,7 +29,7 @@ describe('kiosk capability boundary', () => {
     expect(different).toEqual([]);
   });
   it('kiosk paths are a generic 404 when the flag is off, whatever the credential', async () => {
-    for (const [m, p] of [['POST', '/api/v1/kiosk/checkin'], ['GET', '/api/v1/kiosk-terminals'], ['POST', '/api/v1/kiosk-terminals']] as const) {
+    for (const [m, p] of [['POST', '/api/v1/kiosk/checkin'], ['GET', '/api/v1/kiosk-terminals'], ['GET', '/api/v1/kiosk-terminals/checkins'], ['POST', '/api/v1/kiosk-terminals']] as const) {
       for (const v of [undefined, 'false', 'TRUE', '1']) expect((await call(m, p, { authorization: kiosk }, { KIOSK_ENABLED: v, KIOSK_CREDENTIAL_PEPPER: 'p'.repeat(40) })).status).toBe(404);
     }
   });

@@ -46,3 +46,14 @@ The PG18 integration job on 2e45cc81 failed one test: `runtime-role-security` re
 - Routes: `/platform/announcements` (list, draft, edit draft, audience, publish, withdraw) and `/business-announcements` (list, mark read).
 - Tests (local): 8 route authorization-matrix tests (401, 403 for support, billing and no role on all six routes, publish closed for every non-"true" control value, 400 before data access) and 5 PostgreSQL integration tests (non-owner administrator cannot publish and nothing is delivered; owner publishes to exactly the matching businesses with rules pinned; per-business read state and isolation; no double publish, no edit after publish, withdrawal removes it; a customer segment cannot be targeted). Route sweep, API type check (including test config) and lint pass.
 - Not built: the PCC communications screen and business inbox UI (and their locale strings), customer-facing distribution beyond the existing MEDIA-01 official posts, e-mail or push fan-out, scheduled publishing. Customers receive official content only through the existing MEDIA-01 path, untouched.
+
+## NGMP-06 — Kiosk customer views (staff read model)
+
+Status: IMPLEMENTED (API read model) — VALIDATION PENDING CI. Screen NOT built.
+
+- Verified earlier (unchanged): terminal registration/revocation, `Authorization: Kiosk` credential confined to `POST /kiosk/checkin`, flag `KIOSK_ENABLED`, replay and duplicate protection, visit-only check-in (no points, no ledger entry).
+- Added: `GET /kiosk-terminals/checkins` (flag gate, `authenticate`, `resolveTenantContext`, `loyalty:accounts:view`, business-wide access). Returns the last 15 minutes of check-ins for the caller's business, one row per customer, newest first: display name, points, tier name, and the number of active points rewards affordable at the check-in branch. `Cache-Control: private, no-store`. A customer whose status, membership or loyalty account stops being active disappears at once. No phone, email or full name is returned.
+- Cashier-assisted redemption: NOT changed. The feed only identifies who is at the counter; redemption keeps going through the existing scan/redemption screens and ledger, so no new write path to balances exists.
+- The shared kiosk screen is unchanged: still an opaque reference and no customer detail on a public display.
+- Tests: `test/integration/ngmp-06-kiosk-checkin-feed.integration.test.ts` (5: content and no ledger effect, recency/branch/one-row-per-customer, tenant isolation, immediate disappearance on suspension/leaving, no contact data); boundary test extended (flag off gives generic 404 for the new path). No migration, no new table.
+- NOT built (needs Owner direction): a staff screen for the feed (needs 12-locale strings through the draft pipeline and a decision on where counter staff reach it, since `/dashboard/loyalty/kiosks` is management-only); cashier-token access to the feed (a cashier token is on no allow-list for this path by design).
