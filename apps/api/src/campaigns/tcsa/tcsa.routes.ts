@@ -19,6 +19,9 @@ import { templates } from './policy';
 import { requirePlatformRole, type PlatformVariables } from '../../middleware/require-platform-role';
 import { requireNetworkPlatformPermission } from '../../platform/network-permissions';
 import { decidePublication, reviewQueue } from './tcsa-audience';
+import { buildJoinDisclosure, buildMembershipService } from '../../customer-relationships/customer-membership.routes';
+import { toJoinMembershipResultDto } from '../../customer-relationships/membership-dto';
+import { JOIN_LOYALTY_CONSENT_VERSIONS, CURRENT_JOIN_LOYALTY_CONSENT_VERSION } from '@echo-grid-feedback/shared-types';
 
 const flagGate = createMiddleware<{ Bindings: Bindings }>(async (c, next) => {
   if (!isTcsaEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
@@ -84,6 +87,47 @@ tcsaCustomerRoutes.get('/discovery-preferences', async (c) => { c.header('Cache-
 tcsaCustomerRoutes.put('/discovery-preferences', async (c) => {
   const body = await parseJsonBody(c.req.raw, z.strictObject({ discoverCommunity: z.boolean(), discoverNetwork: z.boolean() }));
   return ok(c, await withService(c, (s) => s.setDiscoveryPreferences(c.get('customerId'), body)));
+});
+/** TCSA-10: the programme disclosure for the business behind a discovered offer, read BEFORE the customer consents. `active:false` while the disclosure control is off. */
+tcsaCustomerRoutes.get('/offers/:id/join-disclosure', async (c) => {
+  c.header('Cache-Control', 'no-store');
+  const id = uuidParam(c.req.param('id'));
+  const locale = z.enum(['en', 'fr', 'es', 'ar']).default('en').parse(c.req.query('locale') ?? 'en');
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const businessId = await new TcsaService(db as Database, undefined, undefined, isExtendedAudiencesEnabled(c.env)).offerBusiness(c.get('customerId'), id);
+    const built = await buildJoinDisclosure(c.env, db as Database).build(businessId, locale);
+    return ok(c, built ? { active: true, ...built.disclosure } : { active: false });
+  } finally { c.executionCtx.waitUntil(close()); }
+});
+/**
+ * TCSA-10: the customer joins the business behind a discovered offer. This is the SAME consented, disclosed, serialised join as every other path (explicit
+ * consent literal, programme disclosure digest while that control is on, capacity control), recorded with the `network_offer` source and no branch. It claims
+ * nothing: the customer claims through the ordinary claim route afterwards, so joining and claiming are two explicit customer actions.
+ */
+tcsaCustomerRoutes.post('/offers/:id/join', async (c) => {
+  const id = uuidParam(c.req.param('id'));
+  const body = await parseJsonBody(c.req.raw, z.strictObject({
+    consentAccepted: z.literal(true),
+    consentVersion: z.enum(JOIN_LOYALTY_CONSENT_VERSIONS).default(CURRENT_JOIN_LOYALTY_CONSENT_VERSION),
+    idempotencyKey: z.string().trim().min(8).max(200).optional(),
+    disclosureDigest: z.string().regex(/^[0-9a-f]{64}$/).optional(),
+    locale: z.enum(['en', 'fr', 'es', 'ar']).optional(),
+  }));
+  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  try {
+    const businessId = await new TcsaService(db as Database, undefined, undefined, isExtendedAudiencesEnabled(c.env)).offerBusiness(c.get('customerId'), id);
+    const result = await buildMembershipService(c.env, db as Database).join({
+      customerId: c.get('customerId'), businessId,
+      onboardingSource: 'network_offer', onboardingReference: id,
+      attribution: { source: 'network_offer', branchId: null, reference: id },
+      consentVersion: body.consentVersion,
+      ...(body.disclosureDigest !== undefined ? { disclosureDigest: body.disclosureDigest } : {}),
+      ...(body.locale !== undefined ? { locale: body.locale } : {}),
+      ...(body.idempotencyKey !== undefined ? { idempotencyKey: body.idempotencyKey } : {}),
+    });
+    return ok(c, toJoinMembershipResultDto(result), 201);
+  } finally { c.executionCtx.waitUntil(close()); }
 });
 tcsaCustomerRoutes.post('/publications/:id/claim', async (c) => ok(c, await withService(c, (s) => s.claim(c.get('customerId'), uuidParam(c.req.param('id')))), 201));
 tcsaCustomerRoutes.post('/tickets/:id/activate', async (c) => ok(c, await withService(c, (s) => s.activate(c.get('customerId'), uuidParam(c.req.param('id'))))));

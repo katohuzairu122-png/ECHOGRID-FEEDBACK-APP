@@ -6,6 +6,7 @@ import { BusinessService } from '../../src/businesses/business.service';
 import { TcsaService, type PublishBody } from '../../src/campaigns/tcsa/tcsa.service';
 import { decidePublication, expireDue, reviewQueue } from '../../src/campaigns/tcsa/tcsa-audience';
 import { BusinessProfileService } from '../../src/business-profile/business-profile.service';
+import { CustomerMembershipService } from '../../src/customer-relationships/customer-membership.service';
 import { appDbOf } from '../helpers/runtime-db';
 
 const T0 = new Date('2026-12-10T10:00:00Z');
@@ -235,5 +236,41 @@ describe.skipIf(!process.env.DATABASE_URL)('TCSA-09 grants, audiences, lifecycle
     expect((await admin.query('SELECT terms FROM tcsa_publications WHERE id = $1', [ended.publicationId])).rows[0].terms.ends).toBe(T0.getTime() + 5 * day);
     expect(again).toBeGreaterThanOrEqual(0);
     nowMs = T0.getTime();
+  });
+
+  it('TCSA-10 join and claim: the join opens only for a discovered offer, is consented and attributed to network_offer with no branch, and claiming is a separate act', async () => {
+    await customer('newcomer');
+    const offer = plain('business', 'community'); await svcs.business!.publish(biz.business!.id, owner, offer);
+    // Not discoverable (preferences off) -> no join target, and no claim either.
+    await expect(svcs.business!.offerBusiness(cust.newcomer!, offer.publicationId)).rejects.toMatchObject({ status: 404 });
+    await expect(svcs.business!.claim(cust.newcomer!, offer.publicationId)).rejects.toMatchObject({ status: 404 });
+    // Opting in to NETWORK offers only does not open a COMMUNITY offer.
+    await svcs.business!.setDiscoveryPreferences(cust.newcomer!, { discoverCommunity: false, discoverNetwork: true });
+    await expect(svcs.business!.offerBusiness(cust.newcomer!, offer.publicationId)).rejects.toMatchObject({ status: 404 });
+    await svcs.business!.setDiscoveryPreferences(cust.newcomer!, { discoverCommunity: true, discoverNetwork: false });
+    expect(await svcs.business!.offerBusiness(cust.newcomer!, offer.publicationId)).toBe(biz.business!.id);
+    // An unknown or draft publication is the same refusal.
+    await expect(svcs.business!.offerBusiness(cust.newcomer!, crypto.randomUUID())).rejects.toMatchObject({ status: 404 });
+    expect((await admin.query('SELECT count(*)::int AS n FROM business_customer_memberships WHERE customer_id = $1', [cust.newcomer!])).rows[0].n).toBe(0);
+
+    const join = new CustomerMembershipService(appDb);
+    const joined = await join.join({
+      customerId: cust.newcomer!, businessId: biz.business!.id, onboardingSource: 'network_offer', onboardingReference: offer.publicationId,
+      attribution: { source: 'network_offer', branchId: null, reference: offer.publicationId }, consentVersion: 'v1',
+    });
+    expect(joined.membership.status).toBe('active');
+    const ev = (await admin.query('SELECT source, branch_id, cashier_user_id, reference, consent_grant_id FROM customer_onboarding_events WHERE customer_id = $1', [cust.newcomer!])).rows;
+    expect(ev).toHaveLength(1);
+    expect(ev[0]).toMatchObject({ source: 'network_offer', branch_id: null, cashier_user_id: null, reference: offer.publicationId });
+    expect(ev[0].consent_grant_id).not.toBeNull();
+    // Joining claimed nothing; the member now sees it and claims it explicitly.
+    expect((await admin.query('SELECT count(*)::int AS n FROM tcsa_tickets WHERE customer_id = $1', [cust.newcomer!])).rows[0].n).toBe(0);
+    expect((await svcs.business!.visibleToCustomer(cust.newcomer!)).map((x) => x.id)).toContain(offer.publicationId);
+    expect(await svcs.business!.discoverOffers(cust.newcomer!)).toEqual([]);
+    await expect(svcs.business!.claim(cust.newcomer!, offer.publicationId)).resolves.toMatchObject({ state: expect.any(String) });
+    expect((await admin.query('SELECT count(*)::int AS n FROM tcsa_tickets WHERE customer_id = $1', [cust.newcomer!])).rows[0].n).toBe(1);
+    // A second join is idempotent: still one membership and one onboarding event.
+    await join.join({ customerId: cust.newcomer!, businessId: biz.business!.id, onboardingSource: 'network_offer', onboardingReference: offer.publicationId, attribution: { source: 'network_offer', branchId: null, reference: offer.publicationId }, consentVersion: 'v1' });
+    expect((await admin.query('SELECT count(*)::int AS n FROM customer_onboarding_events WHERE customer_id = $1', [cust.newcomer!])).rows[0].n).toBe(1);
   });
 });

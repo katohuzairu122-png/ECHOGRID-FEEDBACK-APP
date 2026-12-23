@@ -1541,7 +1541,13 @@
           "save": "I-save",
           "saved": "Na-save.",
           "empty": "Walang alok na matutuklasan ngayon.",
-          "unavailable": "Hindi available ang pagtuklas ngayon."
+          "unavailable": "Hindi available ang pagtuklas ngayon.",
+          "join": "Sumali para makuha",
+          "joining": "Sumasali…",
+          "joinHint": "Ang pagsali ay magiging miyembro ka ng loyalty programme ng negosyong ito. Walang makukuha hangga't hindi mo ito kinukuha mismo pagkatapos.",
+          "joined": "Nakasali ka na. Hanapin ang alok na ito sa iyong mga alok para makuha ito.",
+          "joinFailed": "Hindi ka makasali ngayon. Pakisubukang muli.",
+          "consentNeeded": "I-tick ang kahon ng pagpayag para sumali."
         }
       }
     },

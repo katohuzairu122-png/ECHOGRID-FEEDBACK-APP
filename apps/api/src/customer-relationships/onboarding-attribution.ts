@@ -24,7 +24,9 @@ export type JoinAttribution =
   | { source: 'business_qr'; branchId: string; reference: string }
   | { source: 'cashier_assisted'; branchId: string; reference: string; cashier: { userId: string; sessionId: string } }
   // OWNER-INVITE-01: an invitation issued from the owner-facing Cashier App. No cashier is involved; the invitation row is the authority.
-  | { source: 'remote_invitation'; branchId: string; reference: string };
+  | { source: 'remote_invitation'; branchId: string; reference: string }
+  // TCSA-10: a join taken from a community or network campaign. No physical branch is involved, so none is recorded (never guessed); `reference` is the publication id.
+  | { source: 'network_offer'; branchId: null; reference: string };
 
 export interface OnboardingInviteClaims {
   cashierUserId: string;

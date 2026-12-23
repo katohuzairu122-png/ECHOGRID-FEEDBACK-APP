@@ -1541,7 +1541,13 @@
           "save": "Tereka",
           "saved": "Kiterekeddwa.",
           "empty": "Tewali biweebwa kuzuula kati.",
-          "unavailable": "Okuzuula tekuliiwo kati."
+          "unavailable": "Okuzuula tekuliiwo kati.",
+          "join": "Weegatteko okufuna",
+          "joining": "Okwegatta…",
+          "joinHint": "Okwegatta kikufuula memba wa pulogulaamu y'obwesigwa ey'bizinensi eno. Tewali kyetaaga okutuusa nga weefunidde ggwe oluvannyuma.",
+          "joined": "Weegasseeko. Funa ekiweebwa kino mu byo wafuna okukifuna.",
+          "joinFailed": "Tewasobodde kwegatta kati. Gezaako nate.",
+          "consentNeeded": "Teeka akabonero mu kasanduuko k'okukkiriza okwegatta."
         }
       }
     },

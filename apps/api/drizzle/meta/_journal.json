@@ -1415,6 +1415,13 @@
       "when": 1798043907600,
       "tag": "0201_tcsa_audience_governance",
       "breakpoints": true
+    },
+    {
+      "idx": 202,
+      "version": "7",
+      "when": 1798054283974,
+      "tag": "0202_tcsa_network_offer_onboarding",
+      "breakpoints": true
     }
   ]
 }

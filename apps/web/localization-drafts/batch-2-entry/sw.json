@@ -1541,7 +1541,13 @@
           "save": "Hifadhi",
           "saved": "Imehifadhiwa.",
           "empty": "Hakuna ofa za kugundua kwa sasa.",
-          "unavailable": "Ugunduzi haupatikani kwa sasa."
+          "unavailable": "Ugunduzi haupatikani kwa sasa.",
+          "join": "Jiunge ili kudai",
+          "joining": "Inajiunga…",
+          "joinHint": "Kujiunga kunakufanya mwanachama wa mpango wa uaminifu wa biashara hii. Hakuna kinachodaiwa hadi ujidai mwenyewe baadaye.",
+          "joined": "Umejiunga. Pata ofa hii kwenye ofa zako ili kuidai.",
+          "joinFailed": "Hukuweza kujiunga sasa. Tafadhali jaribu tena.",
+          "consentNeeded": "Weka tiki kwenye kisanduku cha idhini ili ujiunge."
         }
       }
     },

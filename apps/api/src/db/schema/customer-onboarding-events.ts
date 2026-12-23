@@ -13,10 +13,11 @@ import { users } from './users';
  * Where an onboarding came from. Only sources that a real, authoritative enrollment workflow writes are listed:
  *  - business_qr: the customer scanned a branch's business QR and joined themselves (self-service).
  *  - cashier_assisted: a cashier at a counter issued a one-time invitation that the customer then accepted with their own consent.
+ *  - network_offer: TCSA-10: the customer joined to claim a community or network campaign, after the same consented, disclosed join. No branch or cashier is involved (branch_id stays NULL); `reference` is the publication id.
  *  - remote_invitation: OWNER-INVITE-01: the customer accepted a one-time invitation issued from the owner-facing Cashier App
  *    (customer_invitations), with their own authentication and explicit join consent. No cashier is recorded (cashier_user_id stays NULL).
  */
-export const ONBOARDING_SOURCES = ['business_qr', 'cashier_assisted', 'remote_invitation'] as const;
+export const ONBOARDING_SOURCES = ['business_qr', 'cashier_assisted', 'remote_invitation', 'network_offer'] as const;
 export type OnboardingSource = (typeof ONBOARDING_SOURCES)[number];
 
 /**
@@ -77,7 +78,7 @@ export const customerOnboardingEvents = pgTable(
     uniqueIndex('customer_onboarding_events_remote_invite_once_key')
       .on(table.businessId, table.reference)
       .where(sql`${table.source} = 'remote_invitation'`),
-    check('customer_onboarding_events_source_check', sql`${table.source} IN ('business_qr','cashier_assisted','remote_invitation')`),
+    check('customer_onboarding_events_source_check', sql`${table.source} IN ('business_qr','cashier_assisted','remote_invitation','network_offer')`),
     check(
       'customer_onboarding_events_verification_check',
       sql`${table.verificationState} IN ('unverified','phone_verified','email_verified','phone_and_email_verified')`,

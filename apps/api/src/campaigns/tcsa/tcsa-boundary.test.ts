@@ -20,9 +20,9 @@ const routes = [...new Map(listRegisteredRoutes().filter((r) => r.method !== 'AL
 describe('TCSA route boundary', () => {
   it('registers the expected staff and customer routes', () => {
     expect(routes.map((r) => `${r.method} ${r.path}`).sort()).toEqual([
-      'GET /api/v1/customer-tcsa/discovery', 'GET /api/v1/customer-tcsa/discovery-preferences', 'GET /api/v1/customer-tcsa/publications', 'GET /api/v1/customer-tcsa/tickets',
+      'GET /api/v1/customer-tcsa/discovery', 'GET /api/v1/customer-tcsa/discovery-preferences', 'GET /api/v1/customer-tcsa/offers/:id/join-disclosure', 'GET /api/v1/customer-tcsa/publications', 'GET /api/v1/customer-tcsa/tickets',
       'GET /api/v1/tcsa/publications', 'GET /api/v1/tcsa/templates', 'GET /api/v1/tcsa/usage',
-      'POST /api/v1/customer-tcsa/publications/:id/claim', 'POST /api/v1/customer-tcsa/tickets/:id/activate', 'POST /api/v1/tcsa/product-sales/:id/reverse', 'POST /api/v1/tcsa/publications',
+      'POST /api/v1/customer-tcsa/offers/:id/join', 'POST /api/v1/customer-tcsa/publications/:id/claim', 'POST /api/v1/customer-tcsa/tickets/:id/activate', 'POST /api/v1/tcsa/product-sales/:id/reverse', 'POST /api/v1/tcsa/publications',
       'POST /api/v1/tcsa/publications/:id/screen', 'POST /api/v1/tcsa/tickets/:id/redeem', 'PUT /api/v1/customer-tcsa/discovery-preferences',
     ]);
 
