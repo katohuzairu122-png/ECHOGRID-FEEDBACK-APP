@@ -1532,6 +1532,16 @@
           "promo": "Aktionspreis {amount}",
           "regular": "Normalpreis {amount}",
           "limit": "Limit pro Kunde: {count}"
+        },
+        "discovery": {
+          "title": "Angebote entdecken",
+          "hint": "Wählen Sie, welche Angebote von Unternehmen, bei denen Sie nicht Mitglied sind, hier erscheinen dürfen. Dadurch erhalten Sie keine Nachrichten.",
+          "community": "Community-Angebote",
+          "network": "Netzwerk-Angebote",
+          "save": "Speichern",
+          "saved": "Gespeichert.",
+          "empty": "Derzeit keine Angebote zu entdecken.",
+          "unavailable": "Die Entdeckung ist derzeit nicht verfügbar."
         }
       }
     },

@@ -1532,6 +1532,16 @@
           "promo": "Harga promo {amount}",
           "regular": "Harga normal {amount}",
           "limit": "Batas per pelanggan: {count}"
+        },
+        "discovery": {
+          "title": "Temukan penawaran",
+          "hint": "Pilih penawaran dari bisnis yang belum Anda ikuti yang boleh tampil di sini. Ini tidak pernah mengirim pesan kepada Anda.",
+          "community": "Penawaran komunitas",
+          "network": "Penawaran jaringan",
+          "save": "Simpan",
+          "saved": "Tersimpan.",
+          "empty": "Belum ada penawaran untuk ditemukan.",
+          "unavailable": "Penemuan sedang tidak tersedia."
         }
       }
     },

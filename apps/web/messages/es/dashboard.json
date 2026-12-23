@@ -907,7 +907,13 @@
     "status": {
       "pending_review": "En revisión",
       "active": "Activa",
-      "closed": "Cerrada"
+      "closed": "Cerrada",
+      "draft": "Borrador",
+      "pending_screening": "En revisión automática",
+      "approved": "Aprobada",
+      "suspended": "Suspendida",
+      "expired": "Vencida",
+      "rejected": "Rechazada"
     },
     "templates": {
       "referral": "Recompensa por recomendación",
@@ -954,6 +960,13 @@
         "noCondition": "Sin condición adicional",
         "optionalReferrals": "Exigir también referidos verificados (0 = ninguno)",
         "branches": "Sucursales participantes"
+      },
+      "audience": {
+        "label": "Audiencia",
+        "business": "Mis miembros",
+        "community": "Comunidad del negocio",
+        "network": "Red Tentaship",
+        "hint": "Las ofertas de la comunidad se revisan automáticamente. Las de la red también requieren aprobación independiente antes de publicarse."
       }
     },
     "errors": {
@@ -963,6 +976,26 @@
       "unavailable": "No se pudo publicar ahora. No se guardó nada.",
       "noBusiness": "No hay ningún negocio seleccionado."
     },
-    "nav": "Campañas para miembros"
+    "nav": "Campañas para miembros",
+    "usage": {
+      "title": "Uso mensual",
+      "resets": "Próximo reinicio:",
+      "allowance": "Cupo",
+      "used": "Usado",
+      "left": "Restante",
+      "notIncluded": "No incluido en su paquete",
+      "cap": {
+        "survey_publish": "Publicación de encuestas",
+        "campaign_publish": "Publicación de campañas",
+        "campaign_trial": "Pruebas de producto",
+        "referral_ticket": "Tickets de referido",
+        "product_promotion": "Promociones de producto",
+        "combined_campaign": "Campañas combinadas"
+      },
+      "upgrade": "Un paquete superior ofrece cupos mayores.",
+      "expansion": "Su paquete es apto para ampliar el uso.",
+      "contractual": "Los cupos de este paquete los fija su contrato.",
+      "unavailable": "No se pudo cargar el uso."
+    }
   }
 }

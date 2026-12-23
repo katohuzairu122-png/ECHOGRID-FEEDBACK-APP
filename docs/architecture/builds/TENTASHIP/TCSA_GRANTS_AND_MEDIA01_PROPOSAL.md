@@ -1,5 +1,7 @@
 # TCSA grants and MEDIA-01 audiences: PROPOSAL (not an approval)
 
+SUPERSEDED by `TCSA_09_GRANTS_AUDIENCES_AND_MEDIA01.md` (Owner directive TCSA-09 supplied the allowances and the audience rules). Historical text follows.
+
 Status: proposal for the Owner. Nothing here is implemented, approved, deployed or activated. `APPROVED_COMMERCIAL_GRANTS` stays EMPTY and the community, network and public audiences stay `pending_review` until the Owner decides.
 
 ## 1. Commercial grants (Owner fills the values; none are invented here)

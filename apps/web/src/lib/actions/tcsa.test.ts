@@ -34,6 +34,13 @@ describe('publishCampaignAction', () => {
     expect(body.campaign.terms.rewardMinor).toBe(500);
     expect(body.campaign.terms.starts).toBe(Date.parse('2026-12-24T10:00:00Z'));
   });
+  it('passes only the governed audiences (members, community, network) and falls back to members for anything else', async () => {
+    for (const [sent, expected] of [['network', 'network'], ['community', 'community'], ['business', 'business'], ['public', 'business'], ['segment', 'business']] as const) {
+      apiFetch.mockReset().mockResolvedValueOnce([{ id: '11111111-1111-4111-8111-111111111111' }]).mockResolvedValueOnce({ id: 'p', status: 'pending_review' });
+      expect(await publishCampaignAction({}, form({ ...base, audience: sent }))).toEqual({ ok: true });
+      expect(JSON.parse((apiFetch.mock.calls[1]![1] as { body: string }).body).audience).toBe(expected);
+    }
+  });
   it('rejects bad input before any call, and an unknown template', async () => {
     apiFetch.mockReset();
     expect(await publishCampaignAction({}, form({ ...base, reward: '5.001' }))).toEqual({ error: 'invalid' });

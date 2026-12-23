@@ -1532,6 +1532,16 @@
           "promo": "Omuwendo gw'okutumbula {amount}",
           "regular": "Omuwendo ogwa bulijjo {amount}",
           "limit": "Ekkomo ku buli muguzi: {count}"
+        },
+        "discovery": {
+          "title": "Noonya ebiweebwa",
+          "hint": "Londa ebiweebwa by'ebisuubuzi by'tosuubiramu ebiyinza okuboneka wano. Kino tekikuweereza bubaka.",
+          "community": "Ebiweebwa eby'ekibiina",
+          "network": "Ebiweebwa eby'omukutu",
+          "save": "Tereka",
+          "saved": "Kiterekeddwa.",
+          "empty": "Tewali biweebwa kuzuula kati.",
+          "unavailable": "Okuzuula tekuliiwo kati."
         }
       }
     },

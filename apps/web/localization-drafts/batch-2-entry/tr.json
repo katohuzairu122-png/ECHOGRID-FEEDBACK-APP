@@ -1532,6 +1532,16 @@
           "promo": "Promosyon fiyatı {amount}",
           "regular": "Normal fiyat {amount}",
           "limit": "Müşteri başına sınır: {count}"
+        },
+        "discovery": {
+          "title": "Teklifleri keşfet",
+          "hint": "Katılmadığınız işletmelerin hangi tekliflerinin burada görünebileceğini seçin. Bu size asla mesaj göndermez.",
+          "community": "Topluluk teklifleri",
+          "network": "Ağ teklifleri",
+          "save": "Kaydet",
+          "saved": "Kaydedildi.",
+          "empty": "Şu an keşfedilecek teklif yok.",
+          "unavailable": "Keşif şu an kullanılamıyor."
         }
       }
     },

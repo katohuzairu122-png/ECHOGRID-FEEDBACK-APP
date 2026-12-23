@@ -907,7 +907,13 @@
     "status": {
       "pending_review": "En attente de validation",
       "active": "Active",
-      "closed": "Clôturée"
+      "closed": "Clôturée",
+      "draft": "Brouillon",
+      "pending_screening": "En cours de filtrage",
+      "approved": "Approuvée",
+      "suspended": "Suspendue",
+      "expired": "Expirée",
+      "rejected": "Refusée"
     },
     "templates": {
       "referral": "Récompense de parrainage",
@@ -954,6 +960,13 @@
         "noCondition": "Aucune condition supplémentaire",
         "optionalReferrals": "Exiger aussi des parrainages vérifiés (0 = aucun)",
         "branches": "Succursales participantes"
+      },
+      "audience": {
+        "label": "Audience",
+        "business": "Mes membres",
+        "community": "Communauté de l'entreprise",
+        "network": "Réseau Tentaship",
+        "hint": "Les offres de la communauté sont filtrées automatiquement. Celles du réseau exigent en plus une approbation indépendante avant mise en ligne."
       }
     },
     "errors": {
@@ -963,6 +976,26 @@
       "unavailable": "Publication impossible pour le moment. Rien n'a été enregistré.",
       "noBusiness": "Aucun établissement sélectionné."
     },
-    "nav": "Campagnes pour les membres"
+    "nav": "Campagnes pour les membres",
+    "usage": {
+      "title": "Utilisation mensuelle",
+      "resets": "Prochaine réinitialisation :",
+      "allowance": "Quota",
+      "used": "Utilisé",
+      "left": "Restant",
+      "notIncluded": "Non inclus dans votre offre",
+      "cap": {
+        "survey_publish": "Publication de sondages",
+        "campaign_publish": "Publication de campagnes",
+        "campaign_trial": "Essais de produit",
+        "referral_ticket": "Tickets de parrainage",
+        "product_promotion": "Promotions de produit",
+        "combined_campaign": "Campagnes combinées"
+      },
+      "upgrade": "Une offre supérieure propose des quotas plus élevés.",
+      "expansion": "Votre offre est éligible à l'extension d'usage.",
+      "contractual": "Les quotas de cette offre sont fixés par votre contrat.",
+      "unavailable": "L'utilisation n'a pas pu être chargée."
+    }
   }
 }

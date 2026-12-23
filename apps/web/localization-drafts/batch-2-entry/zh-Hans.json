@@ -1532,6 +1532,16 @@
           "promo": "促销价 {amount}",
           "regular": "原价 {amount}",
           "limit": "每位顾客限购：{count}"
+        },
+        "discovery": {
+          "title": "发现优惠",
+          "hint": "选择您尚未加入的商家的哪些优惠可显示在这里。这不会向您发送消息。",
+          "community": "社区优惠",
+          "network": "网络优惠",
+          "save": "保存",
+          "saved": "已保存。",
+          "empty": "目前没有可发现的优惠。",
+          "unavailable": "发现功能暂时不可用。"
         }
       }
     },

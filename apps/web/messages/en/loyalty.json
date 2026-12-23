@@ -1572,6 +1572,16 @@
         "promo": "Promotional price {amount}",
         "regular": "Normal price {amount}",
         "limit": "Limit per customer: {count}"
+      },
+      "discovery": {
+        "title": "Discover offers",
+        "hint": "Choose which offers from businesses you have not joined may appear here. This never sends you messages.",
+        "community": "Community offers",
+        "network": "Network offers",
+        "save": "Save",
+        "saved": "Saved.",
+        "empty": "No offers to discover right now.",
+        "unavailable": "Discovery is not available right now."
       }
     }
   },

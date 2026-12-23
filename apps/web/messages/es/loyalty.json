@@ -1572,6 +1572,16 @@
         "promo": "Precio promocional {amount}",
         "regular": "Precio normal {amount}",
         "limit": "Límite por cliente: {count}"
+      },
+      "discovery": {
+        "title": "Descubrir ofertas",
+        "hint": "Elija qué ofertas de negocios a los que no se ha unido pueden aparecer aquí. Esto nunca le envía mensajes.",
+        "community": "Ofertas de la comunidad",
+        "network": "Ofertas de la red",
+        "save": "Guardar",
+        "saved": "Guardado.",
+        "empty": "No hay ofertas para descubrir ahora.",
+        "unavailable": "El descubrimiento no está disponible ahora."
       }
     }
   },

@@ -1532,6 +1532,16 @@
           "promo": "Bei ya ofa {amount}",
           "regular": "Bei ya kawaida {amount}",
           "limit": "Kikomo kwa kila mteja: {count}"
+        },
+        "discovery": {
+          "title": "Gundua ofa",
+          "hint": "Chagua ofa za biashara ambazo hujajiunga nazo zinazoweza kuonekana hapa. Hii haikutumii ujumbe kamwe.",
+          "community": "Ofa za jumuiya",
+          "network": "Ofa za mtandao",
+          "save": "Hifadhi",
+          "saved": "Imehifadhiwa.",
+          "empty": "Hakuna ofa za kugundua kwa sasa.",
+          "unavailable": "Ugunduzi haupatikani kwa sasa."
         }
       }
     },

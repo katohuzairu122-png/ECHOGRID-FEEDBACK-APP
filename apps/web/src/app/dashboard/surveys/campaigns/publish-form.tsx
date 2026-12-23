@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Button, Card, CardContent, Input, Label, Select } from '@/components/ui';
 import { publishCampaignAction, type TcsaPublishState } from '@/lib/actions/tcsa';
-import { PUBLISHABLE_TEMPLATES, TEMPLATE_RULES, type PublishableTemplate } from '@/lib/tcsa-types';
+import { PUBLISHABLE_TEMPLATES, TEMPLATE_RULES, type PublishableTemplate, CAMPAIGN_AUDIENCES } from '@/lib/tcsa-types';
 
 /** Publish a member campaign. The merchant funds 100% of the reward; Tentaship assumes no liability. The API re-checks plan, quota and tenant on every submit. */
 export function PublishForm({ currency, surveys, branches = [] }: { currency: string; surveys: { id: string; name: string }[]; branches?: { id: string; name: string }[] }) {
@@ -22,6 +22,13 @@ export function PublishForm({ currency, surveys, branches = [] }: { currency: st
         <form action={action} className="grid gap-4 sm:grid-cols-2" aria-label={t('form.title')}>
           <h2 className="text-base font-semibold text-neutral-900 sm:col-span-2">{t('form.title')}</h2>
           <p className="text-sm text-neutral-600 sm:col-span-2">{t('form.fundingNote')}</p>
+          <div className="flex flex-col gap-1 sm:col-span-2">
+            <Label htmlFor="tcsa-audience">{t('form.audience.label')}</Label>
+            <Select id="tcsa-audience" name="audience" defaultValue="business">
+              {CAMPAIGN_AUDIENCES.map((a) => <option key={a} value={a}>{t(`form.audience.${a}`)}</option>)}
+            </Select>
+            <p className="text-xs text-neutral-600">{t('form.audience.hint')}</p>
+          </div>
           <div className="flex flex-col gap-1 sm:col-span-2">
             <Label htmlFor="tcsa-template">{t('form.template')}</Label>
             <Select id="tcsa-template" name="template" value={template} onChange={(e) => setTemplate(e.target.value as PublishableTemplate)}>

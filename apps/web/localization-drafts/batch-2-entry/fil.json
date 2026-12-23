@@ -1532,6 +1532,16 @@
           "promo": "Presyong pang-promosyon {amount}",
           "regular": "Karaniwang presyo {amount}",
           "limit": "Limitasyon bawat customer: {count}"
+        },
+        "discovery": {
+          "title": "Tumuklas ng mga alok",
+          "hint": "Piliin kung aling mga alok mula sa mga negosyong hindi mo pa sinasalihan ang maaaring lumabas dito. Hindi ito nagpapadala ng mensahe sa iyo.",
+          "community": "Mga alok ng komunidad",
+          "network": "Mga alok ng network",
+          "save": "I-save",
+          "saved": "Na-save.",
+          "empty": "Walang alok na matutuklasan ngayon.",
+          "unavailable": "Hindi available ang pagtuklas ngayon."
         }
       }
     },

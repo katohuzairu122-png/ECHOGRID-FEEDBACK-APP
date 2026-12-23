@@ -6,7 +6,7 @@ import { getActiveBusiness } from '@/lib/business';
 import { apiFetch, ApiError } from '@/lib/api-client';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
-import { PUBLISHABLE_TEMPLATES, TEMPLATE_RULES, type PublishableTemplate } from '@/lib/tcsa-types';
+import { CAMPAIGN_AUDIENCES, PUBLISHABLE_TEMPLATES, TEMPLATE_RULES, type CampaignAudience, type PublishableTemplate } from '@/lib/tcsa-types';
 
 export type TcsaPublishState = { ok?: true; error?: 'invalid' | 'forbidden' | 'entitlement' | 'unavailable' | 'noBusiness' };
 export type TcsaCustomerState = { ok?: true; error?: 'unavailable' | 'unavailableNow' };
@@ -22,6 +22,12 @@ export async function toMinorUnits(value: string, currency: string): Promise<num
   if (frac.length > exp) return null;
   const minor = Number(whole + frac.padEnd(exp, '0'));
   return Number.isSafeInteger(minor) && minor > 0 ? minor : null;
+}
+
+/** Only the three governed audiences can be chosen; anything else (including public, which the API refuses) falls back to the member audience. */
+function audienceOf(form: FormData): CampaignAudience {
+  const v = String(form.get('audience') ?? 'business');
+  return (CAMPAIGN_AUDIENCES as readonly string[]).includes(v) ? (v as CampaignAudience) : 'business';
 }
 
 function int(form: FormData, name: string, min: number, max: number): number | null {
@@ -68,7 +74,7 @@ export async function publishCampaignAction(_prev: TcsaPublishState, form: FormD
     await apiFetch('/tcsa/publications', {
       businessId: business.id, method: 'POST', cache: 'no-store',
       body: JSON.stringify({
-        publicationId: crypto.randomUUID(), audience: 'business', ...(kinds.includes('survey') ? { surveyId } : {}),
+        publicationId: crypto.randomUUID(), audience: audienceOf(form), ...(kinds.includes('survey') ? { surveyId } : {}),
         campaign: { template, version: 1, terms: { currency, rewardMinor, quantity, maxHeld, starts, ends, branches: branches.map((b) => b.id), rules, minRedeemMinor } },
       }),
     });
@@ -115,7 +121,7 @@ async function publishProduct(business: { id: string; defaultCurrency: string },
     await apiFetch('/tcsa/publications', {
       businessId: business.id, method: 'POST', cache: 'no-store',
       body: JSON.stringify({
-        publicationId: crypto.randomUUID(), audience: 'business',
+        publicationId: crypto.randomUUID(), audience: audienceOf(form),
         campaign: { template: 'product_promotion', version: 1, terms: {
           product: { name, ...(reference ? { reference } : {}), ...(description ? { description } : {}), ...(imageUrl ? { imageUrl } : {}), regularUnitMinor, promoUnitMinor, maxPerCustomer },
           currency, rewardMinor: regularUnitMinor - promoUnitMinor, quantity, maxHeld: Math.min(maxPerCustomer, 100), starts, ends, branches, rules, minRedeemMinor: 0,
@@ -155,4 +161,21 @@ export async function claimOfferAction(_prev: TcsaCustomerState, form: FormData)
 export async function activateTicketAction(_prev: TcsaCustomerState, form: FormData): Promise<TcsaCustomerState> {
   const id = String(form.get('id') ?? '');
   return UUID.test(id) ? customerCall(`/customer-tcsa/tickets/${id}/activate`) : { error: 'unavailable' };
+}
+
+
+export type TcsaDiscoveryState = { ok?: true; error?: 'invalid' | 'unavailable' };
+/** TCSA-09E: the customer's own discovery choices. Both default to off on the server; the browser sends two checkboxes and nothing else. */
+export async function saveDiscoveryPreferencesAction(_prev: TcsaDiscoveryState, form: FormData): Promise<TcsaDiscoveryState> {
+  const on = (name: string) => form.get(name) === 'on';
+  try {
+    await customerApiFetch('/customer-tcsa/discovery-preferences', {
+      method: 'PUT', cache: 'no-store', body: JSON.stringify({ discoverCommunity: on('discoverCommunity'), discoverNetwork: on('discoverNetwork') }),
+    }, '/loyalty/dashboard/offers');
+    revalidatePath('/loyalty/dashboard/offers');
+    return { ok: true };
+  } catch (error) {
+    rethrowControlFlow(error);
+    return { error: 'unavailable' };
+  }
 }
