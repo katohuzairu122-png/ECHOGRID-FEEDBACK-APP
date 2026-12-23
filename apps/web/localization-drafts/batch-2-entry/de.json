@@ -1571,7 +1571,8 @@
           "lookupThrottled": "Zu viele Suchen ohne Treffer. Warte einige Minuten oder scanne den QR-Code des Kunden.",
           "lookupCap": "Das Limit für per Telefonnummer erfasste Käufe ist erreicht. Scanne stattdessen den QR-Code des Kunden.",
           "phoneCountryCode": "Gib die Telefonnummer mit Ländervorwahl ein, z. B. +15551234567.",
-          "unrecognizedInput": "Scanne einen QR-Code oder gib eine Telefonnummer ein."
+          "unrecognizedInput": "Scanne einen QR-Code oder gib eine Telefonnummer ein.",
+          "checkinUnavailable": "Dieser Check-in ist nicht mehr verfügbar. Suchen Sie den Kunden stattdessen."
         },
         "lookup": {
           "identified": "Über Telefonnummer identifiziert",
@@ -1641,6 +1642,17 @@
           "back": "Zurück",
           "serveNext": "Nächsten Kunden bedienen",
           "amountInvalid": "Geben Sie einen gültigen Betrag in {currency} mit den Dezimalstellen dieser Währung ein."
+        },
+        "kioskCheckins": {
+          "title": "Letzte Kiosk-Check-ins",
+          "refresh": "Aktualisieren",
+          "loading": "Check-ins werden geladen…",
+          "error": "Check-ins konnten nicht geladen werden. Neuer Versuch.",
+          "empty": "Keine aktuellen Kiosk-Check-ins.",
+          "unnamed": "Kunde",
+          "memberTier": "Mitglied",
+          "points": "{points} Punkte",
+          "rewards": "Verfügbare Prämien: {count}"
         }
       },
       "redeem": {

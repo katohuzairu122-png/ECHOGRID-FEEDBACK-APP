@@ -9,35 +9,6 @@ Branch `claude/ngmp-01-10` (PR 1020). Status words are strict. Lab measurements 
 - Tests: unit (rule allowlist, parameter binding, suppression), route authorization matrix (401 without a token; 403 for support, billing and no platform role on all six routes), integration against local PostgreSQL (count accuracy, AND semantics, versioning, audience immutability, archive).
 - Not done: the PCC workspace screen and its 16-locale strings; business-owned saved dynamic rules. Both remain open.
 
-## NGMP-06 kiosk — verification of the existing implementation
-Existing guarantees verified by the existing `kiosk.integration.test.ts` (9 tests, passing locally): credential stored only as a keyed hash and shown once; wrong secret, unknown id and revoked terminal are indistinguishable; check-in is a visit record only (no points, no purchase); replayed nonce and duplicate visit refused; non-member refused with one generic error; revocation immediate and database-enforced; tenant isolation on list/revoke/revoke-all; append-only check-ins. The pure display reducer clears customer data after 30 s. Not built: customer session views of membership and rewards, cashier-assisted redemption from the kiosk (new capability, needs its own design and tests).
-
-## NGMP-09 performance — baseline and first measured change (lab)
-Method: `next build` (Turbopack) of the web app, reading `.next/diagnostics/route-bundle-stats.json` (first-load uncompressed JavaScript per route, 215 routes). Same build, same command, before and after.
-- Finding: about 94% of every route's first-load JavaScript is one shared set of 15 chunks (about 825 KB); route-specific code adds under 100 KB. A 186 KB shared chunk contained the validation library on every route including the login page.
-- Change: `packages/shared-types/package.json` `"sideEffects": false`, so unused schemas are tree-shaken out of client bundles.
-- Result (215 routes): minimum 824,651 to 763,297 bytes; median 872,772 to 810,923 (-7.1%); maximum 928,893 to 866,814. Every route improved by 61 KB (e.g. `/login` 838,168 to 776,814; `/dashboard/overview` 876,677 to 814,614). The shared validation chunk fell from 186,043 to 111,912 bytes.
-- Verification: web unit tests for `src/lib`, `src/i18n`, `src/components` pass (2,157). Full browser regression runs in CI.
-- Second change: client-only constants of the quality report and the translation notice moved to zod-free modules (`quality-report-constants.ts`, `translation-notice.ts`, re-exported from the original modules so no importer changes). Median 872,772 to 805,795 bytes in total (-7.7%); this step alone is about 5 KB. Quality and translation tests: API 408, web components/lib pass.
-- Remaining candidates: the remaining 112 KB validation chunk is still imported by client code on every route (other shared-shell importers not yet identified); the 234 KB React runtime chunk is not reducible here. Not measured: INP, LCP, API latency (no representative environment available in this session).
-
-## Status by operation (end of this session)
-| Operation | Status |
-|---|---|
-| NGMP-01 inventory and gap register | implemented (document); runtime route inventory against a live environment not done |
-| NGMP-02 platform segments | backend implemented, tested locally; PCC screen and locale strings not built |
-| NGMP-03 platform announcements and fan-out | not started (needs the notification sink for customers and businesses, durable outbox and withdrawal handling; MEDIA-01 path left untouched) |
-| NGMP-04 Message Centre integration | not started |
-| NGMP-05 platform automation scope | not started |
-| NGMP-06 kiosk | existing implementation verified (9 integration tests); customer-session and cashier-assisted views not built |
-| NGMP-07 module routing | measured only: 94% of first-load JS is one shared shell; no route restructuring made |
-| NGMP-08 authority reconciliation | platform segments authority matrix tested (all six routes); other operations pending their own routes |
-| NGMP-09 optimisation | two measured bundle changes (median first-load JS -7.7%, lab); no API, query or cache change made; INP and LCP not measured |
-| NGMP-10 acceptance | partial: full API unit suite 442 files / 6,101 tests pass, API and web type checks clean, web unit subsets pass; browser, accessibility, RTL and field performance acceptance not run |
-
-## CI finding and fix (NGMP-02)
-The PG18 integration job on 2e45cc81 failed one test: `runtime-role-security` requires every new table to be classified in `apps/api/scripts/runtime-role/runtime-role-manifest.json`. `platform_segments` (INSERT, SELECT, UPDATE; archive is a status update) and `platform_segment_versions` (INSERT, SELECT; append-only) were added and the provision/verify SQL regenerated with `generate.mjs` (drift check passes). The test passes locally (16/16) against a disposable PostgreSQL 16 database. Not applied to any shared database; the runtime role is provisioned only by the governed workflow.
-
 ## NGMP-03 platform announcements to businesses — backend implemented and tested locally
 - Design: an announcement is an operational notice (plain text, no media, no Community post), separate from MEDIA-01 posts. Publishing pins the audience rules and writes one recipient row per matching active business in the same transaction (`INSERT ... SELECT`, unique per announcement and business, so delivery is idempotent); a later segment edit never changes who was told. Withdrawal is a status change, so businesses stop seeing it at once; history is kept.
 - Authority: drafting and audience preview need a platform administrator. Publishing and withdrawing need `network:publish_direct`, re-resolved from the database under row locks in the publishing transaction (verified owner or Owner-delegated publisher), and the route stays closed while `NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED` is not exactly "true". No new control was added; the administrator, support, billing and moderation roles never confer publication.
@@ -59,3 +30,34 @@ The PG18 integration job on 2e45cc81 failed one test: `runtime-role-security` re
 - Added: `automation-boundaries.test.ts` (4 architectural guards). They fail if the action allowlist gains a publish, post, announcement, webhook or platform action (checked by adding one: the guard failed), if any platform trigger can be defined, if any automation file imports the network (official publishing), community, platform, drops, shuffle or sponsors modules, or if a persisted automation operation loses its business id parameter. This makes "no publishing bypass" a tested property instead of a convention.
 - Why platform-scope workflows are not built: the engine's persistence, runner and events are keyed by business and customer, and every action changes one business's own customers. A platform workflow would act on other tenants' data or on official publishing, which is an Owner decision, not an extension. Decisions needed before any build: (1) which platform events may trigger (for example business registered, verification submitted), (2) which actions are allowed (the only candidate consistent with MEDIA-01 is creating an announcement DRAFT that a person with official authority publishes), (3) whether platform workflows get separate tables and a separate PCC department entry (recommended: yes, same pure core, separate persistence, so a bug in one scope cannot reach the other), (4) approvals and a kill switch.
 - Not built: business-workflow conditions on saved segments (the engine's conditions read facts supplied by the event producer; a saved-segment condition needs membership computed at ingest in every producer), automation screens.
+
+## NGMP-06 — Kiosk customer views (closed)
+
+Status: implemented, tested (local); CI pending on PR 1024. Not deployed, not activated (`KIOSK_ENABLED` unchanged).
+
+- Verified earlier (unchanged): terminal registration/revocation, `Authorization: Kiosk` credential confined to `POST /kiosk/checkin`, flag `KIOSK_ENABLED`, replay and duplicate protection, visit-only check-in.
+- Business-wide read (preserved): `GET /kiosk-terminals/checkins` (flag, `loyalty:accounts:view`, business-wide access).
+- Branch-scoped serving read model (new, uses the existing `loyalty:serve` permission; no business-wide permission granted to cashiers):
+  - `GET /loyalty/kiosk-checkins`: last 15 minutes, one row per customer, display name, tier, points, affordable-reward count; no customer id, phone or full name. Branch = the signed cashier/branch context when present.
+  - `POST /loyalty/actions/resolve-kiosk-checkin {checkinId}`: re-verifies the check-in (business, branch scope, recency, active customer/membership/account), then answers in the exact shape of a phone lookup (signed lookup token bound to the staff user + business-scoped card). Nothing is written. Preview, purchase and redemption keep their own server-side validation; no new ledger or redemption path exists.
+  - Both routes are on the cashier allow-list as exact entries (13 routes now), 404 while the flag is off, rate-limited like lookup.
+- Web: "Recent kiosk check-ins" panel inside the existing Serve Customers workspace (`StaffQrMenu`, shared by the dashboard Serve screen and the Cashier app). Read through `/api/loyalty/kiosk-checkins` (staff) and `/cashier/api/kiosk-checkins` (cashier session, scope from the signed session only). Visibility-aware polling (10 s; 30 s back-off after a failure), request cancellation, loading / empty / error states, every 401/403/404 clears the list and hides the panel, keyed by branch so a branch change discards the list. Selecting a row submits `operation=kiosk-checkin` to the same serve action, which opens the existing lookup workflow. Kiosk management page remains owner/manager only.
+- Strings: `loyalty.staff.serve.kioskCheckins.*` and `errors.checkinUnavailable` in en, es, fr, ar and the 12 draft locales (machine-drafted, still unreviewed); revision pins in `locale-registry.ts` recomputed.
+- Tests: API integration 6 (content, no ledger effect, recency/branch/one-per-customer, tenant isolation, immediate disappearance, no contact data, handoff scope); route/boundary unit tests (flag off 404, unauthenticated or kiosk-credential 401); exact allow-list guards updated (13 routes, one new cashier utility). Web: panel 9 tests (data, empty, error, 404/401/403 clearing, polling, hidden-tab pause, cancellation on unmount, disabled while pending, Arabic RTL).
+- Not verified here: browser-level mobile/desktop rendering (component tests only); a live cashier end to end on staging (needs staging deployment and Owner instruction).
+## Status by operation (end of this session)
+| Operation | Status |
+|---|---|
+| NGMP-01 inventory and gap register | implemented (document); runtime route inventory against a live environment not done |
+| NGMP-02 platform segments | backend implemented, tested locally; PCC screen and locale strings not built |
+| NGMP-03 platform announcements and fan-out | not started (needs the notification sink for customers and businesses, durable outbox and withdrawal handling; MEDIA-01 path left untouched) |
+| NGMP-04 Message Centre integration | not started |
+| NGMP-05 platform automation scope | not started |
+| NGMP-06 kiosk | existing implementation verified (9 integration tests); customer-session and cashier-assisted views not built |
+| NGMP-07 module routing | measured only: 94% of first-load JS is one shared shell; no route restructuring made |
+| NGMP-08 authority reconciliation | platform segments authority matrix tested (all six routes); other operations pending their own routes |
+| NGMP-09 optimisation | two measured bundle changes (median first-load JS -7.7%, lab); no API, query or cache change made; INP and LCP not measured |
+| NGMP-10 acceptance | partial: full API unit suite 442 files / 6,101 tests pass, API and web type checks clean, web unit subsets pass; browser, accessibility, RTL and field performance acceptance not run |
+
+## CI finding and fix (NGMP-02)
+The PG18 integration job on 2e45cc81 failed one test: `runtime-role-security` requires every new table to be classified in `apps/api/scripts/runtime-role/runtime-role-manifest.json`. `platform_segments` (INSERT, SELECT, UPDATE; archive is a status update) and `platform_segment_versions` (INSERT, SELECT; append-only) were added and the provision/verify SQL regenerated with `generate.mjs` (drift check passes). The test passes locally (16/16) against a disposable PostgreSQL 16 database. Not applied to any shared database; the runtime role is provisioned only by the governed workflow.

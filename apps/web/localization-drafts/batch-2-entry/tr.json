@@ -1571,7 +1571,8 @@
           "lookupThrottled": "Çok sayıda sorguda üye bulunamadı. Birkaç dakika bekleyin veya müşterinin QR kodunu tarayın.",
           "lookupCap": "Telefon numarasıyla kaydedilen alışveriş sınırına ulaşıldı. Bunun yerine müşterinin QR kodunu tarayın.",
           "phoneCountryCode": "Telefon numarasını ülke koduyla girin; örneğin +15551234567.",
-          "unrecognizedInput": "QR kodunu tarayın veya telefon numarası girin."
+          "unrecognizedInput": "QR kodunu tarayın veya telefon numarası girin.",
+          "checkinUnavailable": "Bu giriş artık kullanılamıyor. Bunun yerine müşteriyi arayın."
         },
         "lookup": {
           "identified": "Telefonla tanımlandı",
@@ -1641,6 +1642,17 @@
           "back": "Geri",
           "serveNext": "Sıradaki müşteriye hizmet ver",
           "amountInvalid": "{currency} cinsinden, o para biriminin ondalık basamaklarına uygun geçerli bir tutar girin."
+        },
+        "kioskCheckins": {
+          "title": "Son kiosk girişleri",
+          "refresh": "Yenile",
+          "loading": "Girişler yükleniyor…",
+          "error": "Girişler yüklenemedi. Yeniden deneniyor.",
+          "empty": "Yakın zamanda kiosk girişi yok.",
+          "unnamed": "Müşteri",
+          "memberTier": "Üye",
+          "points": "{points} puan",
+          "rewards": "Kullanılabilir ödüller: {count}"
         }
       },
       "redeem": {

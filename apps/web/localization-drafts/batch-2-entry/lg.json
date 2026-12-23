@@ -1571,7 +1571,8 @@
           "lookupThrottled": "Onoonye enfunda nnyingi nga tozuula mmemba. Linda eddakiika ntono oba sikaani koodi ya QR eya kasitoma.",
           "lookupCap": "Omuwendo gw’okugula okuwandiikibwa nga okozesa ennamba y’essimu gutuuse ku kkomo. Kozesa koodi ya QR eya kasitoma.",
           "phoneCountryCode": "Wandiika ennamba y’essimu n’akakoodi k’eggwanga, okugeza +15551234567.",
-          "unrecognizedInput": "Sikaani koodi ya QR oba wandiika ennamba y’essimu."
+          "unrecognizedInput": "Sikaani koodi ya QR oba wandiika ennamba y’essimu.",
+          "checkinUnavailable": "Okuyingira kuno tekukyaliwo. Noonya kasitoma mu kifo kyakyo."
         },
         "lookup": {
           "identified": "Azuuliddwa n’ennamba y’essimu",
@@ -1641,6 +1642,17 @@
           "back": "Ddayo",
           "serveNext": "Weereza omuguzi oddako",
           "amountInvalid": "Wandiika omuwendo omutuufu mu {currency} ng’okozesa ennamba ez’ekitundu ky’ensimbi eyo."
+        },
+        "kioskCheckins": {
+          "title": "Okuyingira okwakakolebwa ku kiosk",
+          "refresh": "Ddamu oggyewo",
+          "loading": "Okuyingira kuleetebwa…",
+          "error": "Okuyingira tekuleeteddwa. Tugezaako nate.",
+          "empty": "Tewali kuyingira kwa kiosk kwakakolebwa.",
+          "unnamed": "Kasitoma",
+          "memberTier": "Memba",
+          "points": "{points} obubonero",
+          "rewards": "Ebirabo ebiriwo: {count}"
         }
       },
       "redeem": {

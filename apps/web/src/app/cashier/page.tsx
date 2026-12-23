@@ -17,6 +17,7 @@ async function ServeScreen() {
         serveAction={cashierServeAction}
         presentation="cashier"
         branchCountryCode={ctx.branchCountryCode ?? null}
+        kioskCheckinsEndpoint="/cashier/api/kiosk-checkins"
       />
     </section>
   );

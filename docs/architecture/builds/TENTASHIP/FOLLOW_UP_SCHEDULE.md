@@ -949,6 +949,7 @@ Owner directive 2026-12-23 (follow-up) — NGMP-02 to NGMP-10 authorized as one 
 NGMP programme status (2026-12-23): see the status table in `NGMP_PROGRAMME_EVIDENCE.md`. NGMP-03, 04, 05 not started; NGMP-02 screen, NGMP-06 customer views, NGMP-07 restructuring not built. Strict words for built items: implemented, tested locally. Not CI verified, merged, deployed, activated or accepted.
 
 Owner directive 2026-12-23 (continue): NGMP-03 platform announcements, backend (migration 0197 local only; routes /platform/announcements and /business-announcements; publish needs official authority and the existing official-publishing control): implemented, tested locally. Screens and locale strings not built. Not CI verified, merged, deployed, activated or accepted.
+Owner directive 2026-12-23 (NGMP-06 closure + NGMP-07 to 10 as one block): NGMP-06 closed: staff panel Recent kiosk check-ins in Serve Customers (dashboard and Cashier app), branch-scoped `loyalty:serve` read model and hand-off into the existing lookup workflow; 12 locales via the pipeline. Status: implemented, tested (local); CI pending on PR 1024.
 
 Owner directive 2026-12-23 (continue): NGMP-04 business own-segment targeting for campaigns (migration 0198 local only): implemented, tested locally. In-app Message Centre campaign channel: not built, blocked on three Owner decisions (plan entitlement, consent scope, marketing-vs-service classification), recorded in `NGMP_PROGRAMME_EVIDENCE.md`. Screens not built. Not CI verified, merged, deployed, activated or accepted.
 

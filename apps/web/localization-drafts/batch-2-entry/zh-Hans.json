@@ -1571,7 +1571,8 @@
           "lookupThrottled": "多次查询未找到会员。请等待几分钟，或扫描顾客的二维码。",
           "lookupCap": "通过电话号码录入的消费已达上限。请改为扫描顾客的二维码。",
           "phoneCountryCode": "请输入带国家或地区区号的电话号码，例如 +15551234567。",
-          "unrecognizedInput": "请扫描二维码或输入电话号码。"
+          "unrecognizedInput": "请扫描二维码或输入电话号码。",
+          "checkinUnavailable": "此签到已不可用。请改为查找顾客。"
         },
         "lookup": {
           "identified": "已通过电话号码识别",
@@ -1641,6 +1642,17 @@
           "back": "返回",
           "serveNext": "服务下一位顾客",
           "amountInvalid": "请按该币种的小数位数输入有效的 {currency} 金额。"
+        },
+        "kioskCheckins": {
+          "title": "最近的自助终端签到",
+          "refresh": "刷新",
+          "loading": "正在加载签到…",
+          "error": "无法加载签到，正在重试。",
+          "empty": "最近没有自助终端签到。",
+          "unnamed": "顾客",
+          "memberTier": "会员",
+          "points": "{points} 积分",
+          "rewards": "可用奖励：{count}"
         }
       },
       "redeem": {

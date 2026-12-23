@@ -232,7 +232,8 @@
         "lookupThrottled": "Demasiadas búsquedas sin resultado. Espere unos minutos o escanee el código QR del cliente.",
         "lookupCap": "Se alcanzó el límite de compras introducidas por teléfono. Escanee en su lugar el código QR del cliente.",
         "phoneCountryCode": "Introduzca el número con el código de país, por ejemplo +15551234567.",
-        "unrecognizedInput": "Escanee un código QR o introduzca un número de teléfono."
+        "unrecognizedInput": "Escanee un código QR o introduzca un número de teléfono.",
+        "checkinUnavailable": "Este registro ya no está disponible. Busque al cliente."
       },
       "lookup": {
         "identified": "Identificado por teléfono",
@@ -302,7 +303,18 @@
         "handOver": "Entregar",
         "expires": "Válida hasta {date}"
       },
-      "cameraPolicy": "La cámara está bloqueada en esta página por la configuración de seguridad de la app. Recarga la página o abre el escáner desde el menú e inténtalo de nuevo."
+      "cameraPolicy": "La cámara está bloqueada en esta página por la configuración de seguridad de la app. Recarga la página o abre el escáner desde el menú e inténtalo de nuevo.",
+      "kioskCheckins": {
+        "title": "Registros recientes en el quiosco",
+        "refresh": "Actualizar",
+        "loading": "Cargando registros…",
+        "error": "No se pudieron cargar los registros. Reintentando.",
+        "empty": "No hay registros recientes en el quiosco.",
+        "unnamed": "Cliente",
+        "memberTier": "Miembro",
+        "points": "{points} puntos",
+        "rewards": "Recompensas disponibles: {count}"
+      }
     }
   },
   "customer": {

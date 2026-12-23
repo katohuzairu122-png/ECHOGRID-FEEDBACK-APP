@@ -1571,7 +1571,8 @@
           "lookupThrottled": "Napakaraming paghahanap ang walang nahanap na miyembro. Maghintay nang ilang minuto o i-scan ang QR code ng customer.",
           "lookupCap": "Naabot na ang limitasyon sa mga pagbiling itinatala gamit ang numero ng telepono. I-scan na lang ang QR code ng customer.",
           "phoneCountryCode": "Ilagay ang numero kasama ang country code, halimbawa +15551234567.",
-          "unrecognizedInput": "Mag-scan ng QR code o maglagay ng numero ng telepono."
+          "unrecognizedInput": "Mag-scan ng QR code o maglagay ng numero ng telepono.",
+          "checkinUnavailable": "Hindi na available ang check-in na ito. Hanapin na lang ang customer."
         },
         "lookup": {
           "identified": "Nakilala gamit ang numero ng telepono",
@@ -1641,6 +1642,17 @@
           "back": "Bumalik",
           "serveNext": "Pagsilbihan ang susunod na customer",
           "amountInvalid": "Maglagay ng wastong halaga sa {currency} gamit ang decimal places ng currency na iyon."
+        },
+        "kioskCheckins": {
+          "title": "Mga kamakailang kiosk check-in",
+          "refresh": "I-refresh",
+          "loading": "Nilo-load ang mga check-in…",
+          "error": "Hindi na-load ang mga check-in. Sinusubukan muli.",
+          "empty": "Walang kamakailang kiosk check-in.",
+          "unnamed": "Kliyente",
+          "memberTier": "Miyembro",
+          "points": "{points} puntos",
+          "rewards": "Mga available na gantimpala: {count}"
         }
       },
       "redeem": {

@@ -22,7 +22,7 @@ export default async function StaffQrPage() {
     <section className="mx-auto min-w-0 max-w-2xl px-4 py-6" data-guide="serve-menu">
       <h1 className="sr-only">{t('title')}. {t('subtitle')}</h1>
       <p className="sr-only">{business.name}{user ? ` · ${user.fullName}` : ''}</p>
-      <StaffQrMenu contexts={contexts} presentation="cashier" />
+      <StaffQrMenu contexts={contexts} presentation="cashier" kioskCheckinsEndpoint="/api/loyalty/kiosk-checkins" />
       <p className="mt-5 text-center text-sm">
         <Link href="/dashboard/cashier" className="underline">{t('cashierAppLink')}</Link>
       </p>

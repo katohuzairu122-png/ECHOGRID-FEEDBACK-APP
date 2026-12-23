@@ -141,6 +141,8 @@ const structuredCopy = new Map([
   ['loyalty.surveyFormats.summary.showingLatest', ['shown', 'total']],
   ['loyalty.surveyFormats.summary.positionN', ['n']],
   ['loyalty.surveyFormats.summary.rankMethod', ['count', 'top']],
+  ['loyalty.staff.serve.kioskCheckins.points', ['points']],
+  ['loyalty.staff.serve.kioskCheckins.rewards', ['count']],
   ['loyalty.guidance.stepOf', ['current', 'total']],
   ['loyalty.guidance.business.steps.programme.body', ['currency']],
   ['loyalty.guidance.business.steps.rewards.count', ['count']],

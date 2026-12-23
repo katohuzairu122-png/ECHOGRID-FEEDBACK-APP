@@ -1571,7 +1571,8 @@
           "lookupThrottled": "Too many lookups found no member. Wait a few minutes, or scan the customer’s QR code.",
           "lookupCap": "The limit for purchases entered by phone has been reached. Scan the customer’s QR code instead.",
           "phoneCountryCode": "Enter the phone number with the country code, for example +15551234567.",
-          "unrecognizedInput": "Scan a QR code or enter a phone number."
+          "unrecognizedInput": "Scan a QR code or enter a phone number.",
+          "checkinUnavailable": "This check-in is no longer available. Find the customer instead."
         },
         "lookup": {
           "identified": "Identified by phone",
@@ -1641,7 +1642,18 @@
           "handOver": "Hand over",
           "expires": "Use by {date}"
         },
-        "cameraPolicy": "The camera is blocked on this page by the app’s security settings. Reload the page or open the scanner from the menu, then try again."
+        "cameraPolicy": "The camera is blocked on this page by the app’s security settings. Reload the page or open the scanner from the menu, then try again.",
+        "kioskCheckins": {
+          "title": "Recent kiosk check-ins",
+          "refresh": "Refresh",
+          "loading": "Loading check-ins…",
+          "error": "Check-ins could not be loaded. Retrying.",
+          "empty": "No recent kiosk check-ins.",
+          "unnamed": "Customer",
+          "memberTier": "Member",
+          "points": "{points} points",
+          "rewards": "Rewards available: {count}"
+        }
       },
       "redeem": {
         "title": "Confirm a redemption",
