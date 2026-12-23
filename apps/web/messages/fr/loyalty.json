@@ -1581,7 +1581,13 @@
         "save": "Enregistrer",
         "saved": "Enregistré.",
         "empty": "Aucune offre à découvrir pour le moment.",
-        "unavailable": "La découverte n'est pas disponible pour le moment."
+        "unavailable": "La découverte n'est pas disponible pour le moment.",
+        "join": "Rejoindre pour obtenir",
+        "joining": "Adhésion…",
+        "joinHint": "En rejoignant, vous devenez membre du programme de fidélité de cette entreprise. Rien n'est obtenu tant que vous ne le faites pas vous-même ensuite.",
+        "joined": "Vous avez rejoint. Retrouvez cette offre dans vos offres pour l'obtenir.",
+        "joinFailed": "Impossible de rejoindre pour le moment. Veuillez réessayer.",
+        "consentNeeded": "Cochez la case de consentement pour rejoindre."
       }
     }
   },

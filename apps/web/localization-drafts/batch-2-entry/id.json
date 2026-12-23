@@ -1541,7 +1541,13 @@
           "save": "Simpan",
           "saved": "Tersimpan.",
           "empty": "Belum ada penawaran untuk ditemukan.",
-          "unavailable": "Penemuan sedang tidak tersedia."
+          "unavailable": "Penemuan sedang tidak tersedia.",
+          "join": "Gabung untuk klaim",
+          "joining": "Bergabung…",
+          "joinHint": "Bergabung menjadikan Anda anggota program loyalitas bisnis ini. Tidak ada yang diklaim sampai Anda mengklaimnya sendiri setelahnya.",
+          "joined": "Anda telah bergabung. Temukan penawaran ini di penawaran Anda untuk mengklaimnya.",
+          "joinFailed": "Anda belum dapat bergabung sekarang. Silakan coba lagi.",
+          "consentNeeded": "Centang kotak persetujuan untuk bergabung."
         }
       }
     },

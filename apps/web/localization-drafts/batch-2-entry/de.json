@@ -1541,7 +1541,13 @@
           "save": "Speichern",
           "saved": "Gespeichert.",
           "empty": "Derzeit keine Angebote zu entdecken.",
-          "unavailable": "Die Entdeckung ist derzeit nicht verfügbar."
+          "unavailable": "Die Entdeckung ist derzeit nicht verfügbar.",
+          "join": "Beitreten und einlösen",
+          "joining": "Wird beigetreten…",
+          "joinHint": "Mit dem Beitritt werden Sie Mitglied im Treueprogramm dieses Unternehmens. Nichts wird eingelöst, bevor Sie es danach selbst einlösen.",
+          "joined": "Sie sind beigetreten. Sie finden dieses Angebot unter Ihren Angeboten und können es dort einlösen.",
+          "joinFailed": "Der Beitritt war gerade nicht möglich. Bitte versuchen Sie es erneut.",
+          "consentNeeded": "Setzen Sie zum Beitritt den Haken bei der Einwilligung."
         }
       }
     },

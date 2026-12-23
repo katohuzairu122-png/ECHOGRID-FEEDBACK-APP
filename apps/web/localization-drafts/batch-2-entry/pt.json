@@ -1541,7 +1541,13 @@
           "save": "Salvar",
           "saved": "Salvo.",
           "empty": "Nenhuma oferta para descobrir agora.",
-          "unavailable": "A descoberta não está disponível agora."
+          "unavailable": "A descoberta não está disponível agora.",
+          "join": "Participar para resgatar",
+          "joining": "A participar…",
+          "joinHint": "Participar torna você membro do programa de fidelidade desta empresa. Nada é resgatado até que você mesmo o resgate depois.",
+          "joined": "Você participou. Encontre esta oferta em suas ofertas para resgatá-la.",
+          "joinFailed": "Não foi possível participar agora. Tente novamente.",
+          "consentNeeded": "Marque a caixa de consentimento para participar."
         }
       }
     },

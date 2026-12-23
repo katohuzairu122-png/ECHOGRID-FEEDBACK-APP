@@ -1541,7 +1541,13 @@
           "save": "Kaydet",
           "saved": "Kaydedildi.",
           "empty": "Şu an keşfedilecek teklif yok.",
-          "unavailable": "Keşif şu an kullanılamıyor."
+          "unavailable": "Keşif şu an kullanılamıyor.",
+          "join": "Almak için katıl",
+          "joining": "Katılıyor…",
+          "joinHint": "Katılmak sizi bu işletmenin sadakat programına üye yapar. Daha sonra kendiniz almadıkça hiçbir şey alınmış olmaz.",
+          "joined": "Katıldınız. Almak için bu teklifi tekliflerinizde bulun.",
+          "joinFailed": "Şu anda katılamadınız. Lütfen tekrar deneyin.",
+          "consentNeeded": "Katılmak için onay kutusunu işaretleyin."
         }
       }
     },

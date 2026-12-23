@@ -60,3 +60,6 @@ Native product promotions still work with no Digital Commerce (`tcsa-product-pro
 ## TCSA-09K review screen
 
 `/platform/network-moderation/campaigns` (link on the moderation page): the queue of community and network campaigns waiting for people, with screening result, approvals out of two, and approve or reject with a reason from the existing fixed list. Shown only to a non-impersonating platform administrator; the API re-checks role and `network:moderate` on every call and answers 404 while either control is off. Suspend is not exposed in the screen (API only). 16 strings in all 16 locales (the 12 drafts stay unreviewed). Not browser-tested.
+
+## TCSA-10
+Customer join and claim of discovered offers: see `TCSA_10_JOIN_AND_CLAIM.md`.

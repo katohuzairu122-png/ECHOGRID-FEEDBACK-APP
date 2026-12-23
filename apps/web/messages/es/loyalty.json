@@ -1581,7 +1581,13 @@
         "save": "Guardar",
         "saved": "Guardado.",
         "empty": "No hay ofertas para descubrir ahora.",
-        "unavailable": "El descubrimiento no está disponible ahora."
+        "unavailable": "El descubrimiento no está disponible ahora.",
+        "join": "Unirme para canjear",
+        "joining": "Uniéndome…",
+        "joinHint": "Al unirte pasas a ser miembro del programa de fidelidad de este negocio. No se canjea nada hasta que lo hagas tú mismo después.",
+        "joined": "Te has unido. Encuentra esta oferta en tus ofertas para canjearla.",
+        "joinFailed": "No pudiste unirte ahora. Inténtalo de nuevo.",
+        "consentNeeded": "Marca la casilla de consentimiento para unirte."
       }
     }
   },

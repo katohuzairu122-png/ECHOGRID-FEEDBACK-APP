@@ -6,6 +6,8 @@ import { getActiveBusiness } from '@/lib/business';
 import { apiFetch, ApiError } from '@/lib/api-client';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
+import { legalLocale } from '@/lib/legal/legal-acceptance-api';
+import { CURRENT_JOIN_LOYALTY_CONSENT_VERSION, type JoinDisclosureDto } from '@echo-grid-feedback/shared-types';
 import { CAMPAIGN_AUDIENCES, PUBLISHABLE_TEMPLATES, TEMPLATE_RULES, type CampaignAudience, type PublishableTemplate } from '@/lib/tcsa-types';
 
 export type TcsaPublishState = { ok?: true; error?: 'invalid' | 'forbidden' | 'entitlement' | 'unavailable' | 'noBusiness' };
@@ -176,6 +178,39 @@ export async function saveDiscoveryPreferencesAction(_prev: TcsaDiscoveryState, 
     return { ok: true };
   } catch (error) {
     rethrowControlFlow(error);
+    return { error: 'unavailable' };
+  }
+}
+
+export type TcsaJoinState = { ok?: true; disclosure?: Extract<JoinDisclosureDto, { active: true }> | null; error?: 'unavailable' | 'consent' | 'stale' };
+/** TCSA-10: the programme disclosure for the business behind a discovered offer, read BEFORE the customer consents. `null` while the disclosure control is off. */
+export async function offerJoinDisclosureAction(offerId: string): Promise<TcsaJoinState> {
+  if (!UUID.test(offerId)) return { error: 'unavailable' };
+  try {
+    const d = await customerApiFetch<JoinDisclosureDto>(`/customer-tcsa/offers/${offerId}/join-disclosure?locale=${encodeURIComponent(await legalLocale())}`, { cache: 'no-store' }, '/loyalty/dashboard/offers');
+    return { ok: true, disclosure: d.active ? d : null };
+  } catch (error) {
+    rethrowControlFlow(error);
+    return { error: 'unavailable' };
+  }
+}
+/**
+ * TCSA-10: join the business behind a discovered offer. The literal consent is required here and again by the API; the customer comes from the session; the
+ * offer's eligibility is the API's. It joins and nothing else: the customer claims from their own offers afterwards.
+ */
+export async function joinOfferAction(offerId: string, consentAccepted: boolean, disclosureDigest?: string): Promise<TcsaJoinState> {
+  if (consentAccepted !== true) return { error: 'consent' };
+  if (!UUID.test(offerId)) return { error: 'unavailable' };
+  const digest = typeof disclosureDigest === 'string' && /^[0-9a-f]{64}$/.test(disclosureDigest) ? { disclosureDigest, locale: await legalLocale() } : {};
+  try {
+    await customerApiFetch(`/customer-tcsa/offers/${offerId}/join`, {
+      method: 'POST', cache: 'no-store', body: JSON.stringify({ consentAccepted: true, consentVersion: CURRENT_JOIN_LOYALTY_CONSENT_VERSION, ...digest }),
+    }, '/loyalty/dashboard/offers');
+    revalidatePath('/loyalty/dashboard/offers'); revalidatePath('/loyalty/dashboard');
+    return { ok: true };
+  } catch (error) {
+    rethrowControlFlow(error);
+    if (error instanceof ApiError && (error.code === 'JOIN_DISCLOSURE_STALE' || error.code === 'JOIN_DISCLOSURE_REQUIRED')) return { error: 'stale' };
     return { error: 'unavailable' };
   }
 }

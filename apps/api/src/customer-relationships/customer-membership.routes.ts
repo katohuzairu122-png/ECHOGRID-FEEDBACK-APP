@@ -37,6 +37,13 @@ async function withDb<T>(c: Context<Env>, fn: (db: Database) => Promise<T>): Pro
 function membershipService(c: Context<Env>, db: Database): CustomerMembershipService {
   return new CustomerMembershipService(db, { capacityEnforced: isStarterCapacityEnforced(c.env), disclosure: joinDisclosure(c, db) });
 }
+/** TCSA-10: the same join service for the offer-join route, built from the environment (no request context needed). */
+export function buildMembershipService(env: Bindings, db: Database): CustomerMembershipService {
+  return new CustomerMembershipService(db, { capacityEnforced: isStarterCapacityEnforced(env), disclosure: buildJoinDisclosure(env, db) });
+}
+export function buildJoinDisclosure(env: Bindings, db: Database): LoyaltyJoinDisclosureService {
+  return new LoyaltyJoinDisclosureService(db, { enabled: isLoyaltyJoinDisclosureEnabled(env), legal: new LegalAcceptanceService(db, { enabled: isLegalAcceptanceEnabled(env) }) });
+}
 function joinDisclosure(c: Context<Env>, db: Database): LoyaltyJoinDisclosureService {
   return new LoyaltyJoinDisclosureService(db, {
     enabled: isLoyaltyJoinDisclosureEnabled(c.env),

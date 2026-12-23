@@ -3,11 +3,13 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('@/lib/business', () => ({ getActiveBusiness: vi.fn(async () => ({ id: 'b1', defaultCurrency: 'USD' })) }));
 const apiFetch = vi.fn();
 vi.mock('@/lib/api-client', () => ({ apiFetch: (...a: unknown[]) => apiFetch(...a), ApiError: class ApiError extends Error { constructor(message: string, public status: number, public code?: string) { super(message); } } }));
-vi.mock('@/lib/customer-api-client', () => ({ customerApiFetch: vi.fn() }));
+const customer = vi.fn();
+vi.mock('@/lib/customer-api-client', () => ({ customerApiFetch: (...a: unknown[]) => customer(...a) }));
+vi.mock('@/lib/legal/legal-acceptance-api', () => ({ legalLocale: vi.fn(async () => 'en') }));
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 vi.mock('@/lib/rethrow-control-flow', () => ({ rethrowControlFlow: vi.fn() }));
 
-import { publishCampaignAction, toMinorUnits } from './tcsa';
+import { joinOfferAction, offerJoinDisclosureAction, publishCampaignAction, toMinorUnits } from './tcsa';
 
 const form = (o: Record<string, string>) => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.set(k, v); return f; };
 const base = { template: 'referral', reward: '5.00', quantity: '10', maxHeld: '1', starts: '2026-12-24T10:00', ends: '2026-12-31T10:00', count_referral: '3' };
@@ -80,5 +82,36 @@ describe('publishCampaignAction: native product promotion (TCSA-06-R01)', () => 
     for (const bad of [{ promoPrice: '5.00' }, { promoPrice: '6' }, { maxPerCustomer: '21' }, { productImageUrl: 'http://x.test/a.png' }, { productName: ' ' }, { regularPrice: '5.001' }])
       expect(await publishCampaignAction({}, form({ ...product, ...bad }))).toEqual({ error: 'invalid' });
     expect(apiFetch).not.toHaveBeenCalled();
+  });
+});
+
+describe('TCSA-10 join actions', () => {
+  const ID = '11111111-1111-4111-8111-111111111111';
+  it('refuse without the literal consent or with a malformed id, before any API call', async () => {
+    customer.mockReset();
+    expect(await joinOfferAction(ID, false)).toEqual({ error: 'consent' });
+    expect(await joinOfferAction('nope', true)).toEqual({ error: 'unavailable' });
+    expect(await offerJoinDisclosureAction('nope')).toEqual({ error: 'unavailable' });
+    expect(customer).not.toHaveBeenCalled();
+  });
+  it('sends the consent literal and version, the digest only when well formed, and never a business id', async () => {
+    customer.mockReset().mockResolvedValue({});
+    const digest = 'a'.repeat(64);
+    expect(await joinOfferAction(ID, true, digest)).toEqual({ ok: true });
+    const [path, init] = customer.mock.calls[0]!;
+    expect(path).toBe(`/customer-tcsa/offers/${ID}/join`);
+    const body = JSON.parse((init as { body: string }).body) as Record<string, unknown>;
+    expect(body).toMatchObject({ consentAccepted: true, disclosureDigest: digest, locale: 'en' });
+    expect(Object.keys(body)).not.toContain('businessId');
+    customer.mockClear();
+    await joinOfferAction(ID, true, 'not-a-digest');
+    expect(Object.keys(JSON.parse((customer.mock.calls[0]![1] as { body: string }).body) as object)).not.toContain('disclosureDigest');
+  });
+  it('maps a stale disclosure and any other refusal to bounded states', async () => {
+    const { ApiError } = await import('@/lib/api-client');
+    customer.mockReset().mockRejectedValue(new ApiError('x', 409, 'JOIN_DISCLOSURE_STALE'));
+    expect(await joinOfferAction(ID, true, 'a'.repeat(64))).toEqual({ error: 'stale' });
+    customer.mockReset().mockRejectedValue(new ApiError('x', 404, 'NOT_FOUND'));
+    expect(await joinOfferAction(ID, true)).toEqual({ error: 'unavailable' });
   });
 });

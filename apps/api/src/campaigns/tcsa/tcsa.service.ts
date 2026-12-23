@@ -171,11 +171,22 @@ export class TcsaService {
   }
 
   /** Customer read model: active campaigns of businesses the customer is an ACTIVE member of, member audience and own-segment audience only (membership evaluated now), entitlement re-checked now. */
+  /**
+   * TCSA-10: the business a customer would join to claim a discovered offer. Uses the SAME eligibility as discovery (control on, the customer's own audience
+   * choice, an active campaign inside its window, an open business capability, a business the customer has not joined), so a join can never be opened for
+   * an offer the customer could not see. Anything else is the generic 404.
+   */
+  async offerBusiness(customerId: string, publicationId: string): Promise<string> {
+    const offer = (await this.discoverOffers(customerId)).find((o) => o.id === publicationId);
+    if (!offer) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    return offer.businessId;
+  }
+
   async visibleToCustomer(customerId: string) {
     const r = await this.db.execute<{ id: string; business_id: string; template: string; segment_id: string | null; terms: Record<string, unknown> }>(sql`
       select p.id, p.business_id, p.template, p.segment_id, p.terms from tcsa_publications p
       join business_customer_memberships m on m.business_id = p.business_id and m.customer_id = ${customerId} and m.status = 'active' and m.deleted_at is null
-      where p.status = 'active' and p.audience in ('business', 'segment') and p.terms is not null order by p.created_at desc limit 100`);
+      where p.status = 'active' and p.audience in ('business', 'segment', 'community', 'network') and p.terms is not null order by p.created_at desc limit 100`);
     const now = this.now().getTime();
     const open = new Map<string, boolean>();
     const segs = new Map<string, Set<string>>();
@@ -208,7 +219,7 @@ export class TcsaService {
   }
 
   async claim(customerId: string, publicationId: string) {
-    const pub = await this.db.execute<{ business_id: string; segment_id: string | null }>(sql`select business_id, segment_id from tcsa_publications where id = ${publicationId} and status = 'active' and audience in ('business', 'segment') and terms is not null`);
+    const pub = await this.db.execute<{ business_id: string; segment_id: string | null }>(sql`select business_id, segment_id from tcsa_publications where id = ${publicationId} and status = 'active' and audience in ('business', 'segment', 'community', 'network') and terms is not null`);
     const merchantId = pub.rows[0]?.business_id;
     if (!merchantId) throw new AppError('Not found.', 404, 'NOT_FOUND');
     const member = await this.db.execute(sql`select 1 from business_customer_memberships where business_id = ${merchantId} and customer_id = ${customerId} and status = 'active' and deleted_at is null`);

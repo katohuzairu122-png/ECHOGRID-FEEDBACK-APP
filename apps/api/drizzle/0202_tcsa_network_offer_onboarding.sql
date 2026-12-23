@@ -1,0 +1,2 @@
+ALTER TABLE "customer_onboarding_events" DROP CONSTRAINT "customer_onboarding_events_source_check";--> statement-breakpoint
+ALTER TABLE "customer_onboarding_events" ADD CONSTRAINT "customer_onboarding_events_source_check" CHECK ("customer_onboarding_events"."source" IN ('business_qr','cashier_assisted','remote_invitation','network_offer'));

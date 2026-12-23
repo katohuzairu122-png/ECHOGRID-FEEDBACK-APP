@@ -1541,7 +1541,13 @@
           "save": "Save",
           "saved": "Saved.",
           "empty": "No offers to discover right now.",
-          "unavailable": "Discovery is not available right now."
+          "unavailable": "Discovery is not available right now.",
+          "join": "Join to claim",
+          "joining": "Joining…",
+          "joinHint": "Joining adds you to this business's loyalty programme. Nothing is claimed until you claim it yourself afterwards.",
+          "joined": "You have joined. Find this offer under your offers to claim it.",
+          "joinFailed": "You could not join right now. Please try again.",
+          "consentNeeded": "Tick the consent box to join."
         }
       }
     },
