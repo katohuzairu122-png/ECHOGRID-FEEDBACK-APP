@@ -378,6 +378,23 @@ export async function staffQrTransactionAction(
   }
 }
 
+/**
+ * NGMP-06: opens a customer who just checked in at a kiosk in the SAME serving workflow as a phone lookup. The API re-verifies the check-in (business, branch,
+ * recency, active membership) and answers in the exact shape of a phone lookup, so previews, purchases and redemptions keep their own server-side validation.
+ */
+export async function staffKioskCheckinAction(_prev: StaffQrState, form: FormData): Promise<StaffQrState> {
+  let deadline: AbortSignal | undefined;
+  try {
+    const checkinId = String(form.get('checkinId') ?? '');
+    const scope = await businessScope(String(form.get('branchId') ?? '').trim());
+    deadline = AbortSignal.timeout(IDENTIFICATION_TIMEOUT_MS);
+    const lookup = await apiFetch<LookupCustomerResultDto>('/loyalty/actions/resolve-kiosk-checkin', { ...scope, signal: deadline, method: 'POST', body: JSON.stringify({ checkinId }) });
+    return { lookup, businessId: scope.businessId, branchId: scope.branchId, purchaseRequestKey: crypto.randomUUID() };
+  } catch (err) {
+    return failure(err);
+  }
+}
+
 // A single state owner also preserves the resolved menu across native form
 // submissions before hydration. Previous state never grants authorization.
 export async function staffUnifiedQrAction(
@@ -385,6 +402,7 @@ export async function staffUnifiedQrAction(
   form: FormData,
 ): Promise<StaffQrState> {
   if (form.get('operation') === 'resolve') return resolveStaffQrAction(prev, form);
+  if (form.get('operation') === 'kiosk-checkin') return staffKioskCheckinAction(prev, form);
   if (form.get('operation') === 'lookup-purchase') return staffLookupPurchaseAction(prev, form);
   if (form.get('operation') === 'lookup-preview') return staffLookupPreviewAction(prev, form);
   return staffQrTransactionAction(

@@ -757,6 +757,9 @@ describe('no customer-directory or enumeration route exists', () => {
         '/accounts/:id/transactions',
         // LOY-CAM-01A: Owner-authorized, single account read; business-wide accounts:view, never cashier enumeration.
         '/accounts/:id/workspace',
+        // NGMP-06 (Owner-authorized consolidated directive): customers who identified at a kiosk in the last 15 minutes, for the Serve Customers workspace. A bounded, recency-limited
+        // list (never a directory): `loyalty:serve`, flag-gated, branch-scoped by the signed session, name, tier, points and reward count only, no contact detail. Not a search.
+        '/kiosk-checkins',
         // LOYALTY-PROGRAMME-COMPLETION: the business's OWN programme configuration (no customer data). Reviewed: loyalty:view plus business-wide access.
         '/programmes',
         '/programmes/:id',

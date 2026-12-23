@@ -1,0 +1,35 @@
+# TCSA-01 to TCSA-08 — consolidated integration record
+
+Status words are strict: implemented, tested, CI verified, merged, deployed, activated, accepted. Nothing here is deployed, activated or accepted. The supplied packages were treated as unvalidated source; the document named `TCSA-01-08-IMPLEMENTATION.md` in the directive is not in the repository or the packages.
+
+## Reconciliation of the supplied packages with the repository
+
+| Package | Supplied | Disposition |
+|---|---|---|
+| TCSA-01 commercial entitlements | `evaluateCommercial` over the existing `entitlement-gate` | Integrated (`entitlements/tcsa-commercial.ts`). Approved grants are an explicit EMPTY list (`entitlements/tcsa-grants.ts`): no price, allowance or limit has been approved, so every capability is refused until the Owner adds a grant. |
+| TCSA-02 campaign pool | `policy.ts`, `template-registry.ts` | Integrated (`campaigns/tcsa/`); added `selectEvidence` (minimal evidence per activation). The older `source-increment_1` is identical to the policy file and is not imported twice. |
+| TCSA-03 publishing hub | `publish` over a transaction port | Integrated with a Drizzle adapter (`tcsa.store.ts`) and routes. Business-member and own-segment audiences go `active`; community, network and public stay `pending_review` (MEDIA-01 two-approver path owns their release; no approval route exists here). |
+| TCSA-04 global acquisition | `enroll`, `attributeReferral` | NOT imported: the repository already has the equivalent and stronger controls (`qualification/referral.service.ts`: one attribution per referred customer by database unique index, new-to-platform check, verification only under an approved rule version; QR enrolment and membership services). Evidence for referral tickets is read from those tables. |
+| TCSA-05 ticket service | `TicketService` over a transaction port | Integrated with the Drizzle adapter, migration 0199 tables and routes. Added `consumeEvidence` so qualifying evidence is used once per publication (database unique). |
+| TCSA-06 product promotions | `quoteProductOffer`, `applyProductOffer` | Pure module kept and tested, NOT wired: it needs a verified purchase line (product, unit price, units) and the repository records only a cashier-entered purchase total. The line source belongs to Digital Commerce, which this operation must not modify. Product-bound campaign rules therefore never qualify (fail closed). |
+| TCSA-07 usage billing | `consumeUsage`, `quoteUsage`, `transitionPolicy` | `consumeUsage` integrated (subscription row lock, unique idempotency key, per-period count, composed in the publication transaction). `quoteUsage` is a quote only and charges nothing; no rate is approved. Stripe is untouched. |
+| TCSA-08 regression tests | cross-module policy test | Integrated, plus database integration, boundary and adapter tests. |
+
+## Controls and authority
+
+- Control `TCSA_COMMERCIAL_ENABLED` (own switch, default off, generic 404 before authentication, registered in the control registry). Migration 0199 is applied to no shared database.
+- Staff routes `/tcsa/*`: business-wide access only; publish needs `survey:manage`, redeem needs `loyalty:serve`. Cashier tokens are refused (they are on no allow-list); cashier responsibilities are unchanged. Customer routes `/customer-tcsa/*`: customer session, customer id from the session only.
+- The client never supplies the merchant, funding or campaign id. `funding` is always `merchant` and `tentashipLiabilityMinor` is always 0.
+- Entitlement is checked at publication (usage metered in the same transaction) and again at claim and in the customer read model; a lapse or downgrade stops new claims, and earned tickets and records are kept.
+- Redemption records a discount against a cashier-recorded purchase; it writes no loyalty balance or ledger row.
+
+## Open Owner decisions and blockers
+
+1. Commercial grants: which plans receive which capabilities and what numeric limits (Growth is the proposed primary package; nothing is approved).
+2. Enterprise usage-based rates (`quoteUsage` needs an approved contract rate).
+3. Cashier-surface redemption: this block redeems only through the business-wide staff route; a cashier route changes cashier scope and needs an explicit decision.
+4. Release path for community, network and public audiences (MEDIA-01 review).
+5. Segment-audience delivery to customers (read model currently lists the member audience only).
+6. A verified purchase-line source (TCSA-06) and a community-participation evidence source.
+7. Dashboard and customer screens (12-locale strings) are NOT built in this block.
+8. Migration numbering: 0199 is used here; the kiosk window index prepared as 0199 on the merged NGMP-09 branch never reached `main` and must be renumbered when it is re-submitted.

@@ -1535,7 +1535,8 @@
           "lookupThrottled": "Terlalu banyak pencarian yang tidak menemukan anggota. Tunggu beberapa menit atau pindai kode QR pelanggan.",
           "lookupCap": "Batas pembelian yang dicatat melalui telepon telah tercapai. Pindai kode QR pelanggan sebagai gantinya.",
           "phoneCountryCode": "Masukkan nomor telepon dengan kode negara, misalnya +15551234567.",
-          "unrecognizedInput": "Pindai kode QR atau masukkan nomor telepon."
+          "unrecognizedInput": "Pindai kode QR atau masukkan nomor telepon.",
+          "checkinUnavailable": "Check-in ini sudah tidak tersedia. Cari pelanggan secara manual."
         },
         "lookup": {
           "identified": "Dikenali melalui nomor telepon",
@@ -1605,6 +1606,17 @@
           "back": "Kembali",
           "serveNext": "Layani pelanggan berikutnya",
           "amountInvalid": "Masukkan jumlah yang valid dalam {currency} sesuai desimal mata uang tersebut."
+        },
+        "kioskCheckins": {
+          "title": "Check-in kios terbaru",
+          "refresh": "Muat ulang",
+          "loading": "Memuat check-in…",
+          "error": "Check-in tidak dapat dimuat. Mencoba lagi.",
+          "empty": "Belum ada check-in kios terbaru.",
+          "unnamed": "Pelanggan",
+          "memberTier": "Anggota",
+          "points": "{points} poin",
+          "rewards": "Hadiah tersedia: {count}"
         }
       },
       "redeem": {

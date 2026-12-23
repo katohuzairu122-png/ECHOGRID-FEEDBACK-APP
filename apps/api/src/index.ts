@@ -68,6 +68,7 @@ import { sweepAutomation } from './automation/automation-sweep';
 import { loyaltyAnalyticsRoutes } from './analytics-aggregate/loyalty-analytics.routes';
 import { communicationRoutes, customerCommunicationRoutes } from './communications/communication.routes';
 import { kioskRoutes, kioskTerminalRoutes } from './kiosk-terminal/kiosk.routes';
+import { tcsaRoutes, tcsaCustomerRoutes } from './campaigns/tcsa/tcsa.routes';
 import { loyaltyCustomerRoutes } from './loyalty/loyalty-customer.routes';
 import { analyticsRoutes } from './analytics/analytics.routes';
 import { notificationsRoutes } from './notifications/notifications.routes';
@@ -324,6 +325,9 @@ api.route('/customer-communications', customerCommunicationRoutes);
 // CONT-16: kiosk terminals (staff) and the terminal's own /kiosk/checkin. Generic 404 unless KIOSK_ENABLED === 'true'; needs migration 0128.
 api.route('/kiosk-terminals', kioskTerminalRoutes);
 api.route('/kiosk', kioskRoutes);
+// TCSA-01..08: commercial campaigns, publications and tickets. Generic 404 unless TCSA_COMMERCIAL_ENABLED === 'true'; needs migration 0199 and an Owner-approved commercial grant.
+api.route('/tcsa', tcsaRoutes);
+api.route('/customer-tcsa', tcsaCustomerRoutes);
 api.route('/analytics', analyticsRoutes);
 api.route('/notifications', notificationsRoutes);
 api.route('/operational-inbox', businessOperationalInboxRoutes);

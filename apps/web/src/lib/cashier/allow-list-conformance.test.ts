@@ -17,6 +17,9 @@ const ALLOWED = new Set([
   'GET /loyalty/redemptions/:p',
   'POST /loyalty/redemptions/:p/confirm',
   'GET /businesses/me',
+  // NGMP-06: read-only kiosk check-in list and opening one in the existing workflow (both `loyalty:serve`, flag-gated, branch-scoped by the signed session).
+  'GET /loyalty/kiosk-checkins',
+  'POST /loyalty/actions/resolve-kiosk-checkin',
   'GET /auth/me',
   'POST /staff-quality-reports',
 ]);
@@ -89,7 +92,12 @@ describe('CASHIER-FINAL-RECONCILIATION: the cashier interface exposes only Serve
     };
     walk(root, '');
     expect(pages.sort()).toEqual(['/', '/account', '/login', '/redeem']);
-    expect(utilities.sort()).toEqual(['/card-media/[slot]', '/manifest.webmanifest', '/session/refresh']);
+    expect(utilities.sort()).toEqual(['/api/kiosk-checkins', '/card-media/[slot]', '/manifest.webmanifest', '/session/refresh']);
+    const feed = read('app/cashier/api/kiosk-checkins/route.ts');
+    expect(feed).toMatch(/export async function GET\(/);
+    expect(feed).not.toMatch(/export async function (POST|PUT|PATCH|DELETE)\(/);
+    expect(feed).toContain('runInCashierSurface');
+    expect(feed).not.toMatch(/searchParams/); // scope comes from the signed session, never the request
     const media = read('app/cashier/card-media/[slot]/route.ts');
     expect(media).toMatch(/export async function POST\(/);
     expect(media).not.toMatch(/export async function (GET|PUT|PATCH|DELETE)\(/);

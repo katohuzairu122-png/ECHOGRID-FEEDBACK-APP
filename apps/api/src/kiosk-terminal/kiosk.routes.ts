@@ -45,6 +45,17 @@ kioskTerminalRoutes.get('/', requirePermission('cashier:manage'), requireBusines
   c.header('Cache-Control', 'no-store');
   return withStaffService(c, async (s) => ok(c, await s.list(c.get('businessId'))));
 });
+/**
+ * NGMP-06: recent kiosk check-ins for staff ("who just identified at the kiosk"), so a person at the counter can serve them through the existing scan and
+ * redemption screens. Read-only and business-wide staff only (a cashier token is on no allow-list for this path). The shared kiosk screen is unchanged and still
+ * shows no customer detail. Declared before `/:id/revoke` so it is never read as an id.
+ */
+kioskTerminalRoutes.get('/checkins', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  const branch = z.uuid().optional().safeParse(new URL(c.req.url).searchParams.get('branchId') ?? undefined);
+  if (!branch.success) throw new AppError('Invalid branch.', 400, 'VALIDATION_ERROR');
+  c.header('Cache-Control', 'private, no-store');
+  return withStaffService(c, async (s) => ok(c, { items: await s.recentCheckins(c.get('businessId'), { branchId: branch.data, now: new Date() }) }));
+});
 kioskTerminalRoutes.post('/', requirePermission('cashier:manage'), requireBusinessWideAccess, async (c) => {
   const body = await parseJsonBody(c.req.raw, registerBody);
   const pepper = pepperOf(c.env);

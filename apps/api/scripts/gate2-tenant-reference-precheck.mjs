@@ -83,6 +83,10 @@ export const SPEC = [
   ['survey_participations', 'consent_grants', 'consent_grant_id', 'NULLABLE_TENANT_DECISION'],
   ['survey_participations', 'survey_campaigns', 'campaign_id', 'NULLABLE_TENANT_DECISION'],
   ['survey_participations', 'surveys', 'survey_id', 'NULLABLE_TENANT_DECISION'],
+  ['tcsa_publications', 'business_segments', 'segment_id', 'GUARDED_BY_TRIGGER'], // TCSA-03 (0199): tcsa_publications_tenant_check_trg rejects a publication whose segment belongs to another business
+  ['tcsa_publications', 'surveys', 'survey_id', 'GUARDED_BY_TRIGGER'], // TCSA-03 (0199): same trigger requires the survey to belong to the publishing business
+  ['tcsa_ticket_redemptions', 'loyalty_purchase_events', 'purchase_id', 'GUARDED_BY_TRIGGER'], // TCSA-05 (0199): tcsa_ticket_redemptions_tenant_check_trg requires the purchase to belong to the same business and to the ticket's customer
+  ['tcsa_ticket_redemptions', 'tcsa_tickets', 'ticket_id', 'GUARDED_BY_TRIGGER'], // TCSA-05 (0199): same trigger requires the ticket of the same business
   ['team_invitations', 'branches', 'branch_id', 'STRAIGHT'],
   ['team_invitations', 'roles', 'role_id', 'STRAIGHT'],
   ['user_business_roles', 'branches', 'branch_id', 'STRAIGHT'],

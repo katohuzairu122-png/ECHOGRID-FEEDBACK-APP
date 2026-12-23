@@ -53,6 +53,9 @@ import { assertRewardCanChange } from './programs/reward-usage.service';
 import { getPurchase, listPurchases } from './programs/purchase-history.service';
 import { previewPurchases, isProgramAvailable } from '@echo-grid-feedback/shared-types';
 import { z } from 'zod';
+import { KioskService, KIOSK_FEED_MAX_AGE_MS } from '../kiosk-terminal/kiosk.service';
+import { isKioskEnabled } from '../kiosk-terminal/kiosk-flag';
+import { signCustomerLookupToken } from './customer-lookup-token';
 import { CustomerLookupService, LOOKUP_PURCHASE_AUDIT } from './customer-lookup.service';
 import { AppError } from '../lib/errors';
 
@@ -413,6 +416,49 @@ loyaltyRoutes.post('/actions/lookup-customer', requirePermission('loyalty:serve'
       if (member) return ok(c, { ...result, card: await decorateStaffCard(c, db, member.card, member.loyaltyAccountId) });
     }
     return ok(c, result);
+  });
+});
+
+// NGMP-06: customers who just identified at a kiosk, for the Serve Customers workspace. Read-only. Scope: the session's branch when it has one (a cashier
+// token or a branch-granted staff member), otherwise the business. Never exposes contact details, never writes a balance.
+loyaltyRoutes.get('/kiosk-checkins', requirePermission('loyalty:serve'), async (c) => {
+  if (!isKioskEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  c.header('Cache-Control', 'private, no-store');
+  return withDb(c, async (db) => {
+    const items = await new KioskService(db).recentCheckins(c.get('businessId'), { now: new Date(), ...(c.get('branchId') ? { branchId: c.get('branchId') } : {}) });
+    return ok(c, { items: items.map(({ customer, ...rest }) => ({ ...rest, displayName: customer.displayName })), windowMs: KIOSK_FEED_MAX_AGE_MS });
+  });
+});
+
+// NGMP-06: opens a kiosk check-in in the EXISTING serving workflow. It re-verifies the check-in (this business, this branch scope, still recent, customer / membership /
+// account still active) and returns exactly the shape of a phone lookup (a signed lookup token bound to this staff user, plus the business-scoped card), so the
+// existing preview / purchase / redemption screens and their server-side validation do the rest. Nothing is written here.
+loyaltyRoutes.post('/actions/resolve-kiosk-checkin', requirePermission('loyalty:serve'), async (c) => {
+  if (!isKioskEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  const { success } = await c.env.LOOKUP_RATE_LIMITER.limit({ key: `${c.get('businessId')}:${c.get('userId')}` });
+  if (!success) throw new AppError('Too many requests. Please try again shortly.', 429, 'RATE_LIMITED');
+  const body = await parseJsonBody(c.req.raw, z.strictObject({ checkinId: z.uuid() }));
+  c.header('Cache-Control', 'no-store');
+  return withDb(c, async (db) => {
+    const gone = () => new AppError('This check-in is no longer available.', 404, 'KIOSK_CHECKIN_UNAVAILABLE');
+    const [item] = await new KioskService(db).recentCheckins(c.get('businessId'), { now: new Date(), checkinId: body.checkinId, ...(c.get('branchId') ? { branchId: c.get('branchId') } : {}) });
+    if (!item) throw gone();
+    const member = await new LoyaltyActionResolver(createRepositories(db), {
+      QR_TOKEN_SECRET: c.env.QR_TOKEN_SECRET,
+      QR_TOKEN_SECRET_PREVIOUS: c.env.QR_TOKEN_SECRET_PREVIOUS,
+    }).cardForMember({ customerId: item.customer.id, businessId: c.get('businessId'), branchId: c.get('branchId') });
+    if (!member) throw gone();
+    c.set('auditMetadata', { action: 'kiosk.checkin_opened', entityType: 'kiosk_checkin', entityId: item.id });
+    const firstName = item.customer.displayName?.trim().split(/\s+/)[0];
+    return ok(c, {
+      lookupToken: await signCustomerLookupToken({ customerId: item.customer.id, businessId: c.get('businessId'), staffUserId: c.get('userId') }, c.env.QR_TOKEN_SECRET),
+      displayName: firstName || 'Member',
+      phoneMasked: '',
+      phoneVerified: true,
+      membershipStatus: 'active',
+      actions: ['VIEW_ALLOWED_MEMBERSHIP_STATE', 'VALIDATE_PURCHASE', 'GRANT_LOYALTY_PROGRESS'],
+      card: await decorateStaffCard(c, db, member.card, member.loyaltyAccountId),
+    });
   });
 });
 

@@ -4,6 +4,7 @@ import { RedemptionScheduleNotice } from '@/components/loyalty-programmes/redemp
 import { useActionState, useEffect, useRef, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import taskStyles from '@/components/cashier/cashier-task.module.css';
+import { KioskCheckinsPanel } from '@/components/kiosk/kiosk-checkins-panel';
 import { QrCameraScanner } from '@/components/qr-camera-scanner';
 import { staffUnifiedQrAction, type StaffQrState } from '@/lib/actions/unified-qr';
 import { Button, Input, Label } from '@/components/ui';
@@ -18,6 +19,7 @@ export function StaffQrMenu({
   serveAction = staffUnifiedQrAction,
   presentation = 'shared',
   branchCountryCode = null,
+  kioskCheckinsEndpoint,
 }: {
   contexts: { branchId: string | null; branchName: string | null }[];
   /** The cashier app passes its own wrapper, which runs the same action under the cashier credentials. */
@@ -25,6 +27,8 @@ export function StaffQrMenu({
   presentation?: 'shared' | 'cashier';
   /** CASHIER-CX-02K: the authorized branch's ISO alpha-2 country, the default of the phone country selector. */
   branchCountryCode?: string | null;
+  /** NGMP-06: where the Recent kiosk check-ins panel reads from. Omitted: no panel. */
+  kioskCheckinsEndpoint?: string;
 }) {
   const [served, action, pending] = useActionState(serveAction, {});
   // CASHIER-CX-02F: Back and Serve Next clear the customer. The server state object that was current is set aside, so nothing of it renders.
@@ -32,6 +36,9 @@ export function StaffQrMenu({
   const state: StaffQrState = served === cleared ? {} : served;
   const t = useTranslations('loyalty.staff.serve');
   const formRef = useRef<HTMLFormElement>(null);
+  const kioskFormRef = useRef<HTMLFormElement>(null);
+  const kioskIdRef = useRef<HTMLInputElement>(null);
+  const [selectedBranch, setSelectedBranch] = useState<string>(contexts[0]?.branchId ?? '');
   const tokenRef = useRef<HTMLInputElement>(null);
   const identifierSource = useRef<HTMLInputElement>(null);
   const counter = presentation === 'cashier';
@@ -111,6 +118,7 @@ export function StaffQrMenu({
               id="branchId"
               name="branchId"
               defaultValue={state.branchId ?? contexts[0]?.branchId ?? ''}
+              onChange={(event) => setSelectedBranch(event.currentTarget.value)}
               className="w-full rounded border p-3"
             >
               {contexts.map((context) => (
@@ -159,6 +167,24 @@ export function StaffQrMenu({
               {scanner}
             </section>
             {lookup}
+            {kioskCheckinsEndpoint ? (
+              <div className="min-w-0 md:col-span-2">
+                <KioskCheckinsPanel
+                  key={`${kioskCheckinsEndpoint}:${selectedBranch}`}
+                  endpoint={kioskCheckinsEndpoint}
+                  branchId={selectedBranch || null}
+                  businessKey={selectedBranch}
+                  disabled={pending}
+                  onOpen={(id) => { if (kioskIdRef.current) kioskIdRef.current.value = id; kioskFormRef.current?.requestSubmit(); }}
+                />
+                {/* Opens the check-in through the same action as every other identification, so nothing else about serving changes. */}
+                <form ref={kioskFormRef} action={action} hidden>
+                  <input type="hidden" name="operation" value="kiosk-checkin" />
+                  <input ref={kioskIdRef} type="hidden" name="checkinId" defaultValue="" />
+                  <input type="hidden" name="branchId" value={selectedBranch} />
+                </form>
+              </div>
+            ) : null}
           </div>
         )
       ) : <>{scanner}{lookup}</>}
@@ -415,7 +441,7 @@ function LookupMenu({
   return (
     <div className="space-y-4">
       <p className="text-sm text-neutral-600">
-        <bdi dir="ltr">{lookup.phoneMasked}</bdi> · {t('identified')}
+        {lookup.phoneMasked ? <><bdi dir="ltr">{lookup.phoneMasked}</bdi> · </> : null}{t('identified')}
       </p>
       {lookup.phoneVerified ? null : (
         <p role="note" className="text-sm font-medium text-amber-700">{t('phoneUnverifiedNotice')}</p>
