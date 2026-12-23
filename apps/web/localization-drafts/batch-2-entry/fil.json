@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "Hindi ito makumpleto ngayon.",
           "unavailableNow": "Hindi ito available sa iyo ngayon."
-        }
+        },
+        "navLabel": "Mga alok"
       }
     },
     "staff": {

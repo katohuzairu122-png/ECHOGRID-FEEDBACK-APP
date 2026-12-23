@@ -1018,6 +1018,7 @@
   "dashboard.campaigns.errors.entitlement": "Your plan does not include this, or its allowance is used up.",
   "dashboard.campaigns.errors.unavailable": "Could not publish right now. Nothing was saved.",
   "dashboard.campaigns.errors.noBusiness": "No business selected.",
+  "dashboard.campaigns.nav": "Member campaigns",
   "branches.title": "Branches",
   "branches.newButton": "+ New branch",
   "branches.emptyTitle": "No branches yet",

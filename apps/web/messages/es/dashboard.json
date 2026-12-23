@@ -947,6 +947,7 @@
       "entitlement": "Tu plan no incluye esto, o ya se agotó su cupo.",
       "unavailable": "No se pudo publicar ahora. No se guardó nada.",
       "noBusiness": "No hay ningún negocio seleccionado."
-    }
+    },
+    "nav": "Campañas para miembros"
   }
 }

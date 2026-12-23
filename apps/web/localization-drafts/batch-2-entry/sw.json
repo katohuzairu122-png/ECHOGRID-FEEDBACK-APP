@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "Haikuweza kukamilika sasa.",
           "unavailableNow": "Hii haipatikani kwako kwa sasa."
-        }
+        },
+        "navLabel": "Ofa"
       }
     },
     "staff": {

@@ -1542,7 +1542,8 @@
       "errors": {
         "unavailable": "تعذّر إكمال ذلك الآن.",
         "unavailableNow": "هذا غير متاح لك حاليًا."
-      }
+      },
+      "navLabel": "العروض"
     }
   },
   "programmes": {

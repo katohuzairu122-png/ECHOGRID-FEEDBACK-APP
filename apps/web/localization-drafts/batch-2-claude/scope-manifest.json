@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2541,
+  "sourceKeysInNamespaces": 2542,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,10 +35,10 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2473,
+  "inScope": 2474,
   "byBatch": {
     "b1-shared-ui": 336,
-    "b2-dashboard": 683,
+    "b2-dashboard": 684,
     "b3-branches": 187,
     "b4-landing": 320,
     "b5-platform": 750,
@@ -2397,6 +2397,11 @@
     },
     {
       "key": "dashboard.campaigns.intro",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.nav",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },

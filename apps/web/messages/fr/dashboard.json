@@ -947,6 +947,7 @@
       "entitlement": "Votre formule n'inclut pas cette fonction, ou son quota est épuisé.",
       "unavailable": "Publication impossible pour le moment. Rien n'a été enregistré.",
       "noBusiness": "Aucun établissement sélectionné."
-    }
+    },
+    "nav": "Campagnes pour les membres"
   }
 }

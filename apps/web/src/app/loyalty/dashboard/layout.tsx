@@ -1,3 +1,4 @@
+import { isTcsaWebEnabled } from '@/lib/tcsa-web-flag';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getCustomerToken, hasCustomerSession } from '@/lib/customer-session';
@@ -49,6 +50,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
   const guide = await getTranslations('loyalty.guidance');
   const discovery = await getTranslations('common.discovery.customer');
   const settings = await getTranslations('loyalty.customer.settings');
+  const offers = await getTranslations('loyalty.customer.offers');
   // UGS-01D: My Loyalty, Discover, Community, Messages, Activity, Profile and Settings, then the remaining destinations. Routes are unchanged.
   const items: WorkspaceNavItem[] = [
     {
@@ -79,6 +81,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
     { href: '/loyalty/dashboard/settings', label: settings('title'), icon: 'settings' },
     { href: '/loyalty/dashboard/qr', label: shell('qr'), icon: 'qr' },
     { href: '/loyalty/dashboard/surveys', label: shell('surveys'), icon: 'chart' },
+    ...(isTcsaWebEnabled() ? [{ href: '/loyalty/dashboard/offers', label: offers('navLabel'), icon: 'gift' as const }] : []),
     { href: '/loyalty/dashboard/settlements', label: shell('settlements'), icon: 'gift' },
     { href: HELP_ROUTES.customer, label: guide('launcher.center'), icon: 'check' },
     { href: '/support', label: shell('support'), icon: 'chat' },

@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "Tekisobose kumalirizibwa kati.",
           "unavailableNow": "Kino tekiriwo gy'oli kati."
-        }
+        },
+        "navLabel": "Ebiweebwayo"
       }
     },
     "staff": {

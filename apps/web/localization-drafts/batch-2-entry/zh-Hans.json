@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "目前无法完成此操作。",
           "unavailableNow": "此项目前对您不可用。"
-        }
+        },
+        "navLabel": "优惠"
       }
     },
     "staff": {

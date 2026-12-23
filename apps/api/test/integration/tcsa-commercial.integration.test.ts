@@ -31,7 +31,7 @@ describe.skipIf(!process.env.DATABASE_URL)('TCSA-01..08 commercial campaigns (in
   async function member(label: string, business: string) {
     const c = await repos.customers.create({ phone: `+1557${Math.floor(Math.random() * 1e9)}${Date.now() % 1000}`, fullName: `Full ${label}` } as never);
     const m = await repos.customerMemberships.create({ customerId: c.id, businessId: business, status: 'active' as never, onboardingSource: 'integration_test', onboardingReference: 'auto' });
-    const a = (await admin.query('INSERT INTO loyalty_accounts (customer_id, business_id, status, points) VALUES ($1, $2, $3, 0) RETURNING id', [c.id, business, 'active'])).rows[0].id as string;
+    const a = (await admin.query('INSERT INTO loyalty_accounts (customer_id, business_id, membership_id, status, points) VALUES ($1, $2, $3, $4, 0) RETURNING id', [c.id, business, m.id, 'active'])).rows[0].id as string;
     cust[label] = c.id; cust[`${label}:membership`] = m.id; cust[`${label}:account`] = a;
   }
   async function purchase(label: string, business: string, branch: string | null, amount: string, at: Date, status = 'confirmed') {
@@ -189,6 +189,43 @@ describe.skipIf(!process.env.DATABASE_URL)('TCSA-01..08 commercial campaigns (in
       await purchase('bob', bizA, branchA, '5.000', new Date(T0.getTime() + 1500));
       await svc.activate(cust.bob!, bobTicket);
       await expect(svc.redeem(bizA, bobTicket, good)).rejects.toMatchObject({ code: 'REDEMPTION_DENIED' });
+    });
+
+    it('cashier counter: lists only the identified customer\'s active tickets at this branch; redeems only against that customer\'s purchase at that branch; same locked redeem', async () => {
+      const bobTicket = (await admin.query('SELECT id FROM tcsa_tickets WHERE publication_id = $1 AND customer_id = $2', [pub, cust.bob])).rows[0].id as string;
+      expect((await svc.activeTicketsAtCounter(bizA, branchA, cust.bob!)).map((t) => t.id)).toEqual([bobTicket]);
+      expect(await svc.activeTicketsAtCounter(bizA, branchA2, cust.bob!)).toEqual([]); // branch not in the campaign terms
+      expect(await svc.activeTicketsAtCounter(bizA, branchA, cust.cy!)).toEqual([]); // another customer sees nothing
+      expect(await svc.activeTicketsAtCounter(bizB, branchA, cust.bob!)).toEqual([]); // another business sees nothing
+      const good = await purchase('bob', bizA, branchA, '9.000', new Date(T0.getTime() + 4000));
+      const otherBranch = await purchase('bob', bizA, branchA2, '9.000', new Date(T0.getTime() + 4000));
+      const annsPurchase = await purchase('ann', bizA, branchA, '9.000', new Date(T0.getTime() + 4000));
+      await expect(svc.redeemAtCounter(bizA, branchA, cust.ann!, bobTicket, good)).rejects.toMatchObject({ status: 404 }); // not the identified customer's ticket
+      await expect(svc.redeemAtCounter(bizA, branchA, cust.bob!, bobTicket, annsPurchase)).rejects.toMatchObject({ status: 404 }); // someone else's purchase
+      await expect(svc.redeemAtCounter(bizA, branchA, cust.bob!, bobTicket, otherBranch)).rejects.toMatchObject({ status: 404 }); // purchase at another branch
+      await expect(svc.redeemAtCounter(bizB, branchA, cust.bob!, bobTicket, good)).rejects.toMatchObject({ status: 404 });
+      const [r1, r2] = await Promise.allSettled([svc.redeemAtCounter(bizA, branchA, cust.bob!, bobTicket, good), svc2.redeemAtCounter(bizA, branchA, cust.bob!, bobTicket, good)]);
+      expect([r1, r2].filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+      expect(await svc.activeTicketsAtCounter(bizA, branchA, cust.bob!)).toEqual([]); // redeemed tickets leave the list
+      const tx = (await admin.query('SELECT count(*)::int AS n FROM loyalty_transactions WHERE loyalty_account_id = $1', [cust['bob:account']])).rows[0].n;
+      expect(tx).toBe(0);
+    });
+
+    it('own-segment audience: visible and claimable only by current segment members of that business; segment contents are never returned', async () => {
+      const everyone = (await admin.query("INSERT INTO business_segments (business_id, name, rules, created_by) VALUES ($1,'all','[{\"field\":\"visitCount\",\"op\":\"gte\",\"value\":0}]',$2) RETURNING id", [bizA, owner])).rows[0].id as string;
+      const nobody = (await admin.query("INSERT INTO business_segments (business_id, name, rules, created_by) VALUES ($1,'none','[{\"field\":\"pointsBalance\",\"op\":\"gte\",\"value\":999999999}]',$2) RETURNING id", [bizA, owner])).rows[0].id as string;
+      const inPub = crypto.randomUUID(); const outPub = crypto.randomUUID();
+      const roomy = new TcsaService(appDbOf(buildDb(admin)), clock, [{ planId: 'growth', capabilities: ['campaign_publish'], limits: { campaign_publish: 50 } }]); // earlier tests used this period's small allowance
+      await roomy.publish(bizA, owner, { publicationId: inPub, audience: 'segment', segmentId: everyone, campaign: campaign({ quantity: 5 }) });
+      await roomy.publish(bizA, owner, { publicationId: outPub, audience: 'segment', segmentId: nobody, campaign: campaign({ quantity: 5 }) });
+      const seen = (await svc.visibleToCustomer(cust.dee!)).map((p) => p.id);
+      expect(seen).toContain(inPub);
+      expect(seen).not.toContain(outPub);
+      expect(JSON.stringify(await svc.visibleToCustomer(cust.dee!))).not.toMatch(/segment/i);
+      expect((await svc.visibleToCustomer(cust.outsider!)).map((p) => p.id)).not.toContain(inPub); // not a member of the business
+      await expect(svc.claim(cust.dee!, outPub)).rejects.toMatchObject({ status: 404 });
+      await expect(svc.claim(cust.outsider!, inPub)).rejects.toMatchObject({ status: 404 });
+      expect(await svc.claim(cust.dee!, inPub)).toMatchObject({ state: 'claimed' });
     });
 
     it('a lapsed or downgraded business stops NEW claims and visibility; earned tickets and records remain', async () => {

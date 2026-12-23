@@ -2471,5 +2471,6 @@
   "dashboard.campaigns.errors.forbidden": "ক্যাম্পেইন প্রকাশ করার অনুমতি আপনার নেই।",
   "dashboard.campaigns.errors.entitlement": "আপনার প্ল্যানে এটি নেই, অথবা এর সীমা শেষ হয়ে গেছে।",
   "dashboard.campaigns.errors.unavailable": "এখন প্রকাশ করা গেল না। কিছু সংরক্ষিত হয়নি।",
-  "dashboard.campaigns.errors.noBusiness": "কোনো ব্যবসা নির্বাচন করা হয়নি।"
+  "dashboard.campaigns.errors.noBusiness": "কোনো ব্যবসা নির্বাচন করা হয়নি।",
+  "dashboard.campaigns.nav": "সদস্য ক্যাম্পেইন"
 }

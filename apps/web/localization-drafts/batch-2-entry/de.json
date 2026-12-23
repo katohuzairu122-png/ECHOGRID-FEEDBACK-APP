@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "Das ließ sich derzeit nicht abschließen.",
           "unavailableNow": "Das ist für Sie derzeit nicht verfügbar."
-        }
+        },
+        "navLabel": "Angebote"
       }
     },
     "staff": {

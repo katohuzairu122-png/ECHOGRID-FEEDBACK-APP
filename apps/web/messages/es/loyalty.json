@@ -1542,7 +1542,8 @@
       "errors": {
         "unavailable": "No se pudo completar ahora.",
         "unavailableNow": "Esto no está disponible para ti ahora."
-      }
+      },
+      "navLabel": "Ofertas"
     }
   },
   "programmes": {

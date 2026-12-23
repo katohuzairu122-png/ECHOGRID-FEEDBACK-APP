@@ -2471,5 +2471,6 @@
   "dashboard.campaigns.errors.forbidden": "Sie dürfen keine Kampagnen veröffentlichen.",
   "dashboard.campaigns.errors.entitlement": "Ihr Tarif enthält das nicht, oder das Kontingent ist aufgebraucht.",
   "dashboard.campaigns.errors.unavailable": "Veröffentlichung derzeit nicht möglich. Es wurde nichts gespeichert.",
-  "dashboard.campaigns.errors.noBusiness": "Kein Unternehmen ausgewählt."
+  "dashboard.campaigns.errors.noBusiness": "Kein Unternehmen ausgewählt.",
+  "dashboard.campaigns.nav": "Mitgliederkampagnen"
 }

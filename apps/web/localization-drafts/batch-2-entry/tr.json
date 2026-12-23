@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "Şu anda tamamlanamadı.",
           "unavailableNow": "Bu şu anda sizin için kullanılamıyor."
-        }
+        },
+        "navLabel": "Teklifler"
       }
     },
     "staff": {

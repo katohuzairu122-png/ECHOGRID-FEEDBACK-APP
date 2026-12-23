@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "अभी यह पूरा नहीं हो सका।",
           "unavailableNow": "यह अभी आपके लिए उपलब्ध नहीं है।"
-        }
+        },
+        "navLabel": "ऑफ़र"
       }
     },
     "staff": {

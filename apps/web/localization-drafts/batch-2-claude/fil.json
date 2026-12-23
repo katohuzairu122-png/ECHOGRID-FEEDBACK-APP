@@ -2471,5 +2471,6 @@
   "dashboard.campaigns.errors.forbidden": "Hindi ka pinapayagang maglathala ng mga kampanya.",
   "dashboard.campaigns.errors.entitlement": "Hindi kasama sa plano mo ito, o naubos na ang limitasyon.",
   "dashboard.campaigns.errors.unavailable": "Hindi makapaglathala ngayon. Walang nai-save.",
-  "dashboard.campaigns.errors.noBusiness": "Walang napiling negosyo."
+  "dashboard.campaigns.errors.noBusiness": "Walang napiling negosyo.",
+  "dashboard.campaigns.nav": "Mga kampanya para sa miyembro"
 }

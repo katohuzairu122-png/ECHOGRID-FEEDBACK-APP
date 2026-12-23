@@ -2471,5 +2471,6 @@
   "dashboard.campaigns.errors.forbidden": "آپ کو مہمات شائع کرنے کی اجازت نہیں ہے۔",
   "dashboard.campaigns.errors.entitlement": "آپ کے پلان میں یہ شامل نہیں، یا اس کی حد ختم ہو چکی ہے۔",
   "dashboard.campaigns.errors.unavailable": "ابھی شائع نہیں ہو سکی۔ کچھ محفوظ نہیں ہوا۔",
-  "dashboard.campaigns.errors.noBusiness": "کوئی کاروبار منتخب نہیں کیا گیا۔"
+  "dashboard.campaigns.errors.noBusiness": "کوئی کاروبار منتخب نہیں کیا گیا۔",
+  "dashboard.campaigns.nav": "ممبر مہمات"
 }

@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "Tidak dapat diselesaikan sekarang.",
           "unavailableNow": "Ini tidak tersedia untuk Anda saat ini."
-        }
+        },
+        "navLabel": "Penawaran"
       }
     },
     "staff": {

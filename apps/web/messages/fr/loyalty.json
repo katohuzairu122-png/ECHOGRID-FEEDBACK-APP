@@ -1542,7 +1542,8 @@
       "errors": {
         "unavailable": "Impossible de terminer l'opération pour le moment.",
         "unavailableNow": "Cette option n'est pas disponible pour vous actuellement."
-      }
+      },
+      "navLabel": "Offres"
     }
   },
   "programmes": {
