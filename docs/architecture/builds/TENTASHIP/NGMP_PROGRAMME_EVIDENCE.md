@@ -91,3 +91,25 @@ The PG18 integration job on 2e45cc81 failed one test: `runtime-role-security` re
 - Routes: `/platform/announcements` (list, draft, edit draft, audience, publish, withdraw) and `/business-announcements` (list, mark read).
 - Tests (local): 8 route authorization-matrix tests (401, 403 for support, billing and no role on all six routes, publish closed for every non-"true" control value, 400 before data access) and 5 PostgreSQL integration tests (non-owner administrator cannot publish and nothing is delivered; owner publishes to exactly the matching businesses with rules pinned; per-business read state and isolation; no double publish, no edit after publish, withdrawal removes it; a customer segment cannot be targeted). Route sweep, API type check (including test config) and lint pass.
 - Not built: the PCC communications screen and business inbox UI (and their locale strings), customer-facing distribution beyond the existing MEDIA-01 official posts, e-mail or push fan-out, scheduled publishing. Customers receive official content only through the existing MEDIA-01 path, untouched.
+
+## NGMP-10 — Consolidated acceptance and programme closure
+
+Status words are strict: implemented, tested, CI verified, merged, deployed, activated, accepted. Nothing below is deployed, activated or accepted.
+
+| Block | Delivered | Merged | Not delivered (reason) |
+|---|---|---|---|
+| NGMP-01 | Inventory and gap register | PR 1020 | none |
+| NGMP-02 | Platform segments backend (migration 0196) | PR 1020 | PCC screen (needs 12-locale strings and an Owner placement decision) |
+| NGMP-03 | Platform announcements backend (migration 0197), business inbox API | PR 1021 | PCC and business inbox screens (same reason) |
+| NGMP-04 | Business saved segments, `saved_segment` campaign audience (migration 0198) | PR 1022 | in-app channel (three Owner decisions recorded) |
+| NGMP-05 | Automation boundary guards over the existing engine | PR 1023 | platform-scope workflows (four Owner decisions recorded) |
+| NGMP-06 | Business-wide read, branch-scoped serving read model, hand-off into the existing lookup workflow, Serve Customers panel (dashboard and Cashier app), 12 locales | PR 1024 (CI pending) | browser-level mobile/desktop checks |
+| NGMP-07 | zod-free locale and guidance helpers; median first-load JS −13.9% (−20.4% since programme start), lab | PR 1025 (CI pending) | further splitting of the 10 routes that still load zod from client forms |
+| NGMP-08 | Authority reconciliation test over every NGMP route | PR 1025 | none |
+| NGMP-09 | Kiosk window-read index (migration 0199), 8.1 to 2.8 ms at 100k rows locally | merged with PR 1023 via PR 1026 | INP, LCP, API latency under load (no field or load-test environment used) |
+
+Verification evidence this block (local): API full unit suite 443 files / 6,110 tests pass; web full unit suite 404 files / 3,335 tests pass; NGMP-06 integration 6 pass and the kiosk integration 9 pass on a disposable local PG16; tsc and eslint clean on touched packages; `next build` passes. Guards updated deliberately (each listed in its PR): cashier allow-list (13 routes), cashier route tree (one utility), reviewed loyalty GET list (`/kiosk-checkins`).
+
+Acceptance list from the NGMP-06 directive, mapped to evidence: feature flag disabled (boundary test: generic 404 on `/kiosk-terminals/checkins`; the two serving routes 404 after authentication when `KIOSK_ENABLED` is off, panel hides on 404); unauthorized and unauthenticated (boundary and reconciliation tests); cross-tenant and cross-branch (integration: tenant isolation, branch filter, hand-off scope); cashier assigned-branch (branch from the signed session, route ignores any branch parameter); owner and manager (business-wide read kept behind `loyalty:accounts:view`, kiosk management page unchanged); expired check-ins and inactive memberships (integration); duplicate check-ins, replay and device revocation (existing kiosk integration tests, unchanged); mobile and desktop responsiveness (component test for wrapping and RTL only; no browser run); existing workflow integration (the check-in opens the phone-lookup state, so preview/purchase/redemption validation is the existing one); no unauthorized balance or ledger mutation (integration: balance and transaction count unchanged; neither route writes).
+
+Open Owner gates (nothing was done about them): apply migrations 0195 to 0199 to a shared database; production or staging deployment; `KIOSK_ENABLED` and communications activation; the in-app channel decisions; platform-scope automation decisions; PCC screens for segments and announcements; production go-live of Report-an-issue.
