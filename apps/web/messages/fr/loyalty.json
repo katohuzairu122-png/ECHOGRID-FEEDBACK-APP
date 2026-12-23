@@ -232,7 +232,8 @@
         "lookupThrottled": "Trop de recherches sans résultat. Patientez quelques minutes ou scannez le code QR du client.",
         "lookupCap": "La limite des achats saisis par téléphone est atteinte. Scannez plutôt le code QR du client.",
         "phoneCountryCode": "Saisissez le numéro avec l’indicatif du pays, par exemple +15551234567.",
-        "unrecognizedInput": "Scannez un code QR ou saisissez un numéro de téléphone."
+        "unrecognizedInput": "Scannez un code QR ou saisissez un numéro de téléphone.",
+        "checkinUnavailable": "Cet enregistrement n’est plus disponible. Recherchez le client."
       },
       "lookup": {
         "identified": "Identifié par téléphone",
@@ -302,7 +303,18 @@
         "handOver": "Remettre",
         "expires": "À utiliser avant le {date}"
       },
-      "cameraPolicy": "La caméra est bloquée sur cette page par les paramètres de sécurité de l’application. Rechargez la page ou ouvrez le scanner depuis le menu, puis réessayez."
+      "cameraPolicy": "La caméra est bloquée sur cette page par les paramètres de sécurité de l’application. Rechargez la page ou ouvrez le scanner depuis le menu, puis réessayez.",
+      "kioskCheckins": {
+        "title": "Enregistrements récents à la borne",
+        "refresh": "Actualiser",
+        "loading": "Chargement des enregistrements…",
+        "error": "Impossible de charger les enregistrements. Nouvelle tentative.",
+        "empty": "Aucun enregistrement récent à la borne.",
+        "unnamed": "Client",
+        "memberTier": "Membre",
+        "points": "{points} points",
+        "rewards": "Récompenses disponibles : {count}"
+      }
     }
   },
   "customer": {

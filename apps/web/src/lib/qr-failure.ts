@@ -11,6 +11,7 @@ export type StaffQrErrorKind =
   | 'lookupExpired'
   | 'lookupThrottled'
   | 'lookupCap'
+  | 'checkinUnavailable'
   | 'phoneCountryCode'
   | 'unrecognizedInput'
   | 'other';
@@ -24,6 +25,7 @@ export function classifyQrFailure(err: unknown): StaffQrErrorKind {
   if (err.code === 'LOOKUP_PURCHASE_CAP_REACHED') return 'lookupCap';
   if (err.code === 'MEMBER_NOT_FOUND') return 'memberNotFound';
   if (err.code === 'LOOKUP_EXPIRED') return 'lookupExpired';
+  if (err.code === 'KIOSK_CHECKIN_UNAVAILABLE') return 'checkinUnavailable';
   if (err.status === 429) return 'rateLimited';
   if (err.code === 'CUSTOMER_QR_NOT_FOUND') return 'invalidQr';
   if (err.code === 'BRANCH_ACCESS_DENIED' || err.code === 'NOT_A_MEMBER') return 'branch';

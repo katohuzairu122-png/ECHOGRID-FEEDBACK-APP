@@ -104,6 +104,20 @@ describe.skipIf(!process.env.DATABASE_URL)('NGMP-06 staff view of recent kiosk c
     expect((await svc.recentCheckins(bizA, { now: later(60_000) })).map((i) => i.customer.id)).not.toContain(cust.gone);
   });
 
+  it('opening one check-in by id (the serving-workflow handoff) is limited to the caller\'s business, branch scope and recency window', async () => {
+    await member('handoff', bizA, { points: 80 });
+    await checkin(termA, 'handoff', later(5000));
+    const [item] = await svc.recentCheckins(bizA, { now: later(60_000), branchId: branchA });
+    const id = (await svc.recentCheckins(bizA, { now: later(60_000), branchId: branchA })).find((i) => i.customer.id === cust.handoff)!.id;
+    expect(item).toBeDefined();
+    expect(await svc.recentCheckins(bizA, { now: later(60_000), branchId: branchA, checkinId: id })).toHaveLength(1);
+    expect(await svc.recentCheckins(bizA, { now: later(60_000), checkinId: id })).toHaveLength(1); // business-wide caller
+    expect(await svc.recentCheckins(bizA, { now: later(60_000), branchId: branchA2, checkinId: id })).toEqual([]); // another branch's cashier
+    expect(await svc.recentCheckins(bizB, { now: later(60_000), checkinId: id })).toEqual([]); // another business
+    expect(await svc.recentCheckins(bizA, { now: later(KIOSK_FEED_MAX_AGE_MS + 60_000), checkinId: id })).toEqual([]); // expired
+    expect(await svc.recentCheckins(bizA, { now: later(60_000), checkinId: crypto.randomUUID() })).toEqual([]); // unknown
+  });
+
   it('exposes no contact detail or full name', async () => {
     const text = JSON.stringify(await svc.recentCheckins(bizA, { now: later(60_000) }));
     expect(text).not.toMatch(/\+1556|phone|email|Full /i);

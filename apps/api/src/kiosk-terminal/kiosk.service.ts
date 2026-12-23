@@ -109,7 +109,7 @@ export class KioskService {
    * Read-only; never writes a ledger entry and never redeems. Tenant-bound (the caller's business), newest first, limited to the last KIOSK_FEED_MAX_AGE_MS.
    * Only customers whose membership and loyalty account are still active are listed; a revoked, suspended or erased customer disappears at once.
    */
-  async recentCheckins(businessId: string, opts: { branchId?: string | undefined; now: Date; limit?: number | undefined }): Promise<KioskCheckinFeedItem[]> {
+  async recentCheckins(businessId: string, opts: { branchId?: string | undefined; now: Date; limit?: number | undefined; checkinId?: string | undefined }): Promise<KioskCheckinFeedItem[]> {
     const limit = Math.min(Math.max(opts.limit ?? KIOSK_FEED_LIMIT, 1), KIOSK_FEED_LIMIT);
     const since = new Date(opts.now.getTime() - KIOSK_FEED_MAX_AGE_MS);
     const result = await this.db.execute(sql`
@@ -126,6 +126,7 @@ export class KioskService {
         LEFT JOIN loyalty_tiers ti ON ti.id = a.tier_id AND NOT ti.is_deleted
        WHERE k.business_id = ${businessId}::uuid AND k.created_at >= ${since} AND k.created_at <= ${opts.now}
          ${opts.branchId ? sql`AND k.branch_id = ${opts.branchId}::uuid` : sql``}
+         ${opts.checkinId ? sql`AND k.id = ${opts.checkinId}::uuid` : sql``}
        ORDER BY k.customer_id, k.created_at DESC`);
     const rows = (result.rows as Array<{ id: string; created_at: Date | string; terminal_label: string; branch_id: string; customer_id: string; display_name: string | null; points: number; tier_name: string | null; redeemable: number }>)
       .map((r) => ({

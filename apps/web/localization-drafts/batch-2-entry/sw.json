@@ -1535,7 +1535,8 @@
           "lookupThrottled": "Utafutaji mwingi haukupata mwanachama. Subiri dakika chache au changanua msimbo wa QR wa mteja.",
           "lookupCap": "Kikomo cha ununuzi unaorekodiwa kwa nambari ya simu kimefikiwa. Badala yake changanua msimbo wa QR wa mteja.",
           "phoneCountryCode": "Andika nambari ya simu pamoja na msimbo wa nchi, kwa mfano +15551234567.",
-          "unrecognizedInput": "Changanua msimbo wa QR au andika nambari ya simu."
+          "unrecognizedInput": "Changanua msimbo wa QR au andika nambari ya simu.",
+          "checkinUnavailable": "Usajili huu haupatikani tena. Tafuta mteja badala yake."
         },
         "lookup": {
           "identified": "Ametambuliwa kwa nambari ya simu",
@@ -1605,6 +1606,17 @@
           "back": "Rudi",
           "serveNext": "Mhudumie mteja anayefuata",
           "amountInvalid": "Weka kiasi sahihi kwa {currency} kwa tarakimu za desimali za sarafu hiyo."
+        },
+        "kioskCheckins": {
+          "title": "Usajili wa hivi karibuni kwenye kioski",
+          "refresh": "Onyesha upya",
+          "loading": "Inapakia usajili…",
+          "error": "Usajili haukuweza kupakiwa. Inajaribu tena.",
+          "empty": "Hakuna usajili wa hivi karibuni kwenye kioski.",
+          "unnamed": "Mteja",
+          "memberTier": "Mwanachama",
+          "points": "Pointi {points}",
+          "rewards": "Zawadi zinazopatikana: {count}"
         }
       },
       "redeem": {
