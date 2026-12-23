@@ -12,6 +12,7 @@ import { businessSubscriptions } from '../db/schema/business-subscriptions';
 import { subscriptionPlans } from '../db/schema/subscription-plans';
 import { consentGrants } from '../db/schema/consent-grants';
 import { communicationCampaigns, communicationDeliveries, communicationPolicies, communicationSuppressions } from '../db/schema/communications';
+import { BusinessSegmentService } from './segment.service';
 import { RfmConfigService } from '../customer-intelligence/rfm-config.service';
 import { AppError } from '../lib/errors';
 import type { PlanEntitlements } from '../entitlements/entitlement-gate';
@@ -54,6 +55,7 @@ export class CommunicationService {
       if (e instanceof CampaignInputError) throw new AppError(e.message, 422, 'CAMPAIGN_INVALID');
       throw e;
     }
+    if (input.audience.kind === 'saved_segment') await new BusinessSegmentService(this.db).assertUsable(businessId, input.audience.segmentId);
     const [row] = await this.db.insert(communicationCampaigns).values({ businessId, name: input.name, channel: input.channel, subject: input.subject, body: input.body, audience: input.audience as unknown as Record<string, unknown>, createdBy: actor }).returning();
     return row!;
   }
@@ -122,6 +124,7 @@ export class CommunicationService {
       const rows = await this.db.select({ id: businessCustomerMemberships.customerId }).from(businessCustomerMemberships).where(and(eq(businessCustomerMemberships.businessId, businessId), eq(businessCustomerMemberships.status, 'active')));
       return dedupeRecipients(rows.map((r) => r.id));
     }
+    if (audience.kind === 'saved_segment') return dedupeRecipients(await new BusinessSegmentService(this.db).memberIds(businessId, audience.segmentId, now));
     const { customers } = await new RfmConfigService(this.db).evaluateActive(businessId, now);
     return dedupeRecipients(customers.filter((c) => c.result.segment === audience.segment).map((c) => c.customerId));
   }
