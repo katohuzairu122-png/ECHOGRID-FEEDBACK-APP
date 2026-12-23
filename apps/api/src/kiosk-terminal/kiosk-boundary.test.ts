@@ -29,8 +29,15 @@ describe('kiosk capability boundary', () => {
     expect(different).toEqual([]);
   });
   it('kiosk paths are a generic 404 when the flag is off, whatever the credential', async () => {
-    for (const [m, p] of [['POST', '/api/v1/kiosk/checkin'], ['GET', '/api/v1/kiosk-terminals'], ['POST', '/api/v1/kiosk-terminals']] as const) {
+    for (const [m, p] of [['POST', '/api/v1/kiosk/checkin'], ['GET', '/api/v1/kiosk-terminals'], ['GET', '/api/v1/kiosk-terminals/checkins'], ['POST', '/api/v1/kiosk-terminals']] as const) {
       for (const v of [undefined, 'false', 'TRUE', '1']) expect((await call(m, p, { authorization: kiosk }, { KIOSK_ENABLED: v, KIOSK_CREDENTIAL_PEPPER: 'p'.repeat(40) })).status).toBe(404);
+    }
+  });
+  it('NGMP-06: the staff-workspace kiosk check-in routes refuse an unauthenticated or kiosk-credential request, flag on or off', async () => {
+    for (const flag of [undefined, 'true']) {
+      for (const [m, p] of [['GET', '/api/v1/loyalty/kiosk-checkins'], ['POST', '/api/v1/loyalty/actions/resolve-kiosk-checkin']] as const) {
+        for (const headers of [{}, { authorization: kiosk }] as const) expect((await call(m, p, headers, { KIOSK_ENABLED: flag, KIOSK_CREDENTIAL_PEPPER: 'p'.repeat(40) })).status).toBe(401);
+      }
     }
   });
   it('with the flag on, a missing or wrong-scheme credential is a generic 401 and never reaches the database', async () => {

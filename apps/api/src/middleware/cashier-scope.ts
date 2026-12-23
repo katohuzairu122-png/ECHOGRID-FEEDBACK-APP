@@ -30,6 +30,18 @@ export const CASHIER_ALLOWED_ROUTES: readonly CashierRoute[] = [
     label: 'POST /loyalty/actions/resolve-customer',
   },
   {
+    // NGMP-06: the branch-scoped list of customers who just identified at a kiosk, and opening one of them in the SAME serving workflow. Both need
+    // `loyalty:serve`, are flag-gated (404 while KIOSK_ENABLED is off), never write a balance, and are limited to the session's branch.
+    method: 'GET',
+    pattern: /^\/loyalty\/kiosk-checkins$/,
+    label: 'GET /loyalty/kiosk-checkins',
+  },
+  {
+    method: 'POST',
+    pattern: /^\/loyalty\/actions\/resolve-kiosk-checkin$/,
+    label: 'POST /loyalty/actions/resolve-kiosk-checkin',
+  },
+  {
     method: 'POST',
     pattern: /^\/loyalty\/actions\/lookup-customer$/,
     label: 'POST /loyalty/actions/lookup-customer',

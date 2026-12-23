@@ -19,6 +19,15 @@ export const KIOSK_DUPLICATE_WINDOW_MS = 10 * 60_000;
 export const MAX_TERMINALS_PER_BUSINESS = 50;
 const NONCE = /^[A-Za-z0-9_-]{16,64}$/;
 
+/** What STAFF see about a recent check-in at the counter. Staff-only surface: the shared kiosk screen itself still shows an opaque reference and nothing else. */
+export interface KioskCheckinFeedItem {
+  id: string; checkedInAt: string; terminalLabel: string; branchId: string;
+  customer: { id: string; displayName: string | null };
+  points: number; tierName: string | null; redeemableRewardCount: number;
+}
+export const KIOSK_FEED_MAX_AGE_MS = 15 * 60_000;
+export const KIOSK_FEED_LIMIT = 50;
+
 export interface KioskPrincipal { terminalId: string; businessId: string; branchId: string }
 /** What a staff user may see of a terminal: never the credential hash. */
 export type TerminalView = Omit<typeof kioskTerminals.$inferSelect, 'credentialHash'>;
@@ -93,5 +102,37 @@ export class KioskService {
       throw e;
     }
     return { recorded: true, displayRef: await displayRef(principal.businessId, customer.id) };
+  }
+
+  /**
+   * Recent check-ins for staff, so the person at the counter can serve a customer who just identified at the kiosk through the EXISTING scan and redemption screens.
+   * Read-only; never writes a ledger entry and never redeems. Tenant-bound (the caller's business), newest first, limited to the last KIOSK_FEED_MAX_AGE_MS.
+   * Only customers whose membership and loyalty account are still active are listed; a revoked, suspended or erased customer disappears at once.
+   */
+  async recentCheckins(businessId: string, opts: { branchId?: string | undefined; now: Date; limit?: number | undefined; checkinId?: string | undefined }): Promise<KioskCheckinFeedItem[]> {
+    const limit = Math.min(Math.max(opts.limit ?? KIOSK_FEED_LIMIT, 1), KIOSK_FEED_LIMIT);
+    const since = new Date(opts.now.getTime() - KIOSK_FEED_MAX_AGE_MS);
+    const result = await this.db.execute(sql`
+      SELECT DISTINCT ON (k.customer_id) k.id, k.created_at, t.label AS terminal_label, k.branch_id, c.id AS customer_id, c.display_name,
+             a.points, ti.name AS tier_name,
+             (SELECT count(*)::int FROM loyalty_rewards r
+               WHERE r.business_id = k.business_id AND NOT r.is_deleted AND r.status = 'active' AND r.type = 'points'
+                 AND r.points_cost IS NOT NULL AND r.points_cost <= a.points AND (r.branch_id IS NULL OR r.branch_id = k.branch_id)) AS redeemable
+        FROM kiosk_checkins k
+        JOIN kiosk_terminals t ON t.id = k.terminal_id AND t.business_id = k.business_id
+        JOIN customers c ON c.id = k.customer_id AND c.status = 'active' AND c.deleted_at IS NULL AND c.anonymized_at IS NULL
+        JOIN business_customer_memberships m ON m.customer_id = k.customer_id AND m.business_id = k.business_id AND m.status = 'active' AND NOT m.is_deleted
+        JOIN loyalty_accounts a ON a.customer_id = k.customer_id AND a.business_id = k.business_id AND a.status = 'active' AND NOT a.is_deleted
+        LEFT JOIN loyalty_tiers ti ON ti.id = a.tier_id AND NOT ti.is_deleted
+       WHERE k.business_id = ${businessId}::uuid AND k.created_at >= ${since} AND k.created_at <= ${opts.now}
+         ${opts.branchId ? sql`AND k.branch_id = ${opts.branchId}::uuid` : sql``}
+         ${opts.checkinId ? sql`AND k.id = ${opts.checkinId}::uuid` : sql``}
+       ORDER BY k.customer_id, k.created_at DESC`);
+    const rows = (result.rows as Array<{ id: string; created_at: Date | string; terminal_label: string; branch_id: string; customer_id: string; display_name: string | null; points: number; tier_name: string | null; redeemable: number }>)
+      .map((r) => ({
+        id: r.id, checkedInAt: new Date(r.created_at).toISOString(), terminalLabel: r.terminal_label, branchId: r.branch_id,
+        customer: { id: r.customer_id, displayName: r.display_name }, points: Number(r.points), tierName: r.tier_name, redeemableRewardCount: Number(r.redeemable),
+      }));
+    return rows.sort((x, y) => (x.checkedInAt < y.checkedInAt ? 1 : x.checkedInAt > y.checkedInAt ? -1 : 0)).slice(0, limit);
   }
 }
