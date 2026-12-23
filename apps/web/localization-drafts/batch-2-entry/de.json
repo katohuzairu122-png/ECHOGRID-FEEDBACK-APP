@@ -1527,7 +1527,12 @@
           "unavailable": "Das ließ sich derzeit nicht abschließen.",
           "unavailableNow": "Das ist für Sie derzeit nicht verfügbar."
         },
-        "navLabel": "Angebote"
+        "navLabel": "Angebote",
+        "product": {
+          "promo": "Aktionspreis {amount}",
+          "regular": "Normalpreis {amount}",
+          "limit": "Limit pro Kunde: {count}"
+        }
       }
     },
     "staff": {
@@ -1665,6 +1670,19 @@
           "applied": "Ticket angewendet. Rabatt {discount}; der Kunde zahlt {payable}.",
           "denied": "Dieses Ticket kann auf diesen Kauf nicht angewendet werden.",
           "unavailable": "Tickets konnten nicht geprüft werden. Versuchen Sie es erneut."
+        },
+        "productPromos": {
+          "title": "Produktaktionen",
+          "note": "Sie bestätigen, was der Kunde gekauft hat. Das Unternehmen trägt den Rabatt; Punkte ändern sich nicht.",
+          "price": "Aktionspreis {promo} pro Einheit (normal {regular})",
+          "units": "Gekaufte Einheiten",
+          "remaining": "Für diesen Kunden noch verfügbare Einheiten: {count}",
+          "confirm": "Verkauf bestätigen und Aktion anwenden",
+          "confirming": "Wird bestätigt…",
+          "done": "Verkauf bestätigt. Rabatt {discount}; der Kunde zahlt {payable}.",
+          "exhausted": "Für diesen Kunden oder diese Kampagne sind keine Aktionseinheiten mehr übrig.",
+          "denied": "Diese Aktion kann auf diesen Verkauf nicht angewendet werden.",
+          "unavailable": "Aktionen konnten nicht geprüft werden. Versuchen Sie es erneut."
         }
       },
       "redeem": {

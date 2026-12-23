@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithIntl as render } from '@/test-utils';
 
-vi.mock('@/lib/actions/unified-qr', () => ({ staffUnifiedQrAction: vi.fn() }));
+vi.mock('@/lib/actions/unified-qr', () => ({ staffUnifiedQrAction: vi.fn(), productOffersAction: vi.fn(async () => ({ status: 'off' })), counterTicketsAction: vi.fn(async () => ({ status: 'off' })) }));
 vi.mock('@/lib/qr-decode', () => ({ readPixels: vi.fn(), decodeImageData: vi.fn() }));
 import type { staffUnifiedQrAction, StaffQrState } from '@/lib/actions/unified-qr';
 import { StaffQrMenu } from './staff-qr-menu';

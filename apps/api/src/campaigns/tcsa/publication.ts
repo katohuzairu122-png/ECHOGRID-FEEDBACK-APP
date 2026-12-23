@@ -3,7 +3,7 @@ export type Audience='business'|'community'|'network'|'public'|'segment';
 export type Publication={id:string;merchantId:string;audience:Audience;segmentId?:string;surveyId?:string;campaign?:CampaignDefinition};
 export interface PublicationTransaction {
   authorize(actorId:string,merchantId:string):Promise<boolean>;
-  consumeApprovedQuota(merchantId:string,capability:'survey_publish'|'campaign_publish'|'combined_campaign',key:string):Promise<boolean>;
+  consumeApprovedQuota(merchantId:string,capability:'survey_publish'|'campaign_publish'|'combined_campaign'|'product_promotion',key:string):Promise<boolean>;
   ownsSurvey(merchantId:string,surveyId:string):Promise<boolean>;
   ownsSegment(merchantId:string,segmentId:string):Promise<boolean>;
   insertImmutable(p:Publication):Promise<void>;
@@ -19,7 +19,7 @@ export async function publish(store:PublicationStore,actorId:string,input:Public
  if(p.surveyId&&!await tx.ownsSurvey(p.merchantId,p.surveyId))throw Error('survey_not_found');
  if(p.segmentId&&!await tx.ownsSegment(p.merchantId,p.segmentId))throw Error('segment_not_found');
  for(const r of p.campaign?.terms.rules??[])if(r.surveyId&&!await tx.ownsSurvey(p.merchantId,r.surveyId))throw Error('survey_not_found');
- const capability=p.surveyId&&p.campaign?'combined_campaign':p.campaign?'campaign_publish':'survey_publish';
+ const capability=p.campaign?.template==='product_promotion'?'product_promotion':p.surveyId&&p.campaign?'combined_campaign':p.campaign?'campaign_publish':'survey_publish';
  if(!await tx.consumeApprovedQuota(p.merchantId,capability,p.id))throw Error('entitlement_denied');
  await tx.insertImmutable(p);await tx.enqueueInPlatform(p);return p;
  });

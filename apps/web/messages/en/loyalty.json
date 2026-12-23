@@ -325,6 +325,19 @@
         "applied": "Ticket applied. Discount {discount}; customer pays {payable}.",
         "denied": "This ticket cannot be applied to this purchase.",
         "unavailable": "Tickets could not be checked. Try again."
+      },
+      "productPromos": {
+        "title": "Product promotions",
+        "note": "You confirm what the customer bought. The business funds the discount; points are not changed.",
+        "price": "Promotional price {promo} each (normal {regular})",
+        "units": "Units bought",
+        "remaining": "Units still available for this customer: {count}",
+        "confirm": "Confirm sale and apply promotion",
+        "confirming": "Confirming…",
+        "done": "Sale confirmed. Discount {discount}; customer pays {payable}.",
+        "exhausted": "No promotional units are left for this customer or this campaign.",
+        "denied": "This promotion cannot be applied to this sale.",
+        "unavailable": "Promotions could not be checked. Try again."
       }
     }
   },
@@ -1554,7 +1567,12 @@
         "unavailable": "Could not complete that right now.",
         "unavailableNow": "This is not available to you right now."
       },
-      "navLabel": "Offers"
+      "navLabel": "Offers",
+      "product": {
+        "promo": "Promotional price {amount}",
+        "regular": "Normal price {amount}",
+        "limit": "Limit per customer: {count}"
+      }
     }
   },
   "programmes": {

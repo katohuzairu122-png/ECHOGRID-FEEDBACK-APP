@@ -1527,7 +1527,12 @@
           "unavailable": "Hindi ito makumpleto ngayon.",
           "unavailableNow": "Hindi ito available sa iyo ngayon."
         },
-        "navLabel": "Mga alok"
+        "navLabel": "Mga alok",
+        "product": {
+          "promo": "Presyong pang-promosyon {amount}",
+          "regular": "Karaniwang presyo {amount}",
+          "limit": "Limitasyon bawat customer: {count}"
+        }
       }
     },
     "staff": {
@@ -1665,6 +1670,19 @@
           "applied": "Nailapat ang tiket. Diskwento {discount}; magbabayad ang customer ng {payable}.",
           "denied": "Hindi mailalapat ang tiket na ito sa pagbiling ito.",
           "unavailable": "Hindi masuri ang mga tiket. Subukan ulit."
+        },
+        "productPromos": {
+          "title": "Mga promosyon ng produkto",
+          "note": "Ikaw ang kumukumpirma sa binili ng customer. Ang negosyo ang gumagastos sa diskwento; walang nagbabago sa puntos.",
+          "price": "Presyong pang-promosyon {promo} bawat isa (karaniwan {regular})",
+          "units": "Mga yunit na binili",
+          "remaining": "Mga yunit na available pa para sa customer na ito: {count}",
+          "confirm": "Kumpirmahin ang benta at ilapat ang promosyon",
+          "confirming": "Kinukumpirma…",
+          "done": "Nakumpirma ang benta. Diskwento {discount}; magbabayad ang customer ng {payable}.",
+          "exhausted": "Wala nang natitirang yunit na pang-promosyon para sa customer na ito o sa kampanyang ito.",
+          "denied": "Hindi mailalapat ang promosyong ito sa benta na ito.",
+          "unavailable": "Hindi masuri ang mga promosyon. Subukan ulit."
         }
       },
       "redeem": {

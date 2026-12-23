@@ -59,6 +59,15 @@ tcsaRoutes.post('/tickets/:id/redeem', requirePermission('loyalty:serve'), async
   return ok(c, result);
 });
 
+const reverseBody = z.strictObject({ reason: z.string().trim().min(1).max(300) });
+tcsaRoutes.post('/product-sales/:id/reverse', requirePermission('loyalty:serve'), async (c) => {
+  const saleId = uuidParam(c.req.param('id'));
+  const { reason } = await parseJsonBody(c.req.raw, reverseBody);
+  const result = await withService(c, (s) => s.reverseProductSale(c.get('businessId'), c.get('userId'), saleId, reason));
+  c.set('auditMetadata', { action: 'tcsa.product_sale_reversed', entityType: 'tcsa_product_sale', entityId: saleId });
+  return ok(c, result);
+});
+
 type CustomerEnv = { Bindings: Bindings; Variables: CustomerAuthVariables };
 /** Customer routes: signed-in customer only; the customer id comes from the session, never from the request. */
 export const tcsaCustomerRoutes = new Hono<CustomerEnv>();

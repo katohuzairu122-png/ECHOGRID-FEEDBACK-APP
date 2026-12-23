@@ -46,6 +46,8 @@ const EXPECTED_ALLOWED = [
   'POST /api/v1/loyalty/actions/resolve-kiosk-checkin',
   'POST /api/v1/loyalty/actions/customer-tickets',
   'POST /api/v1/loyalty/actions/redeem-ticket',
+  'POST /api/v1/loyalty/actions/customer-product-offers',
+  'POST /api/v1/loyalty/actions/confirm-product-sale',
   'POST /api/v1/loyalty/actions/resolve-customer',
   'POST /api/v1/loyalty/redemptions/:code/confirm',
   'POST /api/v1/staff-quality-reports',
@@ -59,7 +61,7 @@ describe('cashier route allow-list (exact, default deny)', () => {
     ] as const) expect(isCashierRouteAllowed(method, path), `${method} ${path}`).toBe(false);
   });
 
-  it('has exactly the fifteen listed routes (nine counter routes, the CX-02C read-only purchase preview, the QUALITY-01 report submission, the two NGMP-06 read-only kiosk check-in routes, and the two TCSA counter ticket routes) (the onboarding-invite issuer is NOT a cashier function)', () => {
+  it('has exactly the seventeen listed routes (nine counter routes, the CX-02C read-only purchase preview, the QUALITY-01 report submission, the two NGMP-06 read-only kiosk check-in routes, the two TCSA counter ticket routes and the two TCSA-06-R01 product promotion routes) (the onboarding-invite issuer is NOT a cashier function)', () => {
     expect(CASHIER_ALLOWED_ROUTES.map((r) => r.label).sort()).toEqual(
       EXPECTED_ALLOWED.map((s) => s.replace('/api/v1', '')).sort(),
     );
@@ -188,7 +190,7 @@ describe('route introspection: no registered route is reachable by a cashier tok
     expect(routes.some((r) => r.path.startsWith('/api/v1/billing'))).toBe(true);
   });
 
-  it('allows exactly the fifteen listed routes and nothing else', () => {
+  it('allows exactly the seventeen listed routes and nothing else', () => {
     const allowed = routes
       .filter((r) =>
         isCashierRouteAllowed(
