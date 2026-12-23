@@ -1932,6 +1932,24 @@
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "platform_announcement_recipients": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "NGMP-03 per-business delivery rows written once at publication; a business marks its own copy read; no delete"
+    },
+    "platform_announcements": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "NGMP-03 platform announcements: drafts edited and publication state changed under official authority re-resolved per request; never deleted"
+    },
     "platform_messaging_policy": {
       "class": "RUNTIME",
       "verbs": [

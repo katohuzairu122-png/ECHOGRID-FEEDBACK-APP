@@ -75,6 +75,7 @@ import { platformOperationalInboxRoutes, businessOperationalInboxRoutes } from '
 import { platformBusinessRoutes } from './platform/business-directory.routes';
 import { platformB2bRoutes } from './platform/b2b.routes';
 import { platformCustomerRoutes } from './platform/customer-directory.routes';
+import { platformAnnouncementRoutes, businessAnnouncementRoutes } from './platform/announcements/announcement.routes';
 import { platformSegmentRoutes } from './platform/segments/segment.routes';
 import { platformStaffAccessRoutes } from './platform/staff-access.routes';
 import { platformConfigGovernanceRoutes } from './platform/config-governance.routes';
@@ -380,6 +381,8 @@ api.route('/platform/b2b', platformB2bRoutes);
 api.route('/platform/customers', platformCustomerRoutes);
 // NGMP-02: platform segments (counts only; administrators).
 api.route('/platform/segments', platformSegmentRoutes);
+api.route('/platform/announcements', platformAnnouncementRoutes);
+api.route('/business-announcements', businessAnnouncementRoutes);
 api.route('/platform/staff', platformStaffAccessRoutes);
 api.route('/platform/configuration', platformConfigGovernanceRoutes);
 api.route('/platform/command-centre', platformCommandCentreRoutes);
