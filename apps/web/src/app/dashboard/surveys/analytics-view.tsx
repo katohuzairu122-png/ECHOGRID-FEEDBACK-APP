@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
 import type { SurveyAnalyticsDto, SurveyCampaignSummaryDto, SurveyLoad } from '@/lib/business-surveys-types';
+import { FormatSummaryView } from '@/components/surveys/format-summary';
 import { CampaignPicker } from './campaign-picker';
 import { percentOrDash, SurveyFallback } from './survey-fallback';
 
@@ -77,11 +78,13 @@ function AnalyticsBody({ a }: { a: SurveyAnalyticsDto }) {
       <Card>
         <CardHeader><CardTitle>{t('analytics.perQuestion')}</CardTitle><CardDescription>{t('analytics.perQuestionHint')}</CardDescription></CardHeader>
         <CardContent className="flex flex-col gap-5">
+          {a.summaryTruncated ? <p className="text-xs text-neutral-600" data-testid="summary-truncated">{t('formats.summary.truncated')}</p> : null}
           {a.questions.map((q) => (
             <section key={q.key} aria-label={q.label} className="flex flex-col gap-2" data-testid={`question-${q.key}`}>
               <h3 className="text-sm font-semibold text-neutral-900">{q.label}</h3>
-              <p className="text-xs text-neutral-600">{t('analytics.answered', { count: q.answered })}{q.average !== null ? ` · ${t('analytics.average', { value: q.average })}` : ''}</p>
-              {q.distribution.length > 0 ? <Bars label={q.label} items={q.distribution.map((d) => ({ label: d.option, value: d.count }))} /> : null}
+              <p className="text-xs text-neutral-600">{t('analytics.answered', { count: q.answered })}{q.average !== null && !a.format ? ` · ${t('analytics.average', { value: q.average })}` : ''}</p>
+              {a.format && q.summary ? <FormatSummaryView summary={q.summary} label={q.label} /> : null}
+              {!(a.format && q.summary) && q.distribution.length > 0 ? <Bars label={q.label} items={q.distribution.map((d) => ({ label: d.option, value: d.count }))} /> : null}
             </section>
           ))}
         </CardContent>

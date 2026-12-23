@@ -5,6 +5,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { BusinessNetworkRoleDenied } from './role-denied';
 import { getActiveBusiness } from '@/lib/business';
 import { ApiError, apiFetch } from '@/lib/api-client';
+import { isExpectedB2bGate } from './network-read-gate';
 import { getMyAccess } from '@/lib/permissions';
 import { managementGate } from '@/lib/workspace-guard';
 import { loadB2bTermsBridge } from '@/lib/legal/business-agreement-api';
@@ -114,15 +115,10 @@ function pageHref(
   return '/dashboard/network?' + params.toString();
 }
 
-const EXPECTED_GATES = new Set(['B2B_PARTICIPATION_REQUIRED', 'B2B_VERIFICATION_REQUIRED', 'ENTITLEMENT_REQUIRED']);
-function isExpectedGate(error: unknown): boolean {
-  return error instanceof ApiError && error.status === 403 && typeof error.code === 'string' && EXPECTED_GATES.has(error.code);
-}
-
 async function maybe<T>(
   path: string,
   businessId: string,
-  options: { allowNotFound?: boolean } = {},
+  options: { allowNotFound?: boolean; extraGates?: readonly string[] } = {},
 ): Promise<ReadResult<T>> {
   try {
     return { data: await apiFetch<T>(path, { businessId }), unavailable: false, gate: null };
@@ -131,7 +127,7 @@ async function maybe<T>(
     const expectedAbsence = options.allowNotFound === true && error instanceof ApiError && error.status === 404;
     // Terms, verification and participation are REQUIRED before most reads; the API answers those with a stable 403 code. That is the
     // restriction working, not a data outage, so it is not reported as "temporarily unavailable" (the restriction itself is shown elsewhere).
-    const gate = isExpectedGate(error) ? (error as ApiError).code ?? null : null;
+    const gate = isExpectedB2bGate(error, options.extraGates) ? error.code : null;
     return { data: null, unavailable: !expectedAbsence && gate === null, gate };
   }
 }
@@ -205,7 +201,7 @@ export default async function BusinessNetworkPage({
     maybe<Page<Request>>(`/b2b/partnership-requests/outgoing?limit=20&offset=${outgoingOffset}`, business.id),
     maybe<Page<Partnership>>(`/b2b/partnerships?limit=20&offset=${partnershipOffset}`, business.id),
     maybe<Page<Notice>>(`/b2b/notifications?limit=20&offset=${notificationOffset}`, business.id),
-    hasCommercial && access.permissions.has('b2b:message') ? maybe<{ data: Unread[] }>('/b2b/unread', business.id) : NOT_READ,
+    hasCommercial && access.permissions.has('b2b:message') ? maybe<{ data: Unread[] }>('/b2b/unread', business.id, { extraGates: ['B2B_ACCESS_DENIED'] }) : NOT_READ,
     maybe<{ data: Category[] }>('/b2b/categories', business.id),
   ]);
   // B2B-ACTIVATION-01 (01H): name every section whose read failed, so a failed request is never mistaken for "nothing to show".

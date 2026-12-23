@@ -3315,6 +3315,158 @@
         "join": "Ziyaret ettiğiniz bir işletmeye katılın",
         "joinHint": "Tezgâhtaki QR kodunu tarayın veya katılım bağlantısını açın."
       }
+    },
+    "surveyFormats": {
+      "gallery": {
+        "heading": "Anket biçimi seçin",
+        "hint": "Öğrenmek istediğinize en uygun yanıt deneyimini seçin. Her anket tek bir biçim kullanır.",
+        "step": "Biçim"
+      },
+      "multiple_choice": {
+        "name": "Çoktan seçmeli",
+        "description": "İnsanların tek bir yanıt seçmesini sağlayın."
+      },
+      "yes_no": {
+        "name": "Evet / Hayır",
+        "description": "Hızlı bir ikili yanıt toplayın."
+      },
+      "rating_scale": {
+        "name": "Derecelendirme ölçeği",
+        "description": "Bir görüşü ölçek üzerinde ölçün."
+      },
+      "open_ended": {
+        "name": "Açık uçlu",
+        "description": "Yazılı geri bildirim toplayın."
+      },
+      "checklist": {
+        "name": "Onay listesi",
+        "description": "İnsanların birden çok yanıt seçmesini sağlayın."
+      },
+      "visual_reaction": {
+        "name": "Görsel tepki",
+        "description": "Hızlı bir his veya tepkiyi yakalayın."
+      },
+      "ranking": {
+        "name": "Sıralama",
+        "description": "İnsanların en çok neyi tercih ettiğini bulun."
+      },
+      "defaults": {
+        "yes": "Evet",
+        "no": "Hayır",
+        "notSure": "Emin değilim",
+        "ratingLow": "Çok kötü",
+        "ratingHigh": "Mükemmel",
+        "rankTop": "En çok tercih edilen",
+        "rankBottom": "En az tercih edilen",
+        "reaction1": "Çok memnuniyetsiz",
+        "reaction2": "Memnuniyetsiz",
+        "reaction3": "Nötr",
+        "reaction4": "Memnun",
+        "reaction5": "Çok memnun"
+      },
+      "editor": {
+        "questionN": "Soru {n}",
+        "required": "Zorunlu",
+        "addQuestion": "Soru ekle",
+        "removeQuestion": "Soruyu kaldır",
+        "moveUp": "Yukarı taşı",
+        "moveDown": "Aşağı taşı",
+        "optionN": "Seçenek {n}",
+        "addOption": "Seçenek ekle",
+        "removeOption": "Kaldır",
+        "randomize": "Seçenekleri rastgele sırayla göster",
+        "labelYes": "Evet etiketi",
+        "labelNo": "Hayır etiketi",
+        "includeNotSure": "Nötr bir “emin değilim” yanıtı ekle",
+        "labelNotSure": "Emin değilim etiketi",
+        "min": "En düşük değer",
+        "max": "En yüksek değer",
+        "step": "Adım",
+        "lowLabel": "Alt uç etiketi",
+        "highLabel": "Üst uç etiketi",
+        "display": "Görünüm",
+        "displayNumber": "Sayılar",
+        "displayStar": "Yıldızlar",
+        "mode": "Yanıt uzunluğu",
+        "modeShort": "Kısa metin",
+        "modeLong": "Uzun metin",
+        "minLength": "En az karakter",
+        "maxLength": "En çok karakter",
+        "placeholder": "Yer tutucu (isteğe bağlı)",
+        "minSelections": "En az seçim",
+        "maxSelections": "En çok seçim",
+        "reactionHint": "Her tepkinin bir resmi ve bir metin etiketi vardır. Etiket her zaman gösterilir ve sesli okunur; anlam hiçbir zaman yalnızca resme bağlı değildir.",
+        "symbol": "Resim",
+        "reactionLabel": "Etiket {n}",
+        "addReaction": "Tepki ekle",
+        "rankAll": "Katılımcılar tüm seçenekleri sıralar",
+        "maxRanked": "Sıralanacak en üst seçenek sayısı",
+        "topLabel": "Üst uç etiketi",
+        "bottomLabel": "Alt uç etiketi"
+      },
+      "issue": {
+        "formatRequired": "Bir anket biçimi seçin.",
+        "generic": "Bu sorunun ayarlarını kontrol edin",
+        "textRequired": "Soruyu yazın",
+        "labelRequired": "Her seçeneğin bir etiketi olmalı",
+        "optionsDuplicate": "Seçenekler birbirinden farklı olmalı",
+        "notSureLabelRequired": "“Emin değilim” yanıtının etiketini yazın",
+        "maxAboveMin": "En yüksek değer en düşüğün üzerinde olmalı",
+        "stepNotAligned": "Adım, aralığı eşit bölmeli",
+        "pointsRange": "Bir ölçek 2 ile 10 nokta arasında olmalı",
+        "starsIncompatible": "Yıldızlar için ölçek 1’den başlamalı, adım 1 olmalı ve en fazla 7’ye çıkmalı",
+        "maxBelowMin": "En çok değeri en azdan düşük olamaz",
+        "shortTooLong": "Kısa metin 300 karakterle sınırlıdır",
+        "selectionsExceedOptions": "Seçimler seçenek sayısını aşamaz",
+        "partialNeedsFewer": "Yalnızca en üstteki seçenekleri sıralatmak için seçenek sayısından küçük bir sayı seçin",
+        "questionRef": "soru {n}"
+      },
+      "respond": {
+        "required": "Zorunlu",
+        "optional": "İsteğe bağlı",
+        "previewBlocked": "Önizlemeyi görmek için işaretli ayarları tamamlayın.",
+        "charCount": "{count} / {max}",
+        "scalePoint": "{value} / {max}",
+        "rankTop": "Üst: {label}",
+        "rankTopDefault": "İlk tercihinizi en üste koyun.",
+        "rankBottom": "Alt: {label}",
+        "rankTopN": "Yalnızca ilk {count} tercihiniz sayılır.",
+        "rankPosition": "{total} içinde {position}. sıra",
+        "rankNotCounted": "Sayılmaz",
+        "moveUp": "{option} seçeneğini yukarı taşı",
+        "moveDown": "{option} seçeneğini aşağı taşı",
+        "rankConfirm": "Bu sırayı kullan",
+        "rankConfirmed": "Sıra kaydedildi",
+        "rankSet": "Sıralamanız gönderilecek.",
+        "rankNotSet": "Okları kullanın veya gösterilen sırayı onaylayın.",
+        "selectedOfMax": "{max} seçimden {count} tanesi seçildi",
+        "selectedCount": "{count} seçildi",
+        "selectAtLeast": "en az {min} seçin"
+      },
+      "summary": {
+        "noData": "Henüz yanıt yok.",
+        "multiNote": "{count} katılımcı. Birden çok yanıta izin verildiği için yüzdelerin toplamı %100’ü aşabilir.",
+        "choiceNote": "{count} yanıt. Yüzdeler verilen yanıtlar üzerinden hesaplanır.",
+        "unlisted": "{count} yanıt, artık listelenmeyen bir seçenekle eşleşti.",
+        "mean": "Ortalama",
+        "median": "Medyan",
+        "sample": "Yanıtlar",
+        "showingLatest": "{total} yanıttan en son {shown} tanesi gösteriliyor.",
+        "option": "Seçenek",
+        "meanRank": "Ortalama sıra",
+        "timesRanked": "Sıralanma sayısı",
+        "positionN": "{n}. sıra",
+        "rankMethod": "Yöntem: {count} sıralama üzerinden ortalama sıra. Her katılımcı seçenekleri sıralar; 1. sıra “{top}” olur. Daha düşük ortalama sıra, üste daha yakın demektir. Bir katılımcının sıralamadığı seçenek, ortalamasına dahil edilmez.",
+        "rankTopDefault": "en çok tercih edilen",
+        "rankPartial": "Katılımcılar yalnızca en üstteki seçeneklerini sıraladı; bu nedenle sıralama sayısı seçeneğe göre değişir.",
+        "truncated": "Bir seferde özetlenebilecekten fazla yanıt var. Bu rakamlar yalnızca en son yanıtları anlatır.",
+        "textRedacted": "Tek tek yanıtlar, yanıt iznini gerektiren Yanıtlar bölümünde gösterilir.",
+        "textRedactedLink": "Yanıtları aç"
+      },
+      "nav": {
+        "create": "Anket oluştur",
+        "insights": "Analizler"
+      }
     }
   },
   "messaging": {

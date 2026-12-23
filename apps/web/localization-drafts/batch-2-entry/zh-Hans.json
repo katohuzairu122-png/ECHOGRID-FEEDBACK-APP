@@ -3315,6 +3315,158 @@
         "join": "加入你常去的商家",
         "joinHint": "在柜台扫描其二维码，或打开其加入链接。"
       }
+    },
+    "surveyFormats": {
+      "gallery": {
+        "heading": "选择调查格式",
+        "hint": "选择最适合您想了解内容的作答方式。每份调查使用一种格式。",
+        "step": "格式"
+      },
+      "multiple_choice": {
+        "name": "单选题",
+        "description": "让人们选择一个答案。"
+      },
+      "yes_no": {
+        "name": "是 / 否",
+        "description": "快速收集二选一的回答。"
+      },
+      "rating_scale": {
+        "name": "评分量表",
+        "description": "用量表衡量意见。"
+      },
+      "open_ended": {
+        "name": "开放式问答",
+        "description": "收集书面反馈。"
+      },
+      "checklist": {
+        "name": "多选清单",
+        "description": "让人们选择多个答案。"
+      },
+      "visual_reaction": {
+        "name": "表情反应",
+        "description": "捕捉快速的感受或反应。"
+      },
+      "ranking": {
+        "name": "排序",
+        "description": "找出人们最偏好的选项。"
+      },
+      "defaults": {
+        "yes": "是",
+        "no": "否",
+        "notSure": "不确定",
+        "ratingLow": "非常差",
+        "ratingHigh": "非常好",
+        "rankTop": "最喜欢",
+        "rankBottom": "最不喜欢",
+        "reaction1": "非常不满意",
+        "reaction2": "不满意",
+        "reaction3": "一般",
+        "reaction4": "满意",
+        "reaction5": "非常满意"
+      },
+      "editor": {
+        "questionN": "问题 {n}",
+        "required": "必答",
+        "addQuestion": "添加问题",
+        "removeQuestion": "删除问题",
+        "moveUp": "上移",
+        "moveDown": "下移",
+        "optionN": "选项 {n}",
+        "addOption": "添加选项",
+        "removeOption": "删除",
+        "randomize": "按随机顺序显示选项",
+        "labelYes": "“是”的标签",
+        "labelNo": "“否”的标签",
+        "includeNotSure": "添加中立回答“不确定”",
+        "labelNotSure": "“不确定”的标签",
+        "min": "最小值",
+        "max": "最大值",
+        "step": "步长",
+        "lowLabel": "低端标签",
+        "highLabel": "高端标签",
+        "display": "显示方式",
+        "displayNumber": "数字",
+        "displayStar": "星级",
+        "mode": "回答长度",
+        "modeShort": "短文本",
+        "modeLong": "长文本",
+        "minLength": "最少字符数",
+        "maxLength": "最多字符数",
+        "placeholder": "占位提示（可选）",
+        "minSelections": "最少选择数",
+        "maxSelections": "最多选择数",
+        "reactionHint": "每个表情反应都有图片和文字标签。标签始终显示并可被朗读，因此含义不会只依赖图片。",
+        "symbol": "图片",
+        "reactionLabel": "标签 {n}",
+        "addReaction": "添加反应",
+        "rankAll": "受访者对所有选项排序",
+        "maxRanked": "需排序的前几项数量",
+        "topLabel": "顶端标签",
+        "bottomLabel": "底端标签"
+      },
+      "issue": {
+        "formatRequired": "请选择调查格式。",
+        "generic": "请检查此问题的设置",
+        "textRequired": "请填写问题",
+        "labelRequired": "每个选项都需要标签",
+        "optionsDuplicate": "选项之间必须不同",
+        "notSureLabelRequired": "请填写“不确定”回答的标签",
+        "maxAboveMin": "最大值必须高于最小值",
+        "stepNotAligned": "步长必须能整除范围",
+        "pointsRange": "量表需要 2 到 10 个点",
+        "starsIncompatible": "星级需要从 1 开始、步长为 1、最多 7 的量表",
+        "maxBelowMin": "最大值不能低于最小值",
+        "shortTooLong": "短文本最多 300 个字符",
+        "selectionsExceedOptions": "选择数量不能超过选项数量",
+        "partialNeedsFewer": "若只对靠前的选项排序，请选择小于选项总数的数字",
+        "questionRef": "问题 {n}"
+      },
+      "respond": {
+        "required": "必答",
+        "optional": "选答",
+        "previewBlocked": "请完成标出的设置以查看预览。",
+        "charCount": "{count} / {max}",
+        "scalePoint": "第 {value} 档，共 {max} 档",
+        "rankTop": "顶端：{label}",
+        "rankTopDefault": "请把您的第一选择放在最上面。",
+        "rankBottom": "底端：{label}",
+        "rankTopN": "仅计入您的前 {count} 项。",
+        "rankPosition": "第 {position} 位，共 {total} 位",
+        "rankNotCounted": "不计入",
+        "moveUp": "将“{option}”上移",
+        "moveDown": "将“{option}”下移",
+        "rankConfirm": "使用此顺序",
+        "rankConfirmed": "顺序已保存",
+        "rankSet": "将提交您的排序。",
+        "rankNotSet": "请使用箭头，或确认当前显示的顺序。",
+        "selectedOfMax": "已选 {count}/{max} 项",
+        "selectedCount": "已选 {count} 项",
+        "selectAtLeast": "至少选择 {min} 项"
+      },
+      "summary": {
+        "noData": "暂无回答。",
+        "multiNote": "{count} 位受访者。允许多个答案，因此百分比之和可能超过 100%。",
+        "choiceNote": "{count} 个回答。百分比基于已给出的回答。",
+        "unlisted": "{count} 个回答对应的选项已不在列表中。",
+        "mean": "平均值",
+        "median": "中位数",
+        "sample": "回答",
+        "showingLatest": "显示 {total} 个回答中最新的 {shown} 个。",
+        "option": "选项",
+        "meanRank": "平均名次",
+        "timesRanked": "被排序次数",
+        "positionN": "第 {n} 名",
+        "rankMethod": "方法：基于 {count} 份排序的平均名次。每位受访者为选项排序；第 1 位是“{top}”。平均名次越小越靠前。受访者未排序的选项不计入其平均值。",
+        "rankTopDefault": "最喜欢",
+        "rankPartial": "受访者只对靠前的选项排序，因此各选项的排序份数不同。",
+        "truncated": "回答数量超过一次可汇总的上限。这些数字仅反映最近的回答。",
+        "textRedacted": "单条回答显示在“回答”中，需要回答查看权限。",
+        "textRedactedLink": "打开回答"
+      },
+      "nav": {
+        "create": "创建调查",
+        "insights": "洞察"
+      }
     }
   },
   "messaging": {

@@ -3315,6 +3315,158 @@
         "join": "Jiunge na biashara unayoitembelea",
         "joinHint": "Changanua msimbo wake wa QR kwenye kaunta au fungua kiungo chake cha kujiunga."
       }
+    },
+    "surveyFormats": {
+      "gallery": {
+        "heading": "Chagua muundo wa utafiti",
+        "hint": "Chagua uzoefu wa kujibu unaofaa zaidi kwa unachotaka kujua. Kila utafiti hutumia muundo mmoja.",
+        "step": "Muundo"
+      },
+      "multiple_choice": {
+        "name": "Chaguo nyingi",
+        "description": "Waache watu wachague jibu moja."
+      },
+      "yes_no": {
+        "name": "Ndiyo / Hapana",
+        "description": "Pata jibu la haraka la ndiyo au hapana."
+      },
+      "rating_scale": {
+        "name": "Kipimo cha ukadiriaji",
+        "description": "Pima maoni kwenye kipimo."
+      },
+      "open_ended": {
+        "name": "Jibu huru",
+        "description": "Kusanya maoni yaliyoandikwa."
+      },
+      "checklist": {
+        "name": "Orodha ya kuteua",
+        "description": "Waache watu wachague majibu mengi."
+      },
+      "visual_reaction": {
+        "name": "Mwitikio wa kuona",
+        "description": "Nasa hisia au mwitikio wa haraka."
+      },
+      "ranking": {
+        "name": "Upangaji wa nafasi",
+        "description": "Gundua kile ambacho watu wanapendelea zaidi."
+      },
+      "defaults": {
+        "yes": "Ndiyo",
+        "no": "Hapana",
+        "notSure": "Sina uhakika",
+        "ratingLow": "Mbaya sana",
+        "ratingHigh": "Bora kabisa",
+        "rankTop": "Inapendelewa zaidi",
+        "rankBottom": "Inapendelewa kidogo zaidi",
+        "reaction1": "Hajaridhika kabisa",
+        "reaction2": "Hajaridhika",
+        "reaction3": "Wastani",
+        "reaction4": "Ameridhika",
+        "reaction5": "Ameridhika sana"
+      },
+      "editor": {
+        "questionN": "Swali {n}",
+        "required": "Lazima",
+        "addQuestion": "Ongeza swali",
+        "removeQuestion": "Ondoa swali",
+        "moveUp": "Sogeza juu",
+        "moveDown": "Sogeza chini",
+        "optionN": "Chaguo {n}",
+        "addOption": "Ongeza chaguo",
+        "removeOption": "Ondoa",
+        "randomize": "Onyesha chaguo kwa mpangilio wa nasibu",
+        "labelYes": "Lebo ya ndiyo",
+        "labelNo": "Lebo ya hapana",
+        "includeNotSure": "Ongeza jibu lisiloegemea upande “sina uhakika”",
+        "labelNotSure": "Lebo ya sina uhakika",
+        "min": "Thamani ya chini kabisa",
+        "max": "Thamani ya juu kabisa",
+        "step": "Hatua",
+        "lowLabel": "Lebo ya upande wa chini",
+        "highLabel": "Lebo ya upande wa juu",
+        "display": "Onyesho",
+        "displayNumber": "Namba",
+        "displayStar": "Nyota",
+        "mode": "Urefu wa jibu",
+        "modeShort": "Maandishi mafupi",
+        "modeLong": "Maandishi marefu",
+        "minLength": "Idadi ya chini ya herufi",
+        "maxLength": "Idadi ya juu ya herufi",
+        "placeholder": "Kishikilia nafasi (si lazima)",
+        "minSelections": "Idadi ya chini ya chaguzi",
+        "maxSelections": "Idadi ya juu ya chaguzi",
+        "reactionHint": "Kila mwitikio una picha na lebo ya maandishi. Lebo huonyeshwa na kusomwa kwa sauti kila wakati, kwa hivyo maana haitegemei picha pekee.",
+        "symbol": "Picha",
+        "reactionLabel": "Lebo {n}",
+        "addReaction": "Ongeza mwitikio",
+        "rankAll": "Washiriki hupanga chaguo zote",
+        "maxRanked": "Idadi ya chaguo za juu za kupanga",
+        "topLabel": "Lebo ya kilele",
+        "bottomLabel": "Lebo ya mwisho"
+      },
+      "issue": {
+        "formatRequired": "Chagua muundo wa utafiti.",
+        "generic": "Angalia mipangilio ya swali hili",
+        "textRequired": "Andika swali",
+        "labelRequired": "Kila chaguo linahitaji lebo",
+        "optionsDuplicate": "Chaguo lazima ziwe tofauti",
+        "notSureLabelRequired": "Andika lebo ya jibu la sina uhakika",
+        "maxAboveMin": "Thamani ya juu kabisa lazima iwe zaidi ya ya chini kabisa",
+        "stepNotAligned": "Hatua lazima igawe masafa kwa usawa",
+        "pointsRange": "Kipimo kinahitaji pointi 2 hadi 10",
+        "starsIncompatible": "Nyota zinahitaji kipimo kuanzia 1 kwa hatua ya 1, hadi 7",
+        "maxBelowMin": "Kiwango cha juu hakiwezi kuwa chini ya cha chini",
+        "shortTooLong": "Maandishi mafupi yamewekewa kikomo cha herufi 300",
+        "selectionsExceedOptions": "Chaguzi haziwezi kuzidi idadi ya chaguo",
+        "partialNeedsFewer": "Ili kupanga chaguo za juu pekee, chagua namba ndogo kuliko idadi ya chaguo",
+        "questionRef": "swali {n}"
+      },
+      "respond": {
+        "required": "Lazima",
+        "optional": "Si lazima",
+        "previewBlocked": "Kamilisha mipangilio iliyowekwa alama ili kuona hakikisho.",
+        "charCount": "{count} / {max}",
+        "scalePoint": "{value} kati ya {max}",
+        "rankTop": "Juu: {label}",
+        "rankTopDefault": "Weka chaguo lako la kwanza juu.",
+        "rankBottom": "Chini: {label}",
+        "rankTopN": "Ni {count} zako za juu pekee zitakazohesabiwa.",
+        "rankPosition": "Nafasi {position} kati ya {total}",
+        "rankNotCounted": "Haihesabiwi",
+        "moveUp": "Sogeza {option} juu",
+        "moveDown": "Sogeza {option} chini",
+        "rankConfirm": "Tumia mpangilio huu",
+        "rankConfirmed": "Mpangilio umehifadhiwa",
+        "rankSet": "Mpangilio wako utatumwa.",
+        "rankNotSet": "Tumia mishale, au thibitisha mpangilio unaoonyeshwa.",
+        "selectedOfMax": "{count} kati ya {max} zimechaguliwa",
+        "selectedCount": "{count} zimechaguliwa",
+        "selectAtLeast": "chagua angalau {min}"
+      },
+      "summary": {
+        "noData": "Bado hakuna majibu.",
+        "multiNote": "Washiriki {count}. Majibu mengi yanaruhusiwa, kwa hivyo asilimia zinaweza kujumlisha zaidi ya 100%.",
+        "choiceNote": "Majibu {count}. Asilimia zinatokana na majibu yaliyotolewa.",
+        "unlisted": "Majibu {count} yalilingana na chaguo ambalo halipo tena kwenye orodha.",
+        "mean": "Wastani",
+        "median": "Kati",
+        "sample": "Majibu",
+        "showingLatest": "Inaonyesha majibu {shown} ya hivi karibuni kati ya {total}.",
+        "option": "Chaguo",
+        "meanRank": "Nafasi ya wastani",
+        "timesRanked": "Mara iliyopangwa",
+        "positionN": "Nafasi {n}",
+        "rankMethod": "Mbinu: nafasi ya wastani kwenye mipangilio {count}. Kila mshiriki hupanga chaguo kwa mpangilio; nafasi ya 1 ni “{top}”. Nafasi ya wastani ya chini inamaanisha karibu na juu. Chaguo ambalo mshiriki hakulipanga halijumuishwi kwenye wastani wake.",
+        "rankTopDefault": "inapendelewa zaidi",
+        "rankPartial": "Washiriki walipanga chaguo zao za juu pekee, kwa hivyo idadi ya mipangilio hutofautiana kwa kila chaguo.",
+        "truncated": "Kuna majibu mengi kuliko yanavyoweza kufupishwa kwa mara moja. Takwimu hizi zinaeleza majibu ya hivi karibuni pekee.",
+        "textRedacted": "Majibu ya mtu mmoja mmoja yanaonyeshwa kwenye Majibu, ambayo yanahitaji ruhusa ya majibu.",
+        "textRedactedLink": "Fungua Majibu"
+      },
+      "nav": {
+        "create": "Unda utafiti",
+        "insights": "Maarifa"
+      }
     }
   },
   "messaging": {

@@ -9,8 +9,13 @@ import {
   type BuilderDraft, type BuilderIssue, type BuilderQuestion,
 } from '@/lib/survey-builder';
 import { SURVEY_TEMPLATES, applyTemplate } from '@/lib/survey-templates';
+import { FormatSurveyPreview } from '@/components/surveys/survey-preview';
+import type { SurveyFormatConfig, SurveyFormatId } from '@echo-grid-feedback/shared-types';
+import { FormatGallery } from './format-gallery';
+import { FormatEditor, seededFormatConfig } from './format-editor';
 
-const STEPS = ['identity', 'questions', 'audience', 'distribution', 'preview', 'publication'] as const;
+const STEPS = ['format', 'identity', 'questions', 'audience', 'distribution', 'preview', 'publication'] as const;
+const LEGACY_STEPS = STEPS.filter((s) => s !== 'format');
 type Step = (typeof STEPS)[number];
 const field = 'min-h-11 w-full rounded-md border border-neutral-300 bg-transparent px-3 py-2 text-sm';
 
@@ -19,6 +24,8 @@ export interface WizardInitial {
   name?: string;
   title?: string;
   description?: string;
+  format?: SurveyFormatId;
+  formatConfig?: SurveyFormatConfig;
   questions?: Array<{ label: string; type: BuilderQuestion['type']; required: boolean; options: string[] }>;
 }
 
@@ -33,6 +40,11 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
   const [draft, setDraft] = useState<BuilderDraft>(() => {
     const base = emptyDraft();
+    // SURVEY-01: a new survey (no template, not a legacy survey) is built in format mode; a legacy survey keeps the free-form builder.
+    if (initial?.format && initial.formatConfig) {
+      return { ...base, mode: 'format', format: initial.format, formatConfig: initial.formatConfig, name: initial.name ?? '', title: initial.title ?? '', description: initial.description ?? '' };
+    }
+    if (!initial && !templateId) return { ...base, mode: 'format' };
     if (initial) {
       return {
         ...base, name: initial.name ?? '', title: initial.title ?? '', description: initial.description ?? '',
@@ -50,15 +62,28 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
     setDraft((d) => ({ ...d, name: tt(`${tpl.id}.name`), title: tt(`${tpl.id}.name`), questions: applyTemplate(tpl, (k) => tt(k as never)) }));
   }, [templateId, initial, appliedTemplate, tt]);
 
-  const step: Step = STEPS[stepIndex]!;
+  const formatMode = draft.mode === 'format';
+  const steps = formatMode ? STEPS : LEGACY_STEPS;
+  const tf = useTranslations('loyalty.surveyFormats');
+  const step: Step = steps[stepIndex]!;
   const issues = useMemo(() => validateDraft(draft), [draft]);
   const stepIssues = issues.filter((i) => i.step === step);
   const set = <K extends keyof BuilderDraft>(key: K, value: BuilderDraft[K]) => setDraft((d) => ({ ...d, [key]: value }));
   const setQuestion = (index: number, patch: Partial<BuilderQuestion>) => setDraft((d) => ({ ...d, questions: d.questions.map((q, i) => (i === index ? { ...q, ...patch } : q)) }));
-  const issueText = (i: BuilderIssue) => (t as unknown as (k: string, v?: Record<string, number>) => string)(`builder.issue.${i.code}`, { n: 'index' in i && i.index !== undefined ? i.index + 1 : 0 });
+  const issueText = (i: BuilderIssue) => {
+    if (i.code === 'formatRequired') return tf('issue.formatRequired');
+    if (i.code === 'formatInvalid') {
+      const known = ['optionsDuplicate', 'notSureLabelRequired', 'maxAboveMin', 'stepNotAligned', 'pointsRange', 'starsIncompatible', 'maxBelowMin', 'shortTooLong', 'selectionsExceedOptions', 'partialNeedsFewer'];
+      const last = i.path.split('.').pop();
+      const key = i.detail === 'labelsDuplicate' ? 'optionsDuplicate' : known.includes(i.detail) ? i.detail : last === 'text' ? 'textRequired' : last === 'label' ? 'labelRequired' : 'generic';
+      return `${tf(`issue.${key}` as never)} (${tf('issue.questionRef', { n: Number(i.path.split('.')[1] ?? 0) + 1 })})`;
+    }
+    return (t as unknown as (k: string, v?: Record<string, number>) => string)(`builder.issue.${i.code}`, { n: 'index' in i && i.index !== undefined ? i.index + 1 : 0 });
+  };
+  const chooseFormat = (format: SurveyFormatId) => setDraft((d) => (d.format === format ? d : { ...d, format, formatConfig: seededFormatConfig(format, tf as never) }));
 
   // Nothing is saved until the last step, so leaving the page with typed content would silently lose it: ask the browser to confirm.
-  const hasContent = draft.name.trim() !== '' || draft.title.trim() !== '' || draft.questions.some((q) => q.label.trim() !== '');
+  const hasContent = draft.name.trim() !== '' || draft.title.trim() !== '' || draft.questions.some((q) => q.label.trim() !== '') || (formatMode && !!draft.formatConfig?.questions.some((q) => q.text.trim() !== ''));
   useEffect(() => {
     if (!hasContent || state.ok) return;
     const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); };
@@ -73,7 +98,7 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
   const next = () => {
     if (stepIssues.length > 0 && step !== 'preview' && step !== 'publication') { setShowErrors(true); return; }
     setShowErrors(false);
-    setStepIndex((i) => Math.min(STEPS.length - 1, i + 1));
+    setStepIndex((i) => Math.min(steps.length - 1, i + 1));
   };
   const back = () => { setShowErrors(false); setStepIndex((i) => Math.max(0, i - 1)); };
   const payload = JSON.stringify({ ...draft, ...(initial?.surveyId ? { surveyId: initial.surveyId } : {}), questions: draft.questions.map(({ label, type, required, options }) => ({ label, type, required, options })) });
@@ -84,10 +109,12 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
   return (
     <form action={action} className="flex flex-col gap-5" data-testid="survey-wizard">
       <ol className="flex flex-wrap gap-2" aria-label={t('builder.stepsLabel')}>
-        {STEPS.map((s, i) => (
-          <li key={s} aria-current={i === stepIndex ? 'step' : undefined} className={`rounded-full border px-3 py-1 text-xs ${i === stepIndex ? 'border-neutral-900 font-semibold' : 'border-neutral-300 text-neutral-600'}`}>{i + 1}. {t(`builder.steps.${s}`)}</li>
+        {steps.map((s, i) => (
+          <li key={s} aria-current={i === stepIndex ? 'step' : undefined} className={`rounded-full border px-3 py-1 text-xs ${i === stepIndex ? 'border-neutral-900 font-semibold' : 'border-neutral-300 text-neutral-600'}`}>{i + 1}. {s === 'format' ? tf('gallery.step') : t(`builder.steps.${s}`)}</li>
         ))}
       </ol>
+
+      {step === 'format' && <FormatGallery value={draft.format} onChange={chooseFormat} disabled={!!initial?.surveyId} />}
 
       {step === 'identity' && (
         <fieldset className="flex flex-col gap-3">
@@ -105,7 +132,14 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
         </fieldset>
       )}
 
-      {step === 'questions' && (
+      {step === 'questions' && formatMode && draft.format && draft.formatConfig && (
+        <fieldset className="flex flex-col gap-4">
+          <legend className="text-base font-semibold">{t('builder.steps.questions')} · {tf(`${draft.format}.name`)}</legend>
+          <FormatEditor format={draft.format} config={draft.formatConfig} onChange={(formatConfig) => set('formatConfig', formatConfig)} />
+        </fieldset>
+      )}
+
+      {step === 'questions' && !formatMode && (
         <fieldset className="flex flex-col gap-4">
           <legend className="text-base font-semibold">{t('builder.steps.questions')}</legend>
           {draft.questions.map((q, i) => (
@@ -171,7 +205,8 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
             {(['desktop', 'mobile'] as const).map((v) => <button key={v} type="button" aria-pressed={viewport === v} className={`min-h-11 rounded-md border px-3 text-sm ${viewport === v ? 'border-neutral-900 font-semibold' : 'border-neutral-300'}`} onClick={() => setViewport(v)}>{t(`builder.${v}`)}</button>)}
           </div>
           <div data-testid="wz-preview" data-viewport={viewport} className={`rounded-lg border border-neutral-300 p-4 ${viewport === 'mobile' ? 'max-w-[360px]' : 'w-full'}`}>
-            <h3 className="text-lg font-semibold">{draft.title || t('builder.untitled')}</h3>
+            {formatMode && draft.format && draft.formatConfig ? <FormatSurveyPreview format={draft.format} config={draft.formatConfig} title={draft.title} description={draft.description} /> : null}
+            {formatMode ? null : <><h3 className="text-lg font-semibold">{draft.title || t('builder.untitled')}</h3>
             {draft.description ? <p className="text-sm text-neutral-700">{draft.description}</p> : null}
             <p className="mt-1 text-xs text-neutral-600">{t('builder.length', { count: filled.length, tier: t(`builder.tier.${lengthTier(filled.length)}`) })}</p>
             <ol className="mt-3 flex flex-col gap-3">
@@ -180,7 +215,7 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
                   {isChoice(q.type) ? <ul className="ms-4 list-disc text-neutral-700">{q.options.filter((o) => o.trim()).map((o) => <li key={o}>{o}</li>)}</ul> : null}
                   <span className="sr-only">{i + 1}</span></li>
               ))}
-            </ol>
+            </ol></>}
           </div>
           {issues.length > 0 ? <ul role="alert" className="list-disc ps-5 text-sm text-red-800" data-testid="wz-issues">{issues.map((i, k) => <li key={k}>{issueText(i)}</li>)}</ul> : <p className="text-sm text-neutral-700">{t('builder.previewOk')}</p>}
         </section>
@@ -204,7 +239,7 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
 
       <div className="flex justify-between gap-3">
         <button type="button" onClick={back} disabled={stepIndex === 0} className="min-h-11 rounded-md border border-neutral-300 px-4 text-sm disabled:opacity-50">{t('builder.back')}</button>
-        {stepIndex < STEPS.length - 1 ? <button type="button" onClick={next} data-testid="wz-next" className="min-h-11 rounded-md ws-solid px-4 text-sm font-medium">{t('builder.next')}</button> : null}
+        {stepIndex < steps.length - 1 ? <button type="button" onClick={next} data-testid="wz-next" className="min-h-11 rounded-md ws-solid px-4 text-sm font-medium">{t('builder.next')}</button> : null}
       </div>
     </form>
   );

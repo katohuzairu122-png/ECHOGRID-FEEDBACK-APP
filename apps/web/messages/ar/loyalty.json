@@ -3013,5 +3013,157 @@
       "join": "انضم إلى نشاط تجاري تزوره",
       "joinHint": "امسح رمز QR الخاص به عند المنضدة أو افتح رابط الانضمام الخاص به."
     }
+  },
+  "surveyFormats": {
+    "gallery": {
+      "heading": "اختر صيغة الاستطلاع",
+      "hint": "اختر تجربة الإجابة الأنسب لما تريد معرفته. يستخدم كل استطلاع صيغة واحدة.",
+      "step": "الصيغة"
+    },
+    "multiple_choice": {
+      "name": "اختيار من متعدد",
+      "description": "دع الناس يختارون إجابة واحدة."
+    },
+    "yes_no": {
+      "name": "نعم / لا",
+      "description": "احصل على إجابة ثنائية سريعة."
+    },
+    "rating_scale": {
+      "name": "مقياس التقييم",
+      "description": "قِس رأيًا على مقياس."
+    },
+    "open_ended": {
+      "name": "إجابة مفتوحة",
+      "description": "اجمع ملاحظات مكتوبة."
+    },
+    "checklist": {
+      "name": "قائمة اختيار",
+      "description": "دع الناس يحددون عدة إجابات."
+    },
+    "visual_reaction": {
+      "name": "ردّ فعل مرئي",
+      "description": "التقط شعورًا أو ردّ فعل سريعًا."
+    },
+    "ranking": {
+      "name": "الترتيب",
+      "description": "اعرف ما يفضّله الناس أكثر."
+    },
+    "defaults": {
+      "yes": "نعم",
+      "no": "لا",
+      "notSure": "لست متأكدًا",
+      "ratingLow": "سيئ جدًا",
+      "ratingHigh": "ممتاز",
+      "rankTop": "الأكثر تفضيلًا",
+      "rankBottom": "الأقل تفضيلًا",
+      "reaction1": "غير راضٍ إطلاقًا",
+      "reaction2": "غير راضٍ",
+      "reaction3": "محايد",
+      "reaction4": "راضٍ",
+      "reaction5": "راضٍ جدًا"
+    },
+    "editor": {
+      "questionN": "السؤال {n}",
+      "required": "مطلوب",
+      "addQuestion": "إضافة سؤال",
+      "removeQuestion": "حذف السؤال",
+      "moveUp": "نقل لأعلى",
+      "moveDown": "نقل لأسفل",
+      "optionN": "الخيار {n}",
+      "addOption": "إضافة خيار",
+      "removeOption": "حذف",
+      "randomize": "عرض الخيارات بترتيب عشوائي",
+      "labelYes": "نص «نعم»",
+      "labelNo": "نص «لا»",
+      "includeNotSure": "إضافة إجابة محايدة «لست متأكدًا»",
+      "labelNotSure": "نص «لست متأكدًا»",
+      "min": "أدنى قيمة",
+      "max": "أعلى قيمة",
+      "step": "الخطوة",
+      "lowLabel": "تسمية الطرف الأدنى",
+      "highLabel": "تسمية الطرف الأعلى",
+      "display": "العرض",
+      "displayNumber": "أرقام",
+      "displayStar": "نجوم",
+      "mode": "طول الإجابة",
+      "modeShort": "نص قصير",
+      "modeLong": "نص طويل",
+      "minLength": "الحد الأدنى للأحرف",
+      "maxLength": "الحد الأقصى للأحرف",
+      "placeholder": "نص توضيحي (اختياري)",
+      "minSelections": "الحد الأدنى للاختيارات",
+      "maxSelections": "الحد الأقصى للاختيارات",
+      "reactionHint": "لكل ردّ فعل صورة وتسمية نصية. تُعرض التسمية دائمًا وتُقرأ بصوت عالٍ، فلا يعتمد المعنى على الصورة وحدها.",
+      "symbol": "الصورة",
+      "reactionLabel": "التسمية {n}",
+      "addReaction": "إضافة ردّ فعل",
+      "rankAll": "يرتّب المشاركون جميع الخيارات",
+      "maxRanked": "عدد الخيارات الأولى المطلوب ترتيبها",
+      "topLabel": "تسمية أعلى الترتيب",
+      "bottomLabel": "تسمية أسفل الترتيب"
+    },
+    "issue": {
+      "formatRequired": "اختر صيغة الاستطلاع.",
+      "generic": "راجع إعدادات هذا السؤال",
+      "textRequired": "اكتب السؤال",
+      "labelRequired": "يحتاج كل خيار إلى تسمية",
+      "optionsDuplicate": "يجب أن تختلف الخيارات عن بعضها",
+      "notSureLabelRequired": "اكتب نص إجابة «لست متأكدًا»",
+      "maxAboveMin": "يجب أن تكون أعلى قيمة أكبر من أدنى قيمة",
+      "stepNotAligned": "يجب أن تقسم الخطوة النطاق بالتساوي",
+      "pointsRange": "يحتاج المقياس إلى ما بين 2 و10 نقاط",
+      "starsIncompatible": "تتطلب النجوم مقياسًا يبدأ من 1 بخطوة 1 وحتى 7",
+      "maxBelowMin": "لا يمكن أن يكون الحد الأقصى أقل من الحد الأدنى",
+      "shortTooLong": "النص القصير محدود بـ 300 حرف",
+      "selectionsExceedOptions": "لا يمكن أن تتجاوز الاختيارات عدد الخيارات",
+      "partialNeedsFewer": "لترتيب الخيارات الأولى فقط، اختر عددًا أقل من عدد الخيارات",
+      "questionRef": "السؤال {n}"
+    },
+    "respond": {
+      "required": "مطلوب",
+      "optional": "اختياري",
+      "previewBlocked": "أكمل الإعدادات المحددة لرؤية المعاينة.",
+      "charCount": "{count} / {max}",
+      "scalePoint": "{value} من {max}",
+      "rankTop": "الأعلى: {label}",
+      "rankTopDefault": "ضع خيارك الأول في الأعلى.",
+      "rankBottom": "الأسفل: {label}",
+      "rankTopN": "تُحتسب فقط أفضل {count} من اختياراتك.",
+      "rankPosition": "المرتبة {position} من {total}",
+      "rankNotCounted": "غير محتسب",
+      "moveUp": "نقل {option} لأعلى",
+      "moveDown": "نقل {option} لأسفل",
+      "rankConfirm": "استخدام هذا الترتيب",
+      "rankConfirmed": "تم حفظ الترتيب",
+      "rankSet": "سيُرسل ترتيبك.",
+      "rankNotSet": "استخدم الأسهم أو أكّد الترتيب المعروض.",
+      "selectedOfMax": "تم اختيار {count} من {max}",
+      "selectedCount": "تم اختيار {count}",
+      "selectAtLeast": "اختر {min} على الأقل"
+    },
+    "summary": {
+      "noData": "لا توجد إجابات بعد.",
+      "multiNote": "{count} مشاركًا. يُسمح بعدة إجابات، لذا قد يتجاوز مجموع النسب 100%.",
+      "choiceNote": "{count} إجابة. النسب محسوبة من الإجابات المقدّمة.",
+      "unlisted": "{count} إجابة طابقت خيارًا لم يعد مدرجًا.",
+      "mean": "المتوسط",
+      "median": "الوسيط",
+      "sample": "الإجابات",
+      "showingLatest": "عرض أحدث {shown} من {total} إجابة.",
+      "option": "الخيار",
+      "meanRank": "متوسط الترتيب",
+      "timesRanked": "عدد مرات الترتيب",
+      "positionN": "المرتبة {n}",
+      "rankMethod": "الطريقة: متوسط الترتيب عبر {count} ترتيبًا. يرتّب كل مشارك الخيارات؛ المرتبة 1 هي «{top}». كلما قلّ متوسط الترتيب اقترب الخيار من الأعلى. الخيار الذي لم يرتّبه مشارك يُستبعد من متوسطه.",
+      "rankTopDefault": "الأكثر تفضيلًا",
+      "rankPartial": "رتّب المشاركون خياراتهم الأولى فقط، لذا يختلف عدد الترتيبات حسب الخيار.",
+      "truncated": "عدد الإجابات أكبر مما يمكن تلخيصه دفعة واحدة. تصف هذه الأرقام أحدث الإجابات فقط.",
+      "textRedacted": "تظهر الإجابات الفردية في صفحة الاستجابات التي تتطلب صلاحية الاستجابات.",
+      "textRedactedLink": "فتح الاستجابات"
+    },
+    "nav": {
+      "create": "إنشاء استطلاع",
+      "insights": "الرؤى"
+    }
   }
 }

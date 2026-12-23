@@ -3315,6 +3315,158 @@
         "join": "Join a business you visit",
         "joinHint": "Scan its QR code at the counter or open its join link."
       }
+    },
+    "surveyFormats": {
+      "gallery": {
+        "heading": "Choose a survey format",
+        "hint": "Select the response experience that best fits what you want to learn. Each survey uses one format.",
+        "step": "Format"
+      },
+      "multiple_choice": {
+        "name": "Multiple choice",
+        "description": "Let people choose one answer."
+      },
+      "yes_no": {
+        "name": "Yes / No",
+        "description": "Collect a quick binary answer."
+      },
+      "rating_scale": {
+        "name": "Rating scale",
+        "description": "Measure an opinion on a scale."
+      },
+      "open_ended": {
+        "name": "Open-ended",
+        "description": "Collect written feedback."
+      },
+      "checklist": {
+        "name": "Checklist",
+        "description": "Let people select multiple answers."
+      },
+      "visual_reaction": {
+        "name": "Visual reaction",
+        "description": "Capture a quick feeling or reaction."
+      },
+      "ranking": {
+        "name": "Ranking",
+        "description": "Find what people prefer most."
+      },
+      "defaults": {
+        "yes": "Yes",
+        "no": "No",
+        "notSure": "Not sure",
+        "ratingLow": "Very poor",
+        "ratingHigh": "Excellent",
+        "rankTop": "Most preferred",
+        "rankBottom": "Least preferred",
+        "reaction1": "Very unhappy",
+        "reaction2": "Unhappy",
+        "reaction3": "Neutral",
+        "reaction4": "Happy",
+        "reaction5": "Very happy"
+      },
+      "editor": {
+        "questionN": "Question {n}",
+        "required": "Required",
+        "addQuestion": "Add question",
+        "removeQuestion": "Remove question",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "optionN": "Option {n}",
+        "addOption": "Add option",
+        "removeOption": "Remove",
+        "randomize": "Show options in random order",
+        "labelYes": "Label for yes",
+        "labelNo": "Label for no",
+        "includeNotSure": "Add a neutral \"not sure\" answer",
+        "labelNotSure": "Label for not sure",
+        "min": "Lowest value",
+        "max": "Highest value",
+        "step": "Step",
+        "lowLabel": "Low-end label",
+        "highLabel": "High-end label",
+        "display": "Display",
+        "displayNumber": "Numbers",
+        "displayStar": "Stars",
+        "mode": "Answer length",
+        "modeShort": "Short text",
+        "modeLong": "Long text",
+        "minLength": "Minimum characters",
+        "maxLength": "Maximum characters",
+        "placeholder": "Placeholder (optional)",
+        "minSelections": "Minimum selections",
+        "maxSelections": "Maximum selections",
+        "reactionHint": "Each reaction has a picture and a text label. The label is always shown and read aloud, so the meaning never depends on the picture alone.",
+        "symbol": "Picture",
+        "reactionLabel": "Label {n}",
+        "addReaction": "Add reaction",
+        "rankAll": "Respondents rank every option",
+        "maxRanked": "Number of top options to rank",
+        "topLabel": "Top end label",
+        "bottomLabel": "Bottom end label"
+      },
+      "issue": {
+        "formatRequired": "Choose a survey format.",
+        "generic": "Check this question's settings",
+        "textRequired": "Write the question",
+        "labelRequired": "Every option needs a label",
+        "optionsDuplicate": "Options must be different from each other",
+        "notSureLabelRequired": "Write the label for the not sure answer",
+        "maxAboveMin": "The highest value must be above the lowest",
+        "stepNotAligned": "The step must divide the range evenly",
+        "pointsRange": "A scale needs between 2 and 10 points",
+        "starsIncompatible": "Stars need a scale from 1 in steps of 1, up to 7",
+        "maxBelowMin": "The maximum cannot be below the minimum",
+        "shortTooLong": "Short text is limited to 300 characters",
+        "selectionsExceedOptions": "Selections cannot exceed the number of options",
+        "partialNeedsFewer": "To rank only the top options, choose a number lower than the number of options",
+        "questionRef": "question {n}"
+      },
+      "respond": {
+        "required": "Required",
+        "optional": "Optional",
+        "previewBlocked": "Complete the highlighted settings to see the preview.",
+        "charCount": "{count} / {max}",
+        "scalePoint": "{value} of {max}",
+        "rankTop": "Top: {label}",
+        "rankTopDefault": "Put your first choice at the top.",
+        "rankBottom": "Bottom: {label}",
+        "rankTopN": "Only your top {count} are counted.",
+        "rankPosition": "Position {position} of {total}",
+        "rankNotCounted": "Not counted",
+        "moveUp": "Move {option} up",
+        "moveDown": "Move {option} down",
+        "rankConfirm": "Use this order",
+        "rankConfirmed": "Order saved",
+        "rankSet": "Your order will be sent.",
+        "rankNotSet": "Use the arrows, or confirm the order shown.",
+        "selectedOfMax": "{count} of {max} selected",
+        "selectedCount": "{count} selected",
+        "selectAtLeast": "choose at least {min}"
+      },
+      "summary": {
+        "noData": "No answers yet.",
+        "multiNote": "{count} respondents. Several answers are allowed, so the percentages can add up to more than 100%.",
+        "choiceNote": "{count} answers. Percentages are of the answers given.",
+        "unlisted": "{count} answers matched an option that is no longer listed.",
+        "mean": "Average",
+        "median": "Median",
+        "sample": "Answers",
+        "showingLatest": "Showing the latest {shown} of {total} answers.",
+        "option": "Option",
+        "meanRank": "Mean rank",
+        "timesRanked": "Times ranked",
+        "positionN": "Rank {n}",
+        "rankMethod": "Method: mean rank over {count} rankings. Each respondent puts the options in order; position 1 is \"{top}\". A lower mean rank means closer to the top. An option a respondent did not rank is left out of its average.",
+        "rankTopDefault": "most preferred",
+        "rankPartial": "Respondents ranked only their top options, so the number of rankings differs by option.",
+        "truncated": "There are more answers than can be summarised at once. These figures describe the most recent answers only.",
+        "textRedacted": "Individual answers are shown in Responses, which needs the responses permission.",
+        "textRedactedLink": "Open Responses"
+      },
+      "nav": {
+        "create": "Create survey",
+        "insights": "Insights"
+      }
     }
   },
   "messaging": {

@@ -17,6 +17,8 @@ export const surveyQuestionTypeSchema = z.enum([
   'multi_choice',
   'boolean',
   'number',
+  // SURVEY-01: ordered answer (an ordered list of option labels). Added for the Ranking format.
+  'ranking',
 ]);
 export type SurveyQuestionType = z.infer<typeof surveyQuestionTypeSchema>;
 
@@ -59,8 +61,30 @@ export const surveyQuestionValidationSchema = z
     maxLength: z.number().int().min(1).optional(),
     min: z.number().optional(),
     max: z.number().optional(),
+    // SURVEY-01 format settings. Every field is optional, so questions saved before the format engine stay valid.
+    step: z.number().int().min(1).max(9).optional(),
+    minSelections: z.number().int().min(0).max(50).optional(),
+    maxSelections: z.number().int().min(1).max(50).optional(),
+    maxRanked: z.number().int().min(2).max(50).optional(),
+    lowLabel: z.string().trim().max(80).optional(),
+    midLabel: z.string().trim().max(80).optional(),
+    highLabel: z.string().trim().max(80).optional(),
+    topLabel: z.string().trim().max(80).optional(),
+    bottomLabel: z.string().trim().max(80).optional(),
+    display: z.enum(['number', 'star']).optional(),
+    placeholder: z.string().trim().max(200).optional(),
+    helper: z.string().trim().max(300).optional(),
+    symbols: z.array(z.string().trim().min(1).max(16)).max(12).optional(),
+    randomize: z.boolean().optional(),
   })
   .superRefine((validation, ctx) => {
+    if (
+      validation.minSelections !== undefined &&
+      validation.maxSelections !== undefined &&
+      validation.maxSelections < validation.minSelections
+    ) {
+      ctx.addIssue({ code: 'custom', path: ['maxSelections'], message: 'maxSelections must be greater than or equal to minSelections.' });
+    }
     if (
       validation.minLength !== undefined &&
       validation.maxLength !== undefined &&
@@ -93,7 +117,7 @@ export const surveyQuestionInputSchema = z
     validation: surveyQuestionValidationSchema.optional(),
   })
   .superRefine((question, ctx) => {
-    const isChoice = question.type === 'single_choice' || question.type === 'multi_choice';
+    const isChoice = question.type === 'single_choice' || question.type === 'multi_choice' || question.type === 'ranking';
     if (isChoice && !question.options?.length) {
       ctx.addIssue({
         code: 'custom',
@@ -125,22 +149,14 @@ export const surveyQuestionInputSchema = z
         message: 'Options are only valid for choice questions.',
       });
     }
-    if (
-      question.validation &&
-      !['text', 'textarea', 'number', 'rating'].includes(question.type)
-    ) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['validation'],
-        message: 'Validation limits are only valid for text, textarea, number, or rating questions.',
-      });
-    }
   });
 
 export type SurveyQuestionInput = z.infer<typeof surveyQuestionInputSchema>;
 
 export const createSurveySchema = z.object({
   name: z.string().trim().min(1).max(200),
+  /** SURVEY-01: the one primary format. Omitted for the legacy free-form builder (existing surveys have no format). */
+  format: z.enum(['multiple_choice', 'yes_no', 'rating_scale', 'open_ended', 'checklist', 'visual_reaction', 'ranking']).optional(),
 });
 export type CreateSurveyInput = z.infer<typeof createSurveySchema>;
 
@@ -148,11 +164,17 @@ export const createSurveyVersionSchema = z
   .object({
     title: z.string().trim().min(1).max(300),
     description: z.string().trim().max(4000).optional(),
-    questions: z.array(surveyQuestionInputSchema).min(1).max(100),
+    /** Legacy free-form questions. Rejected for a survey that has a format. */
+    questions: z.array(surveyQuestionInputSchema).min(1).max(100).optional(),
+    /** SURVEY-01: the format configuration. The server validates it and derives the engine questions itself. */
+    formatConfig: z.unknown().optional(),
   })
   .superRefine((version, ctx) => {
+    if ((version.questions === undefined) === (version.formatConfig === undefined)) {
+      ctx.addIssue({ code: 'custom', path: ['questions'], message: 'Provide either questions or formatConfig.' });
+    }
     const keys = new Set<string>();
-    version.questions.forEach((question, index) => {
+    (version.questions ?? []).forEach((question, index) => {
       if (keys.has(question.key)) {
         ctx.addIssue({
           code: 'custom',
