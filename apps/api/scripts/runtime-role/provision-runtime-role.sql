@@ -246,6 +246,8 @@ DECLARE
     ['permissions', 'INSERT, SELECT'],
     ['platform_messaging_policy', 'INSERT, SELECT, UPDATE'],
     ['platform_owner_designations', 'SELECT'],
+    ['platform_segment_versions', 'INSERT, SELECT'],
+    ['platform_segments', 'INSERT, SELECT, UPDATE'],
     ['platform_staff_grants', 'INSERT, SELECT'],
     ['platform_staff_invitations', 'INSERT, SELECT'],
     ['privacy_rights_requests', 'INSERT, SELECT, UPDATE'],

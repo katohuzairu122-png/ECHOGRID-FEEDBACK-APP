@@ -34,3 +34,6 @@ Method: `next build` (Turbopack) of the web app, reading `.next/diagnostics/rout
 | NGMP-08 authority reconciliation | platform segments authority matrix tested (all six routes); other operations pending their own routes |
 | NGMP-09 optimisation | two measured bundle changes (median first-load JS -7.7%, lab); no API, query or cache change made; INP and LCP not measured |
 | NGMP-10 acceptance | partial: full API unit suite 442 files / 6,101 tests pass, API and web type checks clean, web unit subsets pass; browser, accessibility, RTL and field performance acceptance not run |
+
+## CI finding and fix (NGMP-02)
+The PG18 integration job on 2e45cc81 failed one test: `runtime-role-security` requires every new table to be classified in `apps/api/scripts/runtime-role/runtime-role-manifest.json`. `platform_segments` (INSERT, SELECT, UPDATE; archive is a status update) and `platform_segment_versions` (INSERT, SELECT; append-only) were added and the provision/verify SQL regenerated with `generate.mjs` (drift check passes). The test passes locally (16/16) against a disposable PostgreSQL 16 database. Not applied to any shared database; the runtime role is provisioned only by the governed workflow.
