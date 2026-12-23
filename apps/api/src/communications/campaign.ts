@@ -13,7 +13,8 @@ export const BATCH_SIZE = 200;
 /** Which gated plan feature each channel needs. Only these channels exist for campaigns; anything else is refused. */
 export const CHANNEL_FEATURE: Record<CampaignChannel, GatedFeature> = { email: 'marketing_email', sms: 'marketing_sms', whatsapp: 'marketing_whatsapp' };
 
-export type Audience = { kind: 'all_members' } | { kind: 'rfm_segment'; segment: string };
+export type Audience = { kind: 'all_members' } | { kind: 'rfm_segment'; segment: string } | { kind: 'saved_segment'; segmentId: string };
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export interface CampaignInput { name: string; channel: CampaignChannel; subject: string | null; body: string; audience: Audience }
 export class CampaignInputError extends Error {}
 
@@ -26,7 +27,8 @@ export function parseAudience(raw: unknown): Audience {
   const a = raw as Record<string, unknown>;
   if (a.kind === 'all_members' && Object.keys(a).length === 1) return { kind: 'all_members' };
   if (a.kind === 'rfm_segment' && typeof a.segment === 'string' && SEGMENTS.includes(a.segment) && Object.keys(a).length === 2) return { kind: 'rfm_segment', segment: a.segment };
-  throw new CampaignInputError('audience must be all_members or an rfm_segment (unclassified customers cannot be targeted)');
+  if (a.kind === 'saved_segment' && typeof a.segmentId === 'string' && UUID.test(a.segmentId) && Object.keys(a).length === 2) return { kind: 'saved_segment', segmentId: a.segmentId };
+  throw new CampaignInputError('audience must be all_members, an rfm_segment or one of your saved segments (unclassified customers cannot be targeted)');
 }
 
 export function validateCampaign(input: { name: unknown; channel: unknown; subject?: unknown; body: unknown; audience: unknown }): CampaignInput {

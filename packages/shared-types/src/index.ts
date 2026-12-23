@@ -65,3 +65,4 @@ export * from './translation-governance';
 export * from './guidance';
 export * from './platform-segments';
 export * from './platform-announcements';
+export * from './business-segments';
