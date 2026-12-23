@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "Hindi ito makumpleto ngayon.",
           "unavailableNow": "Hindi ito available sa iyo ngayon."
-        }
+        },
+        "navLabel": "Mga alok"
       }
     },
     "staff": {
@@ -1653,6 +1654,17 @@
           "memberTier": "Miyembro",
           "points": "{points} puntos",
           "rewards": "Mga available na gantimpala: {count}"
+        },
+        "tickets": {
+          "title": "Mga tiket ng kampanya",
+          "fundedNote": "Ang negosyo ang gumagastos sa gantimpalang ito. Walang idinadagdag o binabawas na puntos.",
+          "reward": "Gantimpala {amount}",
+          "minPurchase": "Minimum na pagbili {amount}",
+          "apply": "Ilapat sa pagbiling ito",
+          "applying": "Inilalapat…",
+          "applied": "Nailapat ang tiket. Diskwento {discount}; magbabayad ang customer ng {payable}.",
+          "denied": "Hindi mailalapat ang tiket na ito sa pagbiling ito.",
+          "unavailable": "Hindi masuri ang mga tiket. Subukan ulit."
         }
       },
       "redeem": {

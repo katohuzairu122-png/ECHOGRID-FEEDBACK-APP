@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "Tekisobose kumalirizibwa kati.",
           "unavailableNow": "Kino tekiriwo gy'oli kati."
-        }
+        },
+        "navLabel": "Ebiweebwayo"
       }
     },
     "staff": {
@@ -1653,6 +1654,17 @@
           "memberTier": "Memba",
           "points": "{points} obubonero",
           "rewards": "Ebirabo ebiriwo: {count}"
+        },
+        "tickets": {
+          "title": "Ebiwandiiko bya kampeyini",
+          "fundedNote": "Bizinensi y'esasula ekirabo kino. Tewali bubonero bwongerwako wadde okuggyibwako.",
+          "reward": "Ekirabo {amount}",
+          "minPurchase": "Okugula okutono {amount}",
+          "apply": "Kozesa ku kugula kuno",
+          "applying": "Kikozesebwa…",
+          "applied": "Ekiwandiiko kikozeseddwa. Okukendeeza {discount}; omuguzi asasula {payable}.",
+          "denied": "Ekiwandiiko kino tekisobola kukozesebwa ku kugula kuno.",
+          "unavailable": "Ebiwandiiko tebisobodde kukeberebwa. Gezaako nate."
         }
       },
       "redeem": {

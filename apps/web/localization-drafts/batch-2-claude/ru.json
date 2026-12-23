@@ -2471,5 +2471,6 @@
   "dashboard.campaigns.errors.forbidden": "У вас нет права публиковать кампании.",
   "dashboard.campaigns.errors.entitlement": "Ваш тариф этого не включает, либо лимит исчерпан.",
   "dashboard.campaigns.errors.unavailable": "Сейчас не удалось опубликовать. Ничего не сохранено.",
-  "dashboard.campaigns.errors.noBusiness": "Бизнес не выбран."
+  "dashboard.campaigns.errors.noBusiness": "Бизнес не выбран.",
+  "dashboard.campaigns.nav": "Кампании для участников"
 }

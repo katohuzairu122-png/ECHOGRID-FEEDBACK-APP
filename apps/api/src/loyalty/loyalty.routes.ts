@@ -3,6 +3,8 @@ import { evaluateRedemptionSchedule, redemptionScheduleSchema } from './redempti
 import { eq } from 'drizzle-orm';
 import { businesses } from '../db/schema/businesses';
 import { verifyCustomerLookupToken } from './customer-lookup-token';
+import { TcsaService } from '../campaigns/tcsa/tcsa.service';
+import { isTcsaEnabled } from '../campaigns/tcsa/tcsa.flag';
 import { Hono, type Context } from 'hono';
 import {
   recordPurchaseSchema,
@@ -460,6 +462,30 @@ loyaltyRoutes.post('/actions/resolve-kiosk-checkin', requirePermission('loyalty:
       card: await decorateStaffCard(c, db, member.card, member.loyaltyAccountId),
     });
   });
+});
+
+// TCSA (cashier counter): the identified customer's active campaign tickets, and redeeming one against the purchase just recorded. Flag-gated (generic 404 while
+// TCSA_COMMERCIAL_ENABLED is off), `loyalty:serve`, the customer comes from the signed lookup token and the branch from the cashier session. Nothing here touches points.
+const tcsaCounterBody = z.strictObject({ lookupToken: z.string().min(1).max(2048) });
+const tcsaRedeemBody = z.strictObject({ lookupToken: z.string().min(1).max(2048), ticketId: z.uuid(), purchaseKey: z.string().min(1).max(128) });
+async function tcsaCounter<T>(c: Context<Env>, lookupToken: string, fn: (s: TcsaService, customerId: string) => Promise<T>): Promise<T> {
+  if (!isTcsaEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  const { success } = await c.env.LOOKUP_RATE_LIMITER.limit({ key: `${c.get('businessId')}:${c.get('userId')}` });
+  if (!success) throw new AppError('Too many requests. Please try again shortly.', 429, 'RATE_LIMITED');
+  const payload = await verifyCustomerLookupToken(lookupToken, c.env.QR_TOKEN_SECRET, c.env.QR_TOKEN_SECRET_PREVIOUS);
+  if (payload.bid !== c.get('businessId') || payload.uid !== c.get('userId')) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  c.header('Cache-Control', 'no-store');
+  return withDb(c, (db) => fn(new TcsaService(db), payload.sub));
+}
+loyaltyRoutes.post('/actions/customer-tickets', requirePermission('loyalty:serve'), async (c) => {
+  const body = await parseJsonBody(c.req.raw, tcsaCounterBody);
+  return ok(c, await tcsaCounter(c, body.lookupToken, (s, customerId) => s.activeTicketsAtCounter(c.get('businessId'), c.get('branchId') ?? null, customerId)));
+});
+loyaltyRoutes.post('/actions/redeem-ticket', requirePermission('loyalty:serve'), async (c) => {
+  const body = await parseJsonBody(c.req.raw, tcsaRedeemBody);
+  const result = await tcsaCounter(c, body.lookupToken, (s, customerId) => s.redeemAtCounterByKey(c.get('businessId'), c.get('branchId') ?? null, customerId, body.ticketId, body.purchaseKey));
+  c.set('auditMetadata', { action: 'tcsa.ticket_redeemed', entityType: 'tcsa_ticket', entityId: body.ticketId });
+  return ok(c, result);
 });
 
 // CASHIER-CX-02C: what a purchase would earn, computed by the real purchase rules in a rolled-back transaction. Nothing is written; the cashier

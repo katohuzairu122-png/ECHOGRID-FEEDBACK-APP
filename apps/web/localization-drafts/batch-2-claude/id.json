@@ -2471,5 +2471,6 @@
   "dashboard.campaigns.errors.forbidden": "Anda tidak diizinkan mempublikasikan kampanye.",
   "dashboard.campaigns.errors.entitlement": "Paket Anda tidak mencakup ini, atau kuotanya habis.",
   "dashboard.campaigns.errors.unavailable": "Tidak dapat dipublikasikan sekarang. Tidak ada yang disimpan.",
-  "dashboard.campaigns.errors.noBusiness": "Tidak ada bisnis yang dipilih."
+  "dashboard.campaigns.errors.noBusiness": "Tidak ada bisnis yang dipilih.",
+  "dashboard.campaigns.nav": "Kampanye anggota"
 }

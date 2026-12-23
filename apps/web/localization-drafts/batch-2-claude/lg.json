@@ -2471,5 +2471,6 @@
   "dashboard.campaigns.errors.forbidden": "Tokkirizibwa kuteeka kampeyini.",
   "dashboard.campaigns.errors.entitlement": "Enteekateeka yo teririmu kino, oba ekkomo lyakyo liweddeko.",
   "dashboard.campaigns.errors.unavailable": "Tekisobose kuteekebwawo kati. Tewali kyaterekeddwa.",
-  "dashboard.campaigns.errors.noBusiness": "Tewali bizinensi eyalondeddwa."
+  "dashboard.campaigns.errors.noBusiness": "Tewali bizinensi eyalondeddwa.",
+  "dashboard.campaigns.nav": "Kampeyini z'abammemba"
 }

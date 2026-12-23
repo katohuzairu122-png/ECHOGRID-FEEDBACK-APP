@@ -11,6 +11,7 @@ import { publish, type Publication } from './publication';
 import { TcsaPublicationStore, TcsaTicketStore } from './tcsa.store';
 import { templates } from './policy';
 import { TicketService } from './ticket-service';
+import { BusinessSegmentService } from '../../communications/segment.service';
 
 const UUID = z.uuid();
 const rule = z.strictObject({ kind: z.enum(['referral', 'survey', 'purchase', 'community']), count: z.number().int().min(1).max(1000), productId: z.string().min(1).max(64).optional(), surveyId: UUID.optional(), minMinor: z.number().int().min(0).max(1e12).optional() });
@@ -75,18 +76,20 @@ export class TcsaService {
     return evaluateCommercial(capability, { subscription: subscriptionState(status), planId: sub.planKey }, APPROVED_PLAN_ENTITLEMENTS, this.grants, 0, 1).allowed;
   }
 
-  /** Customer read model: active campaigns of businesses the customer is an ACTIVE member of, business audience only, entitlement re-checked now. */
+  /** Customer read model: active campaigns of businesses the customer is an ACTIVE member of, member audience and own-segment audience only (membership evaluated now), entitlement re-checked now. */
   async visibleToCustomer(customerId: string) {
-    const r = await this.db.execute<{ id: string; business_id: string; template: string; terms: Record<string, unknown> }>(sql`
-      select p.id, p.business_id, p.template, p.terms from tcsa_publications p
+    const r = await this.db.execute<{ id: string; business_id: string; template: string; segment_id: string | null; terms: Record<string, unknown> }>(sql`
+      select p.id, p.business_id, p.template, p.segment_id, p.terms from tcsa_publications p
       join business_customer_memberships m on m.business_id = p.business_id and m.customer_id = ${customerId} and m.status = 'active' and m.deleted_at is null
-      where p.status = 'active' and p.audience = 'business' and p.terms is not null order by p.created_at desc limit 100`);
+      where p.status = 'active' and p.audience in ('business', 'segment') and p.terms is not null order by p.created_at desc limit 100`);
     const now = this.now().getTime();
     const open = new Map<string, boolean>();
+    const segs = new Map<string, Set<string>>();
     const out: { id: string; businessId: string; template: string; rewardMinor: number; currency: string; starts: number; ends: number; rules: { kind: string; count: number }[] }[] = [];
     for (const row of r.rows) {
       const t = row.terms as unknown as { rewardMinor: number; currency: string; starts: number; ends: number; rules: { kind: string; count: number }[] };
       if (now < t.starts || now >= t.ends) continue;
+      if (row.segment_id && !(await this.inSegment(row.business_id, row.segment_id, customerId, segs))) continue;
       if (!open.has(row.business_id)) open.set(row.business_id, await this.capabilityOpen(row.business_id, 'campaign_publish'));
       if (!open.get(row.business_id)) continue;
       out.push({ id: row.id, businessId: row.business_id, template: row.template, rewardMinor: t.rewardMinor, currency: t.currency, starts: t.starts, ends: t.ends, rules: t.rules.map((x) => ({ kind: x.kind, count: x.count })) });
@@ -103,12 +106,21 @@ export class TcsaService {
   private tickets() { return new TicketService(new TcsaTicketStore(this.db), () => this.now().getTime(), () => crypto.randomUUID()); }
 
   /** The merchant comes from the stored publication, never from the client; membership and entitlement are checked here, the rest is the policy under the campaign lock. */
+  /** Own-segment audience: the customer must be a CURRENT member of the business's own active segment (evaluated now). Nothing about the segment is returned to the customer. */
+  private async inSegment(businessId: string, segmentId: string, customerId: string, cache: Map<string, Set<string>> = new Map()): Promise<boolean> {
+    let ids = cache.get(segmentId);
+    if (!ids) { ids = new Set(await new BusinessSegmentService(this.db).memberIds(businessId, segmentId, this.now())); cache.set(segmentId, ids); }
+    return ids.has(customerId);
+  }
+
   async claim(customerId: string, publicationId: string) {
-    const pub = await this.db.execute<{ business_id: string }>(sql`select business_id from tcsa_publications where id = ${publicationId} and status = 'active' and audience = 'business' and terms is not null`);
+    const pub = await this.db.execute<{ business_id: string; segment_id: string | null }>(sql`select business_id, segment_id from tcsa_publications where id = ${publicationId} and status = 'active' and audience in ('business', 'segment') and terms is not null`);
     const merchantId = pub.rows[0]?.business_id;
     if (!merchantId) throw new AppError('Not found.', 404, 'NOT_FOUND');
     const member = await this.db.execute(sql`select 1 from business_customer_memberships where business_id = ${merchantId} and customer_id = ${customerId} and status = 'active' and deleted_at is null`);
     if (member.rows.length === 0) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    const segmentId = pub.rows[0]?.segment_id;
+    if (segmentId && !(await this.inSegment(merchantId, segmentId, customerId))) throw new AppError('Not found.', 404, 'NOT_FOUND');
     if (!(await this.capabilityOpen(merchantId, 'campaign_publish'))) throw new AppError('This offer is not available.', 403, 'ENTITLEMENT_REQUIRED');
     try { const t = await this.tickets().claim(merchantId, publicationId, customerId); return { id: t.id, state: t.state }; } catch (e) { throw mapTcsaError(e); }
   }
@@ -121,6 +133,44 @@ export class TcsaService {
   }
 
   /** Staff redemption against a cashier-recorded purchase at this merchant. The customer is the TICKET's customer; the purchase must belong to that customer (policy). */
+  /**
+   * Counter view (cashier): the identified customer's ACTIVE tickets that this business can honour at this branch right now. The customer comes from the signed
+   * lookup token (never the client), the branch from the cashier session, and the plan is re-checked. A cashier sees no totals, no other customer's tickets and no evidence.
+   */
+  async activeTicketsAtCounter(businessId: string, branchId: string | null, customerId: string) {
+    if (!(await this.capabilityOpen(businessId, 'campaign_publish'))) return [];
+    const r = await this.db.execute<{ id: string; terms: { rewardMinor: number; currency: string; minRedeemMinor: number; starts: number; ends: number; branches: string[] } }>(sql`
+      select t.id, p.terms from tcsa_tickets t join tcsa_publications p on p.id = t.publication_id and p.business_id = t.business_id
+      where t.business_id = ${businessId} and t.customer_id = ${customerId} and t.state = 'active' and p.status = 'active' and p.terms is not null
+      order by t.claimed_at limit 20`);
+    const now = this.now().getTime();
+    return r.rows
+      .filter((x) => now >= x.terms.starts && now < x.terms.ends && (!branchId || x.terms.branches.includes(branchId)))
+      .map((x) => ({ id: x.id, rewardMinor: x.terms.rewardMinor, currency: x.terms.currency, minRedeemMinor: x.terms.minRedeemMinor }));
+  }
+
+  /**
+   * Redeem at the counter. The ticket must belong to the identified customer and the purchase to this branch; every other rule (state, window, minimum, tenant, one
+   * purchase funds one redemption, merchant-funded amount, no points or ledger movement) is the same locked redeem() the staff route uses.
+   */
+  /** The cashier app holds the purchase REQUEST KEY it just used, not the row id: resolve it inside this business for the identified customer only. */
+  async redeemAtCounterByKey(businessId: string, branchId: string | null, customerId: string, ticketId: string, purchaseKey: string) {
+    const r = await this.db.execute<{ id: string }>(sql`select id from loyalty_purchase_events where business_id = ${businessId} and customer_id = ${customerId} and idempotency_key = ${purchaseKey} limit 1`);
+    const id = r.rows[0]?.id;
+    if (!id) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    return this.redeemAtCounter(businessId, branchId, customerId, ticketId, id);
+  }
+
+  async redeemAtCounter(businessId: string, branchId: string | null, customerId: string, ticketId: string, purchaseId: string) {
+    const own = await this.db.execute<{ ok: number }>(sql`
+      select 1 as ok from tcsa_tickets t, loyalty_purchase_events e
+      where t.id = ${ticketId} and t.business_id = ${businessId} and t.customer_id = ${customerId}
+        and e.id = ${purchaseId} and e.business_id = ${businessId} and e.customer_id = ${customerId}
+        and (${branchId}::uuid is null or e.branch_id = ${branchId}::uuid)`);
+    if (!own.rows[0]) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    return this.redeem(businessId, ticketId, purchaseId);
+  }
+
   async redeem(businessId: string, ticketId: string, purchaseId: string) {
     const row = await this.db.execute<{ publication_id: string; customer_id: string }>(sql`select publication_id, customer_id from tcsa_tickets where id = ${ticketId} and business_id = ${businessId}`);
     const t = row.rows[0];

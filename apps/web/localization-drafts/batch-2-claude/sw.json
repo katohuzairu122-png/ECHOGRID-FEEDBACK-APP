@@ -2471,5 +2471,6 @@
   "dashboard.campaigns.errors.forbidden": "Huruhusiwi kuchapisha kampeni.",
   "dashboard.campaigns.errors.entitlement": "Mpango wako haujumuishi hili, au kikomo chake kimeisha.",
   "dashboard.campaigns.errors.unavailable": "Haikuweza kuchapishwa sasa. Hakuna kilichohifadhiwa.",
-  "dashboard.campaigns.errors.noBusiness": "Hakuna biashara iliyochaguliwa."
+  "dashboard.campaigns.errors.noBusiness": "Hakuna biashara iliyochaguliwa.",
+  "dashboard.campaigns.nav": "Kampeni za wanachama"
 }

@@ -314,6 +314,17 @@
         "memberTier": "Membre",
         "points": "{points} points",
         "rewards": "Récompenses disponibles : {count}"
+      },
+      "tickets": {
+        "title": "Tickets de campagne",
+        "fundedNote": "L'établissement finance cette récompense. Aucun point n'est ajouté ni retiré.",
+        "reward": "Récompense {amount}",
+        "minPurchase": "Achat minimal {amount}",
+        "apply": "Appliquer à cet achat",
+        "applying": "Application…",
+        "applied": "Ticket appliqué. Remise {discount} ; le client paie {payable}.",
+        "denied": "Ce ticket ne peut pas être appliqué à cet achat.",
+        "unavailable": "Impossible de vérifier les tickets. Réessayez."
       }
     }
   },
@@ -1542,7 +1553,8 @@
       "errors": {
         "unavailable": "Impossible de terminer l'opération pour le moment.",
         "unavailableNow": "Cette option n'est pas disponible pour vous actuellement."
-      }
+      },
+      "navLabel": "Offres"
     }
   },
   "programmes": {

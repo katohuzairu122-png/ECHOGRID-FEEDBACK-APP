@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "Haikuweza kukamilika sasa.",
           "unavailableNow": "Hii haipatikani kwako kwa sasa."
-        }
+        },
+        "navLabel": "Ofa"
       }
     },
     "staff": {
@@ -1653,6 +1654,17 @@
           "memberTier": "Mwanachama",
           "points": "Pointi {points}",
           "rewards": "Zawadi zinazopatikana: {count}"
+        },
+        "tickets": {
+          "title": "Tiketi za kampeni",
+          "fundedNote": "Biashara inagharamia zawadi hii. Hakuna pointi zinazoongezwa au kupunguzwa.",
+          "reward": "Zawadi {amount}",
+          "minPurchase": "Ununuzi wa chini kabisa {amount}",
+          "apply": "Tumia kwenye ununuzi huu",
+          "applying": "Inatumika…",
+          "applied": "Tiketi imetumika. Punguzo {discount}; mteja analipa {payable}.",
+          "denied": "Tiketi hii haiwezi kutumika kwenye ununuzi huu.",
+          "unavailable": "Tiketi hazikuweza kukaguliwa. Jaribu tena."
         }
       },
       "redeem": {

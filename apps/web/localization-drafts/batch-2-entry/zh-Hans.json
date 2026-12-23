@@ -1526,7 +1526,8 @@
         "errors": {
           "unavailable": "目前无法完成此操作。",
           "unavailableNow": "此项目前对您不可用。"
-        }
+        },
+        "navLabel": "优惠"
       }
     },
     "staff": {
@@ -1653,6 +1654,17 @@
           "memberTier": "会员",
           "points": "{points} 积分",
           "rewards": "可用奖励：{count}"
+        },
+        "tickets": {
+          "title": "活动票券",
+          "fundedNote": "此奖励由商家承担。不增加也不扣除积分。",
+          "reward": "奖励 {amount}",
+          "minPurchase": "最低购买金额 {amount}",
+          "apply": "用于本次购买",
+          "applying": "正在使用…",
+          "applied": "票券已使用。优惠 {discount}；顾客支付 {payable}。",
+          "denied": "此票券无法用于本次购买。",
+          "unavailable": "无法检查票券。请重试。"
         }
       },
       "redeem": {

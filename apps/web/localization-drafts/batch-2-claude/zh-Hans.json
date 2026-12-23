@@ -2471,5 +2471,6 @@
   "dashboard.campaigns.errors.forbidden": "您无权发布活动。",
   "dashboard.campaigns.errors.entitlement": "您的套餐不包含此功能，或额度已用完。",
   "dashboard.campaigns.errors.unavailable": "目前无法发布。未保存任何内容。",
-  "dashboard.campaigns.errors.noBusiness": "未选择商家。"
+  "dashboard.campaigns.errors.noBusiness": "未选择商家。",
+  "dashboard.campaigns.nav": "会员活动"
 }

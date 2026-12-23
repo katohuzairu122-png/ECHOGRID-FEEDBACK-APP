@@ -2471,5 +2471,6 @@
   "dashboard.campaigns.errors.forbidden": "आपको अभियान प्रकाशित करने की अनुमति नहीं है।",
   "dashboard.campaigns.errors.entitlement": "आपके प्लान में यह शामिल नहीं है, या इसकी सीमा पूरी हो चुकी है।",
   "dashboard.campaigns.errors.unavailable": "अभी प्रकाशित नहीं हो सका। कुछ भी सहेजा नहीं गया।",
-  "dashboard.campaigns.errors.noBusiness": "कोई व्यवसाय चुना नहीं गया है।"
+  "dashboard.campaigns.errors.noBusiness": "कोई व्यवसाय चुना नहीं गया है।",
+  "dashboard.campaigns.nav": "सदस्य अभियान"
 }

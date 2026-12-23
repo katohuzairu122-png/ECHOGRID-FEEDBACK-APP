@@ -15,6 +15,7 @@ import { classifyQrFailure, type StaffQrErrorKind } from '@/lib/qr-failure';
 import { classifyCashierInput } from '@/lib/cashier-identifier';
 import { normalizePhone } from '@echo-grid-feedback/shared-types';
 import { isCashierSurface } from '@/lib/cashier/surface';
+import { parseCounterRedemption, parseCounterTickets, type CounterRedemption, type CounterTicket } from '@/lib/tcsa-counter';
 
 export type { StaffQrErrorKind };
 
@@ -412,4 +413,37 @@ export async function staffUnifiedQrAction(
     prev,
     form,
   );
+}
+
+
+/**
+ * TCSA counter tickets: the identified customer's active campaign tickets, and applying one to the purchase just recorded. Both calls use the signed lookup token
+ * (the customer is never chosen by the client) and the cashier's own branch scope. While the feature is off the API answers 404, which is shown as "no tickets" only
+ * in the sense that the panel stays hidden; a real failure is reported, never as an empty list.
+ */
+export type CounterTicketsState = { status: 'ready'; tickets: CounterTicket[] } | { status: 'off' } | { status: 'error' };
+export type CounterRedeemState = { status: 'idle' } | ({ status: 'redeemed' } & CounterRedemption) | { status: 'denied' } | { status: 'error' };
+
+export async function counterTicketsAction(lookupToken: string, businessId: string, branchId: string): Promise<CounterTicketsState> {
+  try {
+    const scope = await businessScope(branchId, businessId);
+    const body = await apiFetch<unknown>('/loyalty/actions/customer-tickets', { ...scope, method: 'POST', body: JSON.stringify({ lookupToken }) });
+    const tickets = parseCounterTickets(body);
+    return tickets ? { status: 'ready', tickets } : { status: 'error' };
+  } catch (err) {
+    rethrowControlFlow(err);
+    return err instanceof ApiError && err.status === 404 ? { status: 'off' } : { status: 'error' };
+  }
+}
+
+export async function counterRedeemAction(lookupToken: string, ticketId: string, purchaseKey: string, businessId: string, branchId: string): Promise<CounterRedeemState> {
+  try {
+    const scope = await businessScope(branchId, businessId);
+    const body = await apiFetch<unknown>('/loyalty/actions/redeem-ticket', { ...scope, method: 'POST', body: JSON.stringify({ lookupToken, ticketId, purchaseKey }) });
+    const done = parseCounterRedemption(body);
+    return done ? { status: 'redeemed', ...done } : { status: 'error' };
+  } catch (err) {
+    rethrowControlFlow(err);
+    return err instanceof ApiError && (err.status === 404 || err.status === 409) ? { status: 'denied' } : { status: 'error' };
+  }
 }

@@ -2471,5 +2471,6 @@
   "dashboard.campaigns.errors.forbidden": "Kampanya yayımlama yetkiniz yok.",
   "dashboard.campaigns.errors.entitlement": "Paketiniz bunu içermiyor veya kotası doldu.",
   "dashboard.campaigns.errors.unavailable": "Şu anda yayımlanamadı. Hiçbir şey kaydedilmedi.",
-  "dashboard.campaigns.errors.noBusiness": "İşletme seçilmedi."
+  "dashboard.campaigns.errors.noBusiness": "İşletme seçilmedi.",
+  "dashboard.campaigns.nav": "Üye kampanyaları"
 }

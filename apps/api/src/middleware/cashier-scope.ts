@@ -42,6 +42,18 @@ export const CASHIER_ALLOWED_ROUTES: readonly CashierRoute[] = [
     label: 'POST /loyalty/actions/resolve-kiosk-checkin',
   },
   {
+    // TCSA: the identified customer's active campaign tickets, and redeeming one against the purchase just recorded. `loyalty:serve`, flag-gated (404 while
+    // TCSA_COMMERCIAL_ENABLED is off), customer from the signed lookup token, branch from the session; no points or ledger movement.
+    method: 'POST',
+    pattern: /^\/loyalty\/actions\/customer-tickets$/,
+    label: 'POST /loyalty/actions/customer-tickets',
+  },
+  {
+    method: 'POST',
+    pattern: /^\/loyalty\/actions\/redeem-ticket$/,
+    label: 'POST /loyalty/actions/redeem-ticket',
+  },
+  {
     method: 'POST',
     pattern: /^\/loyalty\/actions\/lookup-customer$/,
     label: 'POST /loyalty/actions/lookup-customer',

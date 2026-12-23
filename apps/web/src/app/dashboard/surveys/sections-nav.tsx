@@ -11,23 +11,26 @@ import { useTranslations } from 'next-intl';
 const SECTIONS = [
   { key: 'overview', href: '/dashboard/surveys', also: [] as string[] },
   { key: 'create', href: '/dashboard/surveys/new', also: ['/dashboard/surveys/templates'] },
-  { key: 'mySurveys', href: '/dashboard/surveys/my', also: ['/dashboard/surveys/distribution'] },
+  { key: 'mySurveys', href: '/dashboard/surveys/my', also: ['/dashboard/surveys/distribution', '/dashboard/surveys/campaigns'] },
   { key: 'insights', href: '/dashboard/surveys/analytics', also: ['/dashboard/surveys/responses'] },
 ] as const;
-const SECONDARY: Record<string, ReadonlyArray<{ key: 'newSurvey' | 'templates' | 'mySurveys' | 'distribution' | 'analytics' | 'responses'; href: string }>> = {
+const SECONDARY: Record<string, ReadonlyArray<{ key: 'newSurvey' | 'templates' | 'mySurveys' | 'distribution' | 'analytics' | 'responses' | 'campaigns'; href: string }>> = {
   create: [{ key: 'newSurvey', href: '/dashboard/surveys/new' }, { key: 'templates', href: '/dashboard/surveys/templates' }],
   mySurveys: [{ key: 'mySurveys', href: '/dashboard/surveys/my' }, { key: 'distribution', href: '/dashboard/surveys/distribution' }],
   insights: [{ key: 'analytics', href: '/dashboard/surveys/analytics' }, { key: 'responses', href: '/dashboard/surveys/responses' }],
 };
 
 /** The four internal Surveys views under the one top-level Surveys destination. Wraps (no horizontal page scroll) on a phone. */
-export function SurveysSectionsNav() {
+export function SurveysSectionsNav({ campaigns = false }: { campaigns?: boolean }) {
   const t = useTranslations('dashboard.surveys.nav');
   const tn = useTranslations('loyalty.surveyFormats.nav');
   const pathname = usePathname() ?? '';
   const within = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const active = SECTIONS.find((s) => (s.href === '/dashboard/surveys' ? pathname === s.href : within(s.href) || s.also.some(within)));
-  const secondary = active ? (SECONDARY[active.key] ?? []) : [];
+  const tc = useTranslations('dashboard.campaigns');
+  const base = active ? (SECONDARY[active.key] ?? []) : [];
+  // TCSA: shown only while the commercial campaign control is on; the screen and API stay fail-closed regardless.
+  const secondary = campaigns && active?.key === 'mySurveys' ? [...base, { key: 'campaigns' as const, href: '/dashboard/surveys/campaigns' }] : base;
   return (
     <nav aria-label={t('label')} className="flex flex-col gap-2">
       <ul className="flex flex-wrap gap-2">
@@ -54,7 +57,7 @@ export function SurveysSectionsNav() {
           {secondary.map(({ key, href }) => (
             <li key={href}>
               <Link href={href} aria-current={pathname === href ? 'page' : undefined} className={`inline-flex min-h-11 items-center text-sm underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 ${pathname === href ? 'font-semibold text-brand-900 underline' : 'text-neutral-700 hover:underline'}`}>
-                {t(key)}
+                {key === 'campaigns' ? tc('nav') : t(key)}
               </Link>
             </li>
           ))}

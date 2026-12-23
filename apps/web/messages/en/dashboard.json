@@ -947,6 +947,7 @@
       "entitlement": "Your plan does not include this, or its allowance is used up.",
       "unavailable": "Could not publish right now. Nothing was saved.",
       "noBusiness": "No business selected."
-    }
+    },
+    "nav": "Member campaigns"
   }
 }
