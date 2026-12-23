@@ -3315,6 +3315,158 @@
         "join": "Sumali sa negosyong pinupuntahan mo",
         "joinHint": "I-scan ang QR code nito sa counter o buksan ang link nito sa pagsali."
       }
+    },
+    "surveyFormats": {
+      "gallery": {
+        "heading": "Pumili ng format ng survey",
+        "hint": "Piliin ang karanasan sa pagsagot na pinakaangkop sa gusto mong malaman. Isang format ang ginagamit ng bawat survey.",
+        "step": "Format"
+      },
+      "multiple_choice": {
+        "name": "Maraming pagpipilian",
+        "description": "Hayaang pumili ang mga tao ng isang sagot."
+      },
+      "yes_no": {
+        "name": "Oo / Hindi",
+        "description": "Mangolekta ng mabilis na oo-o-hindi na sagot."
+      },
+      "rating_scale": {
+        "name": "Sukatan ng rating",
+        "description": "Sukatin ang opinyon sa isang sukatan."
+      },
+      "open_ended": {
+        "name": "Bukas na sagot",
+        "description": "Mangolekta ng nakasulat na feedback."
+      },
+      "checklist": {
+        "name": "Checklist",
+        "description": "Hayaang pumili ang mga tao ng maraming sagot."
+      },
+      "visual_reaction": {
+        "name": "Visual na reaksyon",
+        "description": "Makuha ang mabilis na pakiramdam o reaksyon."
+      },
+      "ranking": {
+        "name": "Pagraranggo",
+        "description": "Alamin kung ano ang pinakagusto ng mga tao."
+      },
+      "defaults": {
+        "yes": "Oo",
+        "no": "Hindi",
+        "notSure": "Hindi sigurado",
+        "ratingLow": "Napakasama",
+        "ratingHigh": "Napakahusay",
+        "rankTop": "Pinakagusto",
+        "rankBottom": "Pinakamaliit na gusto",
+        "reaction1": "Lubhang hindi nasiyahan",
+        "reaction2": "Hindi nasiyahan",
+        "reaction3": "Neutral",
+        "reaction4": "Nasiyahan",
+        "reaction5": "Lubhang nasiyahan"
+      },
+      "editor": {
+        "questionN": "Tanong {n}",
+        "required": "Kinakailangan",
+        "addQuestion": "Magdagdag ng tanong",
+        "removeQuestion": "Alisin ang tanong",
+        "moveUp": "Ilipat pataas",
+        "moveDown": "Ilipat pababa",
+        "optionN": "Opsyon {n}",
+        "addOption": "Magdagdag ng opsyon",
+        "removeOption": "Alisin",
+        "randomize": "Ipakita ang mga opsyon sa random na pagkakasunod-sunod",
+        "labelYes": "Label para sa oo",
+        "labelNo": "Label para sa hindi",
+        "includeNotSure": "Magdagdag ng neutral na sagot na “hindi sigurado”",
+        "labelNotSure": "Label para sa hindi sigurado",
+        "min": "Pinakamababang halaga",
+        "max": "Pinakamataas na halaga",
+        "step": "Hakbang",
+        "lowLabel": "Label ng mababang dulo",
+        "highLabel": "Label ng mataas na dulo",
+        "display": "Pagpapakita",
+        "displayNumber": "Mga numero",
+        "displayStar": "Mga bituin",
+        "mode": "Haba ng sagot",
+        "modeShort": "Maikling teksto",
+        "modeLong": "Mahabang teksto",
+        "minLength": "Pinakamababang bilang ng karakter",
+        "maxLength": "Pinakamataas na bilang ng karakter",
+        "placeholder": "Placeholder (opsyonal)",
+        "minSelections": "Pinakamababang bilang ng pipiliin",
+        "maxSelections": "Pinakamataas na bilang ng pipiliin",
+        "reactionHint": "Bawat reaksyon ay may larawan at text label. Laging ipinapakita at binabasa nang malakas ang label, kaya hindi kailanman nakasalalay sa larawan lamang ang kahulugan.",
+        "symbol": "Larawan",
+        "reactionLabel": "Label {n}",
+        "addReaction": "Magdagdag ng reaksyon",
+        "rankAll": "Raranggohan ng mga sumasagot ang lahat ng opsyon",
+        "maxRanked": "Bilang ng nangungunang opsyon na raranggohan",
+        "topLabel": "Label ng itaas",
+        "bottomLabel": "Label ng ibaba"
+      },
+      "issue": {
+        "formatRequired": "Pumili ng format ng survey.",
+        "generic": "Suriin ang mga setting ng tanong na ito",
+        "textRequired": "Isulat ang tanong",
+        "labelRequired": "Kailangan ng label ang bawat opsyon",
+        "optionsDuplicate": "Dapat magkakaiba ang mga opsyon",
+        "notSureLabelRequired": "Isulat ang label para sa sagot na hindi sigurado",
+        "maxAboveMin": "Dapat mas mataas ang pinakamataas na halaga kaysa sa pinakamababa",
+        "stepNotAligned": "Dapat pantay na mahati ng hakbang ang saklaw",
+        "pointsRange": "Kailangan ng sukatan ng 2 hanggang 10 punto",
+        "starsIncompatible": "Ang mga bituin ay nangangailangan ng sukatan mula 1 na may hakbang na 1, hanggang 7",
+        "maxBelowMin": "Hindi maaaring mas mababa ang maximum kaysa sa minimum",
+        "shortTooLong": "Limitado sa 300 karakter ang maikling teksto",
+        "selectionsExceedOptions": "Hindi maaaring lumampas sa bilang ng opsyon ang mga pipiliin",
+        "partialNeedsFewer": "Para raranggohan lamang ang mga nangunguna, pumili ng bilang na mas mababa sa bilang ng opsyon",
+        "questionRef": "tanong {n}"
+      },
+      "respond": {
+        "required": "Kinakailangan",
+        "optional": "Opsyonal",
+        "previewBlocked": "Kumpletuhin ang mga minarkahang setting para makita ang preview.",
+        "charCount": "{count} / {max}",
+        "scalePoint": "{value} sa {max}",
+        "rankTop": "Itaas: {label}",
+        "rankTopDefault": "Ilagay sa itaas ang una mong pinili.",
+        "rankBottom": "Ibaba: {label}",
+        "rankTopN": "Ang nangungunang {count} mo lang ang bibilangin.",
+        "rankPosition": "Posisyon {position} sa {total}",
+        "rankNotCounted": "Hindi bibilangin",
+        "moveUp": "Ilipat pataas ang {option}",
+        "moveDown": "Ilipat pababa ang {option}",
+        "rankConfirm": "Gamitin ang pagkakasunod-sunod na ito",
+        "rankConfirmed": "Na-save ang pagkakasunod-sunod",
+        "rankSet": "Ipapadala ang pagkakasunod-sunod mo.",
+        "rankNotSet": "Gamitin ang mga arrow, o kumpirmahin ang ipinapakitang pagkakasunod-sunod.",
+        "selectedOfMax": "{count} sa {max} ang napili",
+        "selectedCount": "{count} ang napili",
+        "selectAtLeast": "pumili ng hindi bababa sa {min}"
+      },
+      "summary": {
+        "noData": "Wala pang sagot.",
+        "multiNote": "{count} na sumagot. Pinapayagan ang maraming sagot, kaya maaaring lumampas sa 100% ang kabuuan ng mga porsiyento.",
+        "choiceNote": "{count} sagot. Nakabatay sa mga ibinigay na sagot ang mga porsiyento.",
+        "unlisted": "{count} sagot ang tumugma sa opsyong wala na sa listahan.",
+        "mean": "Karaniwan",
+        "median": "Median",
+        "sample": "Mga sagot",
+        "showingLatest": "Ipinapakita ang pinakabagong {shown} sa {total} sagot.",
+        "option": "Opsyon",
+        "meanRank": "Karaniwang ranggo",
+        "timesRanked": "Beses na niranggo",
+        "positionN": "Ranggo {n}",
+        "rankMethod": "Paraan: karaniwang ranggo sa {count} pagraranggo. Inaayos ng bawat sumasagot ang mga opsyon; ang posisyon 1 ay “{top}”. Mas mababang karaniwang ranggo ay mas malapit sa itaas. Ang opsyong hindi niranggo ng isang sumasagot ay hindi kasama sa karaniwan nito.",
+        "rankTopDefault": "pinakagusto",
+        "rankPartial": "Ang mga nangungunang opsyon lang ang niranggo ng mga sumasagot, kaya nag-iiba ang bilang ng pagraranggo sa bawat opsyon.",
+        "truncated": "Mas marami ang mga sagot kaysa sa kayang ibuod nang sabay-sabay. Ang mga bilang na ito ay naglalarawan lamang ng mga pinakabagong sagot.",
+        "textRedacted": "Ipinapakita ang mga indibidwal na sagot sa Mga Sagot, na nangangailangan ng pahintulot sa mga sagot.",
+        "textRedactedLink": "Buksan ang Mga Sagot"
+      },
+      "nav": {
+        "create": "Gumawa ng survey",
+        "insights": "Mga insight"
+      }
     }
   },
   "messaging": {

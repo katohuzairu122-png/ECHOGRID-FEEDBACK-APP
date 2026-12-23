@@ -138,3 +138,23 @@ await build({
     lib: { entry: path.join(here, 'nav-entry.tsx'), formats: ['iife'], name: 'NavEntry', fileName: () => 'nav-entry.js' },
   },
 });
+
+// SURVEY-01: the format gallery, respondent controls and summaries (next/link replaced by a plain anchor).
+await build({
+  root: web,
+  logLevel: 'warn',
+  configFile: false,
+  resolve: { alias: [
+    { find: 'next/link', replacement: path.join(here, 'stub-link.tsx') },
+    { find: '@', replacement: path.join(web, 'src') },
+  ] },
+  esbuild: { jsx: 'automatic' },
+  define: { 'process.env.NODE_ENV': '"production"' },
+  build: {
+    outDir: path.join(web, 'node_modules/.cache/tentaship-component-fixtures'),
+    emptyOutDir: false,
+    minify: false,
+    rollupOptions: { onwarn: (w, next) => { if (w.code !== 'MODULE_LEVEL_DIRECTIVE' && w.code !== 'SOURCEMAP_ERROR') next(w); } },
+    lib: { entry: path.join(here, 'survey-formats-entry.tsx'), formats: ['iife'], name: 'SurveyFormatsEntry', fileName: () => 'survey-formats-entry.js' },
+  },
+});

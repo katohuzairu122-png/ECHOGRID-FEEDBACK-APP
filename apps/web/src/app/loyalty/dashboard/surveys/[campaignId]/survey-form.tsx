@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { SurveyQuestionDto } from '@echo-grid-feedback/shared-types';
 import { Button, Input, Textarea } from '@/components/ui';
+import { FormatQuestionField, needsFormatField } from '@/components/surveys/format-fields';
 import { submitSurveyAction } from '@/lib/actions/surveys';
 import type { SurveyAnswerValue, SurveySubmitState } from '@/lib/surveys-types';
 import styles from '../surveys.module.css';
@@ -110,6 +111,15 @@ function QuestionField({
   );
   const id = `q-${question.id}`;
   const v = question.validation;
+
+  // SURVEY-01: rating scales, reactions, rankings and limited checklists use the shared format controls.
+  if (needsFormatField(question)) {
+    return (
+      <div className={styles.question}>
+        <FormatQuestionField question={question} value={value} onChange={onChange} tag={tag} />
+      </div>
+    );
+  }
 
   if (question.type === 'text' || question.type === 'number') {
     const isNumber = question.type === 'number';

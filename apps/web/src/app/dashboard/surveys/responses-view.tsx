@@ -8,9 +8,11 @@ import { SurveyFallback } from './survey-fallback';
 /** Mirrors the API cap (EXPORT_ROW_MAX); the API reports truncation itself. */
 const EXPORT_MAX = '5,000';
 
-function Value({ value }: { value: unknown }) {
+function Value({ value, type }: { value: unknown; type?: string }) {
   const t = useTranslations('dashboard.surveys.responses');
   if (typeof value === 'boolean') return <>{value ? t('yes') : t('no')}</>;
+  // A ranking is an ordered answer: show the positions, not a bare list.
+  if (Array.isArray(value) && type === 'ranking') return <>{value.map((v, i) => `${i + 1}. ${String(v)}`).join(' · ')}</>;
   if (Array.isArray(value)) return <>{value.join(', ')}</>;
   if (value === null || value === undefined || value === '') return <>{t('noAnswer')}</>;
   return <>{String(value)}</>;
@@ -50,7 +52,7 @@ export function SurveyResponsesView({ campaigns, selected, page, exportStatus = 
                     <p className="text-xs text-neutral-600">{t('responses.ref', { ref: item.ref })} · {t(`source.${item.source}` as never)} · <time dateTime={item.completedAt}>{item.completedAt.slice(0, 16).replace('T', ' ')}</time></p>
                     <dl className="flex flex-col gap-1 text-sm">
                       {item.answers.map((a) => (
-                        <div key={a.key}><dt className="text-neutral-600">{a.label}</dt><dd className="font-medium text-neutral-900"><Value value={a.value} /></dd></div>
+                        <div key={a.key}><dt className="text-neutral-600">{a.label}</dt><dd className="font-medium text-neutral-900"><Value value={a.value} type={a.type} /></dd></div>
                       ))}
                     </dl>
                   </CardContent>

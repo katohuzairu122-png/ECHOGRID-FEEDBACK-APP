@@ -3013,5 +3013,157 @@
       "join": "Únete a un negocio que visitas",
       "joinHint": "Escanea su código QR en el mostrador o abre su enlace de alta."
     }
+  },
+  "surveyFormats": {
+    "gallery": {
+      "heading": "Elige un formato de encuesta",
+      "hint": "Elige la experiencia de respuesta que mejor se ajuste a lo que quieres saber. Cada encuesta usa un formato.",
+      "step": "Formato"
+    },
+    "multiple_choice": {
+      "name": "Opción múltiple",
+      "description": "Deja que elijan una respuesta."
+    },
+    "yes_no": {
+      "name": "Sí / No",
+      "description": "Obtén una respuesta binaria rápida."
+    },
+    "rating_scale": {
+      "name": "Escala de valoración",
+      "description": "Mide una opinión en una escala."
+    },
+    "open_ended": {
+      "name": "Respuesta abierta",
+      "description": "Recoge comentarios escritos."
+    },
+    "checklist": {
+      "name": "Lista de selección",
+      "description": "Deja que seleccionen varias respuestas."
+    },
+    "visual_reaction": {
+      "name": "Reacción visual",
+      "description": "Capta una sensación o reacción rápida."
+    },
+    "ranking": {
+      "name": "Clasificación",
+      "description": "Descubre qué prefiere más la gente."
+    },
+    "defaults": {
+      "yes": "Sí",
+      "no": "No",
+      "notSure": "No estoy seguro",
+      "ratingLow": "Muy malo",
+      "ratingHigh": "Excelente",
+      "rankTop": "Más preferido",
+      "rankBottom": "Menos preferido",
+      "reaction1": "Muy descontento",
+      "reaction2": "Descontento",
+      "reaction3": "Neutral",
+      "reaction4": "Contento",
+      "reaction5": "Muy contento"
+    },
+    "editor": {
+      "questionN": "Pregunta {n}",
+      "required": "Obligatoria",
+      "addQuestion": "Añadir pregunta",
+      "removeQuestion": "Quitar pregunta",
+      "moveUp": "Subir",
+      "moveDown": "Bajar",
+      "optionN": "Opción {n}",
+      "addOption": "Añadir opción",
+      "removeOption": "Quitar",
+      "randomize": "Mostrar las opciones en orden aleatorio",
+      "labelYes": "Texto para sí",
+      "labelNo": "Texto para no",
+      "includeNotSure": "Añadir una respuesta neutra «no estoy seguro»",
+      "labelNotSure": "Texto para no estoy seguro",
+      "min": "Valor más bajo",
+      "max": "Valor más alto",
+      "step": "Intervalo",
+      "lowLabel": "Etiqueta del extremo bajo",
+      "highLabel": "Etiqueta del extremo alto",
+      "display": "Visualización",
+      "displayNumber": "Números",
+      "displayStar": "Estrellas",
+      "mode": "Longitud de la respuesta",
+      "modeShort": "Texto corto",
+      "modeLong": "Texto largo",
+      "minLength": "Mínimo de caracteres",
+      "maxLength": "Máximo de caracteres",
+      "placeholder": "Texto de ejemplo (opcional)",
+      "minSelections": "Mínimo de selecciones",
+      "maxSelections": "Máximo de selecciones",
+      "reactionHint": "Cada reacción tiene una imagen y una etiqueta de texto. La etiqueta siempre se muestra y se lee en voz alta, así que el significado nunca depende solo de la imagen.",
+      "symbol": "Imagen",
+      "reactionLabel": "Etiqueta {n}",
+      "addReaction": "Añadir reacción",
+      "rankAll": "Se clasifican todas las opciones",
+      "maxRanked": "Número de opciones principales a clasificar",
+      "topLabel": "Etiqueta del extremo superior",
+      "bottomLabel": "Etiqueta del extremo inferior"
+    },
+    "issue": {
+      "formatRequired": "Elige un formato de encuesta.",
+      "generic": "Revisa los ajustes de esta pregunta",
+      "textRequired": "Escribe la pregunta",
+      "labelRequired": "Todas las opciones necesitan texto",
+      "optionsDuplicate": "Las opciones deben ser distintas entre sí",
+      "notSureLabelRequired": "Escribe el texto de la respuesta «no estoy seguro»",
+      "maxAboveMin": "El valor más alto debe ser mayor que el más bajo",
+      "stepNotAligned": "El intervalo debe dividir el rango de forma exacta",
+      "pointsRange": "Una escala necesita entre 2 y 10 puntos",
+      "starsIncompatible": "Las estrellas necesitan una escala desde 1 con intervalo 1, hasta 7",
+      "maxBelowMin": "El máximo no puede ser menor que el mínimo",
+      "shortTooLong": "El texto corto está limitado a 300 caracteres",
+      "selectionsExceedOptions": "Las selecciones no pueden superar el número de opciones",
+      "partialNeedsFewer": "Para clasificar solo las opciones principales, elige un número menor que el de opciones",
+      "questionRef": "pregunta {n}"
+    },
+    "respond": {
+      "required": "Obligatoria",
+      "optional": "Opcional",
+      "previewBlocked": "Completa los ajustes marcados para ver la vista previa.",
+      "charCount": "{count} / {max}",
+      "scalePoint": "{value} de {max}",
+      "rankTop": "Arriba: {label}",
+      "rankTopDefault": "Pon tu primera opción arriba.",
+      "rankBottom": "Abajo: {label}",
+      "rankTopN": "Solo se cuentan tus {count} primeras.",
+      "rankPosition": "Posición {position} de {total}",
+      "rankNotCounted": "No se cuenta",
+      "moveUp": "Subir {option}",
+      "moveDown": "Bajar {option}",
+      "rankConfirm": "Usar este orden",
+      "rankConfirmed": "Orden guardado",
+      "rankSet": "Se enviará tu orden.",
+      "rankNotSet": "Usa las flechas o confirma el orden mostrado.",
+      "selectedOfMax": "{count} de {max} seleccionadas",
+      "selectedCount": "{count} seleccionadas",
+      "selectAtLeast": "elige al menos {min}"
+    },
+    "summary": {
+      "noData": "Aún no hay respuestas.",
+      "multiNote": "{count} participantes. Se permiten varias respuestas, así que los porcentajes pueden sumar más del 100 %.",
+      "choiceNote": "{count} respuestas. Los porcentajes son sobre las respuestas dadas.",
+      "unlisted": "{count} respuestas coincidían con una opción que ya no figura.",
+      "mean": "Promedio",
+      "median": "Mediana",
+      "sample": "Respuestas",
+      "showingLatest": "Se muestran las últimas {shown} de {total} respuestas.",
+      "option": "Opción",
+      "meanRank": "Posición media",
+      "timesRanked": "Veces clasificada",
+      "positionN": "Puesto {n}",
+      "rankMethod": "Método: posición media en {count} clasificaciones. Cada participante ordena las opciones; la posición 1 es «{top}». Una posición media más baja significa más cerca de arriba. Una opción que un participante no clasificó queda fuera de su promedio.",
+      "rankTopDefault": "más preferido",
+      "rankPartial": "Los participantes clasificaron solo sus opciones principales, así que el número de clasificaciones varía según la opción.",
+      "truncated": "Hay más respuestas de las que se pueden resumir a la vez. Estas cifras describen solo las respuestas más recientes.",
+      "textRedacted": "Las respuestas individuales se muestran en Respuestas, que requiere el permiso de respuestas.",
+      "textRedactedLink": "Abrir Respuestas"
+    },
+    "nav": {
+      "create": "Crear encuesta",
+      "insights": "Resultados"
+    }
   }
 }

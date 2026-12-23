@@ -1,4 +1,5 @@
 import { sql } from 'drizzle-orm';
+import { summarizeAnswers, type QuestionSummary } from '@echo-grid-feedback/shared-types';
 import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
 import type { ExportAnswer, ExportRow } from './survey-response-csv';
@@ -14,6 +15,8 @@ const RESPONSE_PAGE_MAX = 50;
 /** Export cap: bounded memory and database work per request; the response says when it was truncated. */
 export const EXPORT_ROW_MAX = 5000;
 const EXPORT_PAGE = 500;
+/** Answers read per analytics request (bounded memory and database work). Summaries say when they describe a recent subset. */
+const ANALYTICS_ANSWER_MAX = 20_000;
 const DEFAULT_RATING_MIN = 1;
 const DEFAULT_RATING_MAX = 5;
 
@@ -33,6 +36,8 @@ export interface CampaignSummary {
   id: string;
   surveyId: string;
   surveyVersionId: string;
+  /** SURVEY-01 primary format of the campaign's survey (null for legacy surveys). */
+  surveyFormat: string | null;
   name: string;
   status: string;
   audienceClass: string;
@@ -52,6 +57,8 @@ export interface SurveyDetail {
   id: string;
   name: string;
   status: string;
+  /** SURVEY-01 primary format; null for a survey created before the format engine. */
+  format: string | null;
   versions: Array<{ id: string; version: number; status: string; title: string; publishedAt: string | null; questionCount: number }>;
   latest: null | {
     id: string;
@@ -59,6 +66,8 @@ export interface SurveyDetail {
     status: string;
     title: string;
     description: string | null;
+    /** The versioned format configuration this version was built from, for the editor. Null for free-form versions. */
+    formatConfig: Record<string, unknown> | null;
     questions: Array<{ id: string; key: string; label: string; type: string; required: boolean; options: string[] | null; validation: Record<string, unknown> | null }>;
   };
 }
@@ -87,7 +96,12 @@ export interface CampaignAnalytics {
     answered: number;
     average: number | null;
     distribution: Array<{ option: string; count: number }>;
+    /** SURVEY-01 format-aware summary computed from the stored answers only (see summarizeAnswers). */
+    summary: QuestionSummary;
   }>;
+  /** True when more answers exist than were read for the summaries; the summaries then describe the most recent answers only. */
+  summaryTruncated: boolean;
+  format: string | null;
 }
 
 export class SurveyInsightsService {
@@ -129,7 +143,7 @@ export class SurveyInsightsService {
 
   async listCampaigns(businessId: string): Promise<CampaignSummary[]> {
     const result = await this.db.execute(sql`
-      select c.*,
+      select c.*, (select sv.format from surveys sv where sv.id = c.survey_id) as survey_format,
              (select count(*)::int from survey_participations p where p.campaign_id = c.id and p.status = 'completed') as completed,
              (select count(*)::int from survey_participations p where p.campaign_id = c.id) as started,
              coalesce(
@@ -146,7 +160,7 @@ export class SurveyInsightsService {
        order by c.created_at desc, c.id desc
        limit 200`);
     return (result.rows as Row[]).map((r) => ({
-      id: String(r.id), surveyId: String(r.survey_id), surveyVersionId: String(r.survey_version_id), name: String(r.name), status: String(r.status),
+      id: String(r.id), surveyId: String(r.survey_id), surveyVersionId: String(r.survey_version_id), surveyFormat: r.survey_format ? String(r.survey_format) : null, name: String(r.name), status: String(r.status),
       audienceClass: String(r.audience_class), repeatPolicy: String(r.repeat_policy), startsAt: iso(r.starts_at), endsAt: iso(r.ends_at),
       maxResponses: r.max_responses === null ? null : num(r.max_responses), exposeInQrResolver: r.expose_in_qr_resolver === true,
       branchId: r.branch_id ? String(r.branch_id) : null, completed: num(r.completed), started: num(r.started),
@@ -156,11 +170,11 @@ export class SurveyInsightsService {
 
   async surveyDetail(businessId: string, surveyId: string): Promise<SurveyDetail> {
     const survey = await this.db.execute(sql`
-      select id, name, status from surveys where id = ${surveyId}::uuid and owner_type = 'business' and business_id = ${businessId}::uuid`);
+      select id, name, status, format from surveys where id = ${surveyId}::uuid and owner_type = 'business' and business_id = ${businessId}::uuid`);
     const s = survey.rows[0] as Row | undefined;
     if (!s) throw new AppError('Survey not found.', 404, 'SURVEY_NOT_FOUND');
     const versions = await this.db.execute(sql`
-      select v.id, v.version, v.status, v.title, v.description, v.published_at,
+      select v.id, v.version, v.status, v.title, v.description, v.published_at, v.format_config,
              (select count(*)::int from survey_questions q where q.version_id = v.id) as question_count
         from survey_versions v where v.survey_id = ${surveyId}::uuid order by v.version desc`);
     const rows = versions.rows as Row[];
@@ -172,6 +186,7 @@ export class SurveyInsightsService {
       latest = {
         id: String(latestRow.id), version: num(latestRow.version), status: String(latestRow.status), title: String(latestRow.title),
         description: latestRow.description === null ? null : String(latestRow.description),
+        formatConfig: (latestRow.format_config as Record<string, unknown> | null) ?? null,
         questions: (questions.rows as Row[]).map((q) => ({
           id: String(q.id), key: String(q.key), label: String(q.label), type: String(q.type), required: q.required === true,
           options: (q.options as string[] | null) ?? null, validation: (q.validation as Record<string, unknown> | null) ?? null,
@@ -179,7 +194,7 @@ export class SurveyInsightsService {
       };
     }
     return {
-      id: String(s.id), name: String(s.name), status: String(s.status),
+      id: String(s.id), name: String(s.name), status: String(s.status), format: s.format ? String(s.format) : null,
       versions: rows.map((v) => ({ id: String(v.id), version: num(v.version), status: String(v.status), title: String(v.title), publishedAt: iso(v.published_at), questionCount: num(v.question_count) })),
       latest,
     };
@@ -258,7 +273,8 @@ export class SurveyInsightsService {
       this.db.execute(sql`
         select a.question_key, a.question_label, a.question_type, min(q.position) as position,
                count(*)::int as answered,
-               avg(case when a.question_type in ('rating','number') and jsonb_typeof(a.value) = 'number' then (a.value #>> '{}')::numeric end) as average
+               avg(case when a.question_type in ('rating','number') and jsonb_typeof(a.value) = 'number' then (a.value #>> '{}')::numeric end) as average,
+               (array_agg(q.options))[1] as q_options, (array_agg(q.validation))[1] as q_validation
           from survey_answers a
           join survey_participations p on p.id = a.participation_id
           join survey_questions q on q.id = a.question_id
@@ -266,6 +282,22 @@ export class SurveyInsightsService {
          group by a.question_key, a.question_label, a.question_type order by min(q.position)`),
       this.satisfaction(sql`p.campaign_id = ${campaignId}::uuid and p.business_id = ${businessId}::uuid`),
     ]);
+    // SURVEY-01: raw answers (no identity, no participation id) feed the pure per-format adapters in shared-types.
+    const raw = await this.db.execute(sql`
+      select a.question_key, a.value, p.completed_at
+        from survey_answers a join survey_participations p on p.id = a.participation_id
+       where p.campaign_id = ${campaignId}::uuid and p.business_id = ${businessId}::uuid and p.status = 'completed'
+       order by p.completed_at desc, a.id desc limit ${ANALYTICS_ANSWER_MAX + 1}`);
+    const rawRows = raw.rows as Row[];
+    const summaryTruncated = rawRows.length > ANALYTICS_ANSWER_MAX;
+    const answersByKey = new Map<string, Array<{ value: unknown; at: string | null }>>();
+    for (const r of rawRows.slice(0, ANALYTICS_ANSWER_MAX)) {
+      const list = answersByKey.get(String(r.question_key)) ?? [];
+      list.push({ value: r.value, at: iso(r.completed_at) });
+      answersByKey.set(String(r.question_key), list);
+    }
+    const surveyFormat = await this.db.execute(sql`
+      select s.format from survey_campaigns c join surveys s on s.id = c.survey_id where c.id = ${campaignId}::uuid and c.business_id = ${businessId}::uuid`);
     const distribution = await this.db.execute(sql`
       select a.question_key,
              case when a.question_type = 'multi_choice' then e.opt else (a.value #>> '{}') end as option,
@@ -294,7 +326,15 @@ export class SurveyInsightsService {
         key: String(r.question_key), label: String(r.question_label), type: String(r.question_type), answered: num(r.answered),
         average: r.average === null || r.average === undefined ? null : Math.round(Number(r.average) * 100) / 100,
         distribution: byQuestion.get(String(r.question_key)) ?? [],
+        summary: summarizeAnswers(
+          { key: String(r.question_key), label: String(r.question_label), type: String(r.question_type) as never, options: (r.q_options as string[] | null) ?? null, validation: (r.q_validation as Record<string, unknown> | null) ?? null },
+          answersByKey.get(String(r.question_key)) ?? [],
+          // Aggregates never carry a respondent's own words: the individual-response permission has its own endpoint.
+          { includeText: false },
+        ),
       })),
+      summaryTruncated,
+      format: (surveyFormat.rows[0] as Row | undefined)?.format ? String((surveyFormat.rows[0] as Row).format) : null,
     };
   }
 

@@ -35,6 +35,7 @@ export * from './visits';
 export * from './fraud-signals';
 
 export * from './surveys';
+export * from './survey-formats';
 
 export * from './community-points';
 export * from './orphan-settlement';

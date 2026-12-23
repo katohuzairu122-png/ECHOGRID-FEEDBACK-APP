@@ -1,3 +1,4 @@
+import type { QuestionSummary } from '@echo-grid-feedback/shared-types';
 /**
  * Business survey hosting (S1, read-only). Mirrors the rows the staff routes GET /surveys and GET /surveys/campaigns
  * return for the caller's own business only. Presentation-only fields; no response data and no customer identity.
@@ -44,6 +45,7 @@ export interface SurveyOverviewDto {
 
 export interface SurveyCampaignSummaryDto extends BusinessSurveyCampaignDto {
   surveyVersionId: string;
+  surveyFormat?: string | null;
   audienceClass: string;
   repeatPolicy: string;
   exposeInQrResolver: boolean;
@@ -67,8 +69,10 @@ export interface SurveyDetailDto {
   id: string;
   name: string;
   status: BusinessSurveyStatus;
+  /** SURVEY-01 primary format; null for a survey created before the format engine. */
+  format: string | null;
   versions: Array<{ id: string; version: number; status: string; title: string; publishedAt: string | null; questionCount: number }>;
-  latest: null | { id: string; version: number; status: string; title: string; description: string | null; questions: SurveyQuestionDto[] };
+  latest: null | { id: string; version: number; status: string; title: string; description: string | null; formatConfig: Record<string, unknown> | null; questions: SurveyQuestionDto[] };
 }
 
 export interface SurveyResponsePageDto {
@@ -92,7 +96,10 @@ export interface SurveyAnalyticsDto {
   satisfaction: number | null;
   daily: Array<{ date: string; completed: number }>;
   sources: Array<{ source: string; completed: number }>;
-  questions: Array<{ key: string; label: string; type: string; answered: number; average: number | null; distribution: Array<{ option: string; count: number }> }>;
+  questions: Array<{ key: string; label: string; type: string; answered: number; average: number | null; distribution: Array<{ option: string; count: number }>; summary?: QuestionSummary }>;
+  /** True when the per-format summaries describe only the most recent answers. */
+  summaryTruncated?: boolean;
+  format?: string | null;
 }
 
 /** A section result that never shows a failure as an empty list or an invented number. */

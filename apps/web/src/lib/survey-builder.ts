@@ -2,7 +2,12 @@
  * SURVEYS-FINAL-01: pure survey-builder model shared by the wizard, the starter templates and the server action.
  * It only shapes and validates input; the API re-validates everything (createSurveyVersionSchema, createSurveyCampaignSchema).
  * Question text is the business's own wording, so templates carry translation KEYS, never hard-coded sentences.
+ *
+ * SURVEY-01: a draft is either in 'format' mode (one primary format + a versioned format configuration; the server derives the engine
+ * questions) or in 'legacy' mode (the free-form builder kept for surveys created before the format engine and for starter templates).
  */
+import { compileFormatConfig, isSurveyFormatId, type SurveyFormatConfig, type SurveyFormatId } from '@echo-grid-feedback/shared-types';
+
 export const QUESTION_TYPES = ['text', 'textarea', 'rating', 'single_choice', 'multi_choice', 'boolean', 'number'] as const;
 export type BuilderQuestionType = (typeof QUESTION_TYPES)[number];
 
@@ -25,6 +30,9 @@ export interface BuilderQuestion {
 }
 
 export interface BuilderDraft {
+  mode: 'format' | 'legacy';
+  format: SurveyFormatId | null;
+  formatConfig: SurveyFormatConfig | null;
   name: string;
   title: string;
   description: string;
@@ -48,6 +56,7 @@ export const newUid = () => `q${Date.now().toString(36)}${(counter += 1).toStrin
 
 export function emptyDraft(): BuilderDraft {
   return {
+    mode: 'legacy', format: null, formatConfig: null,
     name: '', title: '', description: '', purpose: '', branchId: '',
     questions: [{ uid: newUid(), label: '', type: 'rating', required: true, options: [] }],
     audienceClass: 'customer', repeatPolicy: 'once_per_campaign', startsAt: '', endsAt: '', maxResponses: '',
@@ -56,6 +65,8 @@ export function emptyDraft(): BuilderDraft {
 }
 
 export type BuilderIssue =
+  | { step: 'format'; code: 'formatRequired' }
+  | { step: 'questions'; code: 'formatInvalid'; path: string; detail: string }
   | { step: 'identity'; code: 'nameRequired' | 'titleRequired' }
   | { step: 'questions'; code: 'noQuestions' | 'tooManyQuestions' | 'labelRequired' | 'optionsRequired' | 'optionsDuplicate' | 'tooManyOptions'; index?: number }
   | { step: 'distribution'; code: 'endBeforeStart' | 'badMaxResponses' | 'badDate' };
@@ -65,9 +76,16 @@ export function validateDraft(draft: BuilderDraft): BuilderIssue[] {
   const issues: BuilderIssue[] = [];
   if (!draft.name.trim()) issues.push({ step: 'identity', code: 'nameRequired' });
   if (!draft.title.trim()) issues.push({ step: 'identity', code: 'titleRequired' });
-  if (draft.questions.length === 0) issues.push({ step: 'questions', code: 'noQuestions' });
+  if (draft.mode === 'legacy' && draft.questions.length === 0) issues.push({ step: 'questions', code: 'noQuestions' });
   if (draft.questions.length > MAX_QUESTIONS) issues.push({ step: 'questions', code: 'tooManyQuestions' });
-  draft.questions.forEach((q, index) => {
+  if (draft.mode === 'format') {
+    if (!draft.format || !draft.formatConfig) issues.push({ step: 'format', code: 'formatRequired' });
+    else {
+      const compiled = compileFormatConfig(draft.format, draft.formatConfig);
+      if (!compiled.ok) for (const i of compiled.issues) issues.push({ step: 'questions', code: 'formatInvalid', path: i.path, detail: i.code });
+    }
+  }
+  (draft.mode === 'format' ? [] : draft.questions).forEach((q, index) => {
     if (!q.label.trim()) issues.push({ step: 'questions', code: 'labelRequired', index });
     if (isChoice(q.type)) {
       const options = q.options.map((o) => o.trim()).filter(Boolean);
@@ -88,6 +106,10 @@ export function validateDraft(draft: BuilderDraft): BuilderIssue[] {
 }
 
 /** Stable, API-valid question keys derived from position (`q1`, `q2`, ...). Keys are internal; the customer sees the label. */
+export function toFormatVersionPayload(draft: BuilderDraft) {
+  return { title: draft.title.trim(), ...(draft.description.trim() ? { description: draft.description.trim() } : {}), formatConfig: draft.formatConfig };
+}
+
 export function toVersionPayload(draft: BuilderDraft) {
   return {
     title: draft.title.trim(),
@@ -149,6 +171,9 @@ export function parseDraft(raw: unknown): (BuilderDraft & { surveyId?: string })
   if (name === null || title === null || description === null || purpose === null || branchId === null || startsAt === null || endsAt === null || maxResponses === null) return null;
   if (!(AUDIENCE_CLASSES as readonly unknown[]).includes(v.audienceClass) || !(REPEAT_POLICIES as readonly unknown[]).includes(v.repeatPolicy)) return null;
   if (typeof v.exposeInQrResolver !== 'boolean' || typeof v.publishNow !== 'boolean' || !Array.isArray(v.questions) || v.questions.length > MAX_QUESTIONS) return null;
+  const mode = v.mode === 'format' ? 'format' : 'legacy';
+  const format = isSurveyFormatId(v.format) ? v.format : null;
+  if (mode === 'format' && (!format || !v.formatConfig || typeof v.formatConfig !== 'object' || Array.isArray(v.formatConfig))) return null;
   const questions: BuilderQuestion[] = [];
   for (const raw of v.questions) {
     if (!raw || typeof raw !== 'object') return null;
@@ -161,6 +186,7 @@ export function parseDraft(raw: unknown): (BuilderDraft & { surveyId?: string })
   }
   const surveyId = typeof v.surveyId === 'string' && /^[0-9a-f-]{36}$/i.test(v.surveyId) ? v.surveyId : undefined;
   return {
+    mode, format, formatConfig: mode === 'format' ? (v.formatConfig as SurveyFormatConfig) : null,
     name, title, description, purpose, branchId, startsAt, endsAt, maxResponses, questions,
     audienceClass: v.audienceClass as BuilderAudience, repeatPolicy: v.repeatPolicy as BuilderRepeat,
     exposeInQrResolver: v.exposeInQrResolver, publishNow: v.publishNow, ...(surveyId ? { surveyId } : {}),
