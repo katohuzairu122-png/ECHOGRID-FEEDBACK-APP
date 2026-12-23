@@ -1527,7 +1527,22 @@
           "unavailable": "Tidak dapat diselesaikan sekarang.",
           "unavailableNow": "Ini tidak tersedia untuk Anda saat ini."
         },
-        "navLabel": "Penawaran"
+        "navLabel": "Penawaran",
+        "product": {
+          "promo": "Harga promo {amount}",
+          "regular": "Harga normal {amount}",
+          "limit": "Batas per pelanggan: {count}"
+        },
+        "discovery": {
+          "title": "Temukan penawaran",
+          "hint": "Pilih penawaran dari bisnis yang belum Anda ikuti yang boleh tampil di sini. Ini tidak pernah mengirim pesan kepada Anda.",
+          "community": "Penawaran komunitas",
+          "network": "Penawaran jaringan",
+          "save": "Simpan",
+          "saved": "Tersimpan.",
+          "empty": "Belum ada penawaran untuk ditemukan.",
+          "unavailable": "Penemuan sedang tidak tersedia."
+        }
       }
     },
     "staff": {
@@ -1665,6 +1680,19 @@
           "applied": "Tiket diterapkan. Diskon {discount}; pelanggan membayar {payable}.",
           "denied": "Tiket ini tidak dapat diterapkan ke pembelian ini.",
           "unavailable": "Tiket tidak dapat diperiksa. Coba lagi."
+        },
+        "productPromos": {
+          "title": "Promo produk",
+          "note": "Anda mengonfirmasi apa yang dibeli pelanggan. Bisnis menanggung diskon; poin tidak berubah.",
+          "price": "Harga promo {promo} per unit (normal {regular})",
+          "units": "Unit dibeli",
+          "remaining": "Unit yang masih tersedia untuk pelanggan ini: {count}",
+          "confirm": "Konfirmasi penjualan dan terapkan promo",
+          "confirming": "Mengonfirmasi…",
+          "done": "Penjualan dikonfirmasi. Diskon {discount}; pelanggan membayar {payable}.",
+          "exhausted": "Tidak ada unit promo tersisa untuk pelanggan ini atau kampanye ini.",
+          "denied": "Promo ini tidak dapat diterapkan pada penjualan ini.",
+          "unavailable": "Promo tidak dapat diperiksa. Coba lagi."
         }
       },
       "redeem": {

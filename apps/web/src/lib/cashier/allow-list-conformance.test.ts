@@ -23,6 +23,9 @@ const ALLOWED = new Set([
   // TCSA-OPS-03: the identified customer's active campaign tickets and applying one to the purchase just recorded (`loyalty:serve`, flag-gated, lookup-token bound, branch from the session).
   'POST /loyalty/actions/customer-tickets',
   'POST /loyalty/actions/redeem-ticket',
+  // TCSA-06-R01: native product promotions at the counter (offers for the identified customer; a merchant-attested sale).
+  'POST /loyalty/actions/customer-product-offers',
+  'POST /loyalty/actions/confirm-product-sale',
   'GET /auth/me',
   'POST /staff-quality-reports',
 ]);

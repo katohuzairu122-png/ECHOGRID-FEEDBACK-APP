@@ -488,6 +488,20 @@ loyaltyRoutes.post('/actions/redeem-ticket', requirePermission('loyalty:serve'),
   return ok(c, result);
 });
 
+// TCSA-06-R01 native product promotions (merchant-attested). Offers for the identified customer, and confirming a sale of the promoted product. The server decides
+// price, window, branch, allocation and conditions from the stored campaign; the cashier supplies only units and the promotional price it believes applies.
+const tcsaProductSaleBody = z.strictObject({ lookupToken: z.string().min(1).max(2048), ticketId: z.uuid(), units: z.number().int().min(1).max(10_000), promoUnitMinor: z.number().int().min(0).max(1e12), idempotencyKey: z.string().min(8).max(128) });
+loyaltyRoutes.post('/actions/customer-product-offers', requirePermission('loyalty:serve'), async (c) => {
+  const body = await parseJsonBody(c.req.raw, tcsaCounterBody);
+  return ok(c, await tcsaCounter(c, body.lookupToken, (s, customerId) => s.productOffersAtCounter(c.get('businessId'), c.get('branchId') ?? null, customerId)));
+});
+loyaltyRoutes.post('/actions/confirm-product-sale', requirePermission('loyalty:serve'), async (c) => {
+  const body = await parseJsonBody(c.req.raw, tcsaProductSaleBody);
+  const result = await tcsaCounter(c, body.lookupToken, (s, customerId) => s.confirmProductSaleAtCounter(c.get('businessId'), c.get('branchId') ?? null, c.get('userId'), customerId, { ticketId: body.ticketId, units: body.units, promoUnitMinor: body.promoUnitMinor, idempotencyKey: body.idempotencyKey }));
+  c.set('auditMetadata', { action: 'tcsa.product_sale_confirmed', entityType: 'tcsa_product_sale', entityId: result.saleId });
+  return ok(c, result);
+});
+
 // CASHIER-CX-02C: what a purchase would earn, computed by the real purchase rules in a rolled-back transaction. Nothing is written; the cashier
 // never decides points. Same identification, branch and cashier-session checks as the purchase itself; it consumes no purchase cap.
 loyaltyRoutes.post('/actions/purchase-preview', requirePermission('loyalty:serve'), async (c) => {

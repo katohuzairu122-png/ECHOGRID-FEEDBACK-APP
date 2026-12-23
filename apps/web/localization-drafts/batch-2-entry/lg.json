@@ -1527,7 +1527,22 @@
           "unavailable": "Tekisobose kumalirizibwa kati.",
           "unavailableNow": "Kino tekiriwo gy'oli kati."
         },
-        "navLabel": "Ebiweebwayo"
+        "navLabel": "Ebiweebwayo",
+        "product": {
+          "promo": "Omuwendo gw'okutumbula {amount}",
+          "regular": "Omuwendo ogwa bulijjo {amount}",
+          "limit": "Ekkomo ku buli muguzi: {count}"
+        },
+        "discovery": {
+          "title": "Noonya ebiweebwa",
+          "hint": "Londa ebiweebwa by'ebisuubuzi by'tosuubiramu ebiyinza okuboneka wano. Kino tekikuweereza bubaka.",
+          "community": "Ebiweebwa eby'ekibiina",
+          "network": "Ebiweebwa eby'omukutu",
+          "save": "Tereka",
+          "saved": "Kiterekeddwa.",
+          "empty": "Tewali biweebwa kuzuula kati.",
+          "unavailable": "Okuzuula tekuliiwo kati."
+        }
       }
     },
     "staff": {
@@ -1665,6 +1680,19 @@
           "applied": "Ekiwandiiko kikozeseddwa. Okukendeeza {discount}; omuguzi asasula {payable}.",
           "denied": "Ekiwandiiko kino tekisobola kukozesebwa ku kugula kuno.",
           "unavailable": "Ebiwandiiko tebisobodde kukeberebwa. Gezaako nate."
+        },
+        "productPromos": {
+          "title": "Okutumbula ebintu",
+          "note": "Ggwe okakasa omuguzi kye yagula. Bizinensi y'esasula okukendeeza; obubonero tebukyuka.",
+          "price": "Omuwendo gw'okutumbula {promo} buli kimu (bulijjo {regular})",
+          "units": "Ebipimo ebiguliddwa",
+          "remaining": "Ebipimo ebikyasigaddewo ku muguzi ono: {count}",
+          "confirm": "Kakasa okuguza era tekawo okutumbula",
+          "confirming": "Kikakasibwa…",
+          "done": "Okuguza kukakasiddwa. Okukendeeza {discount}; omuguzi asasula {payable}.",
+          "exhausted": "Tewali bipimo bya kutumbula bisigaddewo ku muguzi ono oba kampeyini eno.",
+          "denied": "Okutumbula kuno tekusobola kukozesebwa ku kuguza kuno.",
+          "unavailable": "Okutumbula tekusobodde kukeberebwa. Gezaako nate."
         }
       },
       "redeem": {

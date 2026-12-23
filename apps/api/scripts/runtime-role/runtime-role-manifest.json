@@ -2618,6 +2618,14 @@
       ],
       "reason": "TCSA-05 tickets: state transitions only (trigger validates them); never deleted"
     },
+    "tcsa_product_sales": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "TCSA-06-R01 merchant-attested product sales and reversals: append-only ledger (trigger); allocation is computed under the publication lock"
+    },
     "tcsa_ticket_redemptions": {
       "class": "RUNTIME",
       "verbs": [
@@ -2633,6 +2641,27 @@
         "SELECT"
       ],
       "reason": "TCSA-05 qualifying evidence consumed once per publication: append-only (trigger)"
+    },
+    "tcsa_publication_reviews": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "TCSA-09 append-only publication screening and platform review evidence (trigger); the publisher can never review its own publication"
+    },
+    "tcsa_discovery_preferences": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "updateColumns": [
+        "discover_community",
+        "discover_network",
+        "updated_at"
+      ],
+      "reason": "TCSA-09E the customer's own opt-in discovery preferences (default off); deleted with the customer account by cascade"
     }
   }
 }

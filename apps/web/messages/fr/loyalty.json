@@ -325,6 +325,19 @@
         "applied": "Ticket appliqué. Remise {discount} ; le client paie {payable}.",
         "denied": "Ce ticket ne peut pas être appliqué à cet achat.",
         "unavailable": "Impossible de vérifier les tickets. Réessayez."
+      },
+      "productPromos": {
+        "title": "Promotions produit",
+        "note": "Vous confirmez ce que le client a acheté. L'établissement finance la remise ; les points ne changent pas.",
+        "price": "Prix promotionnel {promo} l'unité (normal {regular})",
+        "units": "Unités achetées",
+        "remaining": "Unités encore disponibles pour ce client : {count}",
+        "confirm": "Confirmer la vente et appliquer la promotion",
+        "confirming": "Confirmation…",
+        "done": "Vente confirmée. Remise {discount} ; le client paie {payable}.",
+        "exhausted": "Il ne reste plus d'unités promotionnelles pour ce client ou cette campagne.",
+        "denied": "Cette promotion ne peut pas être appliquée à cette vente.",
+        "unavailable": "Impossible de vérifier les promotions. Réessayez."
       }
     }
   },
@@ -1554,7 +1567,22 @@
         "unavailable": "Impossible de terminer l'opération pour le moment.",
         "unavailableNow": "Cette option n'est pas disponible pour vous actuellement."
       },
-      "navLabel": "Offres"
+      "navLabel": "Offres",
+      "product": {
+        "promo": "Prix promotionnel {amount}",
+        "regular": "Prix normal {amount}",
+        "limit": "Limite par client : {count}"
+      },
+      "discovery": {
+        "title": "Découvrir des offres",
+        "hint": "Choisissez quelles offres d'entreprises que vous n'avez pas rejointes peuvent apparaître ici. Cela ne vous envoie jamais de messages.",
+        "community": "Offres de la communauté",
+        "network": "Offres du réseau",
+        "save": "Enregistrer",
+        "saved": "Enregistré.",
+        "empty": "Aucune offre à découvrir pour le moment.",
+        "unavailable": "La découverte n'est pas disponible pour le moment."
+      }
     }
   },
   "programmes": {

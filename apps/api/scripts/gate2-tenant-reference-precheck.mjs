@@ -83,6 +83,9 @@ export const SPEC = [
   ['survey_participations', 'consent_grants', 'consent_grant_id', 'NULLABLE_TENANT_DECISION'],
   ['survey_participations', 'survey_campaigns', 'campaign_id', 'NULLABLE_TENANT_DECISION'],
   ['survey_participations', 'surveys', 'survey_id', 'NULLABLE_TENANT_DECISION'],
+  // tcsa_product_sales.branch_id has no foreign key (0200); tcsa_product_sales_tenant_check_trg requires the branch to belong to the same business, so there is nothing for the catalog pre-check to classify.
+  ['tcsa_product_sales', 'tcsa_tickets', 'ticket_id', 'GUARDED_BY_TRIGGER'], // TCSA-06-R01 (0200): same trigger requires the ticket of the same business, publication and customer
+  // tcsa_publication_reviews.reviewer_id -> users is not a tenant-to-tenant reference (the reviewer is a platform user), so it is outside this specification; tcsa_publication_reviews_check_trg refuses a reviewer who is the publisher (0201).
   ['tcsa_publications', 'business_segments', 'segment_id', 'GUARDED_BY_TRIGGER'], // TCSA-03 (0199): tcsa_publications_tenant_check_trg rejects a publication whose segment belongs to another business
   ['tcsa_publications', 'surveys', 'survey_id', 'GUARDED_BY_TRIGGER'], // TCSA-03 (0199): same trigger requires the survey to belong to the publishing business
   ['tcsa_ticket_redemptions', 'loyalty_purchase_events', 'purchase_id', 'GUARDED_BY_TRIGGER'], // TCSA-05 (0199): tcsa_ticket_redemptions_tenant_check_trg requires the purchase to belong to the same business and to the ticket's customer

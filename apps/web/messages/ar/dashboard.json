@@ -907,7 +907,13 @@
     "status": {
       "pending_review": "قيد المراجعة",
       "active": "نشطة",
-      "closed": "مغلقة"
+      "closed": "مغلقة",
+      "draft": "مسودة",
+      "pending_screening": "قيد الفحص",
+      "approved": "تمت الموافقة",
+      "suspended": "موقوفة",
+      "expired": "منتهية",
+      "rejected": "مرفوضة"
     },
     "templates": {
       "referral": "مكافأة الإحالة",
@@ -915,7 +921,8 @@
       "purchase_feedback": "مكافأة الشراء والملاحظات",
       "market_research": "مكافأة أبحاث السوق",
       "repeat_purchase": "مكافأة تكرار الشراء",
-      "minimum_spend": "مكافأة الحد الأدنى للإنفاق"
+      "minimum_spend": "مكافأة الحد الأدنى للإنفاق",
+      "product_promotion": "عرض ترويجي لمنتج"
     },
     "form": {
       "title": "نشر حملة للأعضاء",
@@ -939,7 +946,28 @@
       "publish": "نشر الحملة",
       "publishing": "جارٍ النشر…",
       "published": "تم نشر الحملة.",
-      "timeNote": "الأوقات حسب UTC."
+      "timeNote": "الأوقات حسب UTC.",
+      "product": {
+        "note": "صِف المنتج هنا؛ لا حاجة إلى كتالوج. يؤكد الكاشير كل عملية بيع عند المنضدة (بإقرار التاجر). يموّل النشاط التجاري الخصم بالكامل.",
+        "name": "اسم المنتج أو الخدمة",
+        "reference": "المرجع (اختياري)",
+        "description": "الوصف (اختياري)",
+        "imageUrl": "رابط الصورة (https، اختياري)",
+        "regularPrice": "السعر العادي ({currency})",
+        "promoPrice": "سعر العرض ({currency})",
+        "maxPerCustomer": "الوحدات لكل عميل",
+        "optionalSurvey": "اشتراط هذا الاستبيان أيضًا (اختياري)",
+        "noCondition": "بلا شرط إضافي",
+        "optionalReferrals": "اشتراط إحالات موثّقة أيضًا (0 = لا شيء)",
+        "branches": "الفروع المشاركة"
+      },
+      "audience": {
+        "label": "الجمهور",
+        "business": "أعضائي",
+        "community": "مجتمع النشاط التجاري",
+        "network": "شبكة Tentaship",
+        "hint": "تُفحص عروض المجتمع تلقائيًا. وتحتاج عروض الشبكة إلى موافقة مستقلة قبل النشر."
+      }
     },
     "errors": {
       "invalid": "راجع القيم وحاول مرة أخرى.",
@@ -948,6 +976,26 @@
       "unavailable": "تعذّر النشر الآن. لم يتم حفظ أي شيء.",
       "noBusiness": "لم يتم اختيار نشاط تجاري."
     },
-    "nav": "حملات الأعضاء"
+    "nav": "حملات الأعضاء",
+    "usage": {
+      "title": "الاستخدام الشهري",
+      "resets": "إعادة الضبط التالية:",
+      "allowance": "الحصة",
+      "used": "المستخدم",
+      "left": "المتبقي",
+      "notIncluded": "غير مشمول في باقتك",
+      "cap": {
+        "survey_publish": "نشر الاستبيانات",
+        "campaign_publish": "نشر الحملات",
+        "campaign_trial": "تجارب المنتجات",
+        "referral_ticket": "تذاكر الإحالة",
+        "product_promotion": "عروض المنتجات",
+        "combined_campaign": "حملات مجمّعة"
+      },
+      "upgrade": "الباقة الأعلى توفر حصصًا أكبر.",
+      "expansion": "باقتك مؤهلة لتوسيع الاستخدام.",
+      "contractual": "حصص هذه الباقة يحددها عقدك.",
+      "unavailable": "تعذّر تحميل الاستخدام."
+    }
   }
 }

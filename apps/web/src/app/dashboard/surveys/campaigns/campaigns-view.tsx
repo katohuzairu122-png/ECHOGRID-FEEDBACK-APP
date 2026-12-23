@@ -4,14 +4,14 @@ import type { TcsaLoad, TcsaPublicationRow } from '@/lib/tcsa-types';
 import { PublishForm } from './publish-form';
 
 /** TCSA member campaigns: what the business has published and how many tickets were claimed and redeemed. Counts are real rows, never estimates. */
-export function CampaignsView({ publications, canManage, currency, surveys }: { publications: TcsaLoad<TcsaPublicationRow[]>; canManage: boolean; currency: string; surveys: { id: string; name: string }[] }) {
+export function CampaignsView({ publications, canManage, currency, surveys, branches }: { branches: { id: string; name: string }[]; publications: TcsaLoad<TcsaPublicationRow[]>; canManage: boolean; currency: string; surveys: { id: string; name: string }[] }) {
   const t = useTranslations('dashboard.campaigns');
   if (publications.status === 'off') return <Card><CardContent role="status" data-state="off" className="py-5 text-sm text-neutral-700">{t('off')}</CardContent></Card>;
   if (publications.status !== 'ready') return <Card><CardContent role="status" data-state={publications.status} className="py-5 text-sm">{publications.status === 'forbidden' ? t('forbidden') : t('unavailable')}</CardContent></Card>;
   return (
     <div className="flex flex-col gap-6">
       <p className="text-sm text-neutral-600">{t('intro')}</p>
-      {canManage ? <PublishForm currency={currency} surveys={surveys} /> : null}
+      {canManage ? <PublishForm currency={currency} surveys={surveys} branches={branches} /> : null}
       {publications.data.length === 0 ? (
         <Card><CardContent data-testid="campaigns-empty" className="py-5 text-sm text-neutral-600">{t('empty')}</CardContent></Card>
       ) : (

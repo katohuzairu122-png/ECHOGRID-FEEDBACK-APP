@@ -1527,7 +1527,22 @@
           "unavailable": "Şu anda tamamlanamadı.",
           "unavailableNow": "Bu şu anda sizin için kullanılamıyor."
         },
-        "navLabel": "Teklifler"
+        "navLabel": "Teklifler",
+        "product": {
+          "promo": "Promosyon fiyatı {amount}",
+          "regular": "Normal fiyat {amount}",
+          "limit": "Müşteri başına sınır: {count}"
+        },
+        "discovery": {
+          "title": "Teklifleri keşfet",
+          "hint": "Katılmadığınız işletmelerin hangi tekliflerinin burada görünebileceğini seçin. Bu size asla mesaj göndermez.",
+          "community": "Topluluk teklifleri",
+          "network": "Ağ teklifleri",
+          "save": "Kaydet",
+          "saved": "Kaydedildi.",
+          "empty": "Şu an keşfedilecek teklif yok.",
+          "unavailable": "Keşif şu an kullanılamıyor."
+        }
       }
     },
     "staff": {
@@ -1665,6 +1680,19 @@
           "applied": "Bilet uygulandı. İndirim {discount}; müşteri {payable} öder.",
           "denied": "Bu bilet bu alışverişe uygulanamaz.",
           "unavailable": "Biletler kontrol edilemedi. Tekrar deneyin."
+        },
+        "productPromos": {
+          "title": "Ürün promosyonları",
+          "note": "Müşterinin ne satın aldığını siz onaylarsınız. İndirimi işletme karşılar; puanlar değişmez.",
+          "price": "Promosyon fiyatı adet başına {promo} (normal {regular})",
+          "units": "Satın alınan adet",
+          "remaining": "Bu müşteri için kalan adet: {count}",
+          "confirm": "Satışı onayla ve promosyonu uygula",
+          "confirming": "Onaylanıyor…",
+          "done": "Satış onaylandı. İndirim {discount}; müşteri {payable} öder.",
+          "exhausted": "Bu müşteri veya bu kampanya için promosyonlu adet kalmadı.",
+          "denied": "Bu promosyon bu satışa uygulanamaz.",
+          "unavailable": "Promosyonlar kontrol edilemedi. Tekrar deneyin."
         }
       },
       "redeem": {

@@ -489,7 +489,25 @@
     "decisionReason": "Motivo de la decisión (visible para el negocio)",
     "recordDecision": "Registrar decisión",
     "rescreenPolicy": "Volver a revisar con la política vigente",
-    "confirmViolation": "Confirmar infracción y retirar"
+    "confirmViolation": "Confirmar infracción y retirar",
+    "campaigns": {
+      "link": "Revisión de campañas",
+      "intro": "Campañas de la comunidad y de la red a la espera de personas. Una campaña de la red solo se publica tras dos aprobadores distintos.",
+      "empty": "No hay campañas en espera.",
+      "error": "No se pudo cargar la cola de revisión.",
+      "audience": "Audiencia",
+      "community": "Comunidad",
+      "network": "Red",
+      "screening": "Revisión automática",
+      "eligible": "Superada",
+      "review_required": "Requiere revisión",
+      "approvals": "Aprobaciones",
+      "reason": "Motivo",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "done": "Decisión registrada.",
+      "failed": "No se pudo registrar la decisión."
+    }
   },
   "console": {
     "departments": {

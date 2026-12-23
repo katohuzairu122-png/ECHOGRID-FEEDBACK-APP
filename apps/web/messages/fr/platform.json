@@ -489,7 +489,25 @@
     "decisionReason": "Motif de la décision (visible par l’entreprise)",
     "recordDecision": "Enregistrer la décision",
     "rescreenPolicy": "Réexaminer selon la politique en vigueur",
-    "confirmViolation": "Confirmer l’infraction et retirer"
+    "confirmViolation": "Confirmer l’infraction et retirer",
+    "campaigns": {
+      "link": "Examen des campagnes",
+      "intro": "Campagnes de la communauté et du réseau en attente d'une revue humaine. Une campagne du réseau n'est mise en ligne qu'après deux approbateurs différents.",
+      "empty": "Aucune campagne en attente.",
+      "error": "La file de revue n'a pas pu être chargée.",
+      "audience": "Audience",
+      "community": "Communauté",
+      "network": "Réseau",
+      "screening": "Filtrage",
+      "eligible": "Réussi",
+      "review_required": "À examiner",
+      "approvals": "Approbations",
+      "reason": "Motif",
+      "approve": "Approuver",
+      "reject": "Refuser",
+      "done": "Décision enregistrée.",
+      "failed": "La décision n'a pas pu être enregistrée."
+    }
   },
   "console": {
     "departments": {

@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2542,
+  "sourceKeysInNamespaces": 2598,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2474,
+  "inScope": 2530,
   "byBatch": {
     "b1-shared-ui": 336,
-    "b2-dashboard": 684,
+    "b2-dashboard": 724,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 750,
+    "b5-platform": 766,
     "b6-legal": 197
   },
   "keys": [
@@ -2296,6 +2296,31 @@
       "batch": "b2-dashboard"
     },
     {
+      "key": "dashboard.campaigns.form.audience.business",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.audience.community",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.audience.hint",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.audience.label",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.audience.network",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
       "key": "dashboard.campaigns.form.count.purchase",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
@@ -2337,6 +2362,66 @@
     },
     {
       "key": "dashboard.campaigns.form.noSurveys",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.branches",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.description",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.imageUrl",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.maxPerCustomer",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.name",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.noCondition",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.note",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.optionalReferrals",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.optionalSurvey",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.promoPrice",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.reference",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.form.product.regularPrice",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },
@@ -2421,12 +2506,42 @@
       "batch": "b2-dashboard"
     },
     {
+      "key": "dashboard.campaigns.status.approved",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
       "key": "dashboard.campaigns.status.closed",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },
     {
+      "key": "dashboard.campaigns.status.draft",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.status.expired",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
       "key": "dashboard.campaigns.status.pending_review",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.status.pending_screening",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.status.rejected",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.status.suspended",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },
@@ -2437,6 +2552,11 @@
     },
     {
       "key": "dashboard.campaigns.templates.minimum_spend",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.templates.product_promotion",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },
@@ -2462,6 +2582,86 @@
     },
     {
       "key": "dashboard.campaigns.unavailable",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.allowance",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.cap.campaign_publish",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.cap.campaign_trial",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.cap.combined_campaign",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.cap.product_promotion",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.cap.referral_ticket",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.cap.survey_publish",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.contractual",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.expansion",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.left",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.notIncluded",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.resets",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.title",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.unavailable",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.upgrade",
+      "namespace": "dashboard",
+      "batch": "b2-dashboard"
+    },
+    {
+      "key": "dashboard.campaigns.usage.used",
       "namespace": "dashboard",
       "batch": "b2-dashboard"
     },
@@ -8332,6 +8532,86 @@
     },
     {
       "key": "platform.communityModeration.back",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.approvals",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.approve",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.audience",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.community",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.done",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.eligible",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.empty",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.error",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.failed",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.intro",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.link",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.network",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.reason",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.reject",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.review_required",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.screening",
       "namespace": "platform",
       "batch": "b5-platform"
     },

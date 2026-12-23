@@ -907,7 +907,13 @@
     "status": {
       "pending_review": "Awaiting review",
       "active": "Active",
-      "closed": "Closed"
+      "closed": "Closed",
+      "draft": "Draft",
+      "pending_screening": "Being screened",
+      "approved": "Approved",
+      "suspended": "Suspended",
+      "expired": "Expired",
+      "rejected": "Rejected"
     },
     "templates": {
       "referral": "Referral reward",
@@ -915,7 +921,8 @@
       "purchase_feedback": "Purchase and feedback reward",
       "market_research": "Market research reward",
       "repeat_purchase": "Repeat purchase reward",
-      "minimum_spend": "Minimum spend reward"
+      "minimum_spend": "Minimum spend reward",
+      "product_promotion": "Product promotion"
     },
     "form": {
       "title": "Publish a member campaign",
@@ -939,7 +946,28 @@
       "publish": "Publish campaign",
       "publishing": "Publishing…",
       "published": "Campaign published.",
-      "timeNote": "Times are in UTC."
+      "timeNote": "Times are in UTC.",
+      "product": {
+        "note": "Describe the product here; no catalogue is needed. Your cashier confirms each sale at the counter (merchant-attested). The business funds the whole discount.",
+        "name": "Product or service name",
+        "reference": "Reference (optional)",
+        "description": "Description (optional)",
+        "imageUrl": "Image link (https, optional)",
+        "regularPrice": "Normal price ({currency})",
+        "promoPrice": "Promotional price ({currency})",
+        "maxPerCustomer": "Units per customer",
+        "optionalSurvey": "Also require this survey (optional)",
+        "noCondition": "No extra condition",
+        "optionalReferrals": "Also require verified referrals (0 = none)",
+        "branches": "Participating branches"
+      },
+      "audience": {
+        "label": "Audience",
+        "business": "My members",
+        "community": "Business community",
+        "network": "Tentaship network",
+        "hint": "Community offers are screened automatically. Network offers also need independent approval before they go live."
+      }
     },
     "errors": {
       "invalid": "Check the values and try again.",
@@ -948,6 +976,26 @@
       "unavailable": "Could not publish right now. Nothing was saved.",
       "noBusiness": "No business selected."
     },
-    "nav": "Member campaigns"
+    "nav": "Member campaigns",
+    "usage": {
+      "title": "Monthly usage",
+      "resets": "Next reset:",
+      "allowance": "Allowance",
+      "used": "Used",
+      "left": "Remaining",
+      "notIncluded": "Not in your package",
+      "cap": {
+        "survey_publish": "Survey publishing",
+        "campaign_publish": "Campaign publishing",
+        "campaign_trial": "Product trials",
+        "referral_ticket": "Referral tickets",
+        "product_promotion": "Product promotions",
+        "combined_campaign": "Combined campaigns"
+      },
+      "upgrade": "A higher package offers larger allowances.",
+      "expansion": "Your package is eligible for usage expansion.",
+      "contractual": "Allowances for this package are set by your contract.",
+      "unavailable": "Usage could not be loaded."
+    }
   }
 }

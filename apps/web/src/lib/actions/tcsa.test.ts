@@ -34,6 +34,13 @@ describe('publishCampaignAction', () => {
     expect(body.campaign.terms.rewardMinor).toBe(500);
     expect(body.campaign.terms.starts).toBe(Date.parse('2026-12-24T10:00:00Z'));
   });
+  it('passes only the governed audiences (members, community, network) and falls back to members for anything else', async () => {
+    for (const [sent, expected] of [['network', 'network'], ['community', 'community'], ['business', 'business'], ['public', 'business'], ['segment', 'business']] as const) {
+      apiFetch.mockReset().mockResolvedValueOnce([{ id: '11111111-1111-4111-8111-111111111111' }]).mockResolvedValueOnce({ id: 'p', status: 'pending_review' });
+      expect(await publishCampaignAction({}, form({ ...base, audience: sent }))).toEqual({ ok: true });
+      expect(JSON.parse((apiFetch.mock.calls[1]![1] as { body: string }).body).audience).toBe(expected);
+    }
+  });
   it('rejects bad input before any call, and an unknown template', async () => {
     apiFetch.mockReset();
     expect(await publishCampaignAction({}, form({ ...base, reward: '5.001' }))).toEqual({ error: 'invalid' });
@@ -48,5 +55,30 @@ describe('publishCampaignAction', () => {
     expect(await publishCampaignAction({}, form(base))).toEqual({ error: 'entitlement' });
     apiFetch.mockReset().mockResolvedValueOnce([{ id: 'x' }]).mockRejectedValueOnce(new Error('down'));
     expect(await publishCampaignAction({}, form(base))).toEqual({ error: 'unavailable' });
+  });
+});
+
+describe('publishCampaignAction: native product promotion (TCSA-06-R01)', () => {
+  const B1 = '11111111-1111-4111-8111-111111111111'; const B2 = '22222222-2222-4222-8222-222222222222';
+  const product = { template: 'product_promotion', productName: 'Beans', productReference: 'SKU-1', regularPrice: '5.00', promoPrice: '3.50', maxPerCustomer: '2', quantity: '20', starts: '2026-12-24T10:00', ends: '2026-12-31T10:00' };
+  it('sends exact minor-unit prices and only the chosen branches; never merchant, funding or a client discount figure', async () => {
+    apiFetch.mockReset().mockResolvedValueOnce([{ id: B1 }, { id: B2 }]).mockResolvedValueOnce({ id: 'p', status: 'active' });
+    const f = form({ ...product, merchantId: 'evil', reward: '99' }); f.append('branchIds', B2); f.append('branchIds', 'not-a-uuid');
+    expect(await publishCampaignAction({}, f)).toEqual({ ok: true });
+    const body = JSON.parse((apiFetch.mock.calls[1]![1] as { body: string }).body);
+    expect(body.campaign.template).toBe('product_promotion');
+    expect(body.campaign.terms).toMatchObject({ rewardMinor: 150, quantity: 20, branches: [B2], minRedeemMinor: 0, rules: [{ kind: 'purchase', count: 1 }] });
+    expect(body.campaign.terms.product).toEqual({ name: 'Beans', reference: 'SKU-1', regularUnitMinor: 500, promoUnitMinor: 350, maxPerCustomer: 2 });
+    expect(JSON.stringify(body)).not.toMatch(/evil|merchantId|funding/);
+  });
+  it('adds optional survey and referral conditions and rejects a promo price not below the normal price, a per-customer cap above the quantity and an http image', async () => {
+    apiFetch.mockReset().mockResolvedValueOnce([{ id: B1 }]).mockResolvedValueOnce({});
+    await publishCampaignAction({}, form({ ...product, surveyId: '33333333-3333-4333-8333-333333333333', referralCount: '2' }));
+    const rules = JSON.parse((apiFetch.mock.calls[1]![1] as { body: string }).body).campaign.terms.rules;
+    expect(rules.map((r: { kind: string }) => r.kind)).toEqual(['purchase', 'survey', 'referral']);
+    apiFetch.mockReset();
+    for (const bad of [{ promoPrice: '5.00' }, { promoPrice: '6' }, { maxPerCustomer: '21' }, { productImageUrl: 'http://x.test/a.png' }, { productName: ' ' }, { regularPrice: '5.001' }])
+      expect(await publishCampaignAction({}, form({ ...product, ...bad }))).toEqual({ error: 'invalid' });
+    expect(apiFetch).not.toHaveBeenCalled();
   });
 });

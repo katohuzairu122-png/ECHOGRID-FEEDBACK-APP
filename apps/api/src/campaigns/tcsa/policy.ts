@@ -4,12 +4,21 @@ export const templates = {
   market_research: ['survey'], community: ['community'], repeat_purchase: ['purchase'],
   minimum_spend: ['purchase'], product_launch: ['purchase'], product_trial: ['purchase'],
   product_validation: ['purchase','survey'], product_referral: ['referral','purchase'],
+  product_promotion: ['purchase'],
   combined: []
 } as const;
 export type Kind = 'referral'|'survey'|'purchase'|'community';
 export type Rule = {kind: Kind; count: number; productId?: string; surveyId?: string; minMinor?: number};
-export type Terms = {id:string; merchantId:string; currency:string; rewardMinor:number; quantity:number; maxHeld:number; starts:number; ends:number; branches:readonly string[]; rules:readonly Rule[]; minRedeemMinor:number; funding:'merchant'};
+/** TCSA-06-R01 native product promotion: described in the campaign itself (no catalogue, no inventory system). `regularUnitMinor`/`promoUnitMinor` are per unit in the campaign currency; quantity (available units) and maxPerCustomer (units) bound the allocation. */
+export type ProductSpec = {name:string; reference?:string; description?:string; imageUrl?:string; regularUnitMinor:number; promoUnitMinor:number; maxPerCustomer:number};
+export type Terms = {product?:ProductSpec; id:string; merchantId:string; currency:string; rewardMinor:number; quantity:number; maxHeld:number; starts:number; ends:number; branches:readonly string[]; rules:readonly Rule[]; minRedeemMinor:number; funding:'merchant'};
 const nat=(n:number)=>Number.isSafeInteger(n)&&n>=0;
+export function validateProduct(t:Terms):void {
+ const p=t.product;
+ if(!p||!p.name.trim()||p.name.length>120||(p.reference!==undefined&&(!p.reference.trim()||p.reference.length>64))||(p.description!==undefined&&p.description.length>1000)||(p.imageUrl!==undefined&&!/^https:\/\/[^\s]{1,500}$/.test(p.imageUrl))
+  ||![p.regularUnitMinor,p.promoUnitMinor,p.maxPerCustomer].every(nat)||!p.regularUnitMinor||p.promoUnitMinor>=p.regularUnitMinor||!p.maxPerCustomer||p.maxPerCustomer>t.quantity
+  ||t.rewardMinor!==p.regularUnitMinor-p.promoUnitMinor||t.minRedeemMinor!==0) throw Error('invalid_product');
+}
 export function validate(t:Terms):void {
  if(!t.id||!t.merchantId||! /^[A-Z]{3}$/.test(t.currency)||t.funding!=='merchant'||![t.rewardMinor,t.quantity,t.maxHeld,t.starts,t.ends,t.minRedeemMinor].every(nat)||!t.rewardMinor||!t.quantity||!t.maxHeld||t.ends<=t.starts||!t.rules.length||!t.branches.length) throw Error('invalid_terms');
  const kinds=new Set<string>();

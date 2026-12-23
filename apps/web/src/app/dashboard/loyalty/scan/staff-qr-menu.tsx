@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import taskStyles from '@/components/cashier/cashier-task.module.css';
 import { KioskCheckinsPanel } from '@/components/kiosk/kiosk-checkins-panel';
 import { CounterTicketsPanel } from '@/components/tcsa/counter-tickets-panel';
+import { ProductPromotionsPanel } from '@/components/tcsa/product-promotions-panel';
 import { QrCameraScanner } from '@/components/qr-camera-scanner';
 import { staffUnifiedQrAction, type StaffQrState } from '@/lib/actions/unified-qr';
 import { Button, Input, Label } from '@/components/ui';
@@ -434,6 +435,7 @@ function LookupMenu({
           confirmOperation="lookup-purchase"
         />
       ) : null}
+      <ProductPromotionsPanel lookupToken={lookup.lookupToken} businessId={state.businessId ?? ''} branchId={state.branchId ?? ''} />
       <CounterTicketsPanel lookupToken={lookup.lookupToken} businessId={state.businessId ?? ''} branchId={state.branchId ?? ''} purchaseKey={state.purchaseRequestKey ?? ''} purchaseCompleted={Boolean(state.purchaseCompleted) && Boolean(state.purchaseRequestKey)} />
       {mode === 'redeem' ? <p role="note" className={cashierPresentation ? taskStyles.muted : 'text-sm text-neutral-600'}>{t('redemptionNote')}</p> : null}
       {!canRecordPurchase ? <p className="text-sm">{t('noPurchase')}</p> : null}
