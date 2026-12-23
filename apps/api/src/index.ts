@@ -75,6 +75,7 @@ import { platformOperationalInboxRoutes, businessOperationalInboxRoutes } from '
 import { platformBusinessRoutes } from './platform/business-directory.routes';
 import { platformB2bRoutes } from './platform/b2b.routes';
 import { platformCustomerRoutes } from './platform/customer-directory.routes';
+import { platformSegmentRoutes } from './platform/segments/segment.routes';
 import { platformStaffAccessRoutes } from './platform/staff-access.routes';
 import { platformConfigGovernanceRoutes } from './platform/config-governance.routes';
 import { platformCommandCentreRoutes } from './platform/command-centre.routes';
@@ -377,6 +378,8 @@ api.route('/platform/businesses', platformBusinessRoutes);
 // SPLIT 09: platform-admin read-only enrollment oversight; no terms activation or moderation writes are exposed here.
 api.route('/platform/b2b', platformB2bRoutes);
 api.route('/platform/customers', platformCustomerRoutes);
+// NGMP-02: platform segments (counts only; administrators).
+api.route('/platform/segments', platformSegmentRoutes);
 api.route('/platform/staff', platformStaffAccessRoutes);
 api.route('/platform/configuration', platformConfigGovernanceRoutes);
 api.route('/platform/command-centre', platformCommandCentreRoutes);

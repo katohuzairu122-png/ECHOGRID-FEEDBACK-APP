@@ -156,3 +156,4 @@ export * from './business-exit';
 export * from './partner-capability';
 
 export * from './guidance-progress';
+export * from './platform-segments';
