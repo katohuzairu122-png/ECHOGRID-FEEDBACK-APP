@@ -16,6 +16,8 @@ compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
 # this at the deployed apps/api Worker's URL (or custom domain) before
 # deploying -- there is no working default for a real environment.
 [vars]
+# QUALITY-01 (Owner-instructed 2026-12-22): the in-app "Report an issue" panel is on in production; must match the web and API Workers. Rollback: remove this line and redeploy.
+QUALITY_REPORTS_ENABLED = "true"
 # Still pointed at the workers.dev URL, not the new api.echo-grid.uk custom
 # domain, on purpose -- this is the live inter-service call every Server
 # Action depends on, and workers.dev is the already-confirmed-working path.

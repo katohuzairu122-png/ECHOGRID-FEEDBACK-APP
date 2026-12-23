@@ -9,3 +9,6 @@ export const isReportPanelExcludedRoute = (pathname: string): boolean => EXCLUDE
 const ANONYMOUS_ROUTES = ['/legal', '/terms', '/privacy', '/refunds', '/cookies', '/support', '/b'] as const;
 export const isAnonymousReportRoute = (pathname: string): boolean =>
   !isReportPanelExcludedRoute(pathname) && (pathname === '/' || ANONYMOUS_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`)));
+
+/** Window event the help menu dispatches to open the Report an issue panel (the panel is mounted once, in the root layout). */
+export const OPEN_REPORT_EVENT = 'tentaship:open-report-issue';

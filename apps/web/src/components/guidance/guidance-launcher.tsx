@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { tutorialForPath } from '@/lib/guidance/registry';
 import { HELP_ROUTES, RESUME_QUERY } from '@/lib/guidance/routes';
+import { OPEN_REPORT_EVENT } from '@/lib/quality-report-routes';
 import { useGuidance } from './guidance-provider';
 
 const item = 'flex min-h-11 w-full items-center rounded-md px-3 text-start text-sm hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-brand-600';
@@ -17,13 +19,25 @@ const item = 'flex min-h-11 w-full items-center rounded-md px-3 text-start text-
 export function GuidanceLauncher() {
   const guidance = useGuidance();
   const t = useTranslations('loyalty.guidance');
+  const report = useTranslations('common.reportIssue');
+  const actions = useTranslations('common.actions');
   const pathname = usePathname() ?? '/';
   const [open, setOpen] = useState(false);
+  const [canReport, setCanReport] = useState(false);
+  const [host, setHost] = useState<HTMLElement | null>(null);
   const menuId = useId();
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => { setOpen(false); }, [pathname]);
+  // One floating help button: it lives on the page itself (not in the header), and tells the Report an issue button to step aside.
+  useEffect(() => {
+    setHost(document.body);
+    document.body.dataset.helpLauncher = '1';
+    return () => { delete document.body.dataset.helpLauncher; };
+  }, []);
+  // Offered only where the panel is actually mounted (control on, not an excluded page).
+  useEffect(() => { if (open) setCanReport(!!document.querySelector('[data-testid="report-issue"]')); }, [open]);
   useEffect(() => {
     if (!open) return;
     const onPointer = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -37,21 +51,10 @@ export function GuidanceLauncher() {
   const tutorial = tutorialForPath(pathname, guidance.eligible);
   const resume = guidance.gettingStarted && !guidance.gettingStarted.complete ? guidance.gettingStarted : null;
 
-  return (
-    <div ref={root} className="relative ms-auto shrink-0" data-guide="guidance-launcher">
-      <button
-        ref={button}
-        type="button"
-        aria-label={t('launcher.label')}
-        aria-expanded={open}
-        aria-controls={menuId}
-        onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/20 text-base font-semibold hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-      >
-        <span aria-hidden="true">?</span>
-      </button>
+  const launcher = (
+    <div ref={root} className="fixed bottom-[calc(8.5rem+env(safe-area-inset-bottom))] end-3 z-40 print:hidden lg:bottom-16 [body[data-report-open]_&]:hidden" data-guide="guidance-launcher">
       {open ? (
-        <div id={menuId} className="absolute end-0 top-12 z-50 w-64 max-w-[calc(100vw-1.5rem)] rounded-lg border border-neutral-200 bg-white p-1 text-neutral-900 shadow-lg">
+        <div id={menuId} className="absolute bottom-full end-0 mb-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-lg border border-neutral-200 bg-white p-1 text-neutral-900 shadow-lg">
           {tutorial ? (
             <button type="button" className={item} onClick={() => { setOpen(false); guidance.start(tutorial.id); }}>{t('launcher.learnPage')}</button>
           ) : (
@@ -59,8 +62,25 @@ export function GuidanceLauncher() {
           )}
           {resume ? <Link className={item} href={`${resume.href}?${RESUME_QUERY}`}>{t('resume')}</Link> : null}
           <Link className={item} href={HELP_ROUTES[guidance.workspace]}>{t('launcher.center')}</Link>
+          {canReport ? (
+            <button type="button" className={item} onClick={() => { setOpen(false); window.dispatchEvent(new Event(OPEN_REPORT_EVENT)); }}>{report('title')}</button>
+          ) : null}
+          <button type="button" className={`${item} border-t border-neutral-200 text-neutral-700`} onClick={() => { setOpen(false); button.current?.focus(); }}>{actions('cancel')}</button>
         </div>
       ) : null}
+      <button
+        ref={button}
+        type="button"
+        aria-label={t('launcher.label')}
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((value) => !value)}
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-300 bg-white px-4 text-sm font-medium text-neutral-900 shadow-sm hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+      >
+        <span aria-hidden="true" className="font-semibold">?</span>
+        <span>{t('center.support.title')}</span>
+      </button>
     </div>
   );
+  return host ? createPortal(launcher, host) : null;
 }

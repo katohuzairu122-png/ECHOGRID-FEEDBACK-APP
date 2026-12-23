@@ -10,7 +10,7 @@ export function CompactLegalFooter() {
   const footer = useTranslations('landing.marketing.footer');
   const link = 'inline-flex min-h-11 items-center px-1 underline-offset-2 hover:underline';
   return (
-    <footer data-testid="compact-legal" className="px-4 py-2 text-xs text-neutral-500">
+    <footer data-testid="compact-legal" className="px-4 py-2 text-xs text-[color:var(--ws-text-muted,#525252)]">
       <details>
         <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2">
           <span>{footer('company')}</span>

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Logo } from '@/components/brand';
-import { AppFooter } from '@/components/brand';
 import styles from './workspace.module.css';
 import { WorkspaceThemeRoot, type WorkspaceTheme } from './workspace-theme';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
@@ -39,7 +38,8 @@ export function WorkspaceShell({
   /** The theme toggle is not shown in the toolbar: the caller places it in the toolbar's overflow menu (OD-02 A). */
   themeInMenu?: boolean;
 }) {
-  const resolvedFooter = footer ?? (density === 'compact' ? <CompactLegalFooter /> : <AppFooter />);
+  // The legal label and company name are locked to the bottom edge (one slim line; the full legal links open from it), so they never move with the page.
+  const resolvedFooter = footer ?? <CompactLegalFooter />;
   return (
     <WorkspaceThemeRoot {...(theme ? { theme } : {})} {...(density ? { density } : {})} {...(wrapToolbar ? { wrapToolbar } : {})} className={styles.workspace}>
       <a href="#workspace-content" className={styles.skipLink}>
@@ -61,7 +61,7 @@ export function WorkspaceShell({
           {back && density !== 'compact' && <BackButton home={back.home} label={back.label} />}
           {children}
         </main>
-        {resolvedFooter}
+        <div className={styles.lockedFooter} data-testid="locked-footer">{resolvedFooter}</div>
       </div>
     </WorkspaceThemeRoot>
   );

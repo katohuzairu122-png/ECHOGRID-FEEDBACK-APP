@@ -11,15 +11,18 @@ const read = (f: string) => readFileSync(join(root, f), 'utf8');
 const stagingOf = (t: string) => /\[env\.staging\.vars\][\s\S]*?(?=\n\[)/.exec(t)?.[0] ?? '';
 const API_KEYS = ['QUALITY_REPORTS_ENABLED', 'TRANSLATION_GOVERNANCE_ENABLED', 'CUSTOMER_APPEALS_ENABLED', 'TENTASHIP_SHUFFLE_DISCOVERY_ENABLED'];
 const WEB_KEYS = ['QUALITY_REPORTS_ENABLED', 'TRANSLATION_GOVERNANCE_ENABLED'];
+// Owner instruction 2026-12-22: Report an issue (QUALITY_REPORTS_ENABLED) is also "true" in the default (production) vars; every other control stays staging-only.
+const PRODUCTION_ALSO = new Set(['QUALITY_REPORTS_ENABLED']);
+const defaultVarsOf = (t: string) => /^\[vars\][\s\S]*?(?=\n\[)/m.exec(t)?.[0] ?? '';
 
 describe('MASTER-06 staging-only activation scope', () => {
   it('API: exactly "true" in staging vars, absent everywhere else', () => {
     const api = read('apps/api/wrangler.toml'); const st = stagingOf(api);
-    for (const k of API_KEYS) { expect(st).toMatch(new RegExp(`^${k} = "true"$`, 'm')); expect(api.replace(st, '').includes(k), k).toBe(false); }
+    for (const k of API_KEYS) { expect(st).toMatch(new RegExp(`^${k} = "true"$`, 'm')); if (PRODUCTION_ALSO.has(k)) expect(defaultVarsOf(api)).toMatch(new RegExp(`^${k} = "true"$`, 'm')); else expect(api.replace(st, '').includes(k), k).toBe(false); }
   });
-  it('web: the two web-read controls are "true" in staging vars only', () => {
+  it('web: the two web-read controls are "true" in staging vars (translation governance there only)', () => {
     const web = read('apps/web/wrangler.toml'); const st = stagingOf(web);
-    for (const k of WEB_KEYS) { expect(st).toMatch(new RegExp(`^${k} = "true"$`, 'm')); expect(web.replace(st, '').includes(k), k).toBe(false); }
+    for (const k of WEB_KEYS) { expect(st).toMatch(new RegExp(`^${k} = "true"$`, 'm')); if (PRODUCTION_ALSO.has(k)) expect(defaultVarsOf(web)).toMatch(new RegExp(`^${k} = "true"$`, 'm')); else expect(web.replace(st, '').includes(k), k).toBe(false); }
   });
   it('no other committed Worker config carries them', () => {
     for (const f of ['apps/api/wrangler.workers-local.toml', 'apps/mail-receiver/wrangler.toml']) for (const k of API_KEYS) expect(read(f).includes(k), `${k} in ${f}`).toBe(false);

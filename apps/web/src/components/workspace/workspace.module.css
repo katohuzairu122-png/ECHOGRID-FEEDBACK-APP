@@ -208,6 +208,16 @@
 .bottomNav {
   display: none;
 }
+/* The legal label and company name stay locked to the bottom edge while the page scrolls; on phones they sit just above the fixed bottom bar. */
+.lockedFooter {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  background: var(--ws-canvas);
+  border-top: 1px solid var(--ws-border);
+  max-height: 60svh;
+  overflow-y: auto;
+}
 .overview {
   display: grid;
   gap: 26px;
@@ -467,6 +477,9 @@
     z-index: 40;
   }
   /* NAV-UI-02: tabs size to their content (no equal-width grid, no minimum width) and share any spare room evenly. */
+  .lockedFooter {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
   .bottomNav {
     display: flex;
     align-items: center;
@@ -1048,4 +1061,9 @@
 /* OD-03 7: a page line that only repeats the business name is not shown in the compact shell (the identity is in the Menu). Transaction pages (redeem, purchases, scan) keep it. */
 .workspace[data-density='compact'] :global([data-business-eyebrow]) {
   display: none;
+}
+/* The floating Help button sits over the page's bottom corner; this clearance (last rule, so it wins over every density and breakpoint) lets the last controls such as Next and Publish scroll above it. */
+.workspace .content,
+.workspace[data-density] .content {
+  padding-bottom: 96px;
 }

@@ -42,6 +42,15 @@ function viewportInsets() {
   return { top, bottom };
 }
 
+/** The part of a box that is actually visible between the fixed chrome and the viewport edges, so a tall section is outlined where the person can see it. */
+export function clipBox(box: Box, view: { width: number; height: number; top: number; bottom: number }): Box | null {
+  const top = Math.max(box.top, view.top);
+  const left = Math.max(box.left, 0);
+  const bottom = Math.min(box.top + box.height, view.height - view.bottom);
+  const right = Math.min(box.left + box.width, view.width);
+  return bottom > top && right > left ? { top, left, width: right - left, height: bottom - top } : null;
+}
+
 /** Below the target when it fits, else above, else centred; always inside the visible area between fixed chrome. */
 export function placeCard(target: Box | null, card: { width: number; height: number }, view: { width: number; height: number; top: number; bottom: number }) {
   const minTop = view.top + MARGIN;
@@ -132,7 +141,7 @@ export function GuidedTour() {
         setSearching(false);
         if (found) {
           const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-          found.scrollIntoView?.({ block: 'center', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+          found.scrollIntoView?.({ block: found.getBoundingClientRect().height > window.innerHeight * 0.6 ? 'start' : 'center', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
         }
         return;
       }
@@ -147,11 +156,13 @@ export function GuidedTour() {
     if (searching) return;
     const measure = () => {
       const rect = target?.getBoundingClientRect();
-      const next = rect && rect.width > 0 ? { top: rect.top, left: rect.left, width: rect.width, height: rect.height } : null;
+      const insets = viewportInsets();
+      const view = { width: window.innerWidth, height: window.innerHeight, ...insets };
+      const full = rect && rect.width > 0 ? { top: rect.top, left: rect.left, width: rect.width, height: rect.height } : null;
+      const next = full ? clipBox(full, view) : null;
       setBox(next);
       const card = cardRef.current?.getBoundingClientRect();
-      const insets = viewportInsets();
-      setPosition(placeCard(next, { width: card?.width ?? 320, height: card?.height ?? 200 }, { width: window.innerWidth, height: window.innerHeight, ...insets }));
+      setPosition(placeCard(next, { width: card?.width ?? 320, height: card?.height ?? 200 }, view));
     };
     measure();
     window.addEventListener('resize', measure);
@@ -172,6 +183,16 @@ export function GuidedTour() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [finish]);
+
+  // Arrow keys step through (reading direction aware); only when focus is inside the card, so typing elsewhere is never intercepted.
+  const onArrow = (event: React.KeyboardEvent) => {
+    if (!tutorial || (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft')) return;
+    if (!cardRef.current?.contains(event.target as Node)) return;
+    const forward = (event.key === 'ArrowRight') === !(document.documentElement.dir === 'rtl' || getComputedStyle(document.documentElement).direction === 'rtl');
+    event.preventDefault();
+    if (forward) { if (index < tutorial.steps.length - 1) go(index + 1); else finish('completed'); }
+    else if (index > 0) go(index - 1);
+  };
 
   // Focus management: remember where focus was, move it into the card on every step, restore it on close.
   useEffect(() => {
@@ -197,7 +218,7 @@ export function GuidedTour() {
   };
 
   return createPortal(
-    <div data-testid="guided-tour" data-tutorial={tutorial.id} data-step={index + 1} className="fixed inset-0 z-[70]" onKeyDown={onKeyDown}>
+    <div data-testid="guided-tour" data-tutorial={tutorial.id} data-step={index + 1} className="fixed inset-0 z-[70]" onKeyDown={(event) => { onKeyDown(event); onArrow(event); }}>
       {/* The dimmed page: inert to the pointer while the tutorial is open (modal behaviour). */}
       <div className="absolute inset-0 bg-neutral-950/40" aria-hidden="true" onClick={() => finish('paused')} />
       {box ? (
