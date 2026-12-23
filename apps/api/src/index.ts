@@ -68,7 +68,7 @@ import { sweepAutomation } from './automation/automation-sweep';
 import { loyaltyAnalyticsRoutes } from './analytics-aggregate/loyalty-analytics.routes';
 import { communicationRoutes, customerCommunicationRoutes } from './communications/communication.routes';
 import { kioskRoutes, kioskTerminalRoutes } from './kiosk-terminal/kiosk.routes';
-import { tcsaRoutes, tcsaCustomerRoutes } from './campaigns/tcsa/tcsa.routes';
+import { tcsaRoutes, tcsaCustomerRoutes, tcsaReviewRoutes } from './campaigns/tcsa/tcsa.routes';
 import { loyaltyCustomerRoutes } from './loyalty/loyalty-customer.routes';
 import { analyticsRoutes } from './analytics/analytics.routes';
 import { notificationsRoutes } from './notifications/notifications.routes';
@@ -328,6 +328,8 @@ api.route('/kiosk', kioskRoutes);
 // TCSA-01..08: commercial campaigns, publications and tickets. Generic 404 unless TCSA_COMMERCIAL_ENABLED === 'true'; needs migration 0199 and an Owner-approved commercial grant.
 api.route('/tcsa', tcsaRoutes);
 api.route('/customer-tcsa', tcsaCustomerRoutes);
+// TCSA-09: platform review of community and network campaigns. Generic 404 unless TCSA_COMMERCIAL_ENABLED and TCSA_EXTENDED_AUDIENCES_ENABLED are both "true"; needs migration 0201.
+api.route('/platform/tcsa-reviews', tcsaReviewRoutes);
 api.route('/analytics', analyticsRoutes);
 api.route('/notifications', notificationsRoutes);
 api.route('/operational-inbox', businessOperationalInboxRoutes);

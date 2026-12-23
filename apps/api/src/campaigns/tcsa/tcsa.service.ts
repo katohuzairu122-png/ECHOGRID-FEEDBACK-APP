@@ -12,6 +12,10 @@ import { TcsaPublicationStore, TcsaTicketStore } from './tcsa.store';
 import { templates, type ProductSpec } from './policy';
 import { TicketService } from './ticket-service';
 import { BusinessSegmentService } from '../../communications/segment.service';
+import { commercialCapabilities } from '../../entitlements/tcsa-commercial';
+import { usageExpansionEligible } from '../../entitlements/tcsa-grants';
+import { usagePeriod } from './tcsa.store';
+import { screenPublication } from './tcsa-audience';
 
 const UUID = z.uuid();
 const rule = z.strictObject({ kind: z.enum(['referral', 'survey', 'purchase', 'community']), count: z.number().int().min(1).max(1000), productId: z.string().min(1).max(64).optional(), surveyId: UUID.optional(), minMinor: z.number().int().min(0).max(1e12).optional() });
@@ -55,9 +59,10 @@ const publicProduct = (p: ProductSpec): PublicProduct => ({ name: p.name, ...(p.
 
 export class TcsaService {
   /** `grants` is injectable for tests only; every route uses the Owner-approved list. */
-  constructor(private readonly db: Database, private readonly now: () => Date = () => new Date(), private readonly grants: readonly CommercialGrant[] = APPROVED_COMMERCIAL_GRANTS) {}
+  constructor(private readonly db: Database, private readonly now: () => Date = () => new Date(), private readonly grants: readonly CommercialGrant[] = APPROVED_COMMERCIAL_GRANTS, private readonly extended = false) {}
 
-  async publish(businessId: string, actorId: string, body: PublishBody): Promise<{ id: string; status: string }> {
+  async publish(businessId: string, actorId: string, body: PublishBody): Promise<{ id: string; status: string; screening?: { verdict: string; reasons: string[] } }> {
+    if (body.audience === 'public') throw new AppError('The public audience is not available.', 422, 'PUBLIC_AUDIENCE_DISABLED');
     const promo = body.campaign?.template === 'product_promotion' ? body.campaign.terms.product : undefined;
     const { product: _discarded, ...termsRest } = body.campaign?.terms ?? ({} as NonNullable<PublishBody['campaign']>['terms']);
     void _discarded;
@@ -66,10 +71,87 @@ export class TcsaService {
       : undefined;
     const input: Publication = { id: body.publicationId, merchantId: businessId, audience: body.audience, ...(body.segmentId ? { segmentId: body.segmentId } : {}), ...(body.surveyId ? { surveyId: body.surveyId } : {}), ...(campaign ? { campaign } : {}) };
     try {
-      await publish(new TcsaPublicationStore(this.db, this.now, this.grants), actorId, input);
+      await publish(new TcsaPublicationStore(this.db, this.now, this.grants, this.extended), actorId, input);
     } catch (e) { throw mapTcsaError(e); }
-    const r = await this.db.execute<{ status: string }>(sql`select status from tcsa_publications where id = ${body.publicationId}`);
+    let r = await this.db.execute<{ status: string }>(sql`select status from tcsa_publications where id = ${body.publicationId}`);
+    if (r.rows[0]?.status === 'pending_screening') {
+      // Automated screening runs at once. If it cannot be completed the publication stays pending_screening (never an implied pass) and can be re-screened.
+      let screening: { verdict: string; reasons: string[] } | undefined;
+      try { const o = await screenPublication(this.db, body.publicationId); screening = { verdict: o.verdict, reasons: o.reasons ?? [] }; } catch (e) { if (!(e instanceof AppError && e.code === 'SCREENING_UNAVAILABLE')) throw e; }
+      r = await this.db.execute<{ status: string }>(sql`select status from tcsa_publications where id = ${body.publicationId}`);
+      return { id: body.publicationId, status: r.rows[0]?.status ?? 'pending_review', ...(screening ? { screening } : {}) };
+    }
     return { id: body.publicationId, status: r.rows[0]?.status ?? 'pending_review' };
+  }
+
+  /** Re-run automated screening for one of this business's publications that is still waiting for it. */
+  async rescreen(businessId: string, publicationId: string): Promise<{ status: string; verdict: string }> {
+    const r = await this.db.execute<{ business_id: string }>(sql`select business_id from tcsa_publications where id = ${publicationId}`);
+    if (r.rows[0]?.business_id !== businessId) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    return screenPublication(this.db, publicationId);
+  }
+
+  /** TCSA-09B: allowances, consumption, remaining and reset date for the business's CURRENT plan, from the same grants and metering that enforce publication. */
+  async usageSummary(businessId: string) {
+    const sub = await lookupSubscription(this.db, businessId);
+    const at = this.now();
+    const status = effectiveSubscriptionStatus(sub.status, sub.trialEndsAt, at);
+    const per = await this.db.execute<{ period_start: Date | null; period_end: Date | null }>(sql`select current_period_start as period_start, current_period_end as period_end from business_subscriptions where business_id = ${businessId}`);
+    const periodStart = per.rows[0]?.period_start ? new Date(per.rows[0].period_start) : null;
+    const periodEnd = per.rows[0]?.period_end ? new Date(per.rows[0].period_end) : null;
+    const period = usagePeriod(periodStart, at);
+    const resetsAt = periodEnd ?? new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth() + 1, 1));
+    const used = await this.db.execute<{ capability: string; n: string }>(sql`select capability, sum(units)::text as n from tcsa_usage_events where business_id = ${businessId} and period = ${period} group by capability`);
+    const usedBy = new Map(used.rows.map((x) => [x.capability, Number(x.n)]));
+    const grant = this.grants.filter((g) => g.planId === sub.planKey);
+    const g = grant.length === 1 ? grant[0]! : null;
+    const capabilities = commercialCapabilities.filter((c) => c !== 'usage_expansion').map((c) => {
+      const allowance = g?.capabilities.includes(c) ? g.limits[c] ?? null : null;
+      const consumed = usedBy.get(c) ?? 0;
+      return { capability: c, available: evaluateCommercial(c, { subscription: subscriptionState(status), planId: sub.planKey }, APPROVED_PLAN_ENTITLEMENTS, this.grants, 0, 1).allowed, allowance, consumed, remaining: allowance === null ? null : Math.max(0, allowance - consumed) };
+    });
+    // Upgrade eligibility is only "a plan with a grant exists that has a larger allowance for something"; it names no price.
+    const rank = ['starter', 'growth', 'business'];
+    const higher = rank.slice(rank.indexOf(sub.planKey ?? '') + 1).filter((k) => this.grants.some((x) => x.planId === k));
+    return { planKey: sub.planKey, subscriptionStatus: status, period, resetsAt: resetsAt.toISOString(), capabilities, upgradeEligible: sub.planKey !== null && rank.includes(sub.planKey) && higher.length > 0, usageExpansionEligible: usageExpansionEligible(sub.planKey), enterpriseContractual: sub.planKey === 'enterprise' };
+  }
+
+  async getDiscoveryPreferences(customerId: string) {
+    const r = await this.db.execute<{ discover_community: boolean; discover_network: boolean }>(sql`select discover_community, discover_network from tcsa_discovery_preferences where customer_id = ${customerId}`);
+    return { discoverCommunity: r.rows[0]?.discover_community ?? false, discoverNetwork: r.rows[0]?.discover_network ?? false };
+  }
+
+  async setDiscoveryPreferences(customerId: string, v: { discoverCommunity: boolean; discoverNetwork: boolean }) {
+    await this.db.execute(sql`insert into tcsa_discovery_preferences (customer_id, discover_community, discover_network) values (${customerId}, ${v.discoverCommunity}, ${v.discoverNetwork})
+      on conflict (customer_id) do update set discover_community = excluded.discover_community, discover_network = excluded.discover_network, updated_at = now()`);
+    return v;
+  }
+
+  /**
+   * TCSA-09E: offers from businesses the customer has NOT joined, only for audiences the customer opted into, only when the extended-audience control is on.
+   * Discovery is read-only: it shows no business identity beyond the id, claims nothing and sends no message.
+   */
+  async discoverOffers(customerId: string) {
+    if (!this.extended) return [];
+    const prefs = await this.getDiscoveryPreferences(customerId);
+    const audiences = [prefs.discoverCommunity ? 'community' : null, prefs.discoverNetwork ? 'network' : null].filter((a): a is string => a !== null);
+    if (audiences.length === 0) return [];
+    const r = await this.db.execute<{ id: string; business_id: string; audience: string; template: string; terms: Record<string, unknown> }>(sql`
+      select p.id, p.business_id, p.audience, p.template, p.terms from tcsa_publications p
+      where p.status = 'active' and p.audience in (${sql.join(audiences.map((a) => sql`${a}`), sql`, `)}) and p.terms is not null
+        and not exists (select 1 from business_customer_memberships m where m.business_id = p.business_id and m.customer_id = ${customerId} and m.status = 'active' and m.deleted_at is null)
+      order by p.created_at desc limit 100`);
+    const now = this.now().getTime();
+    const out: { id: string; businessId: string; audience: string; template: string; rewardMinor: number; currency: string; starts: number; ends: number; product?: PublicProduct }[] = [];
+    const open = new Map<string, boolean>();
+    for (const row of r.rows) {
+      const t = row.terms as unknown as { rewardMinor: number; currency: string; starts: number; ends: number; product?: ProductSpec };
+      if (now < t.starts || now >= t.ends) continue;
+      if (!open.has(row.business_id)) open.set(row.business_id, await this.capabilityOpen(row.business_id, 'campaign_publish'));
+      if (!open.get(row.business_id)) continue;
+      out.push({ id: row.id, businessId: row.business_id, audience: row.audience, template: row.template, rewardMinor: t.rewardMinor, currency: t.currency, starts: t.starts, ends: t.ends, ...(t.product ? { product: publicProduct(t.product) } : {}) });
+    }
+    return out;
   }
 
   async listForBusiness(businessId: string) {

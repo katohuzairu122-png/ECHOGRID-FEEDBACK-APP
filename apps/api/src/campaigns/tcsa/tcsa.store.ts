@@ -71,15 +71,21 @@ export class TcsaUsageStore implements UsageStore {
   }
 }
 
-/** Audience authorization: business-member and own-segment audiences go live; community, network and public stay pending the MEDIA-01 review path. */
-export const initialPublicationStatus = (audience: Publication['audience']): 'active' | 'pending_review' => (audience === 'business' || audience === 'segment' ? 'active' : 'pending_review');
+/**
+ * Audience authorization (TCSA-09): business-member and own-segment audiences go live. Community and network start at `pending_screening` when the extended-audience
+ * control is on (automated screening, then review) and stay `pending_review` with no release path while it is off. Public is refused before it gets here.
+ */
+export type InitialStatus = 'active' | 'pending_review' | 'pending_screening';
+export const initialPublicationStatus = (audience: Publication['audience'], extended = false): InitialStatus =>
+  audience === 'business' || audience === 'segment' ? 'active' : (audience === 'community' || audience === 'network') && extended ? 'pending_screening' : 'pending_review';
 
 export class TcsaPublicationStore implements PublicationStore {
-  constructor(private readonly db: Database, private readonly now: () => Date = () => new Date(), private readonly grants: readonly CommercialGrant[] = APPROVED_COMMERCIAL_GRANTS) {}
+  constructor(private readonly db: Database, private readonly now: () => Date = () => new Date(), private readonly grants: readonly CommercialGrant[] = APPROVED_COMMERCIAL_GRANTS, private readonly extended = false) {}
   transaction<T>(fn: (tx: PublicationTransaction) => Promise<T>): Promise<T> {
     return this.db.transaction(async (tx) => {
       const usage = usageTx(tx, this.now, this.grants);
-      let status: 'active' | 'pending_review' = 'pending_review';
+      let status: InitialStatus = 'pending_review';
+      const extended = this.extended;
       let actor = '';
       const adapter: PublicationTransaction = {
         async authorize(actorId, merchantId) {
@@ -104,7 +110,7 @@ export class TcsaPublicationStore implements PublicationStore {
           return rowsOf(r).length > 0;
         },
         async insertImmutable(p) {
-          status = initialPublicationStatus(p.audience);
+          status = initialPublicationStatus(p.audience, extended);
           const values = {
             id: p.id, businessId: p.merchantId, audience: p.audience, segmentId: p.segmentId ?? null, surveyId: p.surveyId ?? null,
             template: p.campaign?.template ?? null, campaignVersion: p.campaign?.version ?? null,

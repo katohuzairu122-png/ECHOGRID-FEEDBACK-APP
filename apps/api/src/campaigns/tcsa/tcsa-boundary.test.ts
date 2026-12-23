@@ -20,9 +20,12 @@ const routes = [...new Map(listRegisteredRoutes().filter((r) => r.method !== 'AL
 describe('TCSA route boundary', () => {
   it('registers the expected staff and customer routes', () => {
     expect(routes.map((r) => `${r.method} ${r.path}`).sort()).toEqual([
-      'GET /api/v1/customer-tcsa/publications', 'GET /api/v1/customer-tcsa/tickets', 'GET /api/v1/tcsa/publications', 'GET /api/v1/tcsa/templates',
-      'POST /api/v1/customer-tcsa/publications/:id/claim', 'POST /api/v1/customer-tcsa/tickets/:id/activate', 'POST /api/v1/tcsa/product-sales/:id/reverse', 'POST /api/v1/tcsa/publications', 'POST /api/v1/tcsa/tickets/:id/redeem',
+      'GET /api/v1/customer-tcsa/discovery', 'GET /api/v1/customer-tcsa/discovery-preferences', 'GET /api/v1/customer-tcsa/publications', 'GET /api/v1/customer-tcsa/tickets',
+      'GET /api/v1/tcsa/publications', 'GET /api/v1/tcsa/templates', 'GET /api/v1/tcsa/usage',
+      'POST /api/v1/customer-tcsa/publications/:id/claim', 'POST /api/v1/customer-tcsa/tickets/:id/activate', 'POST /api/v1/tcsa/product-sales/:id/reverse', 'POST /api/v1/tcsa/publications',
+      'POST /api/v1/tcsa/publications/:id/screen', 'POST /api/v1/tcsa/tickets/:id/redeem', 'PUT /api/v1/customer-tcsa/discovery-preferences',
     ]);
+
   });
 
   it('is a generic, identical 404 for every route unless the control is exactly "true" (before authentication)', async () => {
@@ -78,5 +81,15 @@ describe('TCSA route boundary', () => {
       }
     }
     expect(wrong).toEqual([]);
+  });
+
+  it('TCSA-09 platform review routes: a generic 404 unless BOTH controls are "true", then 401 for an anonymous caller (never a decision without a platform admin)', async () => {
+    const paths: [string, string][] = [['GET', '/api/v1/platform/tcsa-reviews/queue'], ['POST', '/api/v1/platform/tcsa-reviews/00000000-0000-4000-8000-000000000000/decision']];
+    for (const [method, path] of paths) {
+      for (const env of [{}, { TCSA_COMMERCIAL_ENABLED: 'true' }, { TCSA_EXTENDED_AUDIENCES_ENABLED: 'true' }, { TCSA_COMMERCIAL_ENABLED: 'true', TCSA_EXTENDED_AUDIENCES_ENABLED: 'TRUE' }]) {
+        expect((await call(method, path, {}, env)).status, `${method} ${path} ${JSON.stringify(env)}`).toBe(404);
+      }
+      expect((await call(method, path, {}, { TCSA_COMMERCIAL_ENABLED: 'true', TCSA_EXTENDED_AUDIENCES_ENABLED: 'true' })).status, `${method} ${path} open`).toBe(401);
+    }
   });
 });

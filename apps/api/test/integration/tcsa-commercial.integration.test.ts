@@ -4,7 +4,6 @@ import { buildDb } from '../../src/db/client';
 import { createRepositories } from '../../src/repositories';
 import { BusinessService } from '../../src/businesses/business.service';
 import { TcsaService, type PublishBody } from '../../src/campaigns/tcsa/tcsa.service';
-import { APPROVED_COMMERCIAL_GRANTS } from '../../src/entitlements/tcsa-grants';
 import type { CommercialGrant } from '../../src/entitlements/tcsa-commercial';
 import { appDbOf } from '../helpers/runtime-db';
 
@@ -48,7 +47,7 @@ describe.skipIf(!process.env.DATABASE_URL)('TCSA-01..08 commercial campaigns (in
     repos = createRepositories(db);
     svc = new TcsaService(appDbOf(db), clock, GRANTS);
     svc2 = new TcsaService(appDbOf(buildDb(admin2)), clock, GRANTS);
-    denied = new TcsaService(appDbOf(db), clock, APPROVED_COMMERCIAL_GRANTS);
+    denied = new TcsaService(appDbOf(db), clock, []); // TCSA-09: the real list now carries Owner-approved grants, so "no grant" is injected explicitly
     owner = (await repos.users.create({ email: `tcsa-o-${run}@example.test`, fullName: 'owner', passwordHash: 'x', status: 'active' })).id;
     intruder = (await repos.users.create({ email: `tcsa-i-${run}@example.test`, fullName: 'intruder', passwordHash: 'x', status: 'active' })).id;
     const bs = new BusinessService(appDbOf(db));
@@ -115,7 +114,7 @@ describe.skipIf(!process.env.DATABASE_URL)('TCSA-01..08 commercial campaigns (in
     expect(await statusOf('segment', { segmentId: segB })).toBe('active');
     // bizB has survey_publish capacity 2 (used 1 above): the network publication takes the second unit, the next ones are refused by quota, not by audience.
     expect(await statusOf('network')).toBe('pending_review');
-    await expect(statusOf('public')).rejects.toMatchObject({ code: 'ENTITLEMENT_REQUIRED' });
+    await expect(statusOf('public')).rejects.toMatchObject({ status: 422, code: 'PUBLIC_AUDIENCE_DISABLED' }); // TCSA-09: public is refused before quota
     await expect(svc.publish(bizB, intruder, { publicationId: crypto.randomUUID(), audience: 'segment', surveyId: surveyB })).rejects.toMatchObject({ status: 422 }); // segment audience without a segment
   });
 
