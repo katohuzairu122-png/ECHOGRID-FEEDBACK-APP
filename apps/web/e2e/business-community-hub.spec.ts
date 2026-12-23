@@ -149,17 +149,16 @@ test('an owner lands in Loyalty and can open the Community hub; it is honest whi
   expect(errors).toEqual([]);
 });
 
-test('mobile: Loyalty, Serve customers, Messages and Menu; the Overview is in the Menu; nothing overflows', async ({ page }, testInfo) => {
+test('mobile: Business Overview, Loyalty and Menu; Serve customers and Messages are in the Menu; nothing overflows', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/dashboard');
   await collapseDevelopmentBadge(page);
   await expect(page).toHaveURL('/dashboard/loyalty');
   await pauseActivationGuide(page);
   const bottom = bottomBar(page);
-  await expect(bottom.getByRole('link')).toHaveCount(3);
+  await expect(bottom.getByRole('link')).toHaveCount(2);
+  await expect(bottom.getByRole('link', { name: 'Business Overview', exact: true })).toBeVisible();
   await expect(bottom.getByRole('link', { name: 'Loyalty', exact: true })).toHaveAttribute('aria-current', 'page');
-  await expect(bottom.getByRole('link', { name: 'Serve customers', exact: true })).toBeVisible();
-  await expect(bottom.getByRole('link', { name: 'Messages', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('loyalty-home-mobile.png'), fullPage: true });
   const sheet = page.getByRole('dialog', { name: 'Menu' });
@@ -173,9 +172,7 @@ test('mobile: Loyalty, Serve customers, Messages and Menu; the Overview is in th
   await expect(page.getByRole('heading', { name: 'Community', exact: true, level: 1 })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('community-home-mobile.png'), fullPage: true });
-  await bottom.getByRole('button', { name: 'Menu', exact: true }).click();
-  await expect(sheet).toBeVisible();
-  await sheet.getByRole('link', { name: 'Business Overview', exact: true }).click();
+  await bottom.getByRole('link', { name: 'Business Overview', exact: true }).click();
   await expect(page).toHaveURL('/dashboard/overview');
   await expect(page.getByRole('heading', { name: 'Business Overview', exact: true })).toBeVisible();
 });

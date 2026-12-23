@@ -84,7 +84,8 @@ test('mobile and Arabic: the loyalty-first bar, the Help centre and right-to-lef
   await newOwner(page, 'mobile');
   await page.getByTestId('ugs-activation-dialog').getByRole('button', { name: 'Finish later', exact: true }).click();
   const bottom = page.getByRole('navigation').filter({ has: page.getByRole('button', { name: 'Menu', exact: true }) }).last();
-  await expect(bottom.getByRole('link').first()).toHaveText(/Loyalty/);
+  await expect(bottom.getByRole('link').first()).toHaveText(/Business Overview/);
+  await expect(bottom.getByRole('link').nth(1)).toHaveText(/Loyalty/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
   // Staff read their business's language. Set it with the owner's own session through the same API the Settings page uses.

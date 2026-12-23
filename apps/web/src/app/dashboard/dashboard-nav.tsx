@@ -119,10 +119,9 @@ export async function DashboardNav({ platformConsole = false, businessName, busi
         ? { primaryCount: 1 }
         : kind === 'management'
           ? {
-              // NAV-D02: Messages is pinned to the bar (when permitted) and everything else lives in the Menu.
-              primaryHrefs: ['/dashboard/loyalty', '/dashboard/loyalty/scan', '/dashboard/messages', COMMUNITY_HOME, '/dashboard/feedback']
-                .filter((href) => items.some((item) => item.href === href))
-                .slice(0, 3),
+              // Owner order (2026-12-23): Home (Business overview), Loyalty, then the Menu; everything else, including Serve customers and Messages, lives in the Menu.
+              primaryHrefs: [OVERVIEW_HOME, '/dashboard/loyalty']
+                .filter((href) => items.some((item) => item.href === href)),
             }
           : {})}
       label={t('overview.workspace')}
