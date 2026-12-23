@@ -49,10 +49,14 @@ Native product promotions still work with no Digital Commerce (`tcsa-product-pro
 
 ## Deferred / not done (honest list)
 
-1. MEDIA-01 administrative review SCREEN (the API is done; no console page yet).
+1. (Delivered in TCSA-09K, see below.)
 2. Browser acceptance tests (none run).
 3. Metering of `campaign_trial` and `referral_ticket`.
 4. Scheduling of `expireDue()` (function and tests exist; no scheduler is wired).
 5. Claiming an offer from a business the customer has not joined (discovery is read-only by design until the Owner defines the join flow).
 6. Consent basis for non-member audiences beyond the customer's own discovery choice (Owner decision).
 7. Applying migration 0201 (and 0195 to 0200) to shared databases, deployment and activation: Owner only.
+
+## TCSA-09K review screen
+
+`/platform/network-moderation/campaigns` (link on the moderation page): the queue of community and network campaigns waiting for people, with screening result, approvals out of two, and approve or reject with a reason from the existing fixed list. Shown only to a non-impersonating platform administrator; the API re-checks role and `network:moderate` on every call and answers 404 while either control is off. Suspend is not exposed in the screen (API only). 16 strings in all 16 locales (the 12 drafts stay unreviewed). Not browser-tested.

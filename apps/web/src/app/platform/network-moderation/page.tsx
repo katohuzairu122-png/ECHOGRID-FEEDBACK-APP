@@ -34,6 +34,7 @@ export default async function NetworkModerationPage() {
       <nav aria-label={t('sections')} className="flex gap-4">
         <Link className="underline" href={`${moderationPath}/reports`}>{t('reports')}</Link>
         <Link className="underline" href={`${moderationPath}/appeals`}>{t('appeals')}</Link>
+        <Link className="underline" href={`${moderationPath}/campaigns`}>{t('campaigns.link')}</Link>
       </nav>
       {queue === undefined ? (
         <section className="space-y-4" aria-labelledby="queue-unavailable-title">

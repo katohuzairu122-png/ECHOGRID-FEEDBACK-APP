@@ -1,6 +1,6 @@
 {
   "generatedFrom": "apps/web/messages/en/{common,dashboard,branches,landing,platform}.json",
-  "sourceKeysInNamespaces": 2582,
+  "sourceKeysInNamespaces": 2598,
   "alreadyDraftedInBatch2Entry": 38,
   "dotOwnedExcluded": [
     "dashboard.nav.feedback",
@@ -35,13 +35,13 @@
     "dashboard.overview.sentimentSummary"
   ],
   "deferredSupersededByOpenPr": [],
-  "inScope": 2514,
+  "inScope": 2530,
   "byBatch": {
     "b1-shared-ui": 336,
     "b2-dashboard": 724,
     "b3-branches": 187,
     "b4-landing": 320,
-    "b5-platform": 750,
+    "b5-platform": 766,
     "b6-legal": 197
   },
   "keys": [
@@ -8532,6 +8532,86 @@
     },
     {
       "key": "platform.communityModeration.back",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.approvals",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.approve",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.audience",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.community",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.done",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.eligible",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.empty",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.error",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.failed",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.intro",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.link",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.network",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.reason",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.reject",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.review_required",
+      "namespace": "platform",
+      "batch": "b5-platform"
+    },
+    {
+      "key": "platform.communityModeration.campaigns.screening",
       "namespace": "platform",
       "batch": "b5-platform"
     },

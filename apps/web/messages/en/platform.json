@@ -489,7 +489,25 @@
     "decisionReason": "Reason for the decision (shown to the business)",
     "recordDecision": "Record decision",
     "rescreenPolicy": "Re-screen with current policy",
-    "confirmViolation": "Confirm violation and remove"
+    "confirmViolation": "Confirm violation and remove",
+    "campaigns": {
+      "link": "Campaign review",
+      "intro": "Community and network campaigns waiting for people. A network campaign goes live only after two different approvers.",
+      "empty": "No campaigns are waiting.",
+      "error": "The review queue could not be loaded.",
+      "audience": "Audience",
+      "community": "Community",
+      "network": "Network",
+      "screening": "Screening",
+      "eligible": "Passed",
+      "review_required": "Needs review",
+      "approvals": "Approvals",
+      "reason": "Reason",
+      "approve": "Approve",
+      "reject": "Reject",
+      "done": "Decision recorded.",
+      "failed": "The decision could not be recorded."
+    }
   },
   "console": {
     "departments": {
