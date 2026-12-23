@@ -895,5 +895,58 @@
       "suspended": "Suspended",
       "archived": "Withdrawn"
     }
+  },
+  "campaigns": {
+    "off": "Member campaigns are not available yet.",
+    "forbidden": "You do not have access to member campaigns.",
+    "unavailable": "Member campaigns could not be loaded. Try again shortly.",
+    "intro": "Offer your own members a reward for actions you choose, such as referrals or completed surveys. You fund the reward in full; Tentaship does not reimburse it or take on any liability.",
+    "empty": "No campaigns published yet.",
+    "noTemplate": "Campaign",
+    "counts": "{claimed} claimed, {redeemed} redeemed",
+    "status": {
+      "pending_review": "Awaiting review",
+      "active": "Active",
+      "closed": "Closed"
+    },
+    "templates": {
+      "referral": "Referral reward",
+      "survey": "Survey reward",
+      "purchase_feedback": "Purchase and feedback reward",
+      "market_research": "Market research reward",
+      "repeat_purchase": "Repeat purchase reward",
+      "minimum_spend": "Minimum spend reward"
+    },
+    "form": {
+      "title": "Publish a member campaign",
+      "fundingNote": "Members of your business only. The reward is paid by your business.",
+      "template": "Campaign type",
+      "survey": "Survey",
+      "surveyPick": "Choose a published survey",
+      "noSurveys": "Publish a survey first.",
+      "count": {
+        "referral": "Verified referrals required",
+        "survey": "Completed surveys required",
+        "purchase": "Confirmed purchases required"
+      },
+      "minSpend": "Minimum spend per purchase ({currency}, optional)",
+      "reward": "Reward value ({currency})",
+      "minRedeem": "Minimum purchase to redeem ({currency}, optional)",
+      "quantity": "Total tickets available",
+      "maxHeld": "Most tickets one member may hold",
+      "starts": "Starts",
+      "ends": "Ends",
+      "publish": "Publish campaign",
+      "publishing": "Publishing…",
+      "published": "Campaign published.",
+      "timeNote": "Times are in UTC."
+    },
+    "errors": {
+      "invalid": "Check the values and try again.",
+      "forbidden": "You are not allowed to publish campaigns.",
+      "entitlement": "Your plan does not include this, or its allowance is used up.",
+      "unavailable": "Could not publish right now. Nothing was saved.",
+      "noBusiness": "No business selected."
+    }
   }
 }

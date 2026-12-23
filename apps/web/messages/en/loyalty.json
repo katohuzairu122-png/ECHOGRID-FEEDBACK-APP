@@ -1507,6 +1507,42 @@
         "upheld": "Decision kept",
         "overturned": "Decision overturned"
       }
+    },
+    "offers": {
+      "off": "Offers are not available yet.",
+      "forbidden": "You do not have access to offers.",
+      "unavailable": "Offers could not be loaded. Try again shortly.",
+      "available": "Offers from your businesses",
+      "merchantNote": "Each reward is provided and paid for by the business that offers it.",
+      "none": "No offers right now.",
+      "reward": "Reward: {amount}",
+      "window": "{from} to {to}",
+      "alreadyClaimed": "You already hold a ticket for this offer.",
+      "rule": {
+        "referral": "Verified referrals needed: {count}",
+        "survey": "Surveys to complete: {count}",
+        "purchase": "Purchases to make: {count}",
+        "community": "Community activities: {count}"
+      },
+      "myTickets": "My tickets",
+      "noTickets": "You have no tickets yet.",
+      "showAtCounter": "Show this at the counter when you pay.",
+      "working": "Working…",
+      "state": {
+        "claimed": "Claimed: finish the steps to activate",
+        "active": "Ready to use",
+        "redeemed": "Used",
+        "expired": "Expired",
+        "revoked": "Cancelled"
+      },
+      "action": {
+        "claim": "Claim",
+        "activate": "Activate"
+      },
+      "errors": {
+        "unavailable": "Could not complete that right now.",
+        "unavailableNow": "This is not available to you right now."
+      }
     }
   },
   "programmes": {

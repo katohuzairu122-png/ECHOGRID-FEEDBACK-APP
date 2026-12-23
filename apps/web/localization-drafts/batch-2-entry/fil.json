@@ -1491,6 +1491,42 @@
           "upheld": "Pinanatili ang desisyon",
           "overturned": "Binawi ang desisyon"
         }
+      },
+      "offers": {
+        "off": "Hindi pa available ang mga alok.",
+        "forbidden": "Wala kang access sa mga alok.",
+        "unavailable": "Hindi ma-load ang mga alok. Subukan ulit mamaya.",
+        "available": "Mga alok mula sa mga negosyo mo",
+        "merchantNote": "Ang bawat gantimpala ay ibinibigay at binabayaran ng negosyong nag-aalok nito.",
+        "none": "Walang alok ngayon.",
+        "reward": "Gantimpala: {amount}",
+        "window": "Mula {from} hanggang {to}",
+        "alreadyClaimed": "May tiket ka na para sa alok na ito.",
+        "rule": {
+          "referral": "Kinakailangang beripikadong referral: {count}",
+          "survey": "Mga survey na tatapusin: {count}",
+          "purchase": "Mga pagbiling gagawin: {count}",
+          "community": "Mga aktibidad sa komunidad: {count}"
+        },
+        "myTickets": "Mga tiket ko",
+        "noTickets": "Wala ka pang tiket.",
+        "showAtCounter": "Ipakita ito sa counter kapag magbabayad ka.",
+        "working": "Pinoproseso…",
+        "state": {
+          "claimed": "Na-claim: tapusin ang mga hakbang para i-activate",
+          "active": "Handa nang gamitin",
+          "redeemed": "Nagamit na",
+          "expired": "Nag-expire",
+          "revoked": "Kinansela"
+        },
+        "action": {
+          "claim": "I-claim",
+          "activate": "I-activate"
+        },
+        "errors": {
+          "unavailable": "Hindi ito makumpleto ngayon.",
+          "unavailableNow": "Hindi ito available sa iyo ngayon."
+        }
       }
     },
     "staff": {

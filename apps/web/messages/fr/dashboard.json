@@ -895,5 +895,58 @@
       "suspended": "Suspendue",
       "archived": "Retirée"
     }
+  },
+  "campaigns": {
+    "off": "Les campagnes pour les membres ne sont pas encore disponibles.",
+    "forbidden": "Vous n'avez pas accès aux campagnes pour les membres.",
+    "unavailable": "Impossible de charger les campagnes pour les membres. Réessayez dans un instant.",
+    "intro": "Offrez à vos propres membres une récompense pour les actions de votre choix, comme des parrainages ou des enquêtes terminées. Vous financez entièrement la récompense ; Tentaship ne la rembourse pas et n'assume aucune responsabilité.",
+    "empty": "Aucune campagne publiée pour le moment.",
+    "noTemplate": "Campagne",
+    "counts": "{claimed} réclamés, {redeemed} utilisés",
+    "status": {
+      "pending_review": "En attente de validation",
+      "active": "Active",
+      "closed": "Clôturée"
+    },
+    "templates": {
+      "referral": "Récompense de parrainage",
+      "survey": "Récompense d'enquête",
+      "purchase_feedback": "Récompense d'achat et d'avis",
+      "market_research": "Récompense d'étude de marché",
+      "repeat_purchase": "Récompense d'achat répété",
+      "minimum_spend": "Récompense de dépense minimale"
+    },
+    "form": {
+      "title": "Publier une campagne pour les membres",
+      "fundingNote": "Réservée aux membres de votre établissement. La récompense est payée par votre établissement.",
+      "template": "Type de campagne",
+      "survey": "Enquête",
+      "surveyPick": "Choisissez une enquête publiée",
+      "noSurveys": "Publiez d'abord une enquête.",
+      "count": {
+        "referral": "Parrainages vérifiés requis",
+        "survey": "Enquêtes terminées requises",
+        "purchase": "Achats confirmés requis"
+      },
+      "minSpend": "Dépense minimale par achat ({currency}, facultatif)",
+      "reward": "Valeur de la récompense ({currency})",
+      "minRedeem": "Achat minimal pour utiliser la récompense ({currency}, facultatif)",
+      "quantity": "Nombre total de tickets disponibles",
+      "maxHeld": "Nombre maximal de tickets par membre",
+      "starts": "Début",
+      "ends": "Fin",
+      "publish": "Publier la campagne",
+      "publishing": "Publication…",
+      "published": "Campagne publiée.",
+      "timeNote": "Les heures sont en UTC."
+    },
+    "errors": {
+      "invalid": "Vérifiez les valeurs et réessayez.",
+      "forbidden": "Vous n'êtes pas autorisé à publier des campagnes.",
+      "entitlement": "Votre formule n'inclut pas cette fonction, ou son quota est épuisé.",
+      "unavailable": "Publication impossible pour le moment. Rien n'a été enregistré.",
+      "noBusiness": "Aucun établissement sélectionné."
+    }
   }
 }

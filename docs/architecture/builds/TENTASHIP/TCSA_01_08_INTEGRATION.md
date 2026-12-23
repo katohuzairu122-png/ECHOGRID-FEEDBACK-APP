@@ -31,5 +31,5 @@ Status words are strict: implemented, tested, CI verified, merged, deployed, act
 4. Release path for community, network and public audiences (MEDIA-01 review).
 5. Segment-audience delivery to customers (read model currently lists the member audience only).
 6. A verified purchase-line source (TCSA-06) and a community-participation evidence source.
-7. Dashboard and customer screens (12-locale strings) are NOT built in this block.
+7. Screens (TCSA-UI-01, implemented, English only): business `/dashboard/surveys/campaigns` (list and publish a member campaign; templates limited to those whose rules can be evidenced: referral, survey, purchase) and customer `/loyalty/dashboard/offers` (offers, claim, tickets, activate). Both show "not available yet" while `TCSA_COMMERCIAL_ENABLED` is off (generic 404). Deliberately NOT linked from any navigation until the Owner activates the control, so no navigation changes or duplicate destinations. Machine drafts for the 12 locales are NOT produced (AI_TRANSLATED review is separate). Cashier redemption, product promotions and non-member audiences remain unbuilt.
 8. Migration numbering: 0199 is used here; the kiosk window index prepared as 0199 on the merged NGMP-09 branch never reached `main` and must be renumbered when it is re-submitted.

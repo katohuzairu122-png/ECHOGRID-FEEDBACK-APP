@@ -1491,6 +1491,42 @@
           "upheld": "Karar korundu",
           "overturned": "Karar iptal edildi"
         }
+      },
+      "offers": {
+        "off": "Teklifler henüz kullanılamıyor.",
+        "forbidden": "Tekliflere erişiminiz yok.",
+        "unavailable": "Teklifler yüklenemedi. Biraz sonra tekrar deneyin.",
+        "available": "İşletmelerinizden teklifler",
+        "merchantNote": "Her ödülü, onu sunan işletme sağlar ve öder.",
+        "none": "Şu anda teklif yok.",
+        "reward": "Ödül: {amount}",
+        "window": "{from} - {to}",
+        "alreadyClaimed": "Bu teklif için zaten bir biletiniz var.",
+        "rule": {
+          "referral": "Gereken doğrulanmış tavsiye: {count}",
+          "survey": "Tamamlanacak anket: {count}",
+          "purchase": "Yapılacak alışveriş: {count}",
+          "community": "Topluluk etkinliği: {count}"
+        },
+        "myTickets": "Biletlerim",
+        "noTickets": "Henüz biletiniz yok.",
+        "showAtCounter": "Ödeme yaparken bunu kasada gösterin.",
+        "working": "İşleniyor…",
+        "state": {
+          "claimed": "Talep edildi: etkinleştirmek için adımları tamamlayın",
+          "active": "Kullanıma hazır",
+          "redeemed": "Kullanıldı",
+          "expired": "Süresi doldu",
+          "revoked": "İptal edildi"
+        },
+        "action": {
+          "claim": "Talep et",
+          "activate": "Etkinleştir"
+        },
+        "errors": {
+          "unavailable": "Şu anda tamamlanamadı.",
+          "unavailableNow": "Bu şu anda sizin için kullanılamıyor."
+        }
       }
     },
     "staff": {

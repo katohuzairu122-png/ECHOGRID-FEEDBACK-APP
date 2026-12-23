@@ -1491,6 +1491,42 @@
           "upheld": "Uamuzi umedumishwa",
           "overturned": "Uamuzi umebatilishwa"
         }
+      },
+      "offers": {
+        "off": "Ofa bado hazipatikani.",
+        "forbidden": "Huna ruhusa ya kufikia ofa.",
+        "unavailable": "Ofa hazikuweza kupakiwa. Jaribu tena baada ya muda mfupi.",
+        "available": "Ofa kutoka kwa biashara zako",
+        "merchantNote": "Kila zawadi hutolewa na kulipiwa na biashara inayoitoa.",
+        "none": "Hakuna ofa kwa sasa.",
+        "reward": "Zawadi: {amount}",
+        "window": "Kuanzia {from} hadi {to}",
+        "alreadyClaimed": "Tayari una tiketi ya ofa hii.",
+        "rule": {
+          "referral": "Rufaa zilizothibitishwa zinazohitajika: {count}",
+          "survey": "Tafiti za kukamilisha: {count}",
+          "purchase": "Ununuzi wa kufanya: {count}",
+          "community": "Shughuli za jumuiya: {count}"
+        },
+        "myTickets": "Tiketi zangu",
+        "noTickets": "Bado huna tiketi.",
+        "showAtCounter": "Onyesha hii kwenye kaunta unapolipa.",
+        "working": "Inashughulikiwa…",
+        "state": {
+          "claimed": "Imedaiwa: kamilisha hatua ili kuiwasha",
+          "active": "Tayari kutumika",
+          "redeemed": "Imetumika",
+          "expired": "Imeisha muda",
+          "revoked": "Imeghairiwa"
+        },
+        "action": {
+          "claim": "Dai",
+          "activate": "Washa"
+        },
+        "errors": {
+          "unavailable": "Haikuweza kukamilika sasa.",
+          "unavailableNow": "Hii haipatikani kwako kwa sasa."
+        }
       }
     },
     "staff": {

@@ -1491,6 +1491,42 @@
           "upheld": "Okusalawo kuyimiridde",
           "overturned": "Okusalawo kuggyiddwawo"
         }
+      },
+      "offers": {
+        "off": "Ebiweebwayo tebinnaba kubaawo.",
+        "forbidden": "Tolina lukusa kutuuka ku biweebwayo.",
+        "unavailable": "Ebiweebwayo tebisobodde kuggulwa. Gezaako nate oluvannyuma lwa kaseera katono.",
+        "available": "Ebiweebwayo okuva mu bizinensi zo",
+        "merchantNote": "Buli kirabo kiweebwa era kisasulwa bizinensi ekiwaayo.",
+        "none": "Tewali biweebwayo kati.",
+        "reward": "Ekirabo: {amount}",
+        "window": "Okuva {from} okutuuka {to}",
+        "alreadyClaimed": "Olina dda ekiwandiiko ky'ekiweebwayo kino.",
+        "rule": {
+          "referral": "Okwanjula okukakasiddwa okwetaagisa: {count}",
+          "survey": "Okunoonyereza okw'okumaliriza: {count}",
+          "purchase": "Okugula okw'okukola: {count}",
+          "community": "Emirimu gy'ekitundu: {count}"
+        },
+        "myTickets": "Ebiwandiiko byange",
+        "noTickets": "Tolinaayo biwandiiko.",
+        "showAtCounter": "Kiraga ku kaunta ng'osasula.",
+        "working": "Kikolebwa…",
+        "state": {
+          "claimed": "Kisabiddwa: maliriza emitendera okikozese",
+          "active": "Kyetegefu okukozesebwa",
+          "redeemed": "Kikozeseddwa",
+          "expired": "Kiweddeko",
+          "revoked": "Kigaddwa"
+        },
+        "action": {
+          "claim": "Saba",
+          "activate": "Kozesa"
+        },
+        "errors": {
+          "unavailable": "Tekisobose kumalirizibwa kati.",
+          "unavailableNow": "Kino tekiriwo gy'oli kati."
+        }
       }
     },
     "staff": {
