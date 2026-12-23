@@ -1,11 +1,12 @@
 import { z } from 'zod';
+import { GUIDANCE_TUTORIAL_ID } from './guidance-constants';
 
 /**
  * UGS-02: the guidance progress that follows an account across devices. It is UI state only (tutorial ids, steps and flags), never
  * personal data and never evidence that an operational requirement is met. The tour in progress on one device and the last activation
  * state a page observed stay in that browser; activation is always re-read from the programme records.
  */
-export const GUIDANCE_TUTORIAL_ID = /^[A-Za-z][A-Za-z0-9]{0,39}$/;
+export { GUIDANCE_TUTORIAL_ID };
 const tutorialId = z.string().regex(GUIDANCE_TUTORIAL_ID);
 
 export const guidanceTutorialRecordSchema = z.object({

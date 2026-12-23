@@ -2,7 +2,8 @@
 
 import { useEffect } from 'react';
 import type { GuidanceProgressDto } from '@echo-grid-feedback/shared-types';
-import { GUIDANCE_TUTORIAL_ID, type GuidanceProgress } from '@echo-grid-feedback/shared-types';
+import { GUIDANCE_TUTORIAL_ID } from '@echo-grid-feedback/shared-types/src/guidance-constants';
+import type { GuidanceProgress } from '@echo-grid-feedback/shared-types';
 import { loadGuidanceProgressAction, saveGuidanceProgressAction } from '@/lib/actions/guidance-progress';
 import { GUIDANCE_VERSION, type GuidanceWorkspace } from './registry';
 import { emptyGuidanceState, readGuidance, subscribeGuidance, writeGuidance, type GuidanceState, type TutorialRecord } from './store';

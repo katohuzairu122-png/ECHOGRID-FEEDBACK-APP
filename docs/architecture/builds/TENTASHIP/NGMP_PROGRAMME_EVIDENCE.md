@@ -46,3 +46,36 @@ The PG18 integration job on 2e45cc81 failed one test: `runtime-role-security` re
 - Routes: `/platform/announcements` (list, draft, edit draft, audience, publish, withdraw) and `/business-announcements` (list, mark read).
 - Tests (local): 8 route authorization-matrix tests (401, 403 for support, billing and no role on all six routes, publish closed for every non-"true" control value, 400 before data access) and 5 PostgreSQL integration tests (non-owner administrator cannot publish and nothing is delivered; owner publishes to exactly the matching businesses with rules pinned; per-business read state and isolation; no double publish, no edit after publish, withdrawal removes it; a customer segment cannot be targeted). Route sweep, API type check (including test config) and lint pass.
 - Not built: the PCC communications screen and business inbox UI (and their locale strings), customer-facing distribution beyond the existing MEDIA-01 official posts, e-mail or push fan-out, scheduled publishing. Customers receive official content only through the existing MEDIA-01 path, untouched.
+
+## NGMP-07 — Module routing and code splitting (lab measurement)
+
+Status: implemented, tested (local unit + typecheck + production build). CI pending. Field metrics (INP, LCP) NOT measured.
+
+Finding: the module routes were already independent (one Next.js route per workspace, 215 routes). The cost was a shared first-load shell: a ~112 KB validation-library chunk (zod) travelled with the shared shell of ~120 routes because three zod-free helpers lived in modules that also build zod schemas, and client components imported them from the package barrel.
+
+Change (no behaviour change; the original modules re-export everything, so every existing import keeps working):
+- `packages/shared-types/src/i18n-core.ts` (new, zod-free): `textDirection`, `isRtlLocale`, `DEFAULT_LOCALE`, `DEFAULT_TIMEZONE`, `LOCALE_LABELS`, `resolveSupportedLocale` (same outcome as parsing with `localeSchema`), `type Locale`. `i18n.ts` keeps the schemas and re-exports the core.
+- `packages/shared-types/src/guidance-constants.ts` (new, zod-free): `GUIDANCE_TUTORIAL_ID`; `guidance.ts` re-exports it.
+- Client imports switched to the deep zod-free paths: `language-selector`, `preview-language-selector`, `cashier-language-offer`, `i18n/runtime-locales`, `lib/guidance/sync`.
+
+Measured with `next build` (`.next/diagnostics/route-bundle-stats.json`, uncompressed first-load JS per route, 215 routes):
+
+| Stage | Median | Min | Max |
+|---|---|---|---|
+| Programme start (before NGMP-01 work) | 872,772 | 824,651 | 928,893 |
+| After the earlier quality/translation split | 805,795 | 758,098 | 861,731 |
+| Start of NGMP-07 (current main + NGMP-06) | 807,577 | 758,523 | 863,666 |
+| After the locale split | 806,047 | 646,358 | 863,471 |
+| After the guidance split | 695,069 | 646,358 | 859,663 |
+
+Net: median −13.9% in this block, −20.4% since the programme start. The zod chunk is now in the first load of 10 routes (was about 120); those use it from client forms. No route was removed, merged or lazy-loaded on a guess; further splitting of those forms is listed as future work. Lab bytes are not user-perceived performance and no INP/LCP claim is made.
+
+## NGMP-08 — Authentication and authorization reconciliation
+
+Status: implemented, tested (local). CI pending.
+
+`apps/api/src/ngmp-authority-reconciliation.test.ts` drives the REAL composed app (every feature control open) over every registered route under the platform segments, platform announcements, business announcements, communications, automation and kiosk-terminal prefixes (more than 30 routes, discovered from the live route table, so a new route is covered automatically):
+- anonymous and malformed-bearer requests: 401 on every route and method;
+- a cashier-scoped token: 403 `CASHIER_ROUTE_DENIED` on every route (none is on the cashier allow-list);
+- a kiosk terminal credential: 401 on all of them.
+Reconciled with the existing guards: the mutating-route sweep (anonymous/malformed), the exact cashier allow-list (13 routes, including the two NGMP-06 serving routes), the kiosk boundary test, and the official-publishing authority tests (publish and withdraw need `network:publish_direct` resolved from the database under a row lock, behind `NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED`). No authority was widened; administrator, moderation and support roles still never confer publishing.
