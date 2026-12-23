@@ -2487,6 +2487,7 @@
   "platform.communityModeration.campaigns.reject": "Tanggihan",
   "platform.communityModeration.campaigns.done": "Naitala ang desisyon.",
   "platform.communityModeration.campaigns.failed": "Hindi maitala ang desisyon.",
+  "legal.privacyCenter.history.purposes.offer_discovery": "Paghahanap ng alok",
   "dashboard.campaigns.off": "Hindi pa available ang mga kampanya para sa miyembro.",
   "dashboard.campaigns.forbidden": "Wala kang access sa mga kampanya para sa miyembro.",
   "dashboard.campaigns.unavailable": "Hindi ma-load ang mga kampanya para sa miyembro. Subukan ulit mamaya.",

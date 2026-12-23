@@ -28,7 +28,7 @@ const stale = () => new AppError('Your preferences changed elsewhere. Review the
 const dateOrNull = (d: Date | null) => (d ? d.toISOString() : null);
 
 export type HistoryEntry = {
-  id: string; category: 'required' | 'optional' | 'business_marketing' | 'loyalty' | 'community' | 'research' | 'other';
+  id: string; category: 'required' | 'optional' | 'business_marketing' | 'loyalty' | 'community' | 'research' | 'discovery' | 'other';
   purpose: string; channel: string | null; businessName: string | null; status: 'active' | 'withdrawn' | 'expired' | 'used';
   documentTitle: string | null; versionNo: number | null; versionLabel: string; decidedAt: string; endedAt: string | null;
   action: 'preference' | 'loyalty_withdraw' | 'community_hub' | 'business_marketing' | 'none';
@@ -41,6 +41,7 @@ const categoryOf = (purpose: ConsentPurpose): HistoryEntry['category'] => {
   if (purpose === 'join_loyalty') return 'loyalty';
   if (purpose === 'community_membership') return 'community';
   if (purpose === 'survey_participation') return 'research';
+  if (purpose === 'offer_discovery') return 'discovery'; // TCSA-11: managed on the customer's Offers screen; shown here as history only
   return 'other';
 };
 

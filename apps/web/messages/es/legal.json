@@ -216,7 +216,8 @@
         "marketing": "Marketing de un negocio ({channel})",
         "join_loyalty": "Permiso de fidelidad",
         "community_membership": "Membresía de la Comunidad",
-        "survey_participation": "Participación en investigación"
+        "survey_participation": "Participación en investigación",
+        "offer_discovery": "Descubrimiento de ofertas"
       }
     }
   },

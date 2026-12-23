@@ -2487,6 +2487,7 @@
   "platform.communityModeration.campaigns.reject": "Отклонить",
   "platform.communityModeration.campaigns.done": "Решение записано.",
   "platform.communityModeration.campaigns.failed": "Не удалось записать решение.",
+  "legal.privacyCenter.history.purposes.offer_discovery": "Поиск предложений",
   "dashboard.campaigns.off": "Кампании для участников пока недоступны.",
   "dashboard.campaigns.forbidden": "У вас нет доступа к кампаниям для участников.",
   "dashboard.campaigns.unavailable": "Не удалось загрузить кампании для участников. Повторите попытку чуть позже.",

@@ -2487,6 +2487,7 @@
   "platform.communityModeration.campaigns.reject": "Reddet",
   "platform.communityModeration.campaigns.done": "Karar kaydedildi.",
   "platform.communityModeration.campaigns.failed": "Karar kaydedilemedi.",
+  "legal.privacyCenter.history.purposes.offer_discovery": "Teklif keşfi",
   "dashboard.campaigns.off": "Üye kampanyaları henüz kullanılamıyor.",
   "dashboard.campaigns.forbidden": "Üye kampanyalarına erişiminiz yok.",
   "dashboard.campaigns.unavailable": "Üye kampanyaları yüklenemedi. Biraz sonra tekrar deneyin.",

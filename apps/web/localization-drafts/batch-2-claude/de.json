@@ -2487,6 +2487,7 @@
   "platform.communityModeration.campaigns.reject": "Ablehnen",
   "platform.communityModeration.campaigns.done": "Entscheidung erfasst.",
   "platform.communityModeration.campaigns.failed": "Die Entscheidung konnte nicht erfasst werden.",
+  "legal.privacyCenter.history.purposes.offer_discovery": "Angebotsentdeckung",
   "dashboard.campaigns.off": "Mitgliederkampagnen sind noch nicht verfügbar.",
   "dashboard.campaigns.forbidden": "Sie haben keinen Zugriff auf Mitgliederkampagnen.",
   "dashboard.campaigns.unavailable": "Mitgliederkampagnen konnten nicht geladen werden. Versuchen Sie es gleich noch einmal.",

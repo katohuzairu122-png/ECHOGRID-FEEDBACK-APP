@@ -2487,6 +2487,7 @@
   "platform.communityModeration.campaigns.reject": "अस्वीकार करें",
   "platform.communityModeration.campaigns.done": "निर्णय दर्ज हुआ।",
   "platform.communityModeration.campaigns.failed": "निर्णय दर्ज नहीं हो सका।",
+  "legal.privacyCenter.history.purposes.offer_discovery": "ऑफ़र खोज",
   "dashboard.campaigns.off": "सदस्य अभियान अभी उपलब्ध नहीं हैं।",
   "dashboard.campaigns.forbidden": "आपके पास सदस्य अभियानों तक पहुँच नहीं है।",
   "dashboard.campaigns.unavailable": "सदस्य अभियान लोड नहीं हो सके। कुछ देर बाद फिर कोशिश करें।",

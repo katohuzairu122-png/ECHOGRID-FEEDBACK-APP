@@ -2487,6 +2487,7 @@
   "platform.communityModeration.campaigns.reject": "প্রত্যাখ্যান করুন",
   "platform.communityModeration.campaigns.done": "সিদ্ধান্ত নথিভুক্ত হয়েছে।",
   "platform.communityModeration.campaigns.failed": "সিদ্ধান্ত নথিভুক্ত করা যায়নি।",
+  "legal.privacyCenter.history.purposes.offer_discovery": "অফার আবিষ্কার",
   "dashboard.campaigns.off": "সদস্য ক্যাম্পেইন এখনও উপলব্ধ নয়।",
   "dashboard.campaigns.forbidden": "সদস্য ক্যাম্পেইনে আপনার প্রবেশাধিকার নেই।",
   "dashboard.campaigns.unavailable": "সদস্য ক্যাম্পেইন লোড করা যায়নি। একটু পরে আবার চেষ্টা করুন।",

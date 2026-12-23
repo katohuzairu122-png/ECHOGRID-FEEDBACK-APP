@@ -121,9 +121,28 @@ export class TcsaService {
     return { discoverCommunity: r.rows[0]?.discover_community ?? false, discoverNetwork: r.rows[0]?.discover_network ?? false };
   }
 
+  /**
+   * TCSA-11: the customer's discovery choice and its consent evidence move together. Turning an audience ON writes a platform-level `offer_discovery` consent
+   * grant (scope community | network, versioned, with its own idempotency key); turning it OFF revokes the active grant. Serialised per customer, self-healing
+   * (decided from the grants, not from the previous switch) and independent of every other consent purpose: it is in-app discovery only and is never
+   * marketing consent, so no external message is allowed by it.
+   */
   async setDiscoveryPreferences(customerId: string, v: { discoverCommunity: boolean; discoverNetwork: boolean }) {
-    await this.db.execute(sql`insert into tcsa_discovery_preferences (customer_id, discover_community, discover_network) values (${customerId}, ${v.discoverCommunity}, ${v.discoverNetwork})
-      on conflict (customer_id) do update set discover_community = excluded.discover_community, discover_network = excluded.discover_network, updated_at = now()`);
+    await this.db.transaction(async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`tcsa:discovery:${customerId}`}))`);
+      await tx.execute(sql`insert into tcsa_discovery_preferences (customer_id, discover_community, discover_network) values (${customerId}, ${v.discoverCommunity}, ${v.discoverNetwork})
+        on conflict (customer_id) do update set discover_community = excluded.discover_community, discover_network = excluded.discover_network, updated_at = now()`);
+      const live = await tx.execute<{ scope: string }>(sql`select distinct scope from consent_grants where customer_id = ${customerId} and purpose = 'offer_discovery' and status = 'active' and (expires_at is null or expires_at > now())`);
+      const have = new Set(live.rows.map((r) => r.scope));
+      for (const [scope, want] of [['community', v.discoverCommunity], ['network', v.discoverNetwork]] as const) {
+        if (want && !have.has(scope)) {
+          await tx.execute(sql`insert into consent_grants (customer_id, purpose, scope, consent_version, status, idempotency_key, metadata, granted_at, created_at)
+            values (${customerId}, 'offer_discovery', ${scope}, 'v1', 'active', ${`discovery:${customerId}:${scope}:${crypto.randomUUID()}`}, ${JSON.stringify({ source: 'offer_discovery_preferences' })}::jsonb, now(), now())`);
+        } else if (!want && have.has(scope)) {
+          await tx.execute(sql`update consent_grants set status = 'revoked', revoked_at = now() where customer_id = ${customerId} and purpose = 'offer_discovery' and scope = ${scope} and status = 'active'`);
+        }
+      }
+    });
     return v;
   }
 
@@ -134,7 +153,10 @@ export class TcsaService {
   async discoverOffers(customerId: string) {
     if (!this.extended) return [];
     const prefs = await this.getDiscoveryPreferences(customerId);
-    const audiences = [prefs.discoverCommunity ? 'community' : null, prefs.discoverNetwork ? 'network' : null].filter((a): a is string => a !== null);
+    const grants = await this.db.execute<{ scope: string }>(sql`select distinct scope from consent_grants where customer_id = ${customerId} and purpose = 'offer_discovery' and status = 'active' and (expires_at is null or expires_at > now())`);
+    const consented = new Set(grants.rows.map((g) => g.scope));
+    // Both the customer's switch AND its active consent record are required: an audience without recorded consent is never discoverable.
+    const audiences = [prefs.discoverCommunity && consented.has('community') ? 'community' : null, prefs.discoverNetwork && consented.has('network') ? 'network' : null].filter((a): a is string => a !== null);
     if (audiences.length === 0) return [];
     const r = await this.db.execute<{ id: string; business_id: string; audience: string; template: string; terms: Record<string, unknown> }>(sql`
       select p.id, p.business_id, p.audience, p.template, p.terms from tcsa_publications p

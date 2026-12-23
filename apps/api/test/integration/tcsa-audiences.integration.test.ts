@@ -273,4 +273,42 @@ describe.skipIf(!process.env.DATABASE_URL)('TCSA-09 grants, audiences, lifecycle
     await join.join({ customerId: cust.newcomer!, businessId: biz.business!.id, onboardingSource: 'network_offer', onboardingReference: offer.publicationId, attribution: { source: 'network_offer', branchId: null, reference: offer.publicationId }, consentVersion: 'v1' });
     expect((await admin.query('SELECT count(*)::int AS n FROM customer_onboarding_events WHERE customer_id = $1', [cust.newcomer!])).rows[0].n).toBe(1);
   });
+
+  it('TCSA-11 consent basis: each discovery choice is recorded as its own revocable consent, never marketing consent, and discovery needs it', async () => {
+    await customer('chooser');
+    const rows = async () => (await admin.query("SELECT scope, status, consent_version, business_id, revoked_at, metadata FROM consent_grants WHERE customer_id = $1 AND purpose = 'offer_discovery' ORDER BY created_at, scope", [cust.chooser!])).rows;
+    expect(await rows()).toEqual([]);
+    await svcs.business!.setDiscoveryPreferences(cust.chooser!, { discoverCommunity: true, discoverNetwork: false });
+    let r = await rows();
+    expect(r).toHaveLength(1);
+    expect(r[0]).toMatchObject({ scope: 'community', status: 'active', consent_version: 'v1', business_id: null, revoked_at: null });
+    // Re-saving the same choice is idempotent: no second grant.
+    await svcs.business!.setDiscoveryPreferences(cust.chooser!, { discoverCommunity: true, discoverNetwork: false });
+    expect(await rows()).toHaveLength(1);
+    await svcs.business!.setDiscoveryPreferences(cust.chooser!, { discoverCommunity: true, discoverNetwork: true });
+    expect((await rows()).map((x) => x.scope).sort()).toEqual(['community', 'network']);
+    // Withdrawal revokes only that scope and keeps the history.
+    await svcs.business!.setDiscoveryPreferences(cust.chooser!, { discoverCommunity: false, discoverNetwork: true });
+    r = await rows();
+    expect(r.find((x) => x.scope === 'community')).toMatchObject({ status: 'revoked' });
+    expect(r.find((x) => x.scope === 'community')!.revoked_at).not.toBeNull();
+    expect(r.find((x) => x.scope === 'network')).toMatchObject({ status: 'active' });
+    // Turning it back on is a NEW grant; the earlier decision stays as history.
+    await svcs.business!.setDiscoveryPreferences(cust.chooser!, { discoverCommunity: true, discoverNetwork: true });
+    expect((await rows()).filter((x) => x.scope === 'community')).toHaveLength(2);
+    // It is independent of marketing consent: nothing else was written.
+    expect((await admin.query("SELECT count(*)::int AS n FROM consent_grants WHERE customer_id = $1 AND purpose <> 'offer_discovery'", [cust.chooser!])).rows[0].n).toBe(0);
+  });
+
+  it('TCSA-11: discovery requires BOTH the switch and its active consent record (a switch without a record shows nothing)', async () => {
+    await customer('nobasis');
+    await admin.query('INSERT INTO tcsa_discovery_preferences (customer_id, discover_community, discover_network) VALUES ($1, true, true)', [cust.nobasis!]);
+    expect(await svcs.business!.discoverOffers(cust.nobasis!)).toEqual([]);
+    await svcs.business!.setDiscoveryPreferences(cust.nobasis!, { discoverCommunity: true, discoverNetwork: true }); // self-heals: records the missing consent
+    expect((await admin.query("SELECT count(*)::int AS n FROM consent_grants WHERE customer_id = $1 AND purpose = 'offer_discovery' AND status = 'active'", [cust.nobasis!])).rows[0].n).toBe(2);
+    expect((await svcs.business!.discoverOffers(cust.nobasis!)).length).toBeGreaterThan(0);
+    // Withdrawing removes discovery at once.
+    await svcs.business!.setDiscoveryPreferences(cust.nobasis!, { discoverCommunity: false, discoverNetwork: false });
+    expect(await svcs.business!.discoverOffers(cust.nobasis!)).toEqual([]);
+  });
 });
