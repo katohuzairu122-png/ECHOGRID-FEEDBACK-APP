@@ -2584,6 +2584,55 @@
         "UPDATE"
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
+    },
+    "tcsa_usage_events": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "TCSA-07 usage metering: append-only (trigger); UPDATE and DELETE are not granted"
+    },
+    "tcsa_publications": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "updateColumns": [
+        "closed_at",
+        "status"
+      ],
+      "reason": "TCSA-03 immutable publications: only status and closed_at change (trigger and column grant); never deleted"
+    },
+    "tcsa_tickets": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "updateColumns": [
+        "activated_at",
+        "redeemed_at",
+        "state"
+      ],
+      "reason": "TCSA-05 tickets: state transitions only (trigger validates them); never deleted"
+    },
+    "tcsa_ticket_redemptions": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "TCSA-05 one redemption per ticket and per merchant purchase: append-only (trigger)"
+    },
+    "tcsa_evidence_consumptions": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "TCSA-05 qualifying evidence consumed once per publication: append-only (trigger)"
     }
   }
 }

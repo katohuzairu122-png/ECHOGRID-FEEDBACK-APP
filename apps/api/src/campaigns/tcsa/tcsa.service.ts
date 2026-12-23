@@ -1,0 +1,133 @@
+import { sql } from 'drizzle-orm';
+import { z } from 'zod';
+import type { Database } from '../../db/client';
+import { AppError } from '../../lib/errors';
+import { APPROVED_PLAN_ENTITLEMENTS } from '../../communications/approved-plans';
+import { subscriptionState } from '../../communications/campaign';
+import { effectiveSubscriptionStatus, lookupSubscription } from '../../entitlements/entitlement-enforcement';
+import { evaluateCommercial, type CommercialCapability, type CommercialGrant } from '../../entitlements/tcsa-commercial';
+import { APPROVED_COMMERCIAL_GRANTS } from '../../entitlements/tcsa-grants';
+import { publish, type Publication } from './publication';
+import { TcsaPublicationStore, TcsaTicketStore } from './tcsa.store';
+import { templates } from './policy';
+import { TicketService } from './ticket-service';
+
+const UUID = z.uuid();
+const rule = z.strictObject({ kind: z.enum(['referral', 'survey', 'purchase', 'community']), count: z.number().int().min(1).max(1000), productId: z.string().min(1).max(64).optional(), surveyId: UUID.optional(), minMinor: z.number().int().min(0).max(1e12).optional() });
+const terms = z.strictObject({
+  currency: z.string().regex(/^[A-Z]{3}$/), rewardMinor: z.number().int().min(1).max(1e12), quantity: z.number().int().min(1).max(1e7), maxHeld: z.number().int().min(1).max(100),
+  starts: z.number().int().min(0), ends: z.number().int().min(1), branches: z.array(UUID).min(1).max(200), rules: z.array(rule).min(1).max(4), minRedeemMinor: z.number().int().min(0).max(1e12),
+});
+/** The client NEVER supplies merchant, funding or the campaign id: they are fixed by the server from the authenticated business and the publication id. */
+export const publishBody = z.strictObject({
+  publicationId: UUID,
+  audience: z.enum(['business', 'community', 'network', 'public', 'segment']),
+  segmentId: UUID.optional(),
+  surveyId: UUID.optional(),
+  campaign: z.strictObject({ template: z.enum(Object.keys(templates) as [keyof typeof templates, ...(keyof typeof templates)[]]), version: z.number().int().min(1).max(1000), terms }).optional(),
+});
+export type PublishBody = z.infer<typeof publishBody>;
+
+type HttpStatus = ConstructorParameters<typeof AppError>[1];
+const MAP: Record<string, [HttpStatus, string]> = {
+  forbidden: [403, 'FORBIDDEN'], entitlement_denied: [403, 'ENTITLEMENT_REQUIRED'], survey_not_found: [404, 'NOT_FOUND'], segment_not_found: [404, 'NOT_FOUND'],
+  idempotency_conflict: [409, 'IDEMPOTENCY_CONFLICT'], claim_denied: [409, 'CLAIM_DENIED'], activation_denied: [409, 'ACTIVATION_DENIED'], redemption_denied: [409, 'REDEMPTION_DENIED'],
+  invalid_publication: [422, 'VALIDATION_ERROR'], invalid_terms: [422, 'VALIDATION_ERROR'], invalid_rule: [422, 'VALIDATION_ERROR'], invalid_template: [422, 'VALIDATION_ERROR'], tenant_mismatch: [422, 'VALIDATION_ERROR'],
+  template_rule_mismatch: [422, 'VALIDATION_ERROR'], combined_requires_multiple_conditions: [422, 'VALIDATION_ERROR'], product_required: [422, 'VALIDATION_ERROR'],
+  minimum_spend_required: [422, 'VALIDATION_ERROR'], repeat_purchase_required: [422, 'VALIDATION_ERROR'], account_unavailable: [503, 'UNAVAILABLE'],
+};
+/** Domain errors carry stable codes; anything unexpected is rethrown untouched (the global handler hides detail). */
+export function mapTcsaError(e: unknown): unknown {
+  const code = (e as Error)?.message;
+  const hit = code ? MAP[code] : undefined;
+  return hit ? new AppError(hit[1] === 'ENTITLEMENT_REQUIRED' ? 'Your plan does not include this capability.' : 'The request was not accepted.', hit[0], hit[1]) : e;
+}
+
+export class TcsaService {
+  /** `grants` is injectable for tests only; every route uses the Owner-approved list. */
+  constructor(private readonly db: Database, private readonly now: () => Date = () => new Date(), private readonly grants: readonly CommercialGrant[] = APPROVED_COMMERCIAL_GRANTS) {}
+
+  async publish(businessId: string, actorId: string, body: PublishBody): Promise<{ id: string; status: string }> {
+    const campaign = body.campaign
+      ? { template: body.campaign.template, version: body.campaign.version, terms: { ...body.campaign.terms, rules: body.campaign.terms.rules.map((r) => ({ kind: r.kind, count: r.count, ...(r.productId !== undefined ? { productId: r.productId } : {}), ...(r.surveyId !== undefined ? { surveyId: r.surveyId } : {}), ...(r.minMinor !== undefined ? { minMinor: r.minMinor } : {}) })), id: body.publicationId, merchantId: businessId, funding: 'merchant' as const } }
+      : undefined;
+    const input: Publication = { id: body.publicationId, merchantId: businessId, audience: body.audience, ...(body.segmentId ? { segmentId: body.segmentId } : {}), ...(body.surveyId ? { surveyId: body.surveyId } : {}), ...(campaign ? { campaign } : {}) };
+    try {
+      await publish(new TcsaPublicationStore(this.db, this.now, this.grants), actorId, input);
+    } catch (e) { throw mapTcsaError(e); }
+    const r = await this.db.execute<{ status: string }>(sql`select status from tcsa_publications where id = ${body.publicationId}`);
+    return { id: body.publicationId, status: r.rows[0]?.status ?? 'pending_review' };
+  }
+
+  async listForBusiness(businessId: string) {
+    const r = await this.db.execute<{ id: string; audience: string; survey_id: string | null; template: string | null; status: string; created_at: Date; tickets: number; redeemed: number }>(sql`
+      select p.id, p.audience, p.survey_id, p.template, p.status, p.created_at,
+             (select count(*)::int from tcsa_tickets t where t.publication_id = p.id) as tickets,
+             (select count(*)::int from tcsa_tickets t where t.publication_id = p.id and t.state = 'redeemed') as redeemed
+      from tcsa_publications p where p.business_id = ${businessId} order by p.created_at desc limit 100`);
+    return r.rows.map((x) => ({ id: x.id, audience: x.audience, surveyId: x.survey_id, template: x.template, status: x.status, createdAt: new Date(x.created_at).toISOString(), tickets: x.tickets, redeemed: x.redeemed }));
+  }
+
+  /** Delivery-time authority: the business must STILL hold an approved grant for the capability (a downgrade or lapse stops new claims; earned tickets are kept). */
+  async capabilityOpen(businessId: string, capability: CommercialCapability): Promise<boolean> {
+    const sub = await lookupSubscription(this.db, businessId);
+    const status = effectiveSubscriptionStatus(sub.status, sub.trialEndsAt, this.now());
+    return evaluateCommercial(capability, { subscription: subscriptionState(status), planId: sub.planKey }, APPROVED_PLAN_ENTITLEMENTS, this.grants, 0, 1).allowed;
+  }
+
+  /** Customer read model: active campaigns of businesses the customer is an ACTIVE member of, business audience only, entitlement re-checked now. */
+  async visibleToCustomer(customerId: string) {
+    const r = await this.db.execute<{ id: string; business_id: string; template: string; terms: Record<string, unknown> }>(sql`
+      select p.id, p.business_id, p.template, p.terms from tcsa_publications p
+      join business_customer_memberships m on m.business_id = p.business_id and m.customer_id = ${customerId} and m.status = 'active' and m.deleted_at is null
+      where p.status = 'active' and p.audience = 'business' and p.terms is not null order by p.created_at desc limit 100`);
+    const now = this.now().getTime();
+    const open = new Map<string, boolean>();
+    const out: { id: string; businessId: string; template: string; rewardMinor: number; currency: string; starts: number; ends: number; rules: { kind: string; count: number }[] }[] = [];
+    for (const row of r.rows) {
+      const t = row.terms as unknown as { rewardMinor: number; currency: string; starts: number; ends: number; rules: { kind: string; count: number }[] };
+      if (now < t.starts || now >= t.ends) continue;
+      if (!open.has(row.business_id)) open.set(row.business_id, await this.capabilityOpen(row.business_id, 'campaign_publish'));
+      if (!open.get(row.business_id)) continue;
+      out.push({ id: row.id, businessId: row.business_id, template: row.template, rewardMinor: t.rewardMinor, currency: t.currency, starts: t.starts, ends: t.ends, rules: t.rules.map((x) => ({ kind: x.kind, count: x.count })) });
+    }
+    return out;
+  }
+
+  async myTickets(customerId: string) {
+    const r = await this.db.execute<{ id: string; publication_id: string; business_id: string; state: string; claimed_at: Date }>(sql`
+      select id, publication_id, business_id, state, claimed_at from tcsa_tickets where customer_id = ${customerId} order by claimed_at desc limit 100`);
+    return r.rows.map((x) => ({ id: x.id, publicationId: x.publication_id, businessId: x.business_id, state: x.state, claimedAt: new Date(x.claimed_at).toISOString() }));
+  }
+
+  private tickets() { return new TicketService(new TcsaTicketStore(this.db), () => this.now().getTime(), () => crypto.randomUUID()); }
+
+  /** The merchant comes from the stored publication, never from the client; membership and entitlement are checked here, the rest is the policy under the campaign lock. */
+  async claim(customerId: string, publicationId: string) {
+    const pub = await this.db.execute<{ business_id: string }>(sql`select business_id from tcsa_publications where id = ${publicationId} and status = 'active' and audience = 'business' and terms is not null`);
+    const merchantId = pub.rows[0]?.business_id;
+    if (!merchantId) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    const member = await this.db.execute(sql`select 1 from business_customer_memberships where business_id = ${merchantId} and customer_id = ${customerId} and status = 'active' and deleted_at is null`);
+    if (member.rows.length === 0) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    if (!(await this.capabilityOpen(merchantId, 'campaign_publish'))) throw new AppError('This offer is not available.', 403, 'ENTITLEMENT_REQUIRED');
+    try { const t = await this.tickets().claim(merchantId, publicationId, customerId); return { id: t.id, state: t.state }; } catch (e) { throw mapTcsaError(e); }
+  }
+
+  async activate(customerId: string, ticketId: string) {
+    const row = await this.db.execute<{ publication_id: string; business_id: string }>(sql`select publication_id, business_id from tcsa_tickets where id = ${ticketId} and customer_id = ${customerId}`);
+    const t = row.rows[0];
+    if (!t) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    try { const r = await this.tickets().activate(t.business_id, t.publication_id, ticketId, customerId); return { id: r.id, state: r.state }; } catch (e) { throw mapTcsaError(e); }
+  }
+
+  /** Staff redemption against a cashier-recorded purchase at this merchant. The customer is the TICKET's customer; the purchase must belong to that customer (policy). */
+  async redeem(businessId: string, ticketId: string, purchaseId: string) {
+    const row = await this.db.execute<{ publication_id: string; customer_id: string }>(sql`select publication_id, customer_id from tcsa_tickets where id = ${ticketId} and business_id = ${businessId}`);
+    const t = row.rows[0];
+    if (!t) throw new AppError('Not found.', 404, 'NOT_FOUND');
+    try {
+      const r = await this.tickets().redeem(businessId, t.publication_id, ticketId, purchaseId, t.customer_id);
+      return { ticketId, state: r.ticket.state, discountMinor: r.discountMinor, payableMinor: r.payableMinor, tentashipLiabilityMinor: r.tentashipLiabilityMinor };
+    } catch (e) { throw mapTcsaError(e); }
+  }
+}

@@ -396,6 +396,8 @@ export interface Bindings {
   LOYALTY_ANALYTICS_ENABLED?: string | undefined;
   /** CONT-16: kiosk terminals and /kiosk check-in. Exact "true" enables; default off. Needs migration 0128 and KIOSK_CREDENTIAL_PEPPER. */
   KIOSK_ENABLED?: string | undefined;
+  /** TCSA-01..08: commercial campaigns, publications and tickets. Exact "true" enables; default off. Needs migration 0199 and an Owner-approved commercial grant. */
+  TCSA_COMMERCIAL_ENABLED?: string | undefined;
   /** CONT-16: secret pepper (at least 32 characters) for the keyed hash of kiosk terminal credentials. Not in wrangler.toml; without it kiosk routes answer 503. */
   KIOSK_CREDENTIAL_PEPPER?: string | undefined;
   /** CONT-17: integrations management (connection state + credential reference names; no provider is contacted). Exact "true" enables; default off. Needs migration 0129. */

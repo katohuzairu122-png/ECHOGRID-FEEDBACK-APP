@@ -299,6 +299,11 @@ DECLARE
     ['survey_questions', 'INSERT, SELECT'],
     ['survey_versions', 'INSERT, SELECT, UPDATE'],
     ['surveys', 'INSERT, SELECT, UPDATE'],
+    ['tcsa_evidence_consumptions', 'INSERT, SELECT'],
+    ['tcsa_publications', 'INSERT, SELECT'],
+    ['tcsa_ticket_redemptions', 'INSERT, SELECT'],
+    ['tcsa_tickets', 'INSERT, SELECT'],
+    ['tcsa_usage_events', 'INSERT, SELECT'],
     ['team_invitations', 'INSERT, SELECT, UPDATE'],
     ['tentaship_badge_awards', 'INSERT, SELECT'],
     ['tentaship_badge_definition_versions', 'INSERT, SELECT, UPDATE'],
@@ -342,6 +347,8 @@ DECLARE
     ['quality_report_handling', 'assignee_user_id, escalated_at, legal_hold, priority, retention_class, updated_at'],
     ['quality_reports', 'duplicate_of_id, public_message, status, updated_at'],
     ['staff_guidance_progress', 'revision, state, updated_at'],
+    ['tcsa_publications', 'closed_at, status'],
+    ['tcsa_tickets', 'activated_at, redeemed_at, state'],
     ['translation_corrections', 'approved_by_user_id, release_reference, status, updated_at']
   ];
   i int;
