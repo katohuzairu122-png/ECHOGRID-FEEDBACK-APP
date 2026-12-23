@@ -20,6 +20,9 @@ const ALLOWED = new Set([
   // NGMP-06: read-only kiosk check-in list and opening one in the existing workflow (both `loyalty:serve`, flag-gated, branch-scoped by the signed session).
   'GET /loyalty/kiosk-checkins',
   'POST /loyalty/actions/resolve-kiosk-checkin',
+  // TCSA-OPS-03: the identified customer's active campaign tickets and applying one to the purchase just recorded (`loyalty:serve`, flag-gated, lookup-token bound, branch from the session).
+  'POST /loyalty/actions/customer-tickets',
+  'POST /loyalty/actions/redeem-ticket',
   'GET /auth/me',
   'POST /staff-quality-reports',
 ]);

@@ -45,3 +45,12 @@ Status words: implemented and tested locally; not CI verified, merged, deployed,
 | Product promotions | NOT built. Needs a verified purchase-line source (product, quantity, price) owned by Digital Commerce; the supplied pure module stays unwired. External dependency; no data invented. |
 | Non-member audiences | Own-segment audience delivered: visible and claimable only by CURRENT members of that business's own active segment (evaluated at read and claim time); nothing about the segment is returned. Community, network and public audiences stay `pending_review`: they need the MEDIA-01 release/approval route, which is an open Owner decision. |
 | Navigation links | Implemented. The business link appears in the existing Surveys secondary navigation and the customer link in the existing customer menu, only while the web server's `TCSA_COMMERCIAL_ENABLED` is exactly `true`. Presentation only; every route stays fail-closed on its own. |
+
+### TCSA-OPS-03 (Owner directive 2026-12-23: cashier counter UI)
+
+Status words: implemented and tested locally; not CI verified, merged, deployed, activated or accepted.
+
+- The Serve Customers workspace (shared by the staff screen and the Cashier app) shows a "Campaign tickets" panel for a customer identified by phone or kiosk check-in, only AFTER the purchase is recorded. It lists that customer's active tickets valid at the cashier's branch; "Apply to this purchase" calls `POST /loyalty/actions/redeem-ticket` with the purchase request key the app already holds (resolved server-side inside the business for that customer only). The API result (discount, payable) is shown as returned. Applying a ticket never changes points; the business funds it.
+- With `TCSA_COMMERCIAL_ENABLED` off, or no active ticket, the panel renders nothing and the counter looks exactly as before. A failed check is stated, never hidden as "no tickets".
+- Limitation: customers identified by QR scan have no lookup token, so the panel is not shown for them; the cashier can identify the same customer by phone. The lookup token lasts two minutes, so a late tap reports that the ticket could not be applied and the cashier identifies again. Both are recorded for an Owner decision.
+- Strings: `loyalty.staff.serve.tickets.*` in en, es, fr, ar and the 12 AI_TRANSLATED drafts (still unreviewed).

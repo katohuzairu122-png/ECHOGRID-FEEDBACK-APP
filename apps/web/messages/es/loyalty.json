@@ -314,6 +314,17 @@
         "memberTier": "Miembro",
         "points": "{points} puntos",
         "rewards": "Recompensas disponibles: {count}"
+      },
+      "tickets": {
+        "title": "Tickets de campaña",
+        "fundedNote": "El negocio financia esta recompensa. No se suman ni se restan puntos.",
+        "reward": "Recompensa {amount}",
+        "minPurchase": "Compra mínima {amount}",
+        "apply": "Aplicar a esta compra",
+        "applying": "Aplicando…",
+        "applied": "Ticket aplicado. Descuento {discount}; el cliente paga {payable}.",
+        "denied": "Este ticket no se puede aplicar a esta compra.",
+        "unavailable": "No se pudieron comprobar los tickets. Inténtalo de nuevo."
       }
     }
   },

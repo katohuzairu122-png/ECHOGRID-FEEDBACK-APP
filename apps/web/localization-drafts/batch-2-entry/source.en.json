@@ -1654,6 +1654,17 @@
           "memberTier": "Member",
           "points": "{points} points",
           "rewards": "Rewards available: {count}"
+        },
+        "tickets": {
+          "title": "Campaign tickets",
+          "fundedNote": "The business funds this reward. No points are added or removed.",
+          "reward": "Reward {amount}",
+          "minPurchase": "Minimum purchase {amount}",
+          "apply": "Apply to this purchase",
+          "applying": "Applying…",
+          "applied": "Ticket applied. Discount {discount}; customer pays {payable}.",
+          "denied": "This ticket cannot be applied to this purchase.",
+          "unavailable": "Tickets could not be checked. Try again."
         }
       },
       "redeem": {

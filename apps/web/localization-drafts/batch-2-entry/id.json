@@ -1654,6 +1654,17 @@
           "memberTier": "Anggota",
           "points": "{points} poin",
           "rewards": "Hadiah tersedia: {count}"
+        },
+        "tickets": {
+          "title": "Tiket kampanye",
+          "fundedNote": "Bisnis yang membiayai hadiah ini. Tidak ada poin yang ditambah atau dikurangi.",
+          "reward": "Hadiah {amount}",
+          "minPurchase": "Pembelian minimum {amount}",
+          "apply": "Terapkan ke pembelian ini",
+          "applying": "Menerapkan…",
+          "applied": "Tiket diterapkan. Diskon {discount}; pelanggan membayar {payable}.",
+          "denied": "Tiket ini tidak dapat diterapkan ke pembelian ini.",
+          "unavailable": "Tiket tidak dapat diperiksa. Coba lagi."
         }
       },
       "redeem": {
