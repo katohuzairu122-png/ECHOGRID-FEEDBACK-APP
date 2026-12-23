@@ -213,6 +213,17 @@ describe.skipIf(!process.env.DATABASE_URL)('TCSA-01..08 commercial campaigns (in
     });
   });
 
+  it('the database itself refuses cross-tenant references even if application code were bypassed (triggers)', async () => {
+    await expect(admin.query("INSERT INTO tcsa_publications (business_id, audience, survey_id, status, created_by) VALUES ($1,'business',$2,'active',$3)", [bizA, surveyB, owner])).rejects.toThrow(/TCSA_TENANT_MISMATCH/);
+    await expect(admin.query("INSERT INTO tcsa_publications (business_id, audience, segment_id, survey_id, status, created_by) VALUES ($1,'segment',$2,$3,'active',$4)", [bizB, segment, surveyB, intruder])).rejects.toThrow(/TCSA_TENANT_MISMATCH/);
+    const t = (await admin.query("SELECT id, customer_id FROM tcsa_tickets WHERE state = 'redeemed' LIMIT 1")).rows[0];
+    const foreignPurchase = await purchase('outsider', bizB, null, '5.000', T0);
+    const otherCustomerPurchase = await purchase('cy', bizA, branchA, '5.000', T0);
+    for (const bad of [foreignPurchase, otherCustomerPurchase]) {
+      await expect(admin.query('INSERT INTO tcsa_ticket_redemptions (ticket_id, business_id, purchase_id, discount_minor) VALUES ($1,$2,$3,10)', [t.id, bizA, bad])).rejects.toThrow(/TCSA_TENANT_MISMATCH/);
+    }
+  });
+
   it('ticket state transitions are validated by the database', async () => {
     const t = (await admin.query("SELECT id FROM tcsa_tickets WHERE state = 'redeemed' LIMIT 1")).rows[0]?.id as string | undefined;
     if (!t) throw new Error('fixture missing');

@@ -132,3 +132,31 @@ END;
 $$;
 --> statement-breakpoint
 CREATE TRIGGER tcsa_tickets_guard BEFORE UPDATE OR DELETE ON tcsa_tickets FOR EACH ROW EXECUTE FUNCTION tcsa_ticket_guard();
+--> statement-breakpoint
+CREATE OR REPLACE FUNCTION tcsa_publication_tenant_check() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.segment_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM business_segments s WHERE s.id = NEW.segment_id AND s.business_id = NEW.business_id) THEN
+    RAISE EXCEPTION 'TCSA_TENANT_MISMATCH: segment belongs to another business';
+  END IF;
+  IF NEW.survey_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM surveys s WHERE s.id = NEW.survey_id AND s.business_id = NEW.business_id) THEN
+    RAISE EXCEPTION 'TCSA_TENANT_MISMATCH: survey belongs to another business';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+--> statement-breakpoint
+CREATE TRIGGER tcsa_publications_tenant_check_trg BEFORE INSERT ON tcsa_publications FOR EACH ROW EXECUTE FUNCTION tcsa_publication_tenant_check();
+--> statement-breakpoint
+CREATE OR REPLACE FUNCTION tcsa_redemption_tenant_check() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM tcsa_tickets t JOIN loyalty_purchase_events p ON p.id = NEW.purchase_id
+    WHERE t.id = NEW.ticket_id AND t.business_id = NEW.business_id AND p.business_id = NEW.business_id AND p.customer_id = t.customer_id
+  ) THEN
+    RAISE EXCEPTION 'TCSA_TENANT_MISMATCH: ticket and purchase must belong to the same business and customer';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+--> statement-breakpoint
+CREATE TRIGGER tcsa_ticket_redemptions_tenant_check_trg BEFORE INSERT ON tcsa_ticket_redemptions FOR EACH ROW EXECUTE FUNCTION tcsa_redemption_tenant_check();
