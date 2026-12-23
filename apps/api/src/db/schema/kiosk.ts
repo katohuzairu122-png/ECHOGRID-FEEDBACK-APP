@@ -48,6 +48,8 @@ export const kioskCheckins = pgTable(
   (t) => [
     uniqueIndex('kiosk_checkins_terminal_nonce_uq').on(t.terminalId, t.nonce),
     index('kiosk_checkins_customer_idx').on(t.businessId, t.customerId, t.createdAt),
+    // NGMP-09: the staff "Recent kiosk check-ins" read is bounded by (business, time window); without this it scans the whole append-only table.
+    index('kiosk_checkins_business_created_idx').on(t.businessId, t.createdAt),
     check('kiosk_checkins_nonce_check', sql`${t.nonce} ~ '^[A-Za-z0-9_-]{16,64}$'`),
   ],
 );

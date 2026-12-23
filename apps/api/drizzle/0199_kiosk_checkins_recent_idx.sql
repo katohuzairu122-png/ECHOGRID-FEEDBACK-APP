@@ -1,0 +1,1 @@
+CREATE INDEX "kiosk_checkins_business_created_idx" ON "kiosk_checkins" USING btree ("business_id","created_at");
