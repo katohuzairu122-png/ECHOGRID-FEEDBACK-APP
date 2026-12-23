@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
-import { TRANSLATION_NOTICE_VERSION, translationNoticeApplies } from '@echo-grid-feedback/shared-types';
+import { TRANSLATION_NOTICE_VERSION, translationNoticeApplies } from '@echo-grid-feedback/shared-types/src/translation-notice';
 import { Button } from '@/components/ui';
 import { LanguageSelector } from '@/components/language-selector';
 import { isReportPanelExcludedRoute } from '@/lib/quality-report-routes';
