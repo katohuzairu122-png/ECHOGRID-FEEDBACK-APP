@@ -7,6 +7,11 @@ compatibility_date = "2026-07-08"
 # fetches by default. Needed on both this Worker and apps/api's until a
 # custom domain replaces workers.dev for both.
 compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+# DEPLOY-FIX (2026-12-23): Wrangler >= 4.150 uploads source maps by default, and Cloudflare rejects a Worker whose encoded maps exceed 60 MiB
+# (error 10021). This bundle's maps reached 62,241 KiB, so `deploy-staging` failed at "Deploy web to staging". Maps are not needed at runtime (no effect on
+# behaviour, size or CPU); the cost is that Workers Logs show unmapped web stack traces. Inherited by every environment below. Revert once the bundle is
+# back under the limit, or if remapped web stack traces are wanted more than deployability.
+upload_source_maps = false
 
 # OpenNext's Cloudflare adapter maps [vars] into process.env at runtime, same
 # as apps/api's own [vars] block -- api-client.ts reads this via
