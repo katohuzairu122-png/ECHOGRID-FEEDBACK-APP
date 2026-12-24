@@ -73,7 +73,7 @@ export function MySurveysView({ result, query, status, canManage }: { result: Su
                 <li key={campaign.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <span className="flex flex-col">
                     <span className="text-sm font-medium text-neutral-900">{campaign.name}</span>
-                    <span className="text-xs text-neutral-600">{t('mine.responsesCount', { count: campaign.completed })} · {campaign.pointsPerCompletion === null ? t('mine.noPoints') : t('mine.points', { points: campaign.pointsPerCompletion })}</span>
+                    <span className="text-xs text-neutral-600">{t('mine.responsesCount', { count: campaign.completed })}</span>
                   </span>
                   <span className="text-xs text-neutral-600" data-testid={`campaign-status-${campaign.id}`}>{t(`campaignStatus.${campaign.status}`)}</span>
                   {canManage && campaign.status !== 'closed' ? (

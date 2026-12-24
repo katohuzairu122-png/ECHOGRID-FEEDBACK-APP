@@ -178,3 +178,24 @@ await build({
     lib: { entry: path.join(here, 'candidates-entry.tsx'), formats: ['iife'], name: 'CandidatesEntry', fileName: () => 'candidates-entry.js', cssFileName: 'candidates-entry' },
   },
 });
+
+// HFR-11-R03: the customer TCSA offers screen needs its server actions and the router replaced by browser stand-ins (separate build so no other fixture changes).
+await build({
+  root: web,
+  logLevel: 'warn',
+  configFile: false,
+  resolve: { alias: [
+    { find: '@/lib/actions/tcsa', replacement: path.join(here, 'stub-tcsa.ts') },
+    { find: 'next/navigation', replacement: path.join(here, 'stub-navigation.ts') },
+    { find: '@', replacement: path.join(web, 'src') },
+  ] },
+  esbuild: { jsx: 'automatic' },
+  define: { 'process.env.NODE_ENV': '"production"' },
+  build: {
+    outDir: path.join(web, 'node_modules/.cache/tentaship-component-fixtures'),
+    emptyOutDir: false,
+    minify: false,
+    rollupOptions: { onwarn: (w, next) => { if (w.code !== 'MODULE_LEVEL_DIRECTIVE' && w.code !== 'SOURCEMAP_ERROR') next(w); } },
+    lib: { entry: path.join(here, 'tcsa-offers-entry.tsx'), formats: ['iife'], name: 'TcsaOffersEntry', fileName: () => 'tcsa-offers-entry.js', cssFileName: 'tcsa-offers-entry' },
+  },
+});
