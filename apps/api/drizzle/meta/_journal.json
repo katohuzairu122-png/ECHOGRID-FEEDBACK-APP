@@ -1429,6 +1429,13 @@
       "when": 1798056970931,
       "tag": "0203_tcsa_offer_discovery_consent",
       "breakpoints": true
+    },
+    {
+      "idx": 204,
+      "version": "7",
+      "when": 1798099795406,
+      "tag": "0204_kiosk_checkins_recent_idx",
+      "breakpoints": true
     }
   ]
 }

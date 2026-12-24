@@ -149,3 +149,12 @@ Status: implemented, tested (local); CI pending on PR 1024. Not deployed, not ac
 
 ## CI finding and fix (NGMP-02)
 The PG18 integration job on 2e45cc81 failed one test: `runtime-role-security` requires every new table to be classified in `apps/api/scripts/runtime-role/runtime-role-manifest.json`. `platform_segments` (INSERT, SELECT, UPDATE; archive is a status update) and `platform_segment_versions` (INSERT, SELECT; append-only) were added and the provision/verify SQL regenerated with `generate.mjs` (drift check passes). The test passes locally (16/16) against a disposable PostgreSQL 16 database. Not applied to any shared database; the runtime role is provisioned only by the governed workflow.
+## NGMP-09 — Measured optimization (kiosk check-in read)
+
+Status: implemented, tested (local). Migration 0204 is additive and NOT applied to any shared database (Owner gate).
+
+Measured on a disposable local PG16 (100,000 check-ins for one business, 30 in the 15-minute window), `EXPLAIN (ANALYZE, BUFFERS)` of the "Recent kiosk check-ins" window query:
+- Before: sequential scan of the append-only `kiosk_checkins` table, 99,992 rows filtered out, 1,725 buffers, execution 8.1 ms.
+- After `kiosk_checkins_business_created_idx (business_id, created_at)`: index range scan, execution 2.8 ms; cost now follows the matching rows, not the table size.
+The table only grows, and every open counter polls it (10 s, visibility-aware), so the unindexed scan would have grown without bound. Migration `0204_kiosk_checkins_recent_idx` (CREATE INDEX only; the table is small until kiosks are activated). Other NGMP read paths reuse existing indexes (segments by `(business_id, status)` uniques, recipients by primary key). Lab database timing is not a production latency claim; API latency under load, INP and LCP are NOT measured.
+Web bundle result: see NGMP-07 (median first-load JS −13.9%).
