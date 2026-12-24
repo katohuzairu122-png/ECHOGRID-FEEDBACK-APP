@@ -68,4 +68,35 @@ describe.skipIf(!process.env.DATABASE_URL)('customer identity continuity (integr
     await client.query('create index if not exists "customers_phone_prefix_idx" on "customers" using btree ("phone" text_pattern_ops)');
     expect(await snapshot()).toEqual(before);
   });
+
+  it('HFR-11-R05: the merge plan is a read-only dry run: it lists what a merge would touch and every blocker, never executes, and never writes', async () => {
+    const business = (await client.query('INSERT INTO businesses (name, slug) VALUES ($1,$2) RETURNING id', [`Plan ${tag}`, `plan-${tag}`])).rows[0].id as string;
+    const mk = async (phone: string) => (await client.query("INSERT INTO customers (status, phone) VALUES ('active', $1) RETURNING id", [phone])).rows[0].id as string;
+    const [survivor, retired, clean] = [await mk(`+1671${tag}`), await mk(`+1672${tag}`), await mk(`+1673${tag}`)];
+    for (const id of [survivor, retired]) {
+      const m = (await client.query("INSERT INTO business_customer_memberships (customer_id, business_id, status) VALUES ($1,$2,'active') RETURNING id", [id, business])).rows[0].id as string;
+      await client.query("INSERT INTO loyalty_accounts (customer_id, business_id, membership_id, status, points) VALUES ($1,$2,$3,'active',40)", [id, business, m]);
+    }
+    await client.query("INSERT INTO community_point_accounts (customer_id, status, points_balance) VALUES ($1,'active',25)", [retired]);
+    await client.query("INSERT INTO legal_holds (customer_id, reason_code, hold_ref, placed_by) SELECT $1, 'dispute', $2, id FROM users LIMIT 1", [retired, `h-${tag}`]).catch(() => undefined);
+    const before = await snapshot();
+    const service = new IdentityReconciliationService(db);
+    const plan = await service.plan(survivor, retired);
+    expect(plan.executionAvailable).toBe(false);
+    expect(plan.sharedBusinesses).toBe(1);
+    expect(plan.survivor).toMatchObject({ memberships: 1, loyaltyAccounts: 1, loyaltyPoints: 40 });
+    expect(plan.retired).toMatchObject({ memberships: 1, loyaltyAccounts: 1, loyaltyPoints: 40, communityPointBalance: 25 });
+    expect(plan.blockers).toEqual(expect.arrayContaining(['shared_business_memberships_need_explicit_balance_decision', 'platform_issued_balance_needs_financial_reconciliation']));
+    expect(plan.requiredBeforeExecution.join(' ')).toMatch(/ownership proof[\s\S]*multi-factor[\s\S]*approver[\s\S]*audit[\s\S]*rollback[\s\S]*Owner/);
+    expect(JSON.stringify(plan)).not.toContain('+167');           // no phone or email in the output
+    const unrelated = await service.plan(survivor, clean);
+    expect(unrelated.sharedBusinesses).toBe(0);
+    expect(unrelated.blockers).not.toContain('shared_business_memberships_need_explicit_balance_decision');
+    await expect(service.plan(survivor, survivor)).rejects.toThrow('INVALID_PAIR');
+    await expect(service.plan(survivor, 'not-a-uuid')).rejects.toThrow('INVALID_PAIR');
+    await expect(service.plan(survivor, '00000000-0000-4000-8000-000000000000')).rejects.toThrow('CUSTOMER_NOT_FOUND');
+    expect(await snapshot()).toEqual(before);                      // nothing moved, merged or deleted
+    expect((await client.query('select count(*)::int as n from customers where id in ($1,$2)', [survivor, retired])).rows[0].n).toBe(2);
+  });
 });
+

@@ -6,6 +6,7 @@ import { getCurrentUser } from '@/lib/platform';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { canModerate, moderationPath, type PendingRevision } from './moderation';
 import { ModerationWorkspace } from './workspace';
+import { copy as customerPostCopy } from './customer-posts/copy';
 import { isTemporaryReadFailure } from './read-failure';
 import { ModerationReadRetry } from './read-retry';
 
@@ -35,6 +36,7 @@ export default async function NetworkModerationPage() {
         <Link className="underline" href={`${moderationPath}/reports`}>{t('reports')}</Link>
         <Link className="underline" href={`${moderationPath}/appeals`}>{t('appeals')}</Link>
         <Link className="underline" href={`${moderationPath}/campaigns`}>{t('campaigns.link')}</Link>
+        <Link className="underline" href={`${moderationPath}/customer-posts`}>{customerPostCopy.title}</Link>
       </nav>
       {queue === undefined ? (
         <section className="space-y-4" aria-labelledby="queue-unavailable-title">

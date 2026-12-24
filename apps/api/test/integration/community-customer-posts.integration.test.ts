@@ -135,4 +135,41 @@ describe.skipIf(!process.env.DATABASE_URL)('Customer posts and feed composition 
     for (let i = cap; i < MAX_PENDING_POSTS_PER_CUSTOMER; i++) await posts.create(c.author, { kind: 'status', body: `fill ${i} ${run}`, contentLocale: 'en' });
     await expect(posts.create(c.author, { kind: 'status', body: 'one too many', contentLocale: 'en' })).rejects.toMatchObject({ code: 'COMMUNITY_POST_PENDING_LIMIT' });
   });
+
+  it('HFR-11-R05: the moderation queue and the published list are paginated, filtered by language, stable, and show live text only', async () => {
+    const tag = `pg-${crypto.randomUUID().slice(0, 6)}`;
+    const authors: string[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      const id = (await admin.query("INSERT INTO customers (status) VALUES ('active') RETURNING id")).rows[0].id as string;
+      await social.upsertOwn(id, { displayName: `pg${i} ${tag}`, discoverable: true });
+      authors.push(id);
+    }
+    const handles: string[] = [];
+    for (const [i, author] of authors.entries()) {
+      handles.push((await posts.create(author, { kind: 'status', body: `Paged ${tag} ${i}`, contentLocale: i === 2 ? 'fr' : 'en' })).handle);
+    }
+    const mineOf = (rows: unknown[]) => (rows as { body: string }[]).filter((r) => r.body.includes(tag));
+    const everything = mineOf(await posts.queue({ limit: 100 }));
+    expect(everything.map((r) => r.body)).toEqual([`Paged ${tag} 0`, `Paged ${tag} 1`, `Paged ${tag} 2`]); // oldest first, stable
+    const total = ((await posts.queue({ limit: 100 })) as unknown[]).length;
+    const first = (await posts.queue({ limit: 1, offset: 0 })) as { revision_id: string }[];
+    const second = (await posts.queue({ limit: 1, offset: 1 })) as { revision_id: string }[];
+    expect(first).toHaveLength(1); expect(second).toHaveLength(1);
+    expect(first[0]!.revision_id).not.toBe(second[0]!.revision_id);
+    expect(((await posts.queue({ limit: 100, offset: total })) as unknown[])).toHaveLength(0);
+    expect(mineOf(await posts.queue({ limit: 100, locale: 'fr' })).map((r) => r.body)).toEqual([`Paged ${tag} 2`]);
+    expect(mineOf(await posts.queue({ limit: 100, locale: 'ar' }))).toHaveLength(0);
+    // a bare number is still the legacy limit
+    expect(((await posts.queue(1)) as unknown[])).toHaveLength(1);
+
+    const rev0 = await pendingRev(handles[0]!);
+    await posts.decide(moderator, rev0.revision_id, { approve: true });
+    const live = mineOf(await posts.published({ limit: 100 }));
+    expect(live.map((r) => r.body)).toEqual([`Paged ${tag} 0`]);
+    expect(mineOf(await posts.published({ limit: 100, locale: 'fr' }))).toHaveLength(0);
+    expect(((await posts.published({ limit: 1, offset: 0 })) as unknown[]).length).toBeLessThanOrEqual(1);
+    await posts.remove(handles[0]!);
+    expect(mineOf(await posts.published({ limit: 100 }))).toHaveLength(0);
+  });
 });
+

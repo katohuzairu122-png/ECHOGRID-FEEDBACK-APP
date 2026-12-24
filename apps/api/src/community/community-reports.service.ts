@@ -87,7 +87,11 @@ export class CommunityReportsService {
   }
 
   /** Open reports, oldest first, one row per report with the reported text. No reporter contact data; the author is never told who reported. */
-  async queue(limit = 25) {
+  async queue(options: number | { limit?: number; offset?: number; kind?: 'post' | 'comment' | 'review' | 'response' } = 25) {
+    const o = typeof options === 'number' ? { limit: options } : options;
+    const limit = Math.min(Math.max(o.limit ?? 25, 1), 100);
+    const offset = Math.min(Math.max(o.offset ?? 0, 0), 100_000);
+    const kindFilter = o.kind === 'post' ? sql`and rp.post_id is not null` : o.kind === 'comment' ? sql`and rp.comment_id is not null` : o.kind === 'review' ? sql`and rp.review_id is not null` : o.kind === 'response' ? sql`and rp.response_id is not null` : sql``;
     const r = await this.db.execute(sql`
       select rp.id as report_id, rp.reason_code, rp.note, rp.created_at,
              case when rp.post_id is not null then 'post' when rp.review_id is not null then 'review' when rp.response_id is not null then 'response' else 'comment' end as kind,
@@ -102,7 +106,7 @@ export class CommunityReportsService {
         left join community_customer_post_comments cm on cm.id = rp.comment_id
         left join community_business_reviews rv on rv.id = rp.review_id
         left join community_review_responses rs on rs.id = rp.response_id
-       where rp.status = 'open' order by rp.created_at asc limit ${Math.min(Math.max(limit, 1), 100)}`);
+       where rp.status = 'open' ${kindFilter} order by rp.created_at asc, rp.id asc limit ${limit} offset ${offset}`);
     return r.rows;
   }
 

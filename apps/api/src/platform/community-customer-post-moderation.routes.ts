@@ -16,6 +16,18 @@ import { requireNetworkPlatformPermission } from './network-permissions';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & PlatformVariables & AuditVariables };
 
+const pageQuery = z.object({
+  limit: z.coerce.number().int().min(1).max(50).default(25),
+  offset: z.coerce.number().int().min(0).max(100_000).default(0),
+});
+const queueQuery = pageQuery.extend({ locale: z.string().regex(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/).optional() });
+const reportsQuery = pageQuery.extend({ kind: z.enum(['post', 'comment', 'review', 'response']).optional() });
+const query = <T extends z.ZodType>(c: Context<Env>, schema: T): z.output<T> => {
+  const parsed = schema.safeParse(c.req.query());
+  if (!parsed.success) throw new AppError('Invalid query.', 400, 'VALIDATION_ERROR');
+  return parsed.data;
+};
+
 const decisionSchema = z.union([
   z.object({ approve: z.literal(true) }).strict(),
   z.object({ approve: z.literal(false), reasonCode: z.enum(NETWORK_REASON_CODES) }).strict(),
@@ -45,7 +57,13 @@ export function createCustomerPostModerationRoutes(options: { open?: (c: Context
 
   routes.get('/queue', async (c) => {
     c.header('Cache-Control', 'private, no-store');
-    return run(c, async (s) => ok(c, await s.queue()));
+    const q = query(c, queueQuery);
+    return run(c, async (s) => ok(c, await s.queue({ limit: q.limit, offset: q.offset, ...(q.locale ? { locale: q.locale } : {}) })));
+  });
+  routes.get('/posts', async (c) => {
+    c.header('Cache-Control', 'private, no-store');
+    const q = query(c, queueQuery);
+    return run(c, async (s) => ok(c, await s.published({ limit: q.limit, offset: q.offset, ...(q.locale ? { locale: q.locale } : {}) })));
   });
   routes.post('/revisions/:id/decision', async (c) => {
     const body = await parseJsonBody(c.req.raw, decisionSchema);
@@ -58,7 +76,8 @@ export function createCustomerPostModerationRoutes(options: { open?: (c: Context
   });
   routes.get('/reports', async (c) => {
     c.header('Cache-Control', 'private, no-store');
-    return run(c, async (_s, r) => ok(c, await r.queue()));
+    const q = query(c, reportsQuery);
+    return run(c, async (_s, r) => ok(c, await r.queue({ limit: q.limit, offset: q.offset, ...(q.kind ? { kind: q.kind } : {}) })));
   });
   routes.post('/reports/:id/resolution', async (c) => {
     const body = await parseJsonBody(c.req.raw, resolutionSchema);
