@@ -80,3 +80,10 @@ Not run: browser/PWA acceptance of the suggestions field, RTL/dark/320-1920 px, 
 | Skipped tests | All conditional skips are environment gates: `DATABASE_URL` absent (24 integration suites, run in CI), disposable-database or browser flags (customer-auth R5, PCC, governance), local-only fixtures. The only unconditional ones are five `test.fixme` in `e2e/acceptance/cashier-02.spec.ts` (B02 to B07, invitation screens): they describe cashier invitation behaviour removed by the cashier simplification and are obsolete, not hiding a defect. | documented |
 | Not run | PWA acceptance, performance regression (bundle and latency), full-page 320 to 1920 px, local full integration run (exceeded 500 s locally; it runs in hosted CI), staging migration test. | NOT RUN |
 
+## HFR-11 acceptance batch (after PR 1041 merged)
+
+| Item | Evidence | Status |
+|---|---|---|
+| PWA acceptance | `e2e/components/pwa-offline.spec.ts` serves the production `public/sw.js` and `offline.html` from a static server in real Chromium (desktop and mobile projects, 4 of 4 each): the worker installs and claims the page; the only cache entry is `/offline.html` (never an API or page response); an offline API call fails rather than serving stale data; an offline page navigation shows the shell in English (LTR) and, with the locale cookie, Arabic (RTL), with no overflow at 320, 375, 768 and 1920 px. Install prompt, manifest icons and the real Next server were not exercised. | tested (local) |
+| Performance, progressive lookup | 300,000 synthetic phone rows, prefix `+2567001%`, five results: 0.6 ms execution through the `text_pattern_ops` index (planner confirmed `Index Scan` with a range condition). The local database collation is not representative of a production collation, where the default btree cannot serve `LIKE 'prefix%'`; the index exists for that case. Page-level bundle size and latency before and after were NOT measured. | partial |
+
