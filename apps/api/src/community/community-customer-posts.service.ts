@@ -185,12 +185,28 @@ export class CommunityCustomerPostsService {
   }
 
   /** Platform moderation queue: pending revisions, oldest first. Never returns contact data; the author is an opaque customer id. */
-  async queue(limit = 25) {
+  /** Pending revisions, oldest first. Paginated (limit up to 100, offset) and optionally filtered by content locale. A bare number is the legacy limit. */
+  async queue(options: number | { limit?: number; offset?: number; locale?: string } = 25) {
+    const o = typeof options === 'number' ? { limit: options } : options;
+    const limit = Math.min(Math.max(o.limit ?? 25, 1), 100);
+    const offset = Math.min(Math.max(o.offset ?? 0, 0), 100_000);
     const r = await this.db.execute(sql`
       select r.id as revision_id, p.handle, p.kind, p.author_customer_id, r.revision_no, r.body, r.content_locale, r.created_at
         from community_customer_post_revisions r join community_customer_posts p on p.id = r.post_id
-       where r.status = 'pending' and p.state in ('pending','published')
-       order by r.created_at asc limit ${Math.min(Math.max(limit, 1), 100)}`);
+       where r.status = 'pending' and p.state in ('pending','published') ${o.locale ? sql`and r.content_locale = ${o.locale}` : sql``}
+       order by r.created_at asc, r.id asc limit ${limit} offset ${offset}`);
+    return r.rows;
+  }
+
+  /** Published posts for moderation (newest first), showing the live approved text. Paginated and optionally filtered by content locale; never exposes contact data. */
+  async published(options: { limit?: number; offset?: number; locale?: string } = {}) {
+    const limit = Math.min(Math.max(options.limit ?? 25, 1), 100);
+    const offset = Math.min(Math.max(options.offset ?? 0, 0), 100_000);
+    const r = await this.db.execute(sql`
+      select p.handle, p.kind, p.author_customer_id, r.body, r.content_locale, p.published_at
+        from community_customer_posts p join community_customer_post_revisions r on r.id = p.live_revision_id
+       where p.state = 'published' ${options.locale ? sql`and r.content_locale = ${options.locale}` : sql``}
+       order by p.published_at desc, p.id desc limit ${limit} offset ${offset}`);
     return r.rows;
   }
 
