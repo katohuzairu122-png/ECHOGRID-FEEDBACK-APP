@@ -38,3 +38,19 @@ Status words are strict. Nothing here is CI verified, merged, deployed, activate
 ## Not run in this block
 
 Real-Postgres integration tests for the changed files (none touch the API), browser/PWA runs of the two web changes, baseline versus post-change mobile latency, bundle sizes, 320 to 1920 px, RTL and dark acceptance, and staging evidence. Hosted CI for this branch is the first run of the changed code.
+
+## HFR-11-R02 implementation increment (Owner directive "Consolidated Implementation Continuation")
+
+| Directive | Result | Status |
+|---|---|---|
+| 1 Badge terms | Consolidated governing draft in `docs/legal/tentaship/BADGE_TERMS_DRAFT_v1.0.md` (from HFR-02G). No threshold is invented or changed; the closed rule registry stays the only source. Not published, not loaded, never auto-accepted. | implemented (draft); Owner and legal approval pending |
+| 2 Progressive recognition | Seven-digit minimum, five results, 300 ms debounce. This business's own active members only (no platform-wide directory). Masked phone, first name, signed 2-minute handle bound to staff user and business; resolve re-verifies the active membership. Keyed prefix hash in audit, 60 searches per 5 minutes per staff user (429 afterwards). Migration 0205 (`text_pattern_ops` index, additive, NOT applied to any shared database). Routes `lookup-candidates` and `resolve-candidate` on the cashier allow-list (API and web conformance tests updated). A global non-member lookup needs a customer-proof mechanism (for example an OTP: a paid service) and stays blocked on that decision. | implemented, tested (local) |
+| 3 Business QR and branch attribution | Verified in the existing design: memberships are business-level (unique customer and business); the branch is attribution metadata from the signed per-branch QR claim. One merged printed code would lose verified branch attribution, so issuance is unchanged. | verified existing |
+| 4 Credential renewal | Existing integration tests prove renewal never changes identity, memberships, rewards or ledgers. The valid-state "Renew QR" and "Replace QR" were removed in the first increment. | verified existing |
+| 5 Cashier simplification | Cashier role holds only `business:view`, `branches:view`, `loyalty:serve`; branches redirect, empty loyalty subnav and the exact allow-list exclude marketing, sharing and invitations. | verified existing |
+| 6 Operational-busy controls | Ref-counted busy context. The QR camera scanner, the staff QR menu (pending, lookup or result) and every dialog report busy; automatic guidance offers are held until all close. | implemented, tested (local) |
+| 7 Community posts | `COMMUNITY_CUSTOMER_POSTS_ENABLED = "true"` in `[env.staging.vars]` only. Moderation queue unchanged; direct publication and interactions stay off; production untouched. Takes effect only when staging is redeployed (not done). `community-point-*` engagement-reward inventory NOT yet done. | implemented (staging config); not deployed |
+| 8 HFR-03, 04, 05, 06, 07 | Unchanged from the table above: no duplicate engines. HFR-05 and HFR-04 runtime need schema and Owner decisions; HFR-07 candidate rules checklist not yet folded into `delivery-gate.ts`. | NOT STARTED / blocked as noted |
+
+Evidence (local): API unit 457 files, 6171 tests passed; web 414 files, 3404 tests passed; web and API `tsc` and `eslint --quiet` clean; real-Postgres integration (prefix lookup 4, QR rotation 9, community customer posts 6) passed on a disposable database migrated through 0205.
+Not run: browser/PWA acceptance of the suggestions field, RTL/dark/320-1920 px, performance regression, hosted CI on this head. The four message locales (en, es, fr, ar) carry no new strings: suggestions reuse `lookupThrottled`, `unavailable` and `findCustomer`. HFR-11 is NOT complete.

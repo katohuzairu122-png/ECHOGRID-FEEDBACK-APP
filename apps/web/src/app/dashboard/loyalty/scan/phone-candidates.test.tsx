@@ -67,10 +67,13 @@ describe('HFR-11-R02 progressive recognition field', () => {
     mocks.search.mockResolvedValueOnce({ status: 'throttled' });
     const view = render(<Harness onChoose={() => {}} />);
     await type('0700123'); await settle();
-    expect(screen.getByRole('status')).toHaveTextContent(/too many searches/i);
+    expect(screen.getByRole('status')).toHaveTextContent(/too many lookups/i);
+    mocks.search.mockResolvedValueOnce({ status: 'ready', candidates: [] });
+    await type('07001234'); await settle();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument(); // no match is silent
     mocks.search.mockResolvedValueOnce({ status: 'ready', candidates: [{ handle: 'h', phoneMasked: '+•••4567', displayName: 'Amina' }] });
     view.rerender(<Harness onChoose={() => {}} disabled />);
-    await type('07001234'); await settle();
+    await type('070012345'); await settle();
     expect(screen.getByRole('button', { name: /Amina/ })).toBeDisabled();
   });
 });

@@ -20,7 +20,7 @@ export function PhoneCandidates({ formRef, branchId, disabled, onChoose }: {
   /** Called with the chosen candidate's handle; the parent submits it through the existing serving action. */
   onChoose: (handle: string) => void;
 }) {
-  const t = useTranslations('loyalty.staff.serve.counter');
+  const t = useTranslations('loyalty.staff.serve');
   const [result, setResult] = useState<CounterCandidatesState | null>(null);
   const seq = useRef(0);
 
@@ -44,11 +44,12 @@ export function PhoneCandidates({ formRef, branchId, disabled, onChoose }: {
   }, [formRef, branchId]);
 
   if (!result) return null;
-  if (result.status === 'throttled') return <p role="status" className={styles.hint}>{t('candidatesThrottled')}</p>;
-  if (result.status === 'error') return <p role="status" className={styles.hint}>{t('candidatesError')}</p>;
-  if (result.candidates.length === 0) return <p role="status" className={styles.hint}>{t('candidatesNone')}</p>;
+  if (result.status === 'throttled') return <p role="status" className={styles.hint}>{t('errors.lookupThrottled')}</p>;
+  if (result.status === 'error') return <p role="status" className={styles.hint}>{t('errors.unavailable')}</p>;
+  // No match is silent: the field and the Find customer button stay the way forward, and nothing says whether a number exists elsewhere.
+  if (result.candidates.length === 0) return null;
   return (
-    <ul className={styles.candidates} aria-label={t('candidatesLabel')} data-testid="phone-candidates">
+    <ul className={styles.candidates} aria-label={t('findCustomer')} data-testid="phone-candidates">
       {result.candidates.map((candidate: LookupCandidateDto) => (
         <li key={candidate.handle}>
           <button type="button" className={styles.candidate} disabled={disabled} onClick={() => onChoose(candidate.handle)}>
