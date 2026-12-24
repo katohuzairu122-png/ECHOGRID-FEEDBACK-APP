@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useOperationalBusy } from '@/lib/guidance/operational-busy';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui';
 import { decodeImageData, readPixels } from '@/lib/qr-decode';
@@ -55,6 +56,8 @@ export function QrCameraScanner({
   const [requesting, setRequesting] = useState(false);
   const [active, setActive] = useState(false);
   const [decodingImage, setDecodingImage] = useState(false);
+  // HFR-09B: a live or starting camera scan is an operation; automatic tutorial offers wait.
+  useOperationalBusy(active || requesting || decodingImage);
   const [message, setMessage] = useState<string | null>(null);
 
   const release = useCallback(() => {

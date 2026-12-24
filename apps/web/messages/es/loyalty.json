@@ -209,7 +209,11 @@
         "phonePlaceholder": "Introduce el teléfono del cliente",
         "finding": "Buscando cliente…",
         "countrySearch": "Buscar país o prefijo",
-        "noCountryMatch": "Ningún país coincide con su búsqueda."
+        "noCountryMatch": "Ningún país coincide con su búsqueda.",
+        "candidatesLabel": "Miembros coincidentes",
+        "candidatesNone": "Ningún miembro coincide. Siga escribiendo o escanee el código QR.",
+        "candidatesThrottled": "Demasiadas búsquedas. Espere unos minutos o escanee el código QR.",
+        "candidatesError": "No se pudo buscar miembros. Introduzca el número completo."
       },
       "scanField": "Buscar cliente: escanear o introducir el teléfono",
       "scanFieldHint": "Use un lector conectado o la cámara, o escriba el teléfono del cliente con el código de país (por ejemplo +15551234567) y pulse Intro.",

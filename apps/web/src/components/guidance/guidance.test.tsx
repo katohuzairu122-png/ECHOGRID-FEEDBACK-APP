@@ -12,6 +12,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 import { ActivationDialog } from './activation-dialog';
+import { useOperationalBusy } from '@/lib/guidance/operational-busy';
 import { GuidanceProvider, useGuidance } from './guidance-provider';
 import { GuidanceLauncher } from './guidance-launcher';
 import { clipBox } from './guided-tour';
@@ -143,6 +144,15 @@ describe('UGS-01 interactive tutorials', () => {
     expect(screen.queryByTestId('guidance-offer')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Start rewards' }));
     expect(await screen.findByTestId('guided-tour')).toBeInTheDocument();
+  });
+
+  it('HFR-09B: an operational surface (scan, service, modal) holds automatic offers until it closes', async () => {
+    function Operation({ open }: { open: boolean }) { useOperationalBusy(open); return null; }
+    const view = render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><Page /><Operation open /></GuidanceProvider>);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByTestId('guidance-offer')).not.toBeInTheDocument();
+    view.rerender(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><Page /><Operation open={false} /></GuidanceProvider>);
+    expect(await screen.findByTestId('guidance-offer')).toBeInTheDocument();
   });
 
   it('records a skip as dismissed and Escape as paused, and never repeats a dismissed suggestion', async () => {

@@ -1,5 +1,5 @@
 import { hasVerifiedPhone } from '../lib/customer-verification';
-import type { LoyaltyResolvedActionDto, LookupCustomerResultDto } from '@echo-grid-feedback/shared-types';
+import { LOOKUP_CANDIDATE_LIMIT, type LoyaltyResolvedActionDto, type LookupCandidateDto, type LookupCustomerResultDto } from '@echo-grid-feedback/shared-types';
 import type { Bindings } from '../config/env';
 import type { Repositories } from '../repositories';
 import { AppError } from '../lib/errors';
@@ -33,6 +33,10 @@ export const LOOKUP_PURCHASE_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 export const LOOKUP_AUDIT_HIT = 'loyalty.customer_lookup';
 export const LOOKUP_AUDIT_MISS = 'loyalty.customer_lookup_miss';
+/** HFR-11-R02: one audit row per progressive-recognition query (keyed hash of the prefix and the result count, never the number). */
+export const LOOKUP_AUDIT_SUGGEST = 'loyalty.customer_lookup_suggest';
+export const LOOKUP_SUGGEST_LIMIT = 60;
+export const LOOKUP_SUGGEST_WINDOW_MS = 5 * 60 * 1000;
 export const LOOKUP_PURCHASE_AUDIT = 'loyalty.purchase_recorded_via_lookup';
 
 const NOT_FOUND_MESSAGE = 'No member found with this phone number.';
@@ -78,6 +82,49 @@ export class CustomerLookupService {
     private readonly secrets: Secrets,
     private readonly clock: () => number = () => Date.now(),
   ) {}
+
+  /**
+   * HFR-11-R02 progressive recognition. Returns at most `LOOKUP_CANDIDATE_LIMIT` ACTIVE members of THIS business whose phone starts with the typed prefix,
+   * masked, each with a short-lived signed handle bound to this staff user and business. There is no global directory: a registered customer who has not
+   * joined this business is indistinguishable from no match (fail closed, so a prefix cannot be used to enumerate the platform). Throttled per staff
+   * user and audited per query; the prefix is stored only as a keyed hash.
+   */
+  async suggest(input: {
+    prefix: string;
+    businessId: string;
+    staffUserId: string;
+    ipAddress?: string | null;
+    userAgent?: string | null;
+    cashier?: { branchId: string | null } | undefined;
+  }): Promise<LookupCandidateDto[]> {
+    const since = new Date(this.clock() - LOOKUP_SUGGEST_WINDOW_MS);
+    const used = await this.repos.auditLog.countSince({ action: LOOKUP_AUDIT_SUGGEST, since, businessId: input.businessId, actorUserId: input.staffUserId });
+    if (used >= LOOKUP_SUGGEST_LIMIT) {
+      throw new AppError('Too many searches. Wait a few minutes, or scan the customer’s QR code.', 429, 'LOOKUP_THROTTLED');
+    }
+    const rows = await this.repos.customerMemberships.listActiveByPhonePrefix(input.businessId, input.prefix, LOOKUP_CANDIDATE_LIMIT);
+    const candidates: LookupCandidateDto[] = [];
+    for (const row of rows) {
+      if (!row.phone) continue;
+      const first = row.fullName?.trim().split(/\s+/)[0];
+      candidates.push({
+        handle: await signCustomerLookupToken({ customerId: row.id, businessId: input.businessId, staffUserId: input.staffUserId }, this.secrets.QR_TOKEN_SECRET),
+        phoneMasked: maskPhone(row.phone),
+        displayName: first ? first : 'Member',
+      });
+    }
+    await this.repos.auditLog.record({
+      businessId: input.businessId,
+      actorUserId: input.staffUserId,
+      action: LOOKUP_AUDIT_SUGGEST,
+      entityType: 'customer_lookup',
+      entityId: null,
+      metadata: { prefixHash: await phoneAuditHash(input.prefix, this.secrets.QR_TOKEN_SECRET), results: candidates.length, ...(input.cashier ? { client: 'cashier', branchId: input.cashier.branchId } : {}) },
+      ipAddress: input.ipAddress ?? null,
+      userAgent: input.userAgent ?? null,
+    });
+    return candidates;
+  }
 
   async lookup(input: {
     phone: string;

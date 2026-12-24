@@ -51,6 +51,8 @@ export const customers = pgTable(
   (table) => [
     uniqueIndex('customers_phone_verified_unique').on(table.phone).where(sql`${table.phoneVerifiedAt} IS NOT NULL`),
     index('customers_phone_idx').on(table.phone),
+    // HFR-11-R02: progressive recognition scans a phone PREFIX; the default btree cannot serve LIKE 'prefix%' outside the C collation.
+    index('customers_phone_prefix_idx').using('btree', sql`${table.phone} text_pattern_ops`),
     check('customers_display_name_check', sql`${table.displayName} IS NULL OR char_length(${table.displayName}) BETWEEN 1 AND 60`),
     check('customers_bio_check', sql`${table.bio} IS NULL OR char_length(${table.bio}) <= 280`),
     check('customers_avatar_key_check', sql`${table.avatarKey} IS NULL OR ${table.avatarKey} ~ '^[a-z]{2,24}$'`),

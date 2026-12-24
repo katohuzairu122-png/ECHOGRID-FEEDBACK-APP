@@ -10,6 +10,9 @@ import { describe, expect, it } from 'vitest';
 const ALLOWED = new Set([
   'POST /loyalty/actions/resolve-customer',
   'POST /loyalty/actions/lookup-customer',
+  // HFR-11-R02: progressive recognition among this business's members, and opening one candidate (`loyalty:serve`, handle-bound, throttled, audited).
+  'POST /loyalty/actions/lookup-candidates',
+  'POST /loyalty/actions/resolve-candidate',
   'POST /loyalty/actions/lookup-purchase',
   'POST /loyalty/actions/purchase-preview',
   'POST /loyalty/accounts/:p/purchase',

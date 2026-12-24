@@ -229,3 +229,42 @@
   min-block-size: 2.75rem;
   font-size: 1rem;
 }
+
+/* HFR-11-R02: progressive phone recognition results under the lookup field. Wraps; every row is a full-width touch target. */
+.candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.candidate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--ws-border, #cbd5e1);
+  border-radius: clamp(0.75rem, 1.2vw, 1.25rem);
+  color: var(--ws-text, #0f2137);
+  background: var(--ws-surface, #fff);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.candidate:focus-visible {
+  outline: 2px solid var(--ws-focus, #0891b2);
+  outline-offset: 2px;
+}
+
+.candidate:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

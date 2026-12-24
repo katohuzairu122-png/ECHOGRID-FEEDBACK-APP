@@ -475,6 +475,10 @@ COMMUNITY_SCREENING_ENABLED = "true"
 # Rollback: set both to "false" (or remove the lines) and redeploy staging.
 TCSA_COMMERCIAL_ENABLED = "true"
 TCSA_EXTENDED_AUDIENCES_ENABLED = "true"
+# HFR-11-R02 (Owner directive 7, STAGING ONLY): customers may submit Community posts. Every post still enters the existing moderation queue; direct publication
+# (COMMUNITY_CUSTOMER_DIRECT_PUBLICATION_ENABLED) and reactions/comments (COMMUNITY_INTERACTIONS_ENABLED) stay off. Needs NETWORK_FEED_ENABLED (already on).
+# Production stays off. Rollback: remove this line (or set "false") and redeploy staging.
+COMMUNITY_CUSTOMER_POSTS_ENABLED = "true"
 
 [env.staging.secrets]
 required = [

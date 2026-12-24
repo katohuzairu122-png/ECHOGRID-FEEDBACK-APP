@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Dialog as BaseDialog } from '@base-ui-components/react/dialog';
 import { cn } from '@/lib/utils';
 import { useWorkspaceTheme } from '@/components/workspace/workspace-theme';
+import { useOperationalBusy } from '@/lib/guidance/operational-busy';
 
 /**
  * Thin styling layer over Base UI's Dialog primitive. Base UI was chosen
@@ -24,6 +25,8 @@ export function DialogContent({
 }: React.ComponentProps<typeof BaseDialog.Popup>) {
   // Portals render outside the workspace root, so re-apply its theme here.
   const theme = useWorkspaceTheme();
+  // HFR-09B: an open modal is an operation; automatic tutorial offers wait until it closes.
+  useOperationalBusy(true);
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-neutral-950/40" />

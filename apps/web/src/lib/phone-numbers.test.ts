@@ -68,3 +68,19 @@ describe('CASHIER-CX-02K normalisation to E.164', () => {
     expect(splitInternational('12025550147')).toEqual({ dial: '1', national: '2025550147' });
   });
 });
+
+describe('HFR-11-R02 partial-number (prefix) normalization', () => {
+  it('accepts a partial number from seven digits in total and never fewer', () => {
+    expect(normalizePhone('+2567001', null, { prefix: true })).toMatchObject({ ok: true, e164: '+2567001' });
+    expect(normalizePhone('0700123', 'UG', { prefix: true })).toMatchObject({ ok: true, e164: '+256700123' });
+    expect(normalizePhone('+256700', null, { prefix: true })).toMatchObject({ ok: false, reason: 'tooShort' });
+    expect(normalizePhone('+256700', null)).toMatchObject({ ok: false, reason: 'tooShort' });
+  });
+  it('keeps the strict rules for the exact lookup', () => {
+    expect(normalizePhone('+2567001', null)).toMatchObject({ ok: false, reason: 'tooShort' });
+  });
+  it('still rejects wildcards, letters and unknown dial codes', () => {
+    expect(normalizePhone('+256700%', null, { prefix: true })).toMatchObject({ ok: false, reason: 'invalidCharacters' });
+    expect(normalizePhone('+9999999', null, { prefix: true })).toMatchObject({ ok: false });
+  });
+});

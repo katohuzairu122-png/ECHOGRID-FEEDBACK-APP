@@ -209,7 +209,11 @@
         "phonePlaceholder": "Enter customer’s phone number",
         "finding": "Finding customer…",
         "countrySearch": "Search country or dial code",
-        "noCountryMatch": "No country matches your search."
+        "noCountryMatch": "No country matches your search.",
+        "candidatesLabel": "Matching members",
+        "candidatesNone": "No matching members. Keep typing or scan the QR code.",
+        "candidatesThrottled": "Too many searches. Wait a few minutes or scan the QR code.",
+        "candidatesError": "Could not search members. Enter the full number."
       },
       "scanField": "Find customer: scan, or enter phone number",
       "scanFieldHint": "Use a connected scanner or the camera, or type the customer’s phone number with country code (for example +15551234567), then press Enter.",

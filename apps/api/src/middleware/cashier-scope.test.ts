@@ -41,6 +41,9 @@ const EXPECTED_ALLOWED = [
   'POST /api/v1/loyalty/accounts/:id/entitlements/:entitlementId/redeem',
   'POST /api/v1/loyalty/accounts/:id/purchase',
   'POST /api/v1/loyalty/actions/lookup-customer',
+  // HFR-11-R02 progressive recognition (Owner directive 2).
+  'POST /api/v1/loyalty/actions/lookup-candidates',
+  'POST /api/v1/loyalty/actions/resolve-candidate',
   'POST /api/v1/loyalty/actions/lookup-purchase',
   'POST /api/v1/loyalty/actions/purchase-preview',
   'POST /api/v1/loyalty/actions/resolve-kiosk-checkin',
@@ -61,7 +64,7 @@ describe('cashier route allow-list (exact, default deny)', () => {
     ] as const) expect(isCashierRouteAllowed(method, path), `${method} ${path}`).toBe(false);
   });
 
-  it('has exactly the seventeen listed routes (nine counter routes, the CX-02C read-only purchase preview, the QUALITY-01 report submission, the two NGMP-06 read-only kiosk check-in routes, the two TCSA counter ticket routes and the two TCSA-06-R01 product promotion routes) (the onboarding-invite issuer is NOT a cashier function)', () => {
+  it('has exactly the nineteen listed routes (the two HFR-11-R02 progressive-recognition routes, nine counter routes, the CX-02C read-only purchase preview, the QUALITY-01 report submission, the two NGMP-06 read-only kiosk check-in routes, the two TCSA counter ticket routes and the two TCSA-06-R01 product promotion routes) (the onboarding-invite issuer is NOT a cashier function)', () => {
     expect(CASHIER_ALLOWED_ROUTES.map((r) => r.label).sort()).toEqual(
       EXPECTED_ALLOWED.map((s) => s.replace('/api/v1', '')).sort(),
     );
@@ -190,7 +193,7 @@ describe('route introspection: no registered route is reachable by a cashier tok
     expect(routes.some((r) => r.path.startsWith('/api/v1/billing'))).toBe(true);
   });
 
-  it('allows exactly the seventeen listed routes and nothing else', () => {
+  it('allows exactly the nineteen listed routes and nothing else', () => {
     const allowed = routes
       .filter((r) =>
         isCashierRouteAllowed(

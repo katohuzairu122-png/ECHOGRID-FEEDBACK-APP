@@ -1,11 +1,35 @@
-import { and, eq } from 'drizzle-orm';
-import { businessCustomerMemberships } from '../db/schema';
+import { and, eq, like, sql } from 'drizzle-orm';
+import { businessCustomerMemberships, customers } from '../db/schema';
 import { BaseRepository } from './base.repository';
 
 export type BusinessCustomerMembership = typeof businessCustomerMemberships.$inferSelect;
 export type NewBusinessCustomerMembership = typeof businessCustomerMemberships.$inferInsert;
 
 export class CustomerMembershipRepository extends BaseRepository {
+  /**
+   * HFR-11-R02: this business's ACTIVE members whose phone starts with a normalized prefix. `prefix` must already match /^\+[1-9]\d{6,14}$/ (digits only after
+   * the plus), so it carries no LIKE wildcard. The prefix scan uses `customers_phone_prefix_idx` (text_pattern_ops). Ordered for a stable result and
+   * limited by the caller; never crosses a business.
+   */
+  async listActiveByPhonePrefix(businessId: string, prefix: string, limit: number) {
+    // Defence in depth: the route validates, but a LIKE pattern is never built from an unvalidated string.
+    if (!/^\+[1-9]\d{6,14}$/.test(prefix) || !Number.isInteger(limit) || limit < 1 || limit > 20) return [];
+    return this.db
+      .select({ id: customers.id, phone: customers.phone, fullName: customers.fullName, phoneVerifiedAt: customers.phoneVerifiedAt })
+      .from(customers)
+      .innerJoin(businessCustomerMemberships, eq(businessCustomerMemberships.customerId, customers.id))
+      .where(and(
+        like(customers.phone, `${prefix}%`),
+        eq(customers.status, 'active'),
+        eq(customers.isDeleted, false),
+        eq(businessCustomerMemberships.businessId, businessId),
+        eq(businessCustomerMemberships.status, 'active'),
+        eq(businessCustomerMemberships.isDeleted, false),
+      ))
+      .orderBy(sql`${customers.phone}`, customers.id)
+      .limit(limit);
+  }
+
   async findByCustomerAndBusiness(customerId: string, businessId: string): Promise<BusinessCustomerMembership | undefined> {
     return this.db.query.businessCustomerMemberships.findFirst({
       where: and(

@@ -16,6 +16,8 @@ import {
   updateLoyaltySettingsSchema,
   resolveCustomerQrSchema,
   lookupCustomerSchema,
+  lookupCandidatesSchema,
+  resolveCandidateSchema,
   lookupPurchaseSchema,
   purchasePreviewSchema,
 } from '@echo-grid-feedback/shared-types';
@@ -58,7 +60,8 @@ import { z } from 'zod';
 import { KioskService, KIOSK_FEED_MAX_AGE_MS } from '../kiosk-terminal/kiosk.service';
 import { isKioskEnabled } from '../kiosk-terminal/kiosk-flag';
 import { signCustomerLookupToken } from './customer-lookup-token';
-import { CustomerLookupService, LOOKUP_PURCHASE_AUDIT } from './customer-lookup.service';
+import { hasVerifiedPhone } from '../lib/customer-verification';
+import { CustomerLookupService, LOOKUP_AUDIT_HIT, LOOKUP_PURCHASE_AUDIT, maskPhone } from './customer-lookup.service';
 import { AppError } from '../lib/errors';
 
 type Env = {
@@ -418,6 +421,59 @@ loyaltyRoutes.post('/actions/lookup-customer', requirePermission('loyalty:serve'
       if (member) return ok(c, { ...result, card: await decorateStaffCard(c, db, member.card, member.loyaltyAccountId) });
     }
     return ok(c, result);
+  });
+});
+
+// HFR-11-R02 progressive recognition. Candidates are this business's own active members only (no global directory), masked, at most five, each with a short-lived
+// signed handle. Throttled per staff user and audited per query inside the service. Nothing is written to a balance or membership here.
+loyaltyRoutes.post('/actions/lookup-candidates', requirePermission('loyalty:serve'), async (c) => {
+  const body = await parseJsonBody(c.req.raw, lookupCandidatesSchema);
+  c.header('Cache-Control', 'private, no-store');
+  return withDb(c, async (db) => {
+    const candidates = await new CustomerLookupService(createRepositories(db), {
+      QR_TOKEN_SECRET: c.env.QR_TOKEN_SECRET,
+      QR_TOKEN_SECRET_PREVIOUS: c.env.QR_TOKEN_SECRET_PREVIOUS,
+    }).suggest({
+      prefix: body.prefix,
+      businessId: c.get('businessId'),
+      staffUserId: c.get('userId'),
+      ipAddress: c.req.header('cf-connecting-ip') ?? null,
+      userAgent: c.req.header('user-agent') ?? null,
+      cashier: c.get('cashier') ? { branchId: c.get('cashier')?.branchId ?? null } : undefined,
+    });
+    c.set('auditAlreadyRecorded', true);
+    return ok(c, { candidates });
+  });
+});
+
+// HFR-11-R02: resolves one candidate handle into the same business-scoped card as a phone lookup. The handle must be bound to this staff user and this
+// business; the membership is re-checked (still active) and the card is rebuilt server-side. An invalid, expired or foreign handle is a generic 404.
+loyaltyRoutes.post('/actions/resolve-candidate', requirePermission('loyalty:serve'), async (c) => {
+  const { success } = await c.env.LOOKUP_RATE_LIMITER.limit({ key: `${c.get('businessId')}:${c.get('userId')}` });
+  if (!success) throw new AppError('Too many requests. Please try again shortly.', 429, 'RATE_LIMITED');
+  const body = await parseJsonBody(c.req.raw, resolveCandidateSchema);
+  c.header('Cache-Control', 'private, no-store');
+  const gone = () => new AppError('This match is no longer available. Search again.', 404, 'MEMBER_NOT_FOUND');
+  const payload = await verifyCustomerLookupToken(body.handle, c.env.QR_TOKEN_SECRET, c.env.QR_TOKEN_SECRET_PREVIOUS).catch(() => null);
+  if (!payload || payload.bid !== c.get('businessId') || payload.uid !== c.get('userId')) throw gone();
+  return withDb(c, async (db) => {
+    const member = await new LoyaltyActionResolver(createRepositories(db), {
+      QR_TOKEN_SECRET: c.env.QR_TOKEN_SECRET,
+      QR_TOKEN_SECRET_PREVIOUS: c.env.QR_TOKEN_SECRET_PREVIOUS,
+    }).cardForMember({ customerId: payload.sub, businessId: c.get('businessId'), branchId: c.get('branchId') });
+    if (!member) throw gone();
+    c.set('auditMetadata', { action: LOOKUP_AUDIT_HIT, entityType: 'customer_lookup', entityId: payload.sub });
+    const customer = await createRepositories(db).customers.findById(payload.sub);
+    const firstName = customer?.fullName?.trim().split(/\s+/)[0];
+    return ok(c, {
+      lookupToken: await signCustomerLookupToken({ customerId: payload.sub, businessId: c.get('businessId'), staffUserId: c.get('userId') }, c.env.QR_TOKEN_SECRET),
+      displayName: firstName ? firstName : 'Member',
+      phoneMasked: customer?.phone ? maskPhone(customer.phone) : '',
+      phoneVerified: customer ? hasVerifiedPhone(customer) : false,
+      membershipStatus: 'active',
+      actions: ['VIEW_ALLOWED_MEMBERSHIP_STATE', 'VALIDATE_PURCHASE', 'GRANT_LOYALTY_PROGRESS'],
+      card: await decorateStaffCard(c, db, member.card, member.loyaltyAccountId),
+    });
   });
 });
 
