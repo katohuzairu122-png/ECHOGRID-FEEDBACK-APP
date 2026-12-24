@@ -975,3 +975,5 @@ TCSA-09K (MEDIA-01 campaign review screen, Owner: "Build review screen"): implem
 TCSA-09L (Owner: "continue with metering and expiry scheduling"): campaign_trial and referral_ticket metering, and the expiry sweep on the existing 5-minute cron. Implemented and tested (unit and disposable-database integration); not CI verified, merged, deployed or activated.
 
 TCSA-10 (Owner: "continue with customer join and claim offers"): consented join from a discovered offer (new onboarding source network_offer, migration 0202) and member claim of community and network campaigns. Implemented and tested (unit and disposable-database integration); not CI verified, merged, deployed or activated.
+
+TCSA-11 (Owner: "continue with consent basis for non-members"): offer_discovery consent grants (migration 0203), discovery requires the switch and its active grant, Privacy Center history entry. Implemented and tested (unit and disposable-database integration); not CI verified, merged, deployed or activated.

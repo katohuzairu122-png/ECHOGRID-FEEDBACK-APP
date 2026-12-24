@@ -2487,6 +2487,7 @@
   "platform.communityModeration.campaigns.reject": "拒绝",
   "platform.communityModeration.campaigns.done": "决定已记录。",
   "platform.communityModeration.campaigns.failed": "无法记录决定。",
+  "legal.privacyCenter.history.purposes.offer_discovery": "优惠发现",
   "dashboard.campaigns.off": "会员活动暂不可用。",
   "dashboard.campaigns.forbidden": "您无权访问会员活动。",
   "dashboard.campaigns.unavailable": "无法加载会员活动。请稍后重试。",

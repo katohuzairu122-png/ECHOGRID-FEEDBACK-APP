@@ -2487,6 +2487,7 @@
   "platform.communityModeration.campaigns.reject": "Rejeitar",
   "platform.communityModeration.campaigns.done": "Decisão registrada.",
   "platform.communityModeration.campaigns.failed": "Não foi possível registrar a decisão.",
+  "legal.privacyCenter.history.purposes.offer_discovery": "Descoberta de ofertas",
   "dashboard.campaigns.off": "As campanhas para membros ainda não estão disponíveis.",
   "dashboard.campaigns.forbidden": "Você não tem acesso às campanhas para membros.",
   "dashboard.campaigns.unavailable": "Não foi possível carregar as campanhas para membros. Tente novamente em instantes.",

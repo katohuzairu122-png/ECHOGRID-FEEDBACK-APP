@@ -14,6 +14,8 @@ export const CONSENT_PURPOSES = [
   'terms_acceptance',
   'privacy_notice_presented',
   'platform_marketing',
+  // TCSA-11: the customer's own opt-in to see offers from businesses they have not joined (scope: community | network). In-app discovery only; it is never marketing consent.
+  'offer_discovery',
 ] as const;
 export type ConsentPurpose = (typeof CONSENT_PURPOSES)[number];
 
@@ -51,7 +53,7 @@ export const consentGrants = pgTable(
     uniqueIndex('consent_grants_idempotency_key').on(table.idempotencyKey).where(sql`${table.idempotencyKey} IS NOT NULL`),
     check(
       'consent_grants_purpose_check',
-      sql`${table.purpose} IN ('join_loyalty','marketing','survey_participation','settlement_access','contact_sharing','community_membership','terms_acceptance','privacy_notice_presented','platform_marketing')`,
+      sql`${table.purpose} IN ('join_loyalty','marketing','survey_participation','settlement_access','contact_sharing','community_membership','terms_acceptance','privacy_notice_presented','platform_marketing','offer_discovery')`,
     ),
     check(
       'consent_grants_status_check',

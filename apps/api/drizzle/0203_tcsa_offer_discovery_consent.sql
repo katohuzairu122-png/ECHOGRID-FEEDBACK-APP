@@ -1,0 +1,2 @@
+ALTER TABLE "consent_grants" DROP CONSTRAINT "consent_grants_purpose_check";--> statement-breakpoint
+ALTER TABLE "consent_grants" ADD CONSTRAINT "consent_grants_purpose_check" CHECK ("consent_grants"."purpose" IN ('join_loyalty','marketing','survey_participation','settlement_access','contact_sharing','community_membership','terms_acceptance','privacy_notice_presented','platform_marketing','offer_discovery'));

@@ -1422,6 +1422,13 @@
       "when": 1798054283974,
       "tag": "0202_tcsa_network_offer_onboarding",
       "breakpoints": true
+    },
+    {
+      "idx": 203,
+      "version": "7",
+      "when": 1798056970931,
+      "tag": "0203_tcsa_offer_discovery_consent",
+      "breakpoints": true
     }
   ]
 }

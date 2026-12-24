@@ -216,7 +216,8 @@
         "marketing": "تسويق نشاط تجاري ({channel})",
         "join_loyalty": "إذن الولاء",
         "community_membership": "عضوية المجتمع",
-        "survey_participation": "المشاركة في البحث"
+        "survey_participation": "المشاركة في البحث",
+        "offer_discovery": "اكتشاف العروض"
       }
     }
   },

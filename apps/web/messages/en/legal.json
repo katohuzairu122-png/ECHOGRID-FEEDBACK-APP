@@ -216,7 +216,8 @@
         "marketing": "Business marketing ({channel})",
         "join_loyalty": "Loyalty permission",
         "community_membership": "Community membership",
-        "survey_participation": "Research participation"
+        "survey_participation": "Research participation",
+        "offer_discovery": "Offer discovery"
       }
     }
   },

@@ -2487,6 +2487,7 @@
   "platform.communityModeration.campaigns.reject": "Tolak",
   "platform.communityModeration.campaigns.done": "Keputusan dicatat.",
   "platform.communityModeration.campaigns.failed": "Keputusan tidak dapat dicatat.",
+  "legal.privacyCenter.history.purposes.offer_discovery": "Penemuan penawaran",
   "dashboard.campaigns.off": "Kampanye anggota belum tersedia.",
   "dashboard.campaigns.forbidden": "Anda tidak memiliki akses ke kampanye anggota.",
   "dashboard.campaigns.unavailable": "Kampanye anggota tidak dapat dimuat. Coba lagi sebentar lagi.",
