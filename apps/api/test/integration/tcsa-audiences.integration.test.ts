@@ -15,6 +15,8 @@ const day = 86_400_000;
 /** TCSA-09: Owner-approved grants (the REAL list), audience authorization, screening, two-approver release, lifecycle and discovery, on a disposable database. */
 describe.skipIf(!process.env.DATABASE_URL)('TCSA-09 grants, audiences, lifecycle and discovery (integration, disposable database)', () => {
   const run = crypto.randomUUID().slice(0, 8);
+  // The profile validator rejects any display name holding 7+ digits (PHONE_PATTERN, rule contact_pattern); 8 random hex characters hit that ~4% of the time, so the name uses letters only.
+  const runLetters = run.replace(/[0-9]/g, (d) => String.fromCharCode(103 + Number(d)));
   let admin: Client; let admin2: Client;
   let repos: ReturnType<typeof createRepositories>;
   let owner: string; let rev1: string; let rev2: string; let rev3: string;
@@ -51,7 +53,7 @@ describe.skipIf(!process.env.DATABASE_URL)('TCSA-09 grants, audiences, lifecycle
     const catalog = (await admin.query('select id from business_categories limit 1')).rows[0]?.id as string | undefined;
     if (catalog) await admin.query('update businesses set category_id=$2 where id=$1', [b, catalog]);
     const draft = await profiles.saveDraft(b, { userId: owner, role: 'business' }, {
-      websiteUrl: 'https://cafe.example', translations: [{ locale: 'en', displayName: `Cafe ${run}`, summary: 'Coffee', description: 'Fresh coffee daily.' }],
+      websiteUrl: 'https://cafe.example', translations: [{ locale: 'en', displayName: `Cafe ${runLetters}`, summary: 'Coffee', description: 'Fresh coffee daily.' }],
       locations: [{ kind: 'place', label: 'Main shop', countryCode: 'GB', city: 'London' }],
     });
     const sub = await profiles.submit(b, { userId: owner, role: 'business' }, draft.revisionId!);
