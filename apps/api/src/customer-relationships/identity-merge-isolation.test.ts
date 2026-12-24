@@ -17,7 +17,7 @@ describe('identity merge isolation', () => {
     const run = (pattern: string) => { try { return execFileSync('git', ['grep', '-lE', pattern, '--', 'src', 'scripts'], { cwd: __dirname + '/../..', encoding: 'utf8' }).split('\n').filter(Boolean); } catch { return []; } };
     const importers = run("from '(\\.\\./|\\./)+(customer-relationships/)?identity-merge\\.service'").filter((f) => !f.endsWith('.test.ts'));
     expect(importers).toEqual([]);
-    const tableUsers = run('identity_merge_cases|identityMergeCases').filter((f) => !f.endsWith('.test.ts') && !f.startsWith('src/db/schema/') && !['src/customer-relationships/identity-merge.service.ts', 'src/customer-data/customer-data-inventory.ts'].includes(f)); // the inventory only CLASSIFIES the table
+    const tableUsers = run('identity_merge_cases|identityMergeCases').filter((f) => !f.endsWith('.test.ts') && !f.startsWith('src/db/schema/') && !f.startsWith('scripts/runtime-role/') && !['src/customer-relationships/identity-merge.service.ts', 'src/customer-data/customer-data-inventory.ts'].includes(f)); // the inventory and the runtime role manifest only CLASSIFY the table (NO_ACCESS)
     expect(tableUsers).toEqual([]);
   });
 });
