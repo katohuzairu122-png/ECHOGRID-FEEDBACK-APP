@@ -47,8 +47,10 @@ jobs:
     runs-on: ubuntu-latest
     # The integration tier, the contained browser acceptance and Block 2D now bring a healthy run to 27-31 min
     # (Dec 2026: integration ~13 min, browser steps ~6 min), and runs at 30 were being cancelled mid Block 2D.
-    # The bound is 45 so a healthy job finishes on a slow runner; it still bounds a hung job.
-    timeout-minutes: 45
+    # The bound was 45, but a healthy run is now ~33 min on a normal runner and slow runners pushed it past 45 (Dec 2026: PR 1035's CI and the
+    # production deploy gate were cancelled mid Block 2D at 45 min; a re-run passed). 60 keeps headroom and still bounds a hung job. The durable fix
+    # is to split the job and shard the integration tier (separate change).
+    timeout-minutes: 60
 
     services:
       # Pinned to 16 to match the Neon compute this schema actually runs on.
