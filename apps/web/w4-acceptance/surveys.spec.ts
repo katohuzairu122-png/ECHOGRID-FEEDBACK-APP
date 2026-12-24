@@ -135,12 +135,13 @@ test('business creates, publishes, distributes, reviews and closes a survey; cus
     expect(sql(`SELECT count(*) FROM survey_participations WHERE campaign_id = '${campaignId}' AND status = 'completed'`)).toBe('1');
   });
 
-  await test.step('reward: one decision for the completion through the existing Community Point path (no second ledger)', async () => {
+  await test.step('no platform-issued Community Point: the completion is recorded, nothing is awarded or queued (issuance closed, HFR-11-R03)', async () => {
+    // The platform-issued Community Point model is withdrawn: with COMMUNITY_POINT_ISSUANCE_ENABLED absent, a valid completion creates no award decision and no
+    // ledger row, while the answers themselves stay recorded (asserted by the steps above and below).
     const decisions = sql(`SELECT count(*) FROM community_point_award_decisions WHERE customer_id = '${member}' AND source_type = 'survey_completion'`);
-    expect(decisions).toBe('1');
-    const status = sql(`SELECT status FROM community_point_award_decisions WHERE customer_id = '${member}'`);
-    // Awarded, or withheld pending Community membership: either way exactly one recorded decision, never a duplicate.
-    expect(['awarded', 'pending_membership', 'withheld']).toContain(status);
+    expect(decisions).toBe('0');
+    const ledger = sql(`SELECT count(*) FROM community_point_transactions WHERE customer_id = '${member}'`);
+    expect(ledger).toBe('0');
   });
 
   await test.step('Responses: anonymous, no customer identity', async () => {
