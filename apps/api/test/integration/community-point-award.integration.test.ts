@@ -124,7 +124,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
     });
 
     it('holds valid evidence pending until explicit Community membership exists', async () => {
-      const service = new CommunityPointAwardService(appDbOf(db));
+      const service = new CommunityPointAwardService(appDbOf(db), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' });
       const result = await service.evaluateSurveyCompletion(completionRef);
 
       expect(result.awarded).toBe(false);
@@ -148,7 +148,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
       try {
         await blocker.query('begin');
         await blocker.query('select id from community_point_accounts where id=$1 for update', [member.account.id]);
-        outcome = new CommunityPointAwardService(appDbOf(db)).evaluateSurveyCompletion(completionRef)
+        outcome = new CommunityPointAwardService(appDbOf(db), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' }).evaluateSurveyCompletion(completionRef)
           .then(() => ({ ok: true as const }), (error: unknown) => ({ ok: false as const, error }));
         await vi.waitFor(async () => {
           await blocker.query('select pg_stat_clear_snapshot()');
@@ -179,7 +179,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
       );
       expect(membership.account.pointsBalance).toBe(0);
 
-      const service = new CommunityPointAwardService(appDbOf(db));
+      const service = new CommunityPointAwardService(appDbOf(db), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' });
       const released = await service.reevaluatePendingMembership(customerId);
       expect(released).toHaveLength(1);
       expect(released[0]!.awarded).toBe(true);
@@ -224,7 +224,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
 
     it('rejects nonexistent completion evidence', async () => {
       await expect(
-        new CommunityPointAwardService(appDbOf(db)).evaluateSurveyCompletion(
+        new CommunityPointAwardService(appDbOf(db), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' }).evaluateSurveyCompletion(
           crypto.randomUUID(),
         ),
       ).rejects.toMatchObject({
@@ -291,7 +291,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
       });
       try {
         await expect(
-          new CommunityPointAwardService(appDbOf(db)).evaluateSurveyCompletion(
+          new CommunityPointAwardService(appDbOf(db), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' }).evaluateSurveyCompletion(
             completed.id,
           ),
         ).rejects.toMatchObject({
@@ -356,7 +356,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
       });
 
       await expect(
-        new CommunityPointAwardService(appDbOf(db)).evaluateSurveyCompletion(
+        new CommunityPointAwardService(appDbOf(db), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' }).evaluateSurveyCompletion(
           started.participation.id,
         ),
       ).rejects.toMatchObject({

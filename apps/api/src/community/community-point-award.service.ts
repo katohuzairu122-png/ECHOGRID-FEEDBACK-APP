@@ -9,6 +9,7 @@ import {
   type CommunityPointTransaction,
 } from '../repositories';
 import { AppError } from '../lib/errors';
+import { isCommunityPointIssuanceEnabled, type CommunityPointIssuanceEnv } from './community-point-issuance';
 import { SurveyCompletionEvidenceService } from '../surveys/survey-completion-evidence.service';
 
 export interface CommunityPointAwardResult {
@@ -20,11 +21,18 @@ export interface CommunityPointAwardResult {
 }
 
 export class CommunityPointAwardService {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly env?: CommunityPointIssuanceEnv,
+  ) {}
 
   async evaluateSurveyCompletion(
     completionRef: string,
   ): Promise<CommunityPointAwardResult> {
+    // HFR-11-R03: no new decision, no new ledger row while issuance is closed (nothing is created, so nothing needs undoing when it is opened).
+    if (!isCommunityPointIssuanceEnabled(this.env)) {
+      throw new AppError('Community Point issuance is closed.', 409, 'COMMUNITY_POINT_ISSUANCE_CLOSED');
+    }
     return this.db.transaction(async (tx) => {
       const repos = createRepositories(tx);
       const evidence = await new SurveyCompletionEvidenceService(repos).getByCompletionRef(
@@ -121,6 +129,8 @@ export class CommunityPointAwardService {
   }
 
   async reevaluatePendingMembership(customerId: string): Promise<CommunityPointAwardResult[]> {
+    // Pending decisions are preserved untouched (not rejected, not awarded) while issuance is closed.
+    if (!isCommunityPointIssuanceEnabled(this.env)) return [];
     const pending = await createRepositories(this.db).communityPointAwardDecisions
       .listPendingMembershipForCustomer(customerId);
 

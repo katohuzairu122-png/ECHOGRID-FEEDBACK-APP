@@ -11,6 +11,7 @@ import {
   type CommunityPointTransaction,
 } from '../repositories';
 import { AppError } from '../lib/errors';
+import { isCommunityPointIssuanceEnabled, type CommunityPointIssuanceEnv } from './community-point-issuance';
 
 export interface PlatformCommunityAdjustmentAuditContext {
   actorUserId: string;
@@ -25,13 +26,20 @@ export interface CommunityPointAdminMutationResult {
 }
 
 export class CommunityPointAdminAdjustmentService {
-  constructor(private readonly db: Database) {}
+  constructor(
+    private readonly db: Database,
+    private readonly env?: CommunityPointIssuanceEnv,
+  ) {}
 
   async adjust(
     customerId: string,
     input: CommunityPointAdminAdjustmentInput,
     audit: PlatformCommunityAdjustmentAuditContext,
   ): Promise<CommunityPointAdminMutationResult> {
+    // HFR-11-R03: a positive adjustment is new issuance; a negative one (reconciliation of a liability) stays available.
+    if (input.points > 0 && !isCommunityPointIssuanceEnabled(this.env)) {
+      throw new AppError('Community Point issuance is closed.', 409, 'COMMUNITY_POINT_ISSUANCE_CLOSED');
+    }
     return this.db.transaction(async (tx) => {
       const repos = createRepositories(tx);
       const account = await this.lockCustomerAccount(tx, customerId);

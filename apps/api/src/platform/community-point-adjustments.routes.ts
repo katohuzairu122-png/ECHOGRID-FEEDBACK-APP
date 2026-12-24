@@ -105,7 +105,7 @@ platformCommunityPointAdjustmentRoutes.post(
     );
     const { db, close } = await createDb(c.env.HYPERDRIVE);
     try {
-      const result = await new CommunityPointAdminAdjustmentService(db).adjust(
+      const result = await new CommunityPointAdminAdjustmentService(db, c.env).adjust(
         c.req.param('customerId'),
         body,
         auditContext(c),
