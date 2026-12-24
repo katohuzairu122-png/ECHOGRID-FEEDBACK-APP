@@ -13,6 +13,7 @@ import authEn from '../messages/en/auth.json';
 const origin = 'http://localhost:3000';
 const API = 'http://127.0.0.1:8787/api/v1';
 const password = 'a-strong-test-password';
+const THEME_COOKIE = 'tentaship-theme';
 const screen = '/platform/network-moderation/customer-posts';
 const sql = (query: string) => execFileSync('psql', ['-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-h', '127.0.0.1', '-U', 'echogrid', '-d', 'echogrid_w4_test', '-c', query], {
   encoding: 'utf8', env: { ...process.env, PGPASSWORD: 'echogrid' },
@@ -73,6 +74,8 @@ const run = randomUUID().slice(0, 6);
 const author = { id: '' };
 
 test('unauthorized access is rejected: anonymous, a plain business user and a support-role user', async ({ page, context }) => {
+  // Hygiene for a re-run on the same disposable database: leftover pending posts from an earlier run are withdrawn so the queue counts below are exact.
+  sql(`UPDATE community_customer_posts SET state = 'withdrawn' WHERE state = 'pending'`);
   author.id = customer();
   await context.clearCookies();
   await page.goto(screen);
@@ -193,17 +196,18 @@ test('reports are investigated: dismiss one, remove reported content for another
   await expect(page.getByText('community_post.approved').first()).toBeVisible();
 });
 
-test('the screen fits 320 to 1920 px in English and Arabic (RTL) without overflow', async ({ page, context }) => {
+test('the screen fits 320 to 1920 px in English and Arabic (RTL), light and dark, without overflow', async ({ page, context }) => {
   await signIn(page, adminEmail);
   pendingPost(author.id, `Long label ${run} ${'x'.repeat(240)}`, 'fr');
-  for (const locale of ['en', 'ar'] as const) {
-    await context.addCookies([{ name: 'ff_locale', value: locale, url: origin }]);
+  for (const [locale, theme] of [['en', 'light'], ['ar', 'light'], ['en', 'dark'], ['ar', 'dark']] as const) {
+    await context.addCookies([{ name: 'ff_locale', value: locale, url: origin }, { name: THEME_COOKIE, value: theme, url: origin }]);
     for (const width of [320, 375, 768, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`${screen}?tab=pending&locale=fr`);
       await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expect(page.getByTestId('pending-post').first()).toBeVisible();
-      expect(await noOverflow(page), `${locale} ${width}`).toBe(true);
+      expect(await noOverflow(page), `${locale} ${theme} ${width}`).toBe(true);
     }
   }
 });
