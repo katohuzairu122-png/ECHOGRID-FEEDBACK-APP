@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { saveSurveyAction } from '@/lib/actions/business-surveys';
 import { renderWithIntl } from '@/test-utils';
 import { SURVEY_FORMAT_IDS } from '@echo-grid-feedback/shared-types';
 import { SurveyBuilderWizard } from './survey-builder-wizard';
@@ -56,4 +57,29 @@ describe('SURVEY-01 navigation', () => {
     expect(screen.getByRole('link', { name: 'Insights' })).toHaveAttribute('aria-current', 'page');
     expect(within(screen.getByTestId('surveys-secondary-nav')).getByRole('link', { name: 'Responses' })).toHaveAttribute('aria-current', 'page');
   });
+
+  it('HFR-12B: after a partial publication failure the draft is kept and a retry reuses the saved survey (no duplicate)', async () => {
+    const save = vi.mocked(saveSurveyAction);
+    save.mockResolvedValueOnce({ error: 'unavailable', savedSurveyId: '11111111-1111-4111-8111-111111111111' });
+    save.mockResolvedValueOnce({ ok: true, surveyId: '11111111-1111-4111-8111-111111111111', campaignId: 'c' });
+    renderWithIntl(<SurveyBuilderWizard branches={[]} templateId="satisfaction" initial={null} canManage />);
+    const name = screen.getByTestId('wz-name') as HTMLInputElement;
+    fireEvent.change(name, { target: { value: 'Kept draft name' } });
+    for (let i = 0; i < 6 && !screen.queryByTestId('wz-publish'); i += 1) next();
+    fireEvent.click(screen.getByTestId('wz-publish'));
+    await waitFor(() => expect(screen.getByTestId('wz-error')).toBeInTheDocument());
+    // The owner's work is still there and the form is still usable.
+    fireEvent.click(screen.getByRole('button', { name: /back/i }));
+    for (let i = 0; i < 6 && !screen.queryByTestId('wz-name'); i += 1) fireEvent.click(screen.getByRole('button', { name: /back/i }));
+    expect((screen.getByTestId('wz-name') as HTMLInputElement).value).toBe('Kept draft name');
+    for (let i = 0; i < 6 && !screen.queryByTestId('wz-publish'); i += 1) next();
+    fireEvent.click(screen.getByTestId('wz-publish'));
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(2));
+    const first = JSON.parse(String((save.mock.calls[0]![1] as FormData).get('draft')));
+    const retry = JSON.parse(String((save.mock.calls[1]![1] as FormData).get('draft')));
+    expect(first.surveyId).toBeUndefined();
+    expect(retry.surveyId).toBe('11111111-1111-4111-8111-111111111111');
+    expect(retry.name).toBe('Kept draft name');
+  });
 });
+

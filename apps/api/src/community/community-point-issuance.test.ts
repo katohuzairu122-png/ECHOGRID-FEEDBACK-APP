@@ -19,6 +19,15 @@ describe('Community Point issuance control', () => {
     expect(isCommunityPointIssuanceEnabled({ COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' })).toBe(true);
   });
 
+  it('HFR-12G: permanently closed in every deployed environment, whatever the control says', () => {
+    for (const environment of ['staging', 'production', 'preview', 'anything-else', '']) {
+      expect(isCommunityPointIssuanceEnabled({ COMMUNITY_POINT_ISSUANCE_ENABLED: 'true', ENVIRONMENT: environment })).toBe(false);
+    }
+    // Only an unset environment (tests of the mechanism) or local development honours the control.
+    expect(isCommunityPointIssuanceEnabled({ COMMUNITY_POINT_ISSUANCE_ENABLED: 'true', ENVIRONMENT: 'development' })).toBe(true);
+    expect(isCommunityPointIssuanceEnabled({ ENVIRONMENT: 'development' })).toBe(false);
+  });
+
   it('a survey completion issues nothing and records nothing', async () => {
     const { db, transaction } = untouchedDb();
     await expect(new CommunityPointAwardService(db).evaluateSurveyCompletion('completion-1')).rejects.toMatchObject({ code: 'COMMUNITY_POINT_ISSUANCE_CLOSED', status: 409 });

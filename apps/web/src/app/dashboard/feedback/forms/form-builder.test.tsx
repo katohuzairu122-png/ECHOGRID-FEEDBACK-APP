@@ -13,7 +13,7 @@ vi.mock('@/lib/actions/feedback-forms', () => ({
 }));
 
 describe('feedback form quick setup', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => { vi.clearAllMocks(); actions.create.mockResolvedValue({ ok: true }); actions.version.mockResolvedValue({ ok: true }); });
 
   it('publishes from the form name and question text using the existing defaults', async () => {
     const user = userEvent.setup();
@@ -95,4 +95,30 @@ describe('feedback form quick setup', () => {
       actions.create.mock.lastCall?.[0].questions.map(({ key }: { key: string }) => key),
     ).toEqual(['question_3', 'question_2']);
   });
+
+  it('HFR-12B: a failed or rejected publish keeps the typed draft and says so; a saved new form resets the whole editor', async () => {
+    const user = userEvent.setup();
+    renderWithIntl(<FormBuilder />);
+    const name = screen.getAllByRole('textbox')[0] as HTMLInputElement;
+    await user.type(name, 'Draft form');
+    await user.type(screen.getAllByRole('textbox')[1] as HTMLInputElement, 'How was it?');
+
+    actions.create.mockResolvedValueOnce({ ok: false, reason: 'failed' });
+    await user.click(screen.getByRole('button', { name: /publish form/i }));
+    expect((await screen.findByRole('alert')).textContent).toMatch(/something went wrong/i);
+    expect((screen.getAllByRole('textbox')[0] as HTMLInputElement).value).toBe('Draft form');
+    expect((screen.getAllByRole('textbox')[1] as HTMLInputElement).value).toBe('How was it?');
+
+    actions.create.mockResolvedValueOnce({ ok: false, reason: 'invalid' });
+    await user.click(screen.getByRole('button', { name: /publish form/i }));
+    expect((await screen.findByRole('alert')).textContent).toMatch(/check the form name/i);
+    expect((screen.getAllByRole('textbox')[0] as HTMLInputElement).value).toBe('Draft form');
+
+    actions.create.mockResolvedValueOnce({ ok: true });
+    await user.click(screen.getByRole('button', { name: /publish form/i }));
+    await vi.waitFor(() => expect((screen.getAllByRole('textbox')[0] as HTMLInputElement).value).toBe(''));
+    expect((screen.getAllByRole('textbox')[1] as HTMLInputElement).value).toBe('');
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
 });
+

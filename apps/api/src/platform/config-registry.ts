@@ -58,6 +58,7 @@ export const CONTROL_KEYS: readonly string[] = [
   'GOV_OPS_LIVE_CONFIDENTIAL_ENABLED',
   'GOV_OPS_LIVE_SUPPORT_ENABLED',
   'GOV_OPS_TEXT_EVIDENCE_ENABLED',
+  'IDENTITY_MERGE_EXECUTION_ENABLED',
   'INTEGRATIONS_ENABLED',
   'INTERVAL_NOT_ENABLED',
   'KIOSK_ENABLED',
@@ -104,7 +105,11 @@ const DEPLOYMENT_ONLY = [
   'CUSTOMER_LEGACY_UPGRADE_ENABLED', 'LOYALTY_JOIN_DISCLOSURE_ENABLED', 'VERIFICATION_EVIDENCE_ENABLED', 'INTEGRATIONS_ENABLED', 'AUTOMATION_ENABLED',
 ] as const;
 
+/** HFR-12F/G: closed in every deployed environment in CODE (the control is honoured only locally and in tests), so the console never offers to change them. */
+const PROHIBITED = ['COMMUNITY_POINT_ISSUANCE_ENABLED', 'IDENTITY_MERGE_EXECUTION_ENABLED'] as const;
+
 export function classifyControl(key: string): ConfigClass {
+  if ((PROHIBITED as readonly string[]).includes(key)) return 'PROHIBITED_RUNTIME_WRITE';
   if ((OWNER_APPROVAL as readonly string[]).includes(key)) return 'OWNER_APPROVAL_REQUIRED';
   if ((DEPLOYMENT_ONLY as readonly string[]).includes(key) || key.startsWith('GOV_OPS_') || key.startsWith('GOV_ENG_')) return 'DEPLOYMENT_ONLY';
   return 'READ_ONLY';

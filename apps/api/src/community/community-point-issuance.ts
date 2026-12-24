@@ -6,6 +6,13 @@
  */
 export interface CommunityPointIssuanceEnv {
   COMMUNITY_POINT_ISSUANCE_ENABLED?: string | undefined;
+  ENVIRONMENT?: string | undefined;
 }
+/**
+ * HFR-12G (Owner: "permanently close new Network Points issuance"): in any DEPLOYED environment (staging or production, and any value other than an unset or
+ * `development` environment) issuance is closed whatever the control says, so setting it by mistake or by a changed configuration cannot reopen it. The
+ * control is honoured only where ENVIRONMENT is unset (unit and disposable-database tests of the mechanism) or `development`. Reopening a deployed
+ * environment is therefore a code change that needs the Owner's explicit decision, not a configuration change.
+ */
 export const isCommunityPointIssuanceEnabled = (env: CommunityPointIssuanceEnv | undefined): boolean =>
-  env?.COMMUNITY_POINT_ISSUANCE_ENABLED === 'true';
+  env?.COMMUNITY_POINT_ISSUANCE_ENABLED === 'true' && (env.ENVIRONMENT === undefined || env.ENVIRONMENT === 'development');

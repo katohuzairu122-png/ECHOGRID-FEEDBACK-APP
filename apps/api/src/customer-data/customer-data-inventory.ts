@@ -27,6 +27,8 @@ export const CUSTOMER_DATA_INVENTORY: readonly CustomerDataEntry[] = [
   e('tentaship_badge_awards', 'customer_id', 'tentaship_synthetic'), e('shuffle_eligibility_snapshots', 'customer_id', 'tentaship_synthetic', true), e('shuffle_invitations', 'customer_id', 'tentaship_synthetic'),
   e('shuffle_entries', 'customer_id', 'tentaship_synthetic'), e('shuffle_notification_deliveries', 'customer_id', 'tentaship_synthetic', true), e('shuffle_drop_allocations', 'customer_id', 'tentaship_synthetic', true),
   e('drop_reservations', 'customer_id', 'tentaship_synthetic'),
+  // HFR-12F: the operator-assisted identity reconciliation case (isolated, no route). Audit-bearing record of a proposed merge; never deleted; treatment stays an Owner/legal decision.
+  e('identity_merge_cases', 'survivor_customer_id', 'governance_hold', true), e('identity_merge_cases', 'retired_customer_id', 'governance_hold', true),
   // TSH-OD-02 redesigned Shuffle: voluntary location, interests and a 90-day exposure history. The customer can clear all three (DELETE /customer-discovery/preferences) and they cascade with the customer.
   e('discovery_customer_preferences', 'customer_id', 'relationship_consent'), e('discovery_customer_interests', 'customer_id', 'relationship_consent'), e('discovery_exposures', 'customer_id', 'evidence_reference'),
   // QUALITY-01: a customer's own product-problem report (minimal context, no contact details). Erased with the account by the foreign-key cascade; carries its own retention date.

@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -41,4 +41,17 @@ describe('Community copy never advertises earning Community Points', () => {
     const loyalty = JSON.parse(readFileSync(join(root, 'en', 'loyalty.json'), 'utf8')) as { customer: { community: { about: { pointsBody: string } } } };
     expect(loyalty.customer.community.about.pointsBody).toContain('cannot create, spend or change points');
   });
+
+  it('HFR-12B: no survey screen renders a points reward, a points rule or the unused survey point strings (they stay unreferenced)', () => {
+    const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => {
+      const p = join(dir, n);
+      return statSync(p).isDirectory() ? walk(p) : /\.(tsx|ts)$/.test(n) && !/\.test\./.test(n) ? [p] : [];
+    });
+    const surveyScreens = [join(__dirname, '../app/dashboard/surveys'), join(__dirname, '../app/loyalty/dashboard/surveys')]
+      .filter((d) => { try { return statSync(d).isDirectory(); } catch { return false; } }).flatMap(walk);
+    expect(surveyScreens.length).toBeGreaterThan(5);
+    const offenders = surveyScreens.filter((f) => /pointsPerCompletion|builder\.publicationNote|mine\.noPoints|mine\.points|pointsReward|pointsPerSurvey/.test(readFileSync(f, 'utf8')));
+    expect(offenders).toEqual([]);
+  });
 });
+
