@@ -1390,6 +1390,11 @@
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "identity_merge_cases": {
+      "class": "NO_ACCESS",
+      "verbs": [],
+      "reason": "HFR-12F: operator-assisted identity merge cases; isolated implementation with no route or runtime path; access withheld until the Owner authorises the flow and an operator MFA facility"
+    },
     "identity_links": {
       "class": "RUNTIME",
       "verbs": [
