@@ -12,6 +12,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 import { ActivationDialog } from './activation-dialog';
+import { useOperationalBusy } from '@/lib/guidance/operational-busy';
 import { GuidanceProvider, useGuidance } from './guidance-provider';
 import { GuidanceLauncher } from './guidance-launcher';
 import { clipBox } from './guided-tour';
@@ -95,7 +96,7 @@ describe('UGS-01 interactive tutorials', () => {
   it('steps with the arrow keys (reading direction aware) while focus is inside the card', async () => {
     const user = userEvent.setup();
     localStorage.setItem('tentaship:guidance:v2:s', JSON.stringify({ suggestions: false }));
-    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><Page /><Starter id="rewards" /></GuidanceProvider>);
+    render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><Page /><Starter id="rewards" /></GuidanceProvider>);
     await user.click(screen.getByRole('button', { name: 'Start rewards' }));
     const tour = await screen.findByRole('dialog', { name: 'Rewards' });
     await user.click(within(tour).getByRole('button', { name: 'Next' }));
@@ -117,7 +118,7 @@ describe('UGS-01 interactive tutorials', () => {
   it('highlights the real target, moves with Next and Back, and completes without touching activation', async () => {
     const user = userEvent.setup();
     localStorage.setItem('tentaship:guidance:v2:s', JSON.stringify({ activation: { paused: true, lastStep: 3, complete: false }, suggestions: false }));
-    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><Page /><Starter id="rewards" /></GuidanceProvider>);
+    render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><Page /><Starter id="rewards" /></GuidanceProvider>);
     await user.click(screen.getByRole('button', { name: 'Start rewards' }));
     const tour = await screen.findByRole('dialog', { name: 'Rewards' });
     expect(within(tour).getByText('Step 1 of 2')).toBeInTheDocument();
@@ -136,9 +137,27 @@ describe('UGS-01 interactive tutorials', () => {
     expect(nav.push).not.toHaveBeenCalled();
   });
 
+  it.each(['cashier', 'unavailable'] as const)('HFR-09B: never interrupts with an automatic offer for a %s audience, yet explicit help still works', async (audience) => {
+    const user = userEvent.setup();
+    render(<GuidanceProvider scope="s" workspace="business" audience={audience} eligible={['rewards']}><Page /><Starter id="rewards" /></GuidanceProvider>);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByTestId('guidance-offer')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Start rewards' }));
+    expect(await screen.findByTestId('guided-tour')).toBeInTheDocument();
+  });
+
+  it('HFR-09B: an operational surface (scan, service, modal) holds automatic offers until it closes', async () => {
+    function Operation({ open }: { open: boolean }) { useOperationalBusy(open); return null; }
+    const view = render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><Page /><Operation open /></GuidanceProvider>);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByTestId('guidance-offer')).not.toBeInTheDocument();
+    view.rerender(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><Page /><Operation open={false} /></GuidanceProvider>);
+    expect(await screen.findByTestId('guidance-offer')).toBeInTheDocument();
+  });
+
   it('records a skip as dismissed and Escape as paused, and never repeats a dismissed suggestion', async () => {
     const user = userEvent.setup();
-    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><Page /><Starter id="rewards" /></GuidanceProvider>);
+    render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><Page /><Starter id="rewards" /></GuidanceProvider>);
     const offer = await screen.findByTestId('guidance-offer');
     await user.click(within(offer).getByRole('button', { name: 'Show me' }));
     let tour = await screen.findByTestId('guided-tour');
@@ -155,7 +174,7 @@ describe('UGS-01 interactive tutorials', () => {
 
   it('falls back to a centred explanation when the target is missing', async () => {
     const user = userEvent.setup();
-    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><Page withTarget={false} /><Starter id="rewards" /></GuidanceProvider>);
+    render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><Page withTarget={false} /><Starter id="rewards" /></GuidanceProvider>);
     await user.click(screen.getByRole('button', { name: 'Start rewards' }));
     const tour = await screen.findByTestId('guided-tour');
     await user.click(within(tour).getByRole('button', { name: 'Next' }));
@@ -165,7 +184,7 @@ describe('UGS-01 interactive tutorials', () => {
 
   it('refuses a tutorial the account is not eligible for', async () => {
     const user = userEvent.setup();
-    render(<GuidanceProvider scope="s" workspace="business" eligible={[]}><Page /><Starter id="rewards" /></GuidanceProvider>);
+    render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={[]}><Page /><Starter id="rewards" /></GuidanceProvider>);
     await user.click(screen.getByRole('button', { name: 'Start rewards' }));
     await act(async () => {});
     expect(screen.queryByTestId('guided-tour')).not.toBeInTheDocument();
@@ -175,14 +194,14 @@ describe('UGS-01 interactive tutorials', () => {
   it('opens the starting page of a tutorial launched elsewhere (cross-page)', async () => {
     const user = userEvent.setup();
     nav.path.value = '/dashboard/help';
-    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><Starter id="rewards" /></GuidanceProvider>);
+    render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><Starter id="rewards" /></GuidanceProvider>);
     await user.click(screen.getByRole('button', { name: 'Start rewards' }));
     await waitFor(() => expect(nav.push).toHaveBeenCalledWith('/dashboard/loyalty/rewards'));
   });
 
   it('does not suggest a tutorial while the activation guide is open', async () => {
     render(
-      <GuidanceProvider scope="s" workspace="business" eligible={['rewards']}>
+      <GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}>
         <Page />
         <ActivationDialog scope="s" title="Activation" step={1} total={5}><p>Choose</p></ActivationDialog>
       </GuidanceProvider>,
@@ -193,7 +212,7 @@ describe('UGS-01 interactive tutorials', () => {
 
   it('respects the switched-off suggestion preference', async () => {
     localStorage.setItem('tentaship:guidance:v2:s', JSON.stringify({ suggestions: false }));
-    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><Page /></GuidanceProvider>);
+    render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><Page /></GuidanceProvider>);
     await act(async () => {});
     expect(screen.queryByTestId('guidance-offer')).not.toBeInTheDocument();
   });
@@ -203,7 +222,7 @@ describe('UGS-01G help launcher and Help & Tutorials', () => {
   it('offers Learn this page, Continue getting started and the help centre', async () => {
     const user = userEvent.setup();
     localStorage.setItem('tentaship:guidance:v2:s', JSON.stringify({ suggestions: false }));
-    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']} gettingStarted={{ href: '/dashboard/loyalty' }}><Page /><GuidanceLauncher /></GuidanceProvider>);
+    render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']} gettingStarted={{ href: '/dashboard/loyalty' }}><Page /><GuidanceLauncher /></GuidanceProvider>);
     await user.click(screen.getByRole('button', { name: 'Help and tutorials' }));
     expect(screen.getByRole('link', { name: 'Continue getting started' })).toHaveAttribute('href', '/dashboard/loyalty?guide=activation');
     expect(screen.getByRole('link', { name: 'Help & Tutorials' })).toHaveAttribute('href', '/dashboard/help');
@@ -216,13 +235,13 @@ describe('UGS-01G help launcher and Help & Tutorials', () => {
     localStorage.setItem('tentaship:guidance:v2:s', JSON.stringify({ suggestions: false }));
     const asked = vi.fn();
     window.addEventListener('tentaship:open-report-issue', asked);
-    const { unmount } = render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><GuidanceLauncher /></GuidanceProvider>);
+    const { unmount } = render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><GuidanceLauncher /></GuidanceProvider>);
     await user.click(screen.getByRole('button', { name: 'Help and tutorials' }));
     expect(screen.queryByRole('button', { name: 'Report an issue' })).not.toBeInTheDocument();
     unmount();
     const mount = document.body.appendChild(document.createElement('div'));
     mount.setAttribute('data-testid', 'report-issue');
-    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><GuidanceLauncher /></GuidanceProvider>);
+    render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><GuidanceLauncher /></GuidanceProvider>);
     await user.click(screen.getByRole('button', { name: 'Help and tutorials' }));
     await user.click(await screen.findByRole('button', { name: 'Report an issue' }));
     expect(asked).toHaveBeenCalledTimes(1);
@@ -233,7 +252,7 @@ describe('UGS-01G help launcher and Help & Tutorials', () => {
   it('is one floating Get help button whose menu can be cancelled, and the Report an issue button steps aside for it', async () => {
     const user = userEvent.setup();
     localStorage.setItem('tentaship:guidance:v2:s', JSON.stringify({ suggestions: false }));
-    const { container } = render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><GuidanceLauncher /></GuidanceProvider>);
+    const { container } = render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><GuidanceLauncher /></GuidanceProvider>);
     expect(container.querySelector('[data-guide="guidance-launcher"]')).toBeNull(); // portalled to the page, not left in the header
     const trigger = await screen.findByRole('button', { name: 'Help and tutorials' });
     expect(trigger).toHaveTextContent('Get help');
@@ -248,7 +267,7 @@ describe('UGS-01G help launcher and Help & Tutorials', () => {
   it('says so when the page has no tutorial', async () => {
     const user = userEvent.setup();
     nav.path.value = '/dashboard/unknown';
-    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards']}><GuidanceLauncher /></GuidanceProvider>);
+    render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><GuidanceLauncher /></GuidanceProvider>);
     await user.click(screen.getByRole('button', { name: 'Help and tutorials' }));
     expect(screen.getByText("There's no tutorial for this page yet.")).toBeInTheDocument();
   });
@@ -260,7 +279,7 @@ describe('UGS-01G help launcher and Help & Tutorials', () => {
       activation: { paused: false, lastStep: 5, complete: true },
       tutorials: { rewards: { status: 'completed', step: 1, revision: '2.1' } },
     }));
-    render(<GuidanceProvider scope="s" workspace="business" eligible={['rewards', 'tiers']} gettingStarted={{ href: '/dashboard/loyalty' }}><HelpCenter supportHref="/support" reportHref={null} /></GuidanceProvider>);
+    render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards', 'tiers']} gettingStarted={{ href: '/dashboard/loyalty' }}><HelpCenter supportHref="/support" reportHref={null} /></GuidanceProvider>);
     const list = await screen.findByTestId('help-tutorials');
     expect(within(list).getAllByRole('listitem')).toHaveLength(2);
     expect(within(list).queryByText('Analytics')).not.toBeInTheDocument();

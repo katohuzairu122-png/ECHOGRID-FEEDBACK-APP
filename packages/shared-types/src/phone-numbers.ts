@@ -78,7 +78,8 @@ export function splitInternational(digits: string): { dial: string; national: st
  *    prefix and is long enough is treated as international without the plus (so "256772123456" under +256 is not turned into +256256...).
  *  - The result is accepted only within E.164 (8 to 15 digits in total). No numbering-plan check is made.
  */
-export function normalizePhone(raw: string, selectedIso: string | null | undefined): PhoneParseResult {
+export function normalizePhone(raw: string, selectedIso: string | null | undefined, options: { prefix?: boolean } = {}): PhoneParseResult {
+  const prefix = options.prefix === true;
   const cleaned = digitsOnly(raw.trim());
   if (cleaned === null) return { ok: false, reason: 'invalidCharacters' };
   if (cleaned === '' || cleaned === '+') return { ok: false, reason: 'empty' };
@@ -91,23 +92,24 @@ export function normalizePhone(raw: string, selectedIso: string | null | undefin
     if (!split) return { ok: false, reason: 'unknownCountryCode' };
     // "+44 (0)7700 ..." writes the trunk zero inside an international number: it is not part of it (Italy keeps its zero).
     const keepsZero = territoriesForDial(split.dial).every((t) => KEEP_LEADING_ZERO.has(t.iso));
-    return finish(split.dial, split.national.startsWith('0') && !keepsZero ? split.national.slice(1) : split.national);
+    return finish(split.dial, split.national.startsWith('0') && !keepsZero ? split.national.slice(1) : split.national, prefix);
   }
   const territory = territoryForIso(selectedIso);
   if (!territory) return { ok: false, reason: 'needsCountry' };
   // A pasted number that already carries the selected prefix (no plus): treat as international when the remainder is a plausible length.
   if (digits.startsWith(territory.dial) && digits.length >= territory.dial.length + 6 && digits.length <= 15) {
-    return finish(territory.dial, digits.slice(territory.dial.length));
+    return finish(territory.dial, digits.slice(territory.dial.length), prefix);
   }
   const national = digits.startsWith('0') && !KEEP_LEADING_ZERO.has(territory.iso) ? digits.replace(/^0/, '') : digits;
-  return finish(territory.dial, national);
+  return finish(territory.dial, national, prefix);
 }
 
-function finish(dial: string, national: string): PhoneParseResult {
+/** `prefix`: HFR-11-R02 progressive recognition accepts a partial number of at least seven digits in total (dial code included) and never a shorter one. */
+function finish(dial: string, national: string, prefix = false): PhoneParseResult {
   if (!PREFIX_SET.has(dial)) return { ok: false, reason: 'unknownCountryCode' };
   if (!/^\d+$/.test(national)) return { ok: false, reason: 'invalidCharacters' };
   const total = dial.length + national.length;
-  if (national.length < 4 || total < 8) return { ok: false, reason: 'tooShort' };
+  if (prefix ? total < 7 : national.length < 4 || total < 8) return { ok: false, reason: 'tooShort' };
   if (total > 15) return { ok: false, reason: 'tooLong' };
   return { ok: true, e164: `+${dial}${national}`, dial, national };
 }

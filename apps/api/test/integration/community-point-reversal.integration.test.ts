@@ -97,7 +97,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
       );
       accountId = joined.account.id;
 
-      const awarded = await new CommunityPointAwardService(appDbOf(db)).evaluateSurveyCompletion(
+      const awarded = await new CommunityPointAwardService(appDbOf(db), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' }).evaluateSurveyCompletion(
         completionRef,
       );
       expect(awarded.awarded).toBe(true);

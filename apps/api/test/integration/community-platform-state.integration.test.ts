@@ -50,7 +50,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
       membershipId = joined.membership.id;
       accountId = joined.account.id;
 
-      const adjusted = await new CommunityPointAdminAdjustmentService(appDbOf(db)).adjust(
+      const adjusted = await new CommunityPointAdminAdjustmentService(appDbOf(db), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' }).adjust(
         customerId,
         {
           points: 50,
@@ -182,7 +182,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
           accountId,
         );
 
-      const result = await new CommunityPointAwardService(appDbOf(db)).evaluateSurveyCompletion(
+      const result = await new CommunityPointAwardService(appDbOf(db), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' }).evaluateSurveyCompletion(
         completionRef,
       );
 
@@ -225,7 +225,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
       expect(restored.account.status).toBe('closed');
       expect(restored.account.pointsBalance).toBe(50);
 
-      const withheld = await new CommunityPointAwardService(appDbOf(db)).reevaluatePendingMembership(customerId);
+      const withheld = await new CommunityPointAwardService(appDbOf(db), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' }).reevaluatePendingMembership(customerId);
       expect(withheld.every((award) => !award.awarded)).toBe(true);
       expect((await createRepositories(db).communityPointAccounts.findById(accountId))?.pointsBalance).toBe(50);
       const activated = await new CommunityMembershipService(appDbOf(db)).join(customerId, 'community-policy-v1');
@@ -237,7 +237,7 @@ describe.skipIf(!process.env.DATABASE_URL)(
       })).toBe(true);
 
       const awards =
-        await new CommunityPointAwardService(appDbOf(db)).reevaluatePendingMembership(
+        await new CommunityPointAwardService(appDbOf(db), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' }).reevaluatePendingMembership(
           customerId,
         );
       expect(awards).toHaveLength(1);

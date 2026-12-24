@@ -581,6 +581,24 @@ export type ResolveBusinessQrActionsResultDto = z.infer<typeof resolveBusinessQr
  * Result of a cashier phone lookup. Deliberately minimal: first name, masked phone and the actions allowed. No
  * customer id, loyalty account id, email, birthday or full phone number is ever returned.
  */
+/**
+ * HFR-11-R02: progressive recognition. A normalized international prefix of at least seven digits (excluding the plus sign); the server never guesses
+ * a country. Candidates are this business's own active members only, masked, at most `LOOKUP_CANDIDATE_LIMIT`, each with a short-lived signed handle.
+ */
+export const LOOKUP_CANDIDATE_LIMIT = 5;
+export const LOOKUP_CANDIDATE_MIN_DIGITS = 7;
+export const lookupCandidatesSchema = z.strictObject({
+  prefix: z.string().trim().regex(/^\+[1-9]\d{6,14}$/, { error: 'Enter at least seven digits with the country code.' }),
+});
+export const resolveCandidateSchema = z.strictObject({ handle: z.string().min(1).max(2048) });
+export interface LookupCandidateDto {
+  /** Opaque, short-lived, bound to the requesting staff user, this business and this candidate. Not a customer identifier. */
+  handle: string;
+  phoneMasked: string;
+  /** First name only. */
+  displayName: string;
+}
+
 export interface LookupCustomerResultDto {
   /** Null when the customer is registered but has not joined this business (CASHIER-CX-02A): there is then nothing to act on. */
   lookupToken: string | null;

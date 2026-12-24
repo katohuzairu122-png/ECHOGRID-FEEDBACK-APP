@@ -70,6 +70,18 @@ export const CASHIER_ALLOWED_ROUTES: readonly CashierRoute[] = [
     label: 'POST /loyalty/actions/lookup-customer',
   },
   {
+    // HFR-11-R02 (Owner directive 2): progressive recognition and opening one candidate. `loyalty:serve`; business members only, masked, handle-bound to this
+    // staff user and business; throttled and audited per query. Reads and re-signs a lookup token only; no ledger or membership write.
+    method: 'POST',
+    pattern: /^\/loyalty\/actions\/lookup-candidates$/,
+    label: 'POST /loyalty/actions/lookup-candidates',
+  },
+  {
+    method: 'POST',
+    pattern: /^\/loyalty\/actions\/resolve-candidate$/,
+    label: 'POST /loyalty/actions/resolve-candidate',
+  },
+  {
     // CASHIER-CX-02C (Owner directive): a read-only preview of what a purchase would earn, so the cashier confirms against the real programme rules.
     // It writes nothing, consumes no cap, and runs the same eligibility, branch and session checks as the purchase.
     method: 'POST',

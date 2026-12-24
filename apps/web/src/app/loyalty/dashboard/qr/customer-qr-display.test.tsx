@@ -35,10 +35,16 @@ describe('CustomerQrDisplay', () => {
     const { container } = render(<CustomerQrDisplay token="tok-1" expiresAt={initial} initialExpiryLabel="Server ICU label" />);
     expect(container.querySelector('time')).toHaveTextContent('Server ICU label');
     expect(container.querySelector('time')).toHaveAttribute('dateTime', initial);
-    await userEvent.click(screen.getByRole('button', { name: /renew qr/i }));
-    await waitFor(() => expect(container.querySelector('time')).toHaveAttribute('dateTime', rotated));
+    // Automatic renewal happens when the tab returns to the foreground inside the renewal window; there is no manual control.
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    cleanup();
+    const near = render(<CustomerQrDisplay token="tok-2" expiresAt={inHours(0.2)} initialExpiryLabel="Server ICU label" />);
+    await waitFor(() => expect(near.container.querySelector('time')).toHaveAttribute('dateTime', rotated));
+    {
+      const container = near.container;
     expect(container.querySelector('time')).not.toHaveTextContent('Server ICU label');
     expect(screen.getByTestId('qr')).toHaveTextContent('tok-rotated');
+    }
   });
 
   it('renews immediately when the credential is already inside the renewal window', async () => {
@@ -48,18 +54,15 @@ describe('CustomerQrDisplay', () => {
     expect(mocks.refresh).toHaveBeenCalledTimes(1);
   });
 
-  it('replace-QR revokes server-side and shows the new code', async () => {
-    mocks.revoke.mockResolvedValue({ token: 'tok-revoked-new', expiresAt: inHours(24) });
+  it('HFR-08C: offers no manual rotate or revoke control while the code is valid', () => {
     render(<CustomerQrDisplay token="tok-1" expiresAt={inHours(24)} />);
-    await userEvent.click(screen.getByRole('button', { name: /replace qr/i }));
-    await waitFor(() => expect(screen.getByTestId('qr')).toHaveTextContent('tok-revoked-new'));
-    expect(mocks.revoke).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('button', { name: /renew qr|replace qr/i })).not.toBeInTheDocument();
+    expect(mocks.revoke).not.toHaveBeenCalled();
   });
 
-  it('reports a renewal failure without losing the still-valid code', async () => {
+  it('reports an automatic renewal failure without losing the still-valid code', async () => {
     mocks.refresh.mockRejectedValue(new Error('offline'));
-    render(<CustomerQrDisplay token="tok-1" expiresAt={inHours(24)} />);
-    await userEvent.click(screen.getByRole('button', { name: /renew qr/i }));
+    render(<CustomerQrDisplay token="tok-1" expiresAt={inHours(0.2)} />);
     expect(await screen.findByRole('alert')).toHaveTextContent(/could not renew/i);
     expect(screen.getByTestId('qr')).toHaveTextContent('tok-1');
   });

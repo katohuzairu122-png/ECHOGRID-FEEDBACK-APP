@@ -748,7 +748,7 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
   it('NETWORK-15 leave changes only the session customer and preserves independent accounting', async () => {
     const own = await membershipFixture('active');
     const other = await membershipFixture('active');
-    await new CommunityPointAdminAdjustmentService(appDbOf(buildDb(client))).adjust(own.id,
+    await new CommunityPointAdminAdjustmentService(appDbOf(buildDb(client)), { COMMUNITY_POINT_ISSUANCE_ENABLED: 'true' }).adjust(own.id,
       { points: 80, reason: 'NETWORK-15 synthetic preservation fixture', idempotencyKey: randomUUID() },
       { actorUserId: moderatorA, ipAddress: null, userAgent: null });
     const before = await membershipNonEffects();

@@ -9,6 +9,8 @@ import { API_BASE_URL, apiFetch, parseEnvelope } from '@/lib/api-client';
 export interface GuidanceContextProps {
   scope: string;
   eligible: string[];
+  /** HFR-09B: the verified workspace audience (from the server's own role classification); cashiers receive no unsolicited offers. */
+  audience: 'management' | 'cashier' | 'customer' | 'unavailable';
   gettingStarted: { href: string } | null;
   /** UGS-02: the account's saved progress, or null when it cannot be read (the browser copy then keeps working). */
   initialProgress: GuidanceProgressDto | null;
@@ -38,6 +40,7 @@ export async function businessGuidance(input: {
   return {
     scope: await guidanceScope('business', input.userId, input.businessId),
     eligible: eligibleTutorialIds('business', kind, hrefs),
+    audience: kind,
     gettingStarted: kind === 'management' && canConfigureProgramme(input.access) ? { href: '/dashboard/loyalty' } : null,
     initialProgress: await staffProgress(input.businessId),
   };
@@ -50,6 +53,7 @@ export async function customerGuidance(token: string | undefined, authorizedHref
   return {
     scope: await guidanceScope('customer', subject),
     eligible: eligibleTutorialIds('customer', 'customer', authorizedHrefs),
+    audience: 'customer',
     gettingStarted: { href: '/loyalty/dashboard/loyalties' },
     initialProgress: token ? await customerProgress(token) : null,
   };

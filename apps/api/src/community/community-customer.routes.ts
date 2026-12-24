@@ -75,7 +75,7 @@ communityCustomerRoutes.post('/join', async (c) => {
       c.get('customerId'),
       body,
     );
-    const released = await new CommunityPointAwardService(db).reevaluatePendingMembership(
+    const released = await new CommunityPointAwardService(db, c.env).reevaluatePendingMembership(
       c.get('customerId'),
     );
     return ok(

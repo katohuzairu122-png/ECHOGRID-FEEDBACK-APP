@@ -397,6 +397,8 @@ export interface Bindings {
   /** CONT-16: kiosk terminals and /kiosk check-in. Exact "true" enables; default off. Needs migration 0128 and KIOSK_CREDENTIAL_PEPPER. */
   KIOSK_ENABLED?: string | undefined;
   /** TCSA-01..08: commercial campaigns, publications and tickets. Exact "true" enables; default off. Needs migration 0199 and an Owner-approved commercial grant. */
+  /** HFR-11-R03: closed by default; the platform-issued Community Point (Network Points) model is withdrawn. */
+  COMMUNITY_POINT_ISSUANCE_ENABLED?: string | undefined;
   TCSA_COMMERCIAL_ENABLED?: string | undefined;
   /** TCSA-09: release of community and network campaigns (screening + independent approval). Exact "true" enables; default off; the public audience is never enabled by it. */
   TCSA_EXTENDED_AUDIENCES_ENABLED?: string | undefined;

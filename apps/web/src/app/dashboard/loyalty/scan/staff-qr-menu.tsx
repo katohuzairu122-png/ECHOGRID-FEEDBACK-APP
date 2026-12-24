@@ -2,6 +2,8 @@
 
 import { RedemptionScheduleNotice } from '@/components/loyalty-programmes/redemption-schedule-notice';
 import { useActionState, useEffect, useRef, useState } from 'react';
+import { PhoneCandidates } from './phone-candidates';
+import { useOperationalBusy } from '@/lib/guidance/operational-busy';
 import { useFormatter, useTranslations } from 'next-intl';
 import taskStyles from '@/components/cashier/cashier-task.module.css';
 import { KioskCheckinsPanel } from '@/components/kiosk/kiosk-checkins-panel';
@@ -40,6 +42,8 @@ export function StaffQrMenu({
   const formRef = useRef<HTMLFormElement>(null);
   const kioskFormRef = useRef<HTMLFormElement>(null);
   const kioskIdRef = useRef<HTMLInputElement>(null);
+  const candidateFormRef = useRef<HTMLFormElement>(null);
+  const candidateHandleRef = useRef<HTMLInputElement>(null);
   const [selectedBranch, setSelectedBranch] = useState<string>(contexts[0]?.branchId ?? '');
   const tokenRef = useRef<HTMLInputElement>(null);
   const identifierSource = useRef<HTMLInputElement>(null);
@@ -47,6 +51,8 @@ export function StaffQrMenu({
   const continuation = useTranslations('loyalty.staff.serve.continuation');
   const identified = counter && Boolean((state.lookup || state.result) && state.businessId);
   const done = Boolean(state.purchaseCompleted || state.completed);
+  // HFR-09B: a customer on screen or a transaction in flight is service in progress; automatic tutorial offers wait.
+  useOperationalBusy(pending || Boolean(state.lookup || state.result));
   // A hardware scanner types into whichever field has focus, so the field must be ready for the next
   // customer: focused on load, and again after a finished action or an error.
   useEffect(() => {
@@ -112,6 +118,14 @@ export function StaffQrMenu({
         <p id="token-hint" className={counter ? styles.hint : 'text-sm text-neutral-600'}>
           {t('scanFieldHint')}
         </p>
+        {counter ? (
+          <PhoneCandidates
+            formRef={formRef}
+            branchId={selectedBranch}
+            disabled={pending}
+            onChoose={(handle) => { if (candidateHandleRef.current) candidateHandleRef.current.value = handle; candidateFormRef.current?.requestSubmit(); }}
+          />
+        ) : null}
         {/* A cashier with a single location has nothing to choose; the same authenticated scope is used. */}
         {contexts.length > 1 ? (
           <>
@@ -143,6 +157,14 @@ export function StaffQrMenu({
         </Button>
         {counter && pending && <p role="status" className="sr-only">{t('counter.finding')}</p>}
       </form>
+      {counter ? (
+        // HFR-11-R02: a chosen candidate opens through the same serving action as every other identification (signed handle, server re-check).
+        <form ref={candidateFormRef} action={action} hidden>
+          <input type="hidden" name="operation" value="candidate-resolve" />
+          <input ref={candidateHandleRef} type="hidden" name="handle" defaultValue="" />
+          <input type="hidden" name="branchId" value={selectedBranch} />
+        </form>
+      ) : null}
     </div>
   );
   return (

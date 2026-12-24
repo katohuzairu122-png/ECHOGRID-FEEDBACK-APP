@@ -5,15 +5,15 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui';
 import {
   refreshCustomerQrAction,
-  revokeCustomerQrAction,
   type CustomerQrCredential,
 } from '@/lib/actions/loyalty-customer';
 import { isQrExpired, msUntilRotation, QR_ROTATE_RETRY_MS } from '@/lib/customer-qr-rotation';
 
 /**
  * Renewable customer identity QR (CUSTOMER-QR-ROTATION-01). Valid up to 24 hours and renewed automatically before it
- * expires, including when the tab returns to the foreground. A successful transaction never invalidates it. The
- * "Replace QR" action revokes every earlier code server-side and shows a fresh one.
+ * expires, including when the tab returns to the foreground. A successful transaction never invalidates it.
+ * HFR-08C (owner decision): the customer has no manual rotate or revoke control; renewal is automatic, and emergency revocation is a
+ * server-side operation that never touches the customer ID, memberships or ledgers (the revoke action remains in lib/actions).
  */
 export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel }: CustomerQrCredential & { initialExpiryLabel?: string }) {
   const t = useTranslations('loyalty.customer.qrPage');
@@ -70,9 +70,15 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel }: Cust
   return (
     <div className="w-full space-y-4" aria-busy={busy}>
       {expired ? (
-        <p role="status" aria-live="polite">
-          {busy ? t('renewing') : t('expired')}
-        </p>
+        <>
+          <p role="status" aria-live="polite">
+            {busy ? t('renewing') : t('expired')}
+          </p>
+          {/* Recovery only: automatic renewal retries on its own, and this is the one control left once a code has lapsed. */}
+          <Button disabled={busy} onClick={() => void run(refreshCustomerQrAction)}>
+            {busy ? t('renewing') : t('renew')}
+          </Button>
+        </>
       ) : (
         <>
           <div data-keep-light="" className="w-fit max-w-full bg-white p-3 sm:p-4">
@@ -99,14 +105,6 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel }: Cust
         </>
       )}
       {error ? <p role="alert">{error}</p> : null}
-      <div className="flex flex-wrap gap-3">
-        <Button disabled={busy} onClick={() => void run(refreshCustomerQrAction)}>
-          {busy ? t('renewing') : t('renew')}
-        </Button>
-        <Button disabled={busy} onClick={() => void run(revokeCustomerQrAction)}>
-          {t('replace')}
-        </Button>
-      </div>
     </div>
   );
 }

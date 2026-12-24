@@ -224,7 +224,7 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
       {step === 'publication' && (
         <fieldset className="flex flex-col gap-3">
           <legend className="text-base font-semibold">{t('builder.steps.publication')}</legend>
-          <p className="text-sm text-neutral-700">{t('builder.publicationNote')}</p>
+          {/* HFR-11-R04: the note also described platform-set Community Points, which are withdrawn; it is no longer shown (the locale strings are reconciled with the translation drafts by the Owner's localization process). */}
           <input type="hidden" name="draft" value={payload} />
           <div className="flex flex-wrap gap-3">
             <button type="submit" name="intent" value="draft" disabled={pending || issues.length > 0} data-testid="wz-save-draft" className="min-h-11 rounded-md border border-neutral-300 px-4 text-sm font-medium disabled:opacity-60">{pending ? t('lifecycle.working') : t('builder.saveDraft')}</button>

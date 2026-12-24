@@ -4,6 +4,7 @@ import type {
   CardFaceDesign,
   LoyaltyResolvedActionDto,
   LoyaltyTransactionDto,
+  LookupCandidateDto,
   LookupCustomerResultDto,
 } from '@echo-grid-feedback/shared-types';
 import { apiFetch, ApiError } from '@/lib/api-client';
@@ -396,6 +397,42 @@ export async function staffKioskCheckinAction(_prev: StaffQrState, form: FormDat
   }
 }
 
+/**
+ * HFR-11-R02 progressive recognition (counter surface). The typed partial number is normalised on the server with the selected country, and only a normalised
+ * prefix of seven or more digits is sent. Candidates are this business's own members, masked, with a short-lived handle. A throttle or any failure shows no
+ * candidates and says so; it never reveals whether a number exists elsewhere on the platform.
+ */
+export type CounterCandidatesState =
+  | { status: 'ready'; candidates: LookupCandidateDto[] }
+  | { status: 'throttled' }
+  | { status: 'error' };
+export async function counterCandidatesAction(raw: string, countryIso: string, branchId: string): Promise<CounterCandidatesState> {
+  try {
+    const normalized = normalizePhone(String(raw).slice(0, 40), countryIso, { prefix: true });
+    if (!normalized.ok) return { status: 'ready', candidates: [] };
+    const scope = await businessScope(String(branchId).trim());
+    const body = await apiFetch<{ candidates: LookupCandidateDto[] }>('/loyalty/actions/lookup-candidates', { ...scope, method: 'POST', body: JSON.stringify({ prefix: normalized.e164 }) });
+    return Array.isArray(body?.candidates) ? { status: 'ready', candidates: body.candidates.slice(0, 5) } : { status: 'error' };
+  } catch (err) {
+    rethrowControlFlow(err);
+    return err instanceof ApiError && err.status === 429 ? { status: 'throttled' } : { status: 'error' };
+  }
+}
+
+/** Opens one candidate in the existing serving workflow: the same lookup shape (signed token, business card) as a phone lookup. */
+export async function staffCandidateAction(_prev: StaffQrState, form: FormData): Promise<StaffQrState> {
+  let deadline: AbortSignal | undefined;
+  try {
+    const handle = String(form.get('handle') ?? '');
+    const scope = await businessScope(String(form.get('branchId') ?? '').trim());
+    deadline = AbortSignal.timeout(IDENTIFICATION_TIMEOUT_MS);
+    const lookup = await apiFetch<LookupCustomerResultDto>('/loyalty/actions/resolve-candidate', { ...scope, signal: deadline, method: 'POST', body: JSON.stringify({ handle }) });
+    return { lookup, businessId: scope.businessId, branchId: scope.branchId, purchaseRequestKey: crypto.randomUUID() };
+  } catch (err) {
+    return failure(err);
+  }
+}
+
 // A single state owner also preserves the resolved menu across native form
 // submissions before hydration. Previous state never grants authorization.
 export async function staffUnifiedQrAction(
@@ -404,6 +441,7 @@ export async function staffUnifiedQrAction(
 ): Promise<StaffQrState> {
   if (form.get('operation') === 'resolve') return resolveStaffQrAction(prev, form);
   if (form.get('operation') === 'kiosk-checkin') return staffKioskCheckinAction(prev, form);
+  if (form.get('operation') === 'candidate-resolve') return staffCandidateAction(prev, form);
   if (form.get('operation') === 'lookup-purchase') return staffLookupPurchaseAction(prev, form);
   if (form.get('operation') === 'lookup-preview') return staffLookupPreviewAction(prev, form);
   return staffQrTransactionAction(

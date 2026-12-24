@@ -2,10 +2,12 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { tutorialById, tutorialForPath, tutorialRevision, type GuidanceWorkspace } from '@/lib/guidance/registry';
+import { tutorialById, tutorialRevision, type GuidanceWorkspace } from '@/lib/guidance/registry';
 import { tutorialStatus, useGuidanceState, type GuidanceState } from '@/lib/guidance/store';
 import { GuidedTour } from './guided-tour';
 import { requestTourNavigation } from '@/lib/guidance/navigation';
+import { automaticOffer, type OfferContext } from '@/lib/guidance/refinement-policy';
+import { OperationalBusyContext } from '@/lib/guidance/operational-busy';
 import { FirstVisitOffer } from './first-visit-offer';
 import { applyRemoteProgress, useGuidanceSync } from '@/lib/guidance/sync';
 import type { GuidanceProgressDto } from '@echo-grid-feedback/shared-types';
@@ -51,8 +53,8 @@ export function useGuidance(): GuidanceContextValue | null {
  * and the tutorials the existing permission-filtered navigation authorizes; this provider runs at most one tour at a time and offers each
  * page's tutorial at most once.
  */
-export function GuidanceProvider({ scope, workspace, eligible, gettingStarted = null, sync = true, initialProgress, children }: {
-  scope: string; workspace: GuidanceWorkspace; eligible: readonly string[]; gettingStarted?: GettingStarted | null;
+export function GuidanceProvider({ scope, workspace, eligible, audience = 'unavailable', gettingStarted = null, sync = true, initialProgress, children }: {
+  scope: string; workspace: GuidanceWorkspace; eligible: readonly string[]; audience?: OfferContext['audience']; gettingStarted?: GettingStarted | null;
   /** UGS-02: keep progress in step with the account's saved copy across devices. */
   sync?: boolean;
   /**
@@ -90,8 +92,15 @@ export function GuidanceProvider({ scope, workspace, eligible, gettingStarted = 
 
   // A page's tutorial is suggested at most once: it is recorded as offered the moment it appears.
   const [offerId, setOfferId] = useState<string | null>(null);
-  const candidate = hydrated && state.suggestions && !activationOpen && !state.active ? tutorialForPath(pathname, eligible) : undefined;
-  const candidateId = candidate && !state.offered.includes(candidate.id) && tutorialStatus(state, candidate.id, tutorialRevision(candidate)) === 'new' ? candidate.id : null;
+  // HFR-09B: the policy decides, from the verified audience; cashiers and unresolved audiences get explicit help only. Operational surfaces
+  // (scan, transaction, modal) report themselves through setOperationalBusy so a suggestion never interrupts them.
+  const [busyCount, setBusyCount] = useState(0);
+  const operationalBusy = busyCount > 0;
+  const setOperationalBusy = useCallback((busy: boolean) => setBusyCount((n) => Math.max(0, n + (busy ? 1 : -1))), []);
+  const candidateId = automaticOffer({
+    pathname, eligible, audience, hydrated, suggestions: state.suggestions, activationOpen, active: Boolean(state.active), operationalBusy,
+    offered: state.offered, status: (id, revision) => tutorialStatus(state, id, revision),
+  });
   useEffect(() => { setOfferId(null); }, [pathname]);
   useEffect(() => {
     if (!candidateId || offerId) return;
@@ -106,9 +115,9 @@ export function GuidanceProvider({ scope, workspace, eligible, gettingStarted = 
 
   return (
     <GuidanceContext.Provider value={value}>
-      {children}
+      <OperationalBusyContext.Provider value={setOperationalBusy}>{children}</OperationalBusyContext.Provider>
       {hydrated && state.active && eligible.includes(state.active.id) ? <GuidedTour key={state.active.id} /> : null}
-      {offerId && !state.active && !activationOpen && state.suggestions ? <FirstVisitOffer key={offerId} tutorialId={offerId} onClose={dismissOffer} /> : null}
+      {offerId && !state.active && !activationOpen && !operationalBusy && state.suggestions ? <FirstVisitOffer key={offerId} tutorialId={offerId} onClose={dismissOffer} /> : null}
     </GuidanceContext.Provider>
   );
 }

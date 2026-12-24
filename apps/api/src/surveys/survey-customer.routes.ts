@@ -142,7 +142,7 @@ surveyCustomerRoutes.post('/campaigns/:campaignId/submit', async (c) => {
     // undo the customer's submitted answers, and the award is independent of what the answers say.
     if (participation.status === 'completed') {
       try {
-        await new CommunityPointAwardService(db).evaluateSurveyCompletion(participation.id);
+        await new CommunityPointAwardService(db, c.env).evaluateSurveyCompletion(participation.id);
       } catch (error) {
         console.warn(JSON.stringify({ event: 'survey_reward_not_issued', reason: error instanceof Error ? error.name : 'unknown' }));
       }
