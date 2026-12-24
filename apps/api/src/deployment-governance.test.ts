@@ -35,7 +35,8 @@ describe('B3 production deployment governance (static workflow checks)', () => {
     const ci = code('ci-cd.yml');
     expect(onBlock('ci-cd.yml')).toMatch(/push:\s*\n\s+branches: \[main\]/);
     expect(onBlock('ci-cd.yml')).toMatch(/pull_request:/);
-    expect(jobNames('ci-cd.yml')).toEqual(['verify']);
+    // TPR-09: three parallel verification jobs plus the aggregate `verify` (the required check "Typecheck & Test"); still no deploy job.
+    expect(jobNames('ci-cd.yml')).toEqual(['static', 'integration', 'browser', 'verify']);
     for (const forbidden of [/wrangler-action/, /wrangler deploy/, /pnpm run deploy/, /opennextjs-cloudflare deploy/, /secrets\./, /CLOUDFLARE_API_TOKEN/, /CLOUDFLARE_ACCOUNT_ID/, /environment:/, /migrate-production/, /PRODUCTION_DATABASE_URL/]) expect(ci, String(forbidden)).not.toMatch(forbidden);
   });
 

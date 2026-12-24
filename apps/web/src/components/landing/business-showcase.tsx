@@ -42,7 +42,7 @@ export async function BusinessShowcase() {
       {data === null ? (
         <p className={styles.state} role="status">{t('error')}</p>
       ) : list.length === 0 ? (
-        <p className={styles.state}>{t('empty')}</p>
+        <p className={styles.state} role="status">{t('empty')}</p>
       ) : (
         <ShowcaseCarousel
           businesses={list}
