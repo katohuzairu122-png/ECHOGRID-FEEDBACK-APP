@@ -98,6 +98,8 @@ CASHIER_APP_URL = "https://echo-grid-feedback-cashier-staging.katohuzairu122.wor
 # MASTER-06: must match the staging API Worker. STAGING ONLY. Rollback: remove these lines and redeploy staging.
 QUALITY_REPORTS_ENABLED = "true"
 TRANSLATION_GOVERNANCE_ENABLED = "true"
+# TCSA ACTIVATION (Owner-authorized 2026-12-24, STAGING ONLY): navigation links only; must match the staging API Worker. Rollback: remove and redeploy staging.
+TCSA_COMMERCIAL_ENABLED = "true"
 # CUSTOMER EMAIL SIGN-UP (CUSTOMER-EMAIL-AUTH-STAGING-ACTIVATION-01): ACTIVATED in STAGING only (owner-authorized 2026-11-16). The
 # screens are a 404 unless this is exactly "true" here AND on the API Worker; production stays off. The minimum only drives the sign-up hint and an early check; the API enforces it.
 CUSTOMER_EMAIL_AUTH_ENABLED = "true"
@@ -130,6 +132,8 @@ APP_URL = "https://echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev
 NODE_ENV = "production"
 NEXT_PRIVATE_MINIMAL_MODE = "1"
 CASHIER_HOST = "echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev"
+# TCSA ACTIVATION (Owner-authorized 2026-12-24, STAGING ONLY): the counter ticket panel; must match the staging API Worker. Rollback: remove and redeploy staging.
+TCSA_COMMERCIAL_ENABLED = "true"
 CASHIER_APP_URL = "https://echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev"
 
 [env.cashier-staging.assets]

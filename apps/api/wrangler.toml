@@ -469,6 +469,12 @@ KIOSK_ENABLED = "true"
 GOV_ENG_TRACE_ENABLED = "true"
 NETWORK_OFFICIAL_MEDIA_PREFLIGHT_ENABLED = "true"
 COMMUNITY_SCREENING_ENABLED = "true"
+# TCSA ACTIVATION (Owner-authorized 2026-12-24, "Enable TCSA flags on staging and run browser acceptance", STAGING ONLY). TCSA_COMMERCIAL_ENABLED: member
+# campaigns, tickets, discovery and the customer offers; TCSA_EXTENDED_AUDIENCES_ENABLED: community/network audiences (the platform review routes need BOTH).
+# The public audience is never enabled. Must match TCSA_COMMERCIAL_ENABLED on the staging web and cashier Workers (navigation only). Production stays off.
+# Rollback: set both to "false" (or remove the lines) and redeploy staging.
+TCSA_COMMERCIAL_ENABLED = "true"
+TCSA_EXTENDED_AUDIENCES_ENABLED = "true"
 
 [env.staging.secrets]
 required = [
