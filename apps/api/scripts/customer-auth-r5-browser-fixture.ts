@@ -10,6 +10,7 @@ import { TwilioVerifyService } from '../src/customer-auth/twilio-verify.service'
 import { customerAuthRoutes } from '../src/customer-auth/customer-auth.routes';
 import { customerLanguageRoutes } from '../src/customer-language/customer-language.routes';
 import { loyaltyCustomerRoutes } from '../src/loyalty/loyalty-customer.routes';
+import { tcsaCustomerRoutes } from '../src/campaigns/tcsa/tcsa.routes';
 import { customerMembershipRoutes } from '../src/customer-relationships/customer-membership.routes';
 import { qrRoutes } from '../src/qr/qr.routes';
 import { businessRoutes } from '../src/businesses/business.routes';
@@ -559,6 +560,30 @@ app.post('/__test/seed-qr-context', async (c) => {
   });
   return c.json(contexts, 200, { 'Cache-Control': 'no-store' });
 });
+app.post('/__test/seed-tcsa-offer', async (c) => {
+  // Synthetic only: a business on an approved plan with an ACTIVE member-audience campaign for the registered synthetic customer.
+  if (c.req.header('authorization') !== `Bearer ${fixtureToken}`) return c.body(null, 404);
+  const input = await c.req.json<{ recipient?: string }>();
+  const result = await withDb(async (db) => {
+    const q = db.$client.query.bind(db.$client);
+    const cust = (await q<{ id: string }>(`SELECT c.id FROM customers c JOIN customer_credentials cc ON cc.customer_id=c.id WHERE cc.login_email=$1`, [input.recipient ?? ''])).rows[0];
+    if (!cust) return null;
+    const slug = `r5-tcsa-${crypto.randomUUID()}`;
+    const biz = (await q<{ id: string }>(`INSERT INTO businesses (name,slug,default_currency) VALUES ($1,$2,'KWD') RETURNING id`, ['Synthetic TCSA business', slug])).rows[0]!;
+    const branch = (await q<{ id: string }>(`INSERT INTO branches (business_id,name,slug) VALUES ($1,'Synthetic branch',$2) RETURNING id`, [biz.id, slug])).rows[0]!;
+    const plan = (await q<{ id: string }>(`INSERT INTO subscription_plans (key,name,price_monthly_cents) VALUES ('growth','Growth',0) ON CONFLICT (key) DO UPDATE SET name=excluded.name RETURNING id`)).rows[0]!;
+    await q(`INSERT INTO business_subscriptions (business_id,plan_id,status) VALUES ($1,$2,'active')`, [biz.id, plan.id]);
+    await q(`INSERT INTO business_customer_memberships (customer_id,business_id,status,onboarding_source,onboarding_reference) VALUES ($1,$2,'active','r5_test','synthetic')`, [cust.id, biz.id]);
+    const owner = (await q<{ id: string }>(`INSERT INTO users (email,full_name,password_hash,status) VALUES ($1,'Synthetic publisher','x','active') RETURNING id`, [`${slug}@example.test`])).rows[0]!;
+    const now = Date.now();
+    const publicationId = crypto.randomUUID();
+    // The server fixes id, merchantId and funding at publication; the seed mirrors that shape.
+    const terms = { id: publicationId, merchantId: biz.id, funding: 'merchant', currency: 'KWD', rewardMinor: 1000, quantity: 5, maxHeld: 1, starts: now - 86_400_000, ends: now + 30 * 86_400_000, branches: [branch.id], rules: [{ kind: 'purchase', count: 2 }], minRedeemMinor: 2000 };
+    const pub = (await q<{ id: string }>(`INSERT INTO tcsa_publications (id,business_id,audience,template,campaign_version,terms,status,created_by) VALUES ($1,$2,'business','repeat_purchase',1,$3,'active',$4) RETURNING id`, [publicationId, biz.id, JSON.stringify(terms), owner.id])).rows[0]!;
+    return { publicationId: pub.id, businessId: biz.id };
+  });
+  return result ? c.json(result, 200, { 'Cache-Control': 'no-store' }) : c.body(null, 404);
+});
 app.post('/__test/revoke-qr', async (c) => {
   if (c.req.header('authorization') !== `Bearer ${fixtureToken}`) return c.body(null, 404);
   const input = await c.req.json<{ qrId?: string }>();
@@ -629,6 +654,7 @@ app.route('/api/v1/customer-language', customerLanguageRoutes);
 app.route('/api/v1/customer-account', deletionRoutes);
 app.route('/api/v1/customer-recovery', recoveryRoutes);
 app.route('/api/v1/loyalty/me', loyaltyCustomerRoutes);
+app.route('/api/v1/customer-tcsa', tcsaCustomerRoutes);
 app.route('/api/v1/customer-memberships', customerMembershipRoutes);
 app.route('/api/v1/qr', qrRoutes);
 app.route('/api/v1/businesses', businessRoutes);
@@ -657,6 +683,7 @@ const server = createServer(async (incoming, outgoing) => {
       HYPERDRIVE: { connectionString },
       PASSWORD_HASHER: { async fetch() { throw new Error('Unused synthetic hasher binding'); } },
       CUSTOMER_EMAIL_AUTH_ENABLED: 'true',
+      TCSA_COMMERCIAL_ENABLED: 'true',
       CUSTOMER_DELETION_ENABLED: 'true',
       CUSTOMER_RECOVERY_ENABLED: 'true',
       CUSTOMER_EMAIL_AUTH_HMAC_SECRET: hmacSecret,
