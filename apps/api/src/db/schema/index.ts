@@ -160,3 +160,4 @@ export * from './platform-segments';
 export * from './platform-announcements';
 export * from './business-segments';
 export * from './tcsa';
+export * from './identity-merge-cases';

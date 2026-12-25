@@ -4,19 +4,32 @@ import { revalidatePath } from 'next/cache';
 import type { QrCodeDto } from '@echo-grid-feedback/shared-types';
 import { apiFetch, ApiError } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
+import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 
-export async function createFeedbackFormAction(payload: { name: string; questions: unknown[] }): Promise<void> {
+/** HFR-12B: a failed publish is a RESULT, never a thrown error, so the editor keeps the owner's unsaved draft instead of the page error boundary replacing it. */
+export type SaveFeedbackFormResult = { ok: true } | { ok: false; reason: 'invalid' | 'forbidden' | 'failed' };
+
+async function saveFeedbackForm(path: string, payload: { name: string; questions: unknown[] }): Promise<SaveFeedbackFormResult> {
   const business = await getActiveBusiness();
-  if (!business) return;
-  await apiFetch('/feedback-forms', { method: 'POST', businessId: business.id, body: JSON.stringify(payload) });
+  if (!business) return { ok: false, reason: 'forbidden' };
+  try {
+    await apiFetch(path, { method: 'POST', businessId: business.id, body: JSON.stringify(payload) });
+  } catch (error) {
+    rethrowControlFlow(error);
+    if (error instanceof ApiError && (error.status === 400 || error.status === 422)) return { ok: false, reason: 'invalid' };
+    if (error instanceof ApiError && (error.status === 401 || error.status === 403)) return { ok: false, reason: 'forbidden' };
+    return { ok: false, reason: 'failed' };
+  }
   revalidatePath('/dashboard/feedback/forms');
+  return { ok: true };
 }
 
-export async function createFeedbackFormVersionAction(formId: string, payload: { name: string; questions: unknown[] }): Promise<void> {
-  const business = await getActiveBusiness();
-  if (!business) return;
-  await apiFetch(`/feedback-forms/${formId}/versions`, { method: 'POST', businessId: business.id, body: JSON.stringify(payload) });
-  revalidatePath('/dashboard/feedback/forms');
+export async function createFeedbackFormAction(payload: { name: string; questions: unknown[] }): Promise<SaveFeedbackFormResult> {
+  return saveFeedbackForm('/feedback-forms', payload);
+}
+
+export async function createFeedbackFormVersionAction(formId: string, payload: { name: string; questions: unknown[] }): Promise<SaveFeedbackFormResult> {
+  return saveFeedbackForm(`/feedback-forms/${encodeURIComponent(formId)}/versions`, payload);
 }
 
 export interface AssignFeedbackFormState {

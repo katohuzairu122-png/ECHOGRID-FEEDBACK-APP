@@ -37,6 +37,8 @@ export function FormBuilder({ formId, initialName = '', initialQuestions }: Form
   const nextRowId = useRef(questions.length);
   const [pending, startTransition] = useTransition();
   const [invalid, setInvalid] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const tc = useTranslations('common');
 
   function update(rowId: number, patch: Partial<DraftQuestion>) {
     setQuestions((all) =>
@@ -78,10 +80,14 @@ export function FormBuilder({ formId, initialName = '', initialQuestions }: Form
     if (!result.success) return;
 
     startTransition(async () => {
-      if (formId) await createFeedbackFormVersionAction(formId, result.data);
-      else {
-        await createFeedbackFormAction(result.data);
+      setSaveFailed(false);
+      const outcome = formId ? await createFeedbackFormVersionAction(formId, result.data) : await createFeedbackFormAction(result.data);
+      // HFR-12B: a rejected or failed publish keeps everything the owner typed and says so; only a SAVED new form resets the whole editor (name and questions together).
+      if (!outcome.ok) { setInvalid(outcome.reason === 'invalid'); setSaveFailed(outcome.reason !== 'invalid'); return; }
+      if (!formId) {
         setName('');
+        nextRowId.current = 1;
+        setQuestions([{ key: 'experience', label: '', type: 'textarea', required: true, rowId: 0 }]);
       }
     });
   }
@@ -183,6 +189,11 @@ export function FormBuilder({ formId, initialName = '', initialQuestions }: Form
       {invalid && (
         <p role="alert" className="text-sm text-danger">
           {t('invalid')}
+        </p>
+      )}
+      {saveFailed && (
+        <p role="alert" className="text-sm text-danger">
+          {tc('status.error')}
         </p>
       )}
       <div className="flex flex-wrap gap-3">

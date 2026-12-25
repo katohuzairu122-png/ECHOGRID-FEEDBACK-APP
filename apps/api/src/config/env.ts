@@ -399,6 +399,8 @@ export interface Bindings {
   /** TCSA-01..08: commercial campaigns, publications and tickets. Exact "true" enables; default off. Needs migration 0199 and an Owner-approved commercial grant. */
   /** HFR-11-R03: closed by default; the platform-issued Community Point (Network Points) model is withdrawn. */
   COMMUNITY_POINT_ISSUANCE_ENABLED?: string | undefined;
+  /** HFR-12F: isolated operator-assisted identity merge execution. Closed in every deployed environment in code; honoured only locally and in tests. No route exists. */
+  IDENTITY_MERGE_EXECUTION_ENABLED?: string | undefined;
   TCSA_COMMERCIAL_ENABLED?: string | undefined;
   /** TCSA-09: release of community and network campaigns (screening + independent approval). Exact "true" enables; default off; the public audience is never enabled by it. */
   TCSA_EXTENDED_AUDIENCES_ENABLED?: string | undefined;

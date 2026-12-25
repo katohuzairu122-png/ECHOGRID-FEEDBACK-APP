@@ -101,7 +101,8 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
     setStepIndex((i) => Math.min(steps.length - 1, i + 1));
   };
   const back = () => { setShowErrors(false); setStepIndex((i) => Math.max(0, i - 1)); };
-  const payload = JSON.stringify({ ...draft, ...(initial?.surveyId ? { surveyId: initial.surveyId } : {}), questions: draft.questions.map(({ label, type, required, options }) => ({ label, type, required, options })) });
+  // HFR-12B: after a partial failure (survey saved, publication did not finish) a retry reuses the saved survey instead of creating a duplicate.
+  const payload = JSON.stringify({ ...draft, ...(initial?.surveyId ?? state.savedSurveyId ? { surveyId: initial?.surveyId ?? state.savedSurveyId } : {}), questions: draft.questions.map(({ label, type, required, options }) => ({ label, type, required, options })) });
   const filled = draft.questions.filter((q) => q.label.trim());
 
   if (!canManage) return <p role="status" className="text-sm text-neutral-700">{t('builder.noPermission')}</p>;
