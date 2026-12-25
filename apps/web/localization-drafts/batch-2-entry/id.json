@@ -798,7 +798,16 @@
         "autoRenew": "diperbarui secara otomatis",
         "renew": "Perbarui QR",
         "replace": "Ganti QR (cabut kode sebelumnya)",
-        "renewError": "QR Anda tidak dapat diperbarui. Periksa koneksi dan coba lagi."
+        "renewError": "QR Anda tidak dapat diperbarui. Periksa koneksi dan coba lagi.",
+        "welcomeTitle": "Selamat datang di Tentaship",
+        "welcomeTagline": "Satu akun. Semua loyalitas.",
+        "showToCashier": "Tunjukkan QR Anda kepada kasir.",
+        "enlarge": "Perbesar QR",
+        "countsLabel": "Ringkasan loyalitas Anda",
+        "memberships": "Keanggotaan",
+        "rewards": "Hadiah",
+        "coupons": "Kupon",
+        "countUnavailable": "Tidak tersedia"
       },
       "qrActivity": {
         "title": "Aktivitas loyalitas terbaru",

@@ -358,7 +358,16 @@
       "autoRenew": "se renueva automáticamente",
       "renew": "Renovar QR",
       "replace": "Reemplazar QR (revocar códigos anteriores)",
-      "renewError": "No se pudo renovar tu QR. Comprueba tu conexión e inténtalo de nuevo."
+      "renewError": "No se pudo renovar tu QR. Comprueba tu conexión e inténtalo de nuevo.",
+      "welcomeTitle": "Te damos la bienvenida a Tentaship",
+      "welcomeTagline": "Una cuenta. Todas tus fidelidades.",
+      "showToCashier": "Muestra tu QR al cajero.",
+      "enlarge": "Ampliar QR",
+      "countsLabel": "Resumen de tu fidelidad",
+      "memberships": "Membresías",
+      "rewards": "Recompensas",
+      "coupons": "Cupones",
+      "countUnavailable": "No disponible"
     },
     "qrActivity": {
       "title": "Actividad de fidelidad reciente",

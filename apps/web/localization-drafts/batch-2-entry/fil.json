@@ -798,7 +798,16 @@
         "autoRenew": "awtomatikong nire-renew",
         "renew": "I-renew ang QR",
         "replace": "Palitan ang QR (bawiin ang mga naunang code)",
-        "renewError": "Hindi na-renew ang QR mo. Suriin ang koneksyon at subukan muli."
+        "renewError": "Hindi na-renew ang QR mo. Suriin ang koneksyon at subukan muli.",
+        "welcomeTitle": "Maligayang pagdating sa Tentaship",
+        "welcomeTagline": "Isang account. Bawat loyalty.",
+        "showToCashier": "Ipakita ang iyong QR sa cashier.",
+        "enlarge": "Palakihin ang QR",
+        "countsLabel": "Buod ng iyong loyalty",
+        "memberships": "Mga membership",
+        "rewards": "Mga gantimpala",
+        "coupons": "Mga kupon",
+        "countUnavailable": "Hindi available"
       },
       "qrActivity": {
         "title": "Kamakailang aktibidad sa loyalty",

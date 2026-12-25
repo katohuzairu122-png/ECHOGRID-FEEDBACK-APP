@@ -39,10 +39,11 @@ interface LocaleApprovalEvidence {
 
 const OWNER_DECISION_15_DEC_2026 =
   'Owner decision, 15 Dec 2026 (I18N-REL owner activation): publish this exact revision live now as an unreviewed AI draft, '
-  + 'overriding the 04C qualified-review gate. Legal, consent and Community content stay on their governing locales.';
+  + 'overriding the 04C qualified-review gate. Legal, consent and Community content stay on their governing locales. '
+  + 'Renewed 25 Dec 2026 (GCLAP-01B): the Owner chose a governed locale release for the nine new My QR customer strings; the renewal takes effect only when the Owner merges the pull request that carries it.';
 const unreviewed = (revision: string): LocaleApprovalEvidence => ({
   revision,
-  technical: { revision, evidence: 'Revision-bound 04C packet generated from main a4def7518686b28dfdbc8661e2ba58aa79ea591d; exact-head CI on the activation PR' },
+  technical: { revision, evidence: 'Revision-bound renewal for GCLAP-01B: offline draft review of 4216 source keys per locale (the nine new My QR strings added to the entry shards); exact-head CI on the GCLAP-01B pull request' },
   linguistic: { revision, waiver: OWNER_UNREVIEWED_WAIVER, evidence: 'Unreviewed AI draft. No qualified linguistic review exists for this revision.' },
   owner: { revision, authorization: OWNER_DECISION_15_DEC_2026, active: true },
 });
@@ -54,18 +55,18 @@ const unreviewed = (revision: string): LocaleApprovalEvidence => ({
  * and fails CI until the record is renewed.
  */
 const RELEASE_APPROVALS: Readonly<Partial<Record<PriorityLocale, LocaleApprovalEvidence>>> = Object.freeze({
-  hi: unreviewed('sha256:3d0e28b9405ee286fc75595e927cf5f05234f24da390031139a5abfb88dc5e1a'),
-  ur: unreviewed('sha256:0ccb39807b63d725912af02ff193e00dfa5744ae8a79db16a77d8149fadb26af'),
-  fil: unreviewed('sha256:efb63f5c56ab2297019f3e9cd1752776a2ceae439ef953ff138db9e4deef796d'),
-  bn: unreviewed('sha256:59d31a6b89585379290f43f253f7d62e619f55f860d6cfce244014e7385d366f'),
-  sw: unreviewed('sha256:32371af041f59de0e29ac9ae46b3dd27a83cee16e648550a46f5c297fef1ca9e'),
-  lg: unreviewed('sha256:45ab3b87e3062e9dbf2b17f86eac3e4f561e272dcd78ee4050809d375fe9e29f'),
-  tr: unreviewed('sha256:4a9917f2371f8c6c98e62fa09548792e315178cf367d1816c9c5ad001dcef219'),
-  de: unreviewed('sha256:d3d1e0fcc81682938ce7e473e3bbb6a98a1e47744de7f28994319971515aa096'),
-  pt: unreviewed('sha256:48e0f2afa7fb0c1d7c0d3e82769534fa0c7271d77ef9b37ef229ea4b9d1369d7'),
-  ru: unreviewed('sha256:7df6785209da558d7499fa7d8e9bfdbf6638f9b91b8763ea37c7df8b0a9741b5'),
-  id: unreviewed('sha256:8727635a1abd90e02c5d4fecf14d414d6760c3afd145c77903e2f3278f3119e2'),
-  'zh-Hans': unreviewed('sha256:00dfa99a0bca12b7f945328ed7e532f4bc37ebe31e8a00171f126229f96ed658'),
+  hi: unreviewed('sha256:8e460d8b5181b831f83d1338567f03ae4cd4d5955b7425b841b11c7ac4bdde49'),
+  ur: unreviewed('sha256:f9c17bf2d3491e26b5db5df6e4cceaedc4e1a07d6b61ee530856460df1c283ed'),
+  fil: unreviewed('sha256:3251a1eed965f6533c1e35b14c0f7b1f82498bc3e3edfd48c707c6f7d6252d3e'),
+  bn: unreviewed('sha256:9f9a123a8c9413281ebf9c7fa4a354fd00e19f453b8006a4763766cdbd5a2ab7'),
+  sw: unreviewed('sha256:890689081d7d89206c4cce2685bbb9a9cf8cc6b48174326fa0d393025448178a'),
+  lg: unreviewed('sha256:8d75eebf7123a6314e751df671929c0ee6c6ab5c3df5c56fa33d4ed6d6ade64d'),
+  tr: unreviewed('sha256:da7c86f58e663462c37e42144e9d45d395f451032dbb2e7db99c845b388f4b23'),
+  de: unreviewed('sha256:62d97f2a2bd2c7d6e1dcf8279d93011dc82db8a4ad134e15e682f912b0432372'),
+  pt: unreviewed('sha256:3974b6f8de9e3c1a874b0e4c86ee0de23a58d825c95b23c46fbb7844a42def12'),
+  ru: unreviewed('sha256:b4dc4d9c2365fa4f97ed4795caa7b8e0f5cad51ae15460effaad4785f09d2a9b'),
+  id: unreviewed('sha256:742117beb79fdb77e6010044a9c9320303cb1956626b87702502ba48bb3c7f43'),
+  'zh-Hans': unreviewed('sha256:43d3543008ef9640f900723b5817cd5743d77ff36eb8c0091085e33b1e5d8a86'),
 });
 const present = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0;
 
