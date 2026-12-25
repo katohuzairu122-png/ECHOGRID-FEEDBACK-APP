@@ -1598,6 +1598,19 @@
         "joinFailed": "You could not join right now. Please try again.",
         "consentNeeded": "Tick the consent box to join."
       }
+    },
+    "accountHub": {
+      "tab": "Account",
+      "title": "My account",
+      "listLabel": "Account settings",
+      "profileTitle": "Customer profile",
+      "verified": "Verified account",
+      "notVerified": "Verification not complete",
+      "switchToBusiness": "Switch to business",
+      "personal": "Personal information",
+      "contact": "Contact and verification",
+      "linked": "Linked accounts",
+      "terms": "Terms and privacy"
     }
   },
   "programmes": {

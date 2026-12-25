@@ -1558,6 +1558,19 @@
           "joinFailed": "Não foi possível participar agora. Tente novamente.",
           "consentNeeded": "Marque a caixa de consentimento para participar."
         }
+      },
+      "accountHub": {
+        "tab": "Conta",
+        "title": "A minha conta",
+        "listLabel": "Definições da conta",
+        "profileTitle": "Perfil de cliente",
+        "verified": "Conta verificada",
+        "notVerified": "Verificação incompleta",
+        "switchToBusiness": "Mudar para negócio",
+        "personal": "Informações pessoais",
+        "contact": "Contacto e verificação",
+        "linked": "Contas associadas",
+        "terms": "Termos e privacidade"
       }
     },
     "staff": {

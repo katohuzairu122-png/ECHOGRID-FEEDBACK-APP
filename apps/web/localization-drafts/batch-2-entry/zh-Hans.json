@@ -1558,6 +1558,19 @@
           "joinFailed": "暂时无法加入，请重试。",
           "consentNeeded": "请勾选同意框以加入。"
         }
+      },
+      "accountHub": {
+        "tab": "账户",
+        "title": "我的账户",
+        "listLabel": "账户设置",
+        "profileTitle": "客户资料",
+        "verified": "已验证账户",
+        "notVerified": "验证未完成",
+        "switchToBusiness": "切换到商家",
+        "personal": "个人信息",
+        "contact": "联系方式与验证",
+        "linked": "已关联账户",
+        "terms": "条款与隐私"
       }
     },
     "staff": {
