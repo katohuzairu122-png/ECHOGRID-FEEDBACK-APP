@@ -151,6 +151,16 @@ export function saleFrom(r: SaleRow): ProductSale {
   return { id: r.id, merchantId: r.business_id, campaignId: r.publication_id, ticketId: r.ticket_id, customerId: r.customer_id, branchId: r.branch_id, actorUserId: r.actor_user_id, units: Number(r.units), regularUnitMinor: Number(r.regular_unit_minor), promoUnitMinor: Number(r.promo_unit_minor), discountMinor: Number(r.discount_minor), payableMinor: Number(r.payable_minor), currency: r.currency, idempotencyKey: r.idempotency_key, evidenceClass: 'MERCHANT_ATTESTED' };
 }
 
+/**
+ * THE capacity rule of a TCSA offer, in one place. A unit is consumed when a ticket is ISSUED, in ANY state: a ticket that is later expired, revoked or redeemed still
+ * counts, because the offer's `quantity` is a cap on issued tickets (`TicketService.claim` refuses at `countIssued >= quantity`). Availability checks (Drops origin port)
+ * and the atomic claim both call this, so what a customer is told and what the claim enforces cannot diverge.
+ */
+export async function countIssuedTickets(db: Pick<Database, 'execute'>, campaignId: string): Promise<number> {
+  const r = await db.execute<{ n: number }>(sql`select count(*)::int as n from tcsa_tickets where publication_id = ${campaignId}`);
+  return Number(rowsOf(r)[0]?.n ?? 0);
+}
+
 export class TcsaTicketStore implements TicketStore {
   constructor(private readonly db: Database) {}
   transaction<T>(work: (tx: TicketTransaction) => Promise<T>): Promise<T> {
@@ -173,8 +183,7 @@ export class TcsaTicketStore implements TicketStore {
           return row ? { id: row.id, campaignId: row.publication_id, customerId: row.customer_id, claimedAt: new Date(row.claimed_at).getTime(), state: row.state } : null;
         },
         async countIssued(campaignId) {
-          const r = await tx.execute<{ n: number }>(sql`select count(*)::int as n from tcsa_tickets where publication_id = ${campaignId}`);
-          return Number(rowsOf(r)[0]?.n ?? 0);
+          return countIssuedTickets(tx, campaignId);
         },
         async countHeld(campaignId, customerId) {
           const r = await tx.execute<{ n: number }>(sql`select count(*)::int as n from tcsa_tickets where publication_id = ${campaignId} and customer_id = ${customerId} and state in ('claimed','active')`);

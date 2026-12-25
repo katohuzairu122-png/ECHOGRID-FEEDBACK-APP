@@ -30,12 +30,18 @@ export const RETAINED_IN_PLACE_TABLES = ['customer_auth_challenges', 'customer_a
 const RETAINED = new Set<string>(RETAINED_IN_PLACE_TABLES);
 /** Default rollback window (days). A proposed default pending the Owner's decision. */
 export const ROLLBACK_WINDOW_DAYS = 30;
-/** How recent a consumed proof challenge must be. */
+/** How recent a consumed proof challenge must be: when recorded AND again inside the execution transaction (R01B). */
 export const PROOF_MAX_AGE_MINUTES = 30;
+/** How recent the operator's multi-factor verification must be at execution and at an emergency rollback (R01B/R01C). The database enforces the same 15 minutes. */
+export const MFA_MAX_AGE_MINUTES = 15;
 const PROOF_PURPOSES = ['email_recovery', 'email_link', 'phone_attach', 'phone_change'];
 
 /** Operator multi-factor step-up. Deliberately NOT implemented in production code: there is no operator MFA facility yet, so execution is unavailable. */
 export interface OperatorStepUpVerifier { verify(userId: string): Promise<{ verifiedAt: Date } | null> }
+
+/** Whether an operator holds a named permission. Like the step-up, NO production implementation exists yet: without one a rollback is refused (fail closed). */
+export type MergePermission = 'identity_merge:rollback';
+export interface OperatorAuthorizer { can(userId: string, permission: MergePermission): Promise<boolean> }
 
 type Row = Record<string, unknown>;
 const rowsOf = (r: unknown): Row[] => ((r as { rows?: Row[] }).rows ?? []);
@@ -48,9 +54,44 @@ export interface MergeCase { id: string; survivorCustomerId: string; retiredCust
 export class IdentityMergeService {
   constructor(
     private readonly db: Database,
-    private readonly options: { env?: { IDENTITY_MERGE_EXECUTION_ENABLED?: string | undefined; ENVIRONMENT?: string | undefined } | undefined; stepUp?: OperatorStepUpVerifier | undefined; now?: () => Date } = {},
+    private readonly options: { env?: { IDENTITY_MERGE_EXECUTION_ENABLED?: string | undefined; ENVIRONMENT?: string | undefined } | undefined; stepUp?: OperatorStepUpVerifier | undefined; authorizer?: OperatorAuthorizer | undefined; now?: () => Date } = {},
   ) {}
   private now() { return (this.options.now ?? (() => new Date()))(); }
+
+  /** MFA evidence must not be in the future and at most MFA_MAX_AGE_MINUTES old (the boundary itself is still fresh). */
+  private mfaFresh(verifiedAt: Date, at: Date = this.now()): boolean {
+    const age = at.getTime() - verifiedAt.getTime();
+    return age >= 0 && age <= MFA_MAX_AGE_MINUTES * 60_000;
+  }
+
+  /** Re-reads one holder's proof challenge: it must belong to that customer, be a proof purpose, and have been consumed within the last PROOF_MAX_AGE_MINUTES. */
+  private async proofFresh(t: Database, challengeId: unknown, customerId: string, at: Date): Promise<boolean> {
+    if (typeof challengeId !== 'string' || !UUID.test(challengeId)) return false;
+    const row = rowsOf(await t.execute(sql`select consumed_at from customer_auth_challenges where id = ${challengeId}::uuid and customer_id = ${customerId}::uuid
+      and purpose in (${sql.join(PROOF_PURPOSES.map((x) => sql`${x}`), sql`, `)}) and consumed_at is not null`))[0];
+    if (!row) return false;
+    const age = at.getTime() - new Date(String(row.consumed_at)).getTime();
+    return age >= 0 && age <= PROOF_MAX_AGE_MINUTES * 60_000;
+  }
+
+  /** Counts of rows hanging off the moved memberships and accounts (every foreign key to them, from the live catalogue). A change after the merge means activity a rollback must not orphan. */
+  private async dependentCounts(t: Database, snapshot: Record<string, string[]>): Promise<Record<string, number>> {
+    const parents: Array<[string, string[]]> = [['loyalty_accounts', snapshot.loyalty_accounts ?? []], ['business_customer_memberships', snapshot.business_customer_memberships ?? []]];
+    const counts: Record<string, number> = {};
+    for (const [parent, ids] of parents) {
+      const safe = ids.filter((id) => UUID.test(id));
+      if (safe.length === 0) continue;
+      const fks = rowsOf(await t.execute(sql`select distinct c.conrelid::regclass::text as t, a.attname as col from pg_constraint c
+        join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey) where c.contype = 'f' and c.confrelid = ${parent}::regclass`));
+      for (const fk of fks) {
+        const table = String(fk.t); const col = String(fk.col);
+        if (!/^[a-z_]+$/.test(table) || !/^[a-z_]+$/.test(col)) continue;
+        const n = Number(rowsOf(await t.execute(sql.raw(`select count(*)::int as n from "${table}" where "${col}" in (${safe.map((i) => `'${i}'::uuid`).join(',')})`)))[0]?.n ?? 0);
+        counts[`${table}.${col}`] = n;
+      }
+    }
+    return counts;
+  }
 
   /** Customer-referencing tables (from the live schema) where the retired customer holds rows and that are NOT in the movable list: each one blocks a merge. */
   async unclassifiedReferences(retiredId: string): Promise<string[]> {
@@ -121,11 +162,17 @@ export class IdentityMergeService {
     await this.audit(operatorUserId, `identity_merge.proof_${side}`, caseId, { challengeId });
   }
 
+  /** The operator who completes the step-up is the one who will EXECUTE, so they must be neither the proposer nor the approver. Renewing it later replaces the earlier verification. */
   async recordOperatorStepUp(operatorUserId: string, caseId: string): Promise<void> {
-    await this.load(caseId);
+    const c = await this.load(caseId);
+    if (c.status !== 'proposed' && c.status !== 'approved') throw err('This case is closed.', 'CASE_CLOSED');
+    if (String(c.proposed_by_user_id) === operatorUserId || (c.approved_by_user_id && String(c.approved_by_user_id) === operatorUserId)) {
+      throw err('The executing operator must differ from the proposer and the approver.', 'SEPARATION_OF_DUTIES', 403);
+    }
     if (!this.options.stepUp) throw err('Operator multi-factor verification is not available in this environment.', 'MFA_UNAVAILABLE');
     const verified = await this.options.stepUp.verify(operatorUserId);
     if (!verified) throw err('Multi-factor verification failed.', 'MFA_REQUIRED', 403);
+    if (!this.mfaFresh(verified.verifiedAt)) throw err('The multi-factor verification is not current.', 'MFA_EXPIRED', 403);
     await this.db.execute(sql`update identity_merge_cases set mfa_verified_at = ${verified.verifiedAt}, mfa_verified_by_user_id = ${operatorUserId}::uuid where id = ${caseId}::uuid`);
     await this.audit(operatorUserId, 'identity_merge.operator_mfa', caseId, {});
   }
@@ -135,6 +182,7 @@ export class IdentityMergeService {
     const c = await this.load(caseId);
     if (c.status !== 'proposed') throw err('This case cannot be approved.', 'CASE_STATE');
     if (String(c.proposed_by_user_id) === approverUserId) throw err('The approver must be a different person from the proposer.', 'APPROVER_MUST_DIFFER', 403);
+    if (c.mfa_verified_by_user_id && String(c.mfa_verified_by_user_id) === approverUserId) throw err('The approver cannot be the executing operator.', 'SEPARATION_OF_DUTIES', 403);
     if (String(c.plan_digest) !== expectedPlanDigest) throw err('The plan changed; review it again.', 'PLAN_CHANGED');
     await this.db.execute(sql`update identity_merge_cases set status = 'approved', approved_by_user_id = ${approverUserId}::uuid, approved_at = ${this.now()} where id = ${caseId}::uuid`);
     await this.audit(approverUserId, 'identity_merge.approved', caseId, { planDigest: expectedPlanDigest });
@@ -150,15 +198,21 @@ export class IdentityMergeService {
   /** Re-points the explicit movable rows in ONE transaction, after re-checking the plan, the proofs, the MFA and the approval; records the snapshot. */
   async execute(operatorUserId: string, caseId: string): Promise<{ moved: Record<string, number> }> {
     if (!isIdentityMergeExecutionEnabled(this.options.env)) throw err('Identity merge execution is closed.', 'IDENTITY_MERGE_CLOSED');
+    const at = this.now(); // ONE instant for every freshness decision and the recorded execution time
     return this.db.transaction(async (tx) => {
       const t = tx as unknown as Database;
       const c = rowsOf(await t.execute(sql`select * from identity_merge_cases where id = ${caseId}::uuid for update`))[0];
       if (!c) throw err('Case not found.', 'NOT_FOUND', 404);
       if (c.status !== 'approved') throw err('Only an approved case can be executed.', 'CASE_STATE');
       if (!c.survivor_proof_challenge_id || !c.retired_proof_challenge_id) throw err('Both ownership proofs are required.', 'PROOF_REQUIRED');
+      if (String(c.proposed_by_user_id) === operatorUserId || String(c.approved_by_user_id) === operatorUserId) throw err('The executor must differ from the proposer and the approver.', 'EXECUTOR_MUST_DIFFER', 403);
       if (!c.mfa_verified_at || String(c.mfa_verified_by_user_id) !== operatorUserId) throw err('Operator multi-factor verification is required.', 'MFA_REQUIRED', 403);
-      if (String(c.approved_by_user_id) === operatorUserId) throw err('The executor must differ from the approver.', 'APPROVER_MUST_DIFFER', 403);
+      // R01B: evidence is judged NOW, inside the transaction. Expired evidence must be renewed (record the proofs and the step-up again) before execution.
+      if (!this.mfaFresh(new Date(String(c.mfa_verified_at)), at)) throw err('The multi-factor verification has expired; verify again.', 'MFA_EXPIRED', 403);
       const survivor = String(c.survivor_customer_id); const retired = String(c.retired_customer_id);
+      if (!(await this.proofFresh(t, c.survivor_proof_challenge_id, survivor, at)) || !(await this.proofFresh(t, c.retired_proof_challenge_id, retired, at))) {
+        throw err('An ownership proof has expired or is no longer valid; both holders must verify again.', 'PROOF_EXPIRED', 422);
+      }
       // Re-run the plan and the blockers NOW: the world may have changed since the proposal.
       const plan = await new IdentityReconciliationService(t).plan(survivor, retired);
       if (digestOf({ survivor: plan.survivor, retired: plan.retired }) !== String(c.plan_digest)) throw err('The data changed since the plan was approved.', 'PLAN_CHANGED');
@@ -168,28 +222,55 @@ export class IdentityMergeService {
         const ids = rowsOf(await t.execute(sql.raw(`update "${table}" set customer_id = '${survivor}'::uuid where customer_id = '${retired}'::uuid returning id`))).map((r) => String(r.id));
         snapshot[table] = ids; moved[table] = ids.length;
       }
-      const expires = new Date(this.now().getTime() + ROLLBACK_WINDOW_DAYS * 86_400_000);
-      await t.execute(sql`update identity_merge_cases set status = 'executed', executed_by_user_id = ${operatorUserId}::uuid, executed_at = ${this.now()}, rollback_snapshot = ${JSON.stringify(snapshot)}::jsonb, rollback_expires_at = ${expires} where id = ${caseId}::uuid`);
+      const expires = new Date(at.getTime() + ROLLBACK_WINDOW_DAYS * 86_400_000);
+      const dependents = await this.dependentCounts(t, snapshot);
+      await t.execute(sql`update identity_merge_cases set status = 'executed', executed_by_user_id = ${operatorUserId}::uuid, executed_at = ${at}, rollback_snapshot = ${JSON.stringify(snapshot)}::jsonb, rollback_dependents = ${JSON.stringify(dependents)}::jsonb, rollback_expires_at = ${expires} where id = ${caseId}::uuid`);
       await new IdentityMergeService(t, this.options).audit(operatorUserId, 'identity_merge.executed', caseId, { moved });
       return { moved };
     });
   }
 
-  /** Exactly reverses the recorded move inside the window: the snapshot's row ids go back to the retired customer. */
-  async rollback(operatorUserId: string, caseId: string): Promise<{ restored: Record<string, number> }> {
+  /**
+   * Governed EMERGENCY rollback (R01C). Deliberately NOT gated by the execution control: closing new merges must never trap an already-executed merge. It still needs, in
+   * order: a justification, an operator holding `identity_merge:rollback`, a FRESH operator MFA of its own, then inside one locked transaction an executed case within its
+   * window whose moved rows are all still with the survivor and whose dependents (activity under the moved accounts and memberships) have not changed. It only re-points the
+   * recorded rows back; no row, balance, reward or history is deleted or altered, and the case itself becomes final evidence (database guard).
+   */
+  async rollback(operatorUserId: string, caseId: string, justification: string): Promise<{ restored: Record<string, number> }> {
+    const reason = typeof justification === 'string' ? justification.trim() : '';
+    if (reason.length < 10 || reason.length > 500) throw err('Give a justification of 10 to 500 characters.', 'VALIDATION_ERROR', 422);
+    if (!this.options.authorizer || !(await this.options.authorizer.can(operatorUserId, 'identity_merge:rollback'))) throw err('You are not permitted to roll back an identity merge.', 'PERMISSION_DENIED', 403);
+    if (!this.options.stepUp) throw err('Operator multi-factor verification is not available in this environment.', 'MFA_UNAVAILABLE');
+    const verified = await this.options.stepUp.verify(operatorUserId);
+    if (!verified) throw err('Multi-factor verification failed.', 'MFA_REQUIRED', 403);
+    const at = this.now();
+    if (!this.mfaFresh(verified.verifiedAt, at)) throw err('The multi-factor verification is not current.', 'MFA_EXPIRED', 403);
     return this.db.transaction(async (tx) => {
       const t = tx as unknown as Database;
       const c = rowsOf(await t.execute(sql`select * from identity_merge_cases where id = ${caseId}::uuid for update`))[0];
       if (!c) throw err('Case not found.', 'NOT_FOUND', 404);
       if (c.status !== 'executed') throw err('Only an executed case can be rolled back.', 'CASE_STATE');
-      if (new Date(String(c.rollback_expires_at)) < this.now()) throw err('The rollback window has closed.', 'ROLLBACK_WINDOW_CLOSED');
-      const snapshot = c.rollback_snapshot as Record<string, string[]>; const restored: Record<string, number> = {};
+      if (new Date(String(c.rollback_expires_at)) < at) throw err('The rollback window has closed.', 'ROLLBACK_WINDOW_CLOSED');
+      const snapshot = c.rollback_snapshot as Record<string, string[]>; const survivor = String(c.survivor_customer_id); const retired = String(c.retired_customer_id);
+      // Never partial and never destructive: every recorded row must still be with the survivor, and nothing may have been added under the moved accounts or memberships.
       for (const table of MOVABLE_CUSTOMER_TABLES) {
         const ids = (snapshot[table] ?? []).filter((id) => UUID.test(id));
-        restored[table] = ids.length === 0 ? 0 : rowsOf(await t.execute(sql.raw(`update "${table}" set customer_id = '${String(c.retired_customer_id)}'::uuid where id in (${ids.map((i) => `'${i}'::uuid`).join(',')}) and customer_id = '${String(c.survivor_customer_id)}'::uuid returning id`))).length;
+        if (ids.length === 0) continue;
+        const still = Number(rowsOf(await t.execute(sql.raw(`select count(*)::int as n from "${table}" where id in (${ids.map((i) => `'${i}'::uuid`).join(',')}) and customer_id = '${survivor}'::uuid`)))[0]?.n ?? 0);
+        if (still !== ids.length) throw err('A moved record has changed since the merge; the rollback is refused and needs manual review.', 'ROLLBACK_CONFLICT');
       }
-      await t.execute(sql`update identity_merge_cases set status = 'rolled_back', rolled_back_by_user_id = ${operatorUserId}::uuid, rolled_back_at = ${this.now()} where id = ${caseId}::uuid`);
-      await new IdentityMergeService(t, this.options).audit(operatorUserId, 'identity_merge.rolled_back', caseId, { restored });
+      const now = await this.dependentCounts(t, snapshot); const then = (c.rollback_dependents ?? {}) as Record<string, number>;
+      const keys = new Set([...Object.keys(now), ...Object.keys(then)]);
+      for (const k of keys) if ((now[k] ?? 0) !== (then[k] ?? 0)) throw err('There has been activity under the merged records since the merge; the rollback is refused and needs manual review.', 'ROLLBACK_CONFLICT');
+      const restored: Record<string, number> = {};
+      for (const table of MOVABLE_CUSTOMER_TABLES) {
+        const ids = (snapshot[table] ?? []).filter((id) => UUID.test(id));
+        restored[table] = ids.length === 0 ? 0 : rowsOf(await t.execute(sql.raw(`update "${table}" set customer_id = '${retired}'::uuid where id in (${ids.map((i) => `'${i}'::uuid`).join(',')}) and customer_id = '${survivor}'::uuid returning id`))).length;
+      }
+      await t.execute(sql`update identity_merge_cases set status = 'rolled_back', rolled_back_by_user_id = ${operatorUserId}::uuid, rolled_back_at = ${at}, rollback_justification = ${reason},
+        rollback_mfa_verified_at = ${verified.verifiedAt}, rollback_mfa_verified_by_user_id = ${operatorUserId}::uuid where id = ${caseId}::uuid`);
+      // The audit row carries counts and a digest of the justification, never its text (free text can hold personal data); the text lives on the case.
+      await new IdentityMergeService(t, this.options).audit(operatorUserId, 'identity_merge.rolled_back', caseId, { restored, justificationDigest: digestOf(reason).slice(0, 16), justificationLength: reason.length });
       return { restored };
     });
   }

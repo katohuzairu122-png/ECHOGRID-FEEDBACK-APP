@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DropOriginReservationCoordinator, type DropOriginPort } from './origin-reservation';
+import { AppError } from '../lib/errors';
+import { DropOriginReservationCoordinator, type DropOriginPort, type OriginFailureRecord } from './origin-reservation';
 
 const port = (over: Partial<DropOriginPort> = {}): DropOriginPort => ({
   kind: 'tcsa_offer',
@@ -45,5 +46,38 @@ describe('Drop origin reservation coordinator', () => {
 
   it('refuses two ports for one origin kind', () => {
     expect(() => new DropOriginReservationCoordinator([port(), port()], { enabled: true })).toThrow(/Duplicate/);
+  });
+
+  describe('HFR-12-R01E operational logging (privacy-safe, still fail closed)', () => {
+    const CUSTOMER = '3b9f7d52-1a6c-4c0e-9d11-aaaaaaaaaaaa';
+    const REFERENCE = '7c1d2e90-5f3b-4d8a-8e47-bbbbbbbbbbbb';
+    const run = async (p: DropOriginPort, log: (r: OriginFailureRecord) => void) =>
+      new DropOriginReservationCoordinator([p], { enabled: true, log }).reserve({ kind: 'tcsa_offer', reference: REFERENCE }, CUSTOMER);
+
+    it('records the kind, stage, error class, machine code and a digest, and never the customer, reference or message', async () => {
+      const records: OriginFailureRecord[] = [];
+      const secret = 'postgres://user:hunter2@host/db proof=abc123 +15551234567 jane@example.test';
+      const r = await run(port({ reserve: vi.fn(async () => { throw new AppError(secret, 500, 'ORIGIN_FAILED'); }) }), (x) => records.push(x));
+      expect(r).toMatchObject({ mode: 'redirect', reserved: false, promise: 'none' }); // still fail closed
+      expect(records).toEqual([{ event: 'drops.origin_reservation_failed', originKind: 'tcsa_offer', stage: 'reserve', errorName: 'AppError', errorCode: 'ORIGIN_FAILED', referenceDigest: expect.stringMatching(/^[0-9a-f]{12}$/) }]);
+      const text = JSON.stringify(records);
+      for (const forbidden of [CUSTOMER, REFERENCE, 'hunter2', 'abc123', '+1555', 'jane@', 'postgres://']) expect(text).not.toContain(forbidden);
+    });
+
+    it('labels an availability failure and an ambiguous answer, and tolerates non-Error throws and a failing logger', async () => {
+      const records: OriginFailureRecord[] = [];
+      await run(port({ availability: vi.fn(async () => { throw 'plain string'; }) }), (x) => records.push(x));
+      await run(port({ reserve: vi.fn(async () => ({ status: 'reserved' as const, reservationRef: '', expiresAt: null })) }), (x) => records.push(x));
+      expect(records.map((x) => [x.stage, x.errorName, x.errorCode])).toEqual([['availability', 'NonError', null], ['ambiguous_answer', 'NonError', null]]);
+      const r = await run(port({ reserve: vi.fn(async () => { throw new Error('x'); }) }), () => { throw new Error('logger down'); });
+      expect(r).toMatchObject({ mode: 'redirect', reserved: false }); // a broken logger never changes the outcome
+    });
+
+    it('logs nothing for a normal sold-out or a successful reservation', async () => {
+      const records: OriginFailureRecord[] = [];
+      await run(port({ availability: vi.fn(async () => ({ open: false as const, reason: 'sold_out' as const })) }), (x) => records.push(x));
+      await run(port(), (x) => records.push(x));
+      expect(records).toEqual([]);
+    });
   });
 });

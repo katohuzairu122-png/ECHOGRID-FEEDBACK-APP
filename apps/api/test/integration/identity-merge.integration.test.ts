@@ -3,7 +3,7 @@ import { Client } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildDb } from '../../src/db/client';
 import { createRepositories } from '../../src/repositories';
-import { IdentityMergeService, MOVABLE_CUSTOMER_TABLES, type OperatorStepUpVerifier } from '../../src/customer-relationships/identity-merge.service';
+import { IdentityMergeService, MFA_MAX_AGE_MINUTES, MOVABLE_CUSTOMER_TABLES, PROOF_MAX_AGE_MINUTES, type OperatorAuthorizer, type OperatorStepUpVerifier } from '../../src/customer-relationships/identity-merge.service';
 
 /**
  * HFR-12F: operator-assisted identity reconciliation, ISOLATED implementation, on a disposable database. Proves ownership proofs from BOTH holders, operator
@@ -13,11 +13,20 @@ import { IdentityMergeService, MOVABLE_CUSTOMER_TABLES, type OperatorStepUpVerif
 describe.skipIf(!process.env.DATABASE_URL)('identity merge cases (integration, disposable database)', () => {
   const run = randomUUID().slice(0, 8);
   let db: Client; let ops: ReturnType<typeof createRepositories>;
+  const extra: Client[] = [];
   let operator = ''; let approver = ''; let other = '';
   const open = { IDENTITY_MERGE_EXECUTION_ENABLED: 'true' };
-  const mfa: OperatorStepUpVerifier = { verify: async () => ({ verifiedAt: new Date() }) };
-  const service = (o: { env?: object; stepUp?: OperatorStepUpVerifier; now?: () => Date } = {}) =>
-    new IdentityMergeService(buildDb(db), { env: o.env ?? open, ...(o.stepUp !== undefined ? { stepUp: o.stepUp } : { stepUp: mfa }), ...(o.now ? { now: o.now } : {}) });
+  const mfaAt = (d: Date): OperatorStepUpVerifier => ({ verify: async () => ({ verifiedAt: d }) });
+  const allow: OperatorAuthorizer = { can: async () => true };
+  const newClient = async () => { const c = new Client({ connectionString: process.env.DATABASE_URL }); await c.connect(); extra.push(c); return c; };
+  const service = (o: { env?: object; stepUp?: OperatorStepUpVerifier | null; authorizer?: OperatorAuthorizer | null; now?: () => Date; client?: Client } = {}) => {
+    const now = o.now ?? (() => new Date());
+    return new IdentityMergeService(buildDb(o.client ?? db), {
+      env: o.env ?? open, now,
+      ...(o.stepUp === null ? {} : { stepUp: o.stepUp ?? { verify: async () => ({ verifiedAt: now() }) } }),
+      ...(o.authorizer === null ? {} : { authorizer: o.authorizer ?? allow }),
+    });
+  };
   const hex = () => randomBytes(32).toString('hex');
   const n = async (sql: string, v: unknown[]) => Number((await db.query(sql, v)).rows[0].n);
 
@@ -32,6 +41,9 @@ describe.skipIf(!process.env.DATABASE_URL)('identity merge cases (integration, d
   const proof = async (cid: string, ageMinutes = 1, purpose = 'email_recovery') => (await db.query(
     `INSERT INTO customer_auth_challenges (customer_id, purpose, subject_digest, proof_digest, created_at, expires_at, consumed_at) VALUES ($1,$2,$3,$4, now() - ($5 || ' minutes')::interval - interval '5 minutes', now() + interval '1 hour', now() - ($5 || ' minutes')::interval) RETURNING id`,
     [cid, purpose, hex(), hex(), String(ageMinutes)])).rows[0].id as string;
+  const proofAt = async (cid: string, consumedAt: Date, purpose = 'email_recovery') => (await db.query(
+    `INSERT INTO customer_auth_challenges (customer_id, purpose, subject_digest, proof_digest, created_at, expires_at, consumed_at) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id`,
+    [cid, purpose, hex(), hex(), new Date(consumedAt.getTime() - 5 * 60_000), new Date(consumedAt.getTime() + 3_600_000), consumedAt])).rows[0].id as string;
   /** A retired phone-only record (no credentials) with one business relationship, and a registered survivor with another. */
   const pair = async () => {
     const survivor = await customer('s'); const retired = await customer('r');
@@ -57,32 +69,40 @@ describe.skipIf(!process.env.DATABASE_URL)('identity merge cases (integration, d
     const mk = async (x: string) => (await ops.users.create({ email: `merge-${x}-${run}@example.test`, fullName: x, passwordHash: 'x', status: 'active' })).id;
     operator = await mk('operator'); approver = await mk('approver'); other = await mk('other');
   });
-  afterAll(async () => { await db.end(); });
+  afterAll(async () => { await Promise.all(extra.map((c) => c.end())); await db.end(); });
 
-  it('the full flow: proofs of both holders, operator MFA, a second approver, execution, an exact rollback; nothing deleted, no balance changed', async () => {
+  const owner = (id: string) => String(id);
+  const snapshotOf = async (id: string) => (await db.query('select * from identity_merge_cases where id = $1', [id])).rows[0];
+  const customerOf = async (table: string, id: string) => (await db.query(`select customer_id from ${table} where id = $1`, [id])).rows[0].customer_id as string;
+
+  it('the full flow: proofs of both holders, operator MFA, a second approver, a third executor, execution, then an exact governed rollback; nothing deleted, no balance changed', async () => {
     const p = await pair();
     const { c } = await readyCase(p);
     const before = { customers: await n('select count(*)::int as n from customers', []), points: await n('select coalesce(sum(points),0)::int as n from loyalty_accounts where customer_id in ($1,$2)', [p.survivor, p.retired]) };
     const out = await service().execute(other, c.id);
     expect(out.moved).toMatchObject({ business_customer_memberships: 1, loyalty_accounts: 1 });
-    // The relationship now belongs to the survivor, with its history and balance; the survivor's own rows are untouched.
-    expect((await db.query('select customer_id from business_customer_memberships where id = $1', [p.move.membership])).rows[0].customer_id).toBe(p.survivor);
+    expect(await customerOf('business_customer_memberships', p.move.membership)).toBe(p.survivor);
     expect((await db.query('select customer_id, points from loyalty_accounts where id = $1', [p.move.account])).rows[0]).toMatchObject({ customer_id: p.survivor, points: 40 });
     expect(await n('select count(*)::int as n from loyalty_accounts where customer_id = $1', [p.survivor])).toBe(2);
-    expect(await n('select count(*)::int as n from loyalty_accounts where customer_id = $1', [p.retired])).toBe(0);
-    expect(await n('select count(*)::int as n from customers', [])).toBe(before.customers);   // nothing deleted
-    expect(await n('select coalesce(sum(points),0)::int as n from loyalty_accounts where customer_id in ($1,$2)', [p.survivor, p.retired])).toBe(before.points); // no balance changed
+    expect(await n('select count(*)::int as n from customers', [])).toBe(before.customers);
+    expect(await n('select coalesce(sum(points),0)::int as n from loyalty_accounts where customer_id in ($1,$2)', [p.survivor, p.retired])).toBe(before.points);
+    const row = await snapshotOf(c.id);
+    expect([row.proposed_by_user_id, row.approved_by_user_id, row.executed_by_user_id].map(owner)).toEqual([operator, approver, other]);
     const audit = (await db.query("select action from audit_log where entity_type = 'identity_merge_case' and entity_id = $1 order by created_at", [c.id])).rows.map((r: { action: string }) => r.action);
     expect(audit).toEqual(expect.arrayContaining(['identity_merge.proposed', 'identity_merge.proof_survivor', 'identity_merge.proof_retired', 'identity_merge.operator_mfa', 'identity_merge.approved', 'identity_merge.executed']));
-    expect(JSON.stringify((await db.query("select metadata from audit_log where entity_id = $1", [c.id])).rows)).not.toMatch(/\+1533|@example/);
 
-    const back = await service().rollback(other, c.id);
+    const back = await service().rollback(operator, c.id, 'Wrong customer matched at the counter; restoring the original records');
     expect(back.restored).toMatchObject({ business_customer_memberships: 1, loyalty_accounts: 1 });
-    expect((await db.query('select customer_id from business_customer_memberships where id = $1', [p.move.membership])).rows[0].customer_id).toBe(p.retired);
-    expect((await db.query('select customer_id from loyalty_accounts where id = $1', [p.move.account])).rows[0].customer_id).toBe(p.retired);
-    expect((await db.query('select customer_id from loyalty_accounts where id = $1', [p.keep.account])).rows[0].customer_id).toBe(p.survivor);
-    expect((await db.query('select status from identity_merge_cases where id = $1', [c.id])).rows[0].status).toBe('rolled_back');
-    await expect(service().rollback(other, c.id)).rejects.toMatchObject({ code: 'CASE_STATE' });
+    expect(await customerOf('business_customer_memberships', p.move.membership)).toBe(p.retired);
+    expect(await customerOf('loyalty_accounts', p.move.account)).toBe(p.retired);
+    expect(await customerOf('loyalty_accounts', p.keep.account)).toBe(p.survivor);
+    expect((await db.query('select points from loyalty_accounts where id = $1', [p.move.account])).rows[0].points).toBe(40);
+    expect(await n('select count(*)::int as n from customers', [])).toBe(before.customers);
+    const done = await snapshotOf(c.id);
+    expect(done).toMatchObject({ status: 'rolled_back', rolled_back_by_user_id: operator, rollback_mfa_verified_by_user_id: operator });
+    const all = JSON.stringify((await db.query('select metadata from audit_log where entity_id = $1', [c.id])).rows);
+    expect(all).not.toMatch(/\+1533|@example|Wrong customer/); // no phone, email or justification text in the audit trail
+    expect(all).toMatch(/justificationDigest/);
   });
 
   it('execution is closed unless the control is on, and in every deployed environment even when it is', async () => {
@@ -96,39 +116,210 @@ describe.skipIf(!process.env.DATABASE_URL)('identity merge cases (integration, d
   it('without an MFA facility (production wiring) a step-up is unavailable; a failed verification records nothing', async () => {
     const p = await pair(); const s = service();
     const c = await s.propose(operator, p.survivor, p.retired, 'Duplicate phone-only record created at the counter');
-    const noFacility = new IdentityMergeService(buildDb(db), { env: open });
-    await expect(noFacility.recordOperatorStepUp(operator, c.id)).rejects.toMatchObject({ code: 'MFA_UNAVAILABLE' });
-    await expect(service({ stepUp: { verify: async () => null } }).recordOperatorStepUp(operator, c.id)).rejects.toMatchObject({ code: 'MFA_REQUIRED' });
-    expect((await db.query('select mfa_verified_at from identity_merge_cases where id = $1', [c.id])).rows[0].mfa_verified_at).toBeNull();
+    await expect(service({ stepUp: null }).recordOperatorStepUp(other, c.id)).rejects.toMatchObject({ code: 'MFA_UNAVAILABLE' });
+    await expect(service({ stepUp: { verify: async () => null } }).recordOperatorStepUp(other, c.id)).rejects.toMatchObject({ code: 'MFA_REQUIRED' });
+    expect((await snapshotOf(c.id)).mfa_verified_at).toBeNull();
   });
 
-  it('separation of duties: the proposer cannot approve (service and database), the approver cannot execute, MFA must be the executor\'s own', async () => {
-    const p = await pair(); const s = service();
-    const c = await s.propose(operator, p.survivor, p.retired, 'Duplicate phone-only record created at the counter');
-    const digest = String((await db.query('select plan_digest from identity_merge_cases where id = $1', [c.id])).rows[0].plan_digest);
-    await expect(s.approve(operator, c.id, digest)).rejects.toMatchObject({ code: 'APPROVER_MUST_DIFFER' });
-    await expect(db.query("update identity_merge_cases set status='approved', approved_by_user_id = proposed_by_user_id, approved_at = now() where id = $1", [c.id])).rejects.toThrow(/approver_differs/);
-    await expect(s.approve(approver, c.id, 'f'.repeat(64))).rejects.toMatchObject({ code: 'PLAN_CHANGED' });
-    await s.recordOwnershipProof(operator, c.id, 'survivor', await proof(p.survivor)); await s.recordOwnershipProof(operator, c.id, 'retired', await proof(p.retired));
-    await s.recordOperatorStepUp(operator, c.id); await s.approve(approver, c.id, digest);
-    await expect(s.execute(approver, c.id)).rejects.toMatchObject({ code: expect.stringMatching(/MFA_REQUIRED|APPROVER_MUST_DIFFER/) });
-    await expect(s.execute(other, c.id)).rejects.toMatchObject({ code: 'MFA_REQUIRED' }); // the MFA was verified for the OPERATOR, not for this executor
-    expect(await n('select count(*)::int as n from loyalty_accounts where customer_id = $1', [p.retired])).toBe(1);
+  describe('R01A separation of duties: every prohibited combination', () => {
+    it('proposer cannot approve, cannot be the executing operator, and the approver cannot be the executing operator (service level)', async () => {
+      const p = await pair(); const s = service();
+      const c = await s.propose(operator, p.survivor, p.retired, 'Duplicate phone-only record created at the counter');
+      const digest = String((await snapshotOf(c.id)).plan_digest);
+      await expect(s.approve(operator, c.id, digest)).rejects.toMatchObject({ code: 'APPROVER_MUST_DIFFER' });                  // proposer = approver
+      await expect(s.recordOperatorStepUp(operator, c.id)).rejects.toMatchObject({ code: 'SEPARATION_OF_DUTIES' });               // proposer = executor
+      await s.recordOperatorStepUp(approver, c.id);                                                                                // the approver completes the step-up first ...
+      await expect(s.approve(approver, c.id, digest)).rejects.toMatchObject({ code: 'SEPARATION_OF_DUTIES' });                    // ... so they can no longer approve (approver = executor)
+      await s.recordOperatorStepUp(other, c.id); await s.approve(approver, c.id, digest);                                         // a third person takes over as executor
+      await expect(s.recordOperatorStepUp(approver, c.id)).rejects.toMatchObject({ code: 'SEPARATION_OF_DUTIES' });               // approved: approver cannot step up either
+      expect((await snapshotOf(c.id)).mfa_verified_by_user_id).toBe(other);
+    });
+
+    it('execution itself refuses the proposer and the approver even when their MFA was recorded by tampering outside the service', async () => {
+      for (const [who, label] of [[operator, 'proposer'], [approver, 'approver']] as const) {
+        const p = await pair(); const { c } = await readyCase(p);
+        await db.query('update identity_merge_cases set mfa_verified_by_user_id = $2, mfa_verified_at = now() where id = $1', [c.id, who]);
+        await expect(service().execute(who, c.id), label).rejects.toMatchObject({ code: 'EXECUTOR_MUST_DIFFER' });
+        expect(await n('select count(*)::int as n from loyalty_accounts where customer_id = $1', [p.retired])).toBe(1);
+      }
+    });
+
+    it('the database refuses what the service already refuses: approver = proposer, executor = proposer, executor = approver, an executor without their own MFA', async () => {
+      const p = await pair(); const { c } = await readyCase(p);
+      await expect(db.query('update identity_merge_cases set approved_by_user_id = proposed_by_user_id where id = $1', [c.id])).rejects.toThrow(/approver_differs/);
+      await expect(db.query('update identity_merge_cases set executed_by_user_id = proposed_by_user_id where id = $1', [c.id])).rejects.toThrow(/executor_distinct/);
+      await expect(db.query('update identity_merge_cases set executed_by_user_id = approved_by_user_id where id = $1', [c.id])).rejects.toThrow(/executor_distinct/);
+      // An 'executed' row whose executor is not the MFA-verified operator is impossible, even with every other piece of evidence present.
+      await expect(db.query(`update identity_merge_cases set status = 'executed', executed_by_user_id = $2, executed_at = now(), rollback_snapshot = '{}'::jsonb, rollback_expires_at = now() + interval '1 day'
+        where id = $1`, [c.id, approver === (await snapshotOf(c.id)).approved_by_user_id ? operator : approver])).rejects.toThrow(/identity_merge_cases_/);
+      expect((await snapshotOf(c.id)).status).toBe('approved');
+    });
+  });
+
+  describe('R01B proof and MFA freshness inside the execution transaction', () => {
+    const T = new Date('2031-03-01T12:00:00.000Z');
+    const min = (m: number, ms = 0) => new Date(T.getTime() + m * 60_000 + ms);
+    /** A case approved with proofs consumed at `proofAt` and operator MFA verified at `mfaAtTime`; executed (or refused) at T. */
+    const prepared = async (proofAtTime: Date, mfaTime: Date) => {
+      const p = await pair(); const s = service({ now: () => new Date(Math.max(proofAtTime.getTime(), mfaTime.getTime()) + 1) });
+      const c = await s.propose(operator, p.survivor, p.retired, 'Duplicate phone-only record created at the counter');
+      const rec = service({ now: () => new Date(proofAtTime.getTime() + 1_000) });
+      await rec.recordOwnershipProof(operator, c.id, 'survivor', await proofAt(p.survivor, proofAtTime));
+      await rec.recordOwnershipProof(operator, c.id, 'retired', await proofAt(p.retired, proofAtTime));
+      await service({ now: () => mfaTime, stepUp: mfaAt(mfaTime) }).recordOperatorStepUp(other, c.id);
+      await s.approve(approver, c.id, String((await snapshotOf(c.id)).plan_digest));
+      return { p, c };
+    };
+    const exec = (id: string, at: Date, client?: Client) => service({ now: () => at, ...(client ? { client } : {}) }).execute(other, id);
+
+    it(`MFA exactly ${MFA_MAX_AGE_MINUTES} minutes old is accepted; one millisecond older is expired; a verification from the future is refused`, async () => {
+      const ok = await prepared(min(-1), min(-MFA_MAX_AGE_MINUTES));
+      await expect(exec(ok.c.id, T)).resolves.toMatchObject({ moved: expect.anything() });
+      const stale = await prepared(min(-1), min(-MFA_MAX_AGE_MINUTES, -1));
+      await expect(exec(stale.c.id, T)).rejects.toMatchObject({ code: 'MFA_EXPIRED' });
+      const future = await prepared(min(-1), min(0, 1));
+      await expect(exec(future.c.id, T)).rejects.toMatchObject({ code: 'MFA_EXPIRED' });
+      expect(await n('select count(*)::int as n from loyalty_accounts where customer_id = $1', [stale.p.retired])).toBe(1);
+      expect((await snapshotOf(stale.c.id)).status).toBe('approved');
+    });
+
+    it(`an ownership proof exactly ${PROOF_MAX_AGE_MINUTES} minutes old is accepted; one millisecond older is expired, for either holder`, async () => {
+      const ok = await prepared(min(-PROOF_MAX_AGE_MINUTES), min(-1));
+      await expect(exec(ok.c.id, T)).resolves.toMatchObject({ moved: expect.anything() });
+      const stale = await prepared(min(-PROOF_MAX_AGE_MINUTES, -1), min(-1));
+      await expect(exec(stale.c.id, T)).rejects.toMatchObject({ code: 'PROOF_EXPIRED' });
+      // One fresh and one stale proof is still expired: re-prove only the survivor.
+      const mixed = await prepared(min(-PROOF_MAX_AGE_MINUTES, -1), min(-1));
+      await service({ now: () => min(-1) }).recordOwnershipProof(operator, mixed.c.id, 'survivor', await proofAt(mixed.p.survivor, min(-2)));
+      await expect(exec(mixed.c.id, T)).rejects.toMatchObject({ code: 'PROOF_EXPIRED' });
+      expect(await n('select count(*)::int as n from loyalty_accounts where customer_id = $1', [stale.p.retired])).toBe(1);
+    });
+
+    it('a proof that was swapped for another customer\'s or another purpose after recording is refused at execution', async () => {
+      const { p, c } = await prepared(min(-2), min(-1));
+      const foreign = await proofAt(p.survivor, min(-2));                       // belongs to the SURVIVOR, not the retired holder
+      await db.query('update identity_merge_cases set retired_proof_challenge_id = $2 where id = $1', [c.id, foreign]);
+      await expect(exec(c.id, T)).rejects.toMatchObject({ code: 'PROOF_EXPIRED' });
+      const wrongPurpose = await proofAt(p.retired, min(-2), 'email_registration');
+      await db.query('update identity_merge_cases set retired_proof_challenge_id = $2 where id = $1', [c.id, wrongPurpose]);
+      await expect(exec(c.id, T)).rejects.toMatchObject({ code: 'PROOF_EXPIRED' });
+    });
+
+    it('expired evidence must be renewed (new proofs and a new step-up), after which the same approved case executes', async () => {
+      const { p, c } = await prepared(min(-40), min(-40));
+      await expect(exec(c.id, T)).rejects.toMatchObject({ code: 'MFA_EXPIRED' });
+      const renew = service({ now: () => min(-1) });
+      await renew.recordOwnershipProof(operator, c.id, 'survivor', await proofAt(p.survivor, min(-2)));
+      await renew.recordOwnershipProof(operator, c.id, 'retired', await proofAt(p.retired, min(-2)));
+      await expect(exec(c.id, T)).rejects.toMatchObject({ code: 'MFA_EXPIRED' });          // proofs renewed, MFA still old
+      await service({ now: () => min(-1), stepUp: mfaAt(min(-1)) }).recordOperatorStepUp(other, c.id);
+      await expect(exec(c.id, T)).resolves.toMatchObject({ moved: expect.anything() });
+    });
+
+    it('two executions of one approved case at the same instant: exactly one runs, the other is refused, rows move once', async () => {
+      const { p, c } = await prepared(min(-1), min(-1));
+      const [c1, c2] = [await newClient(), await newClient()];
+      const results = await Promise.allSettled([exec(c.id, T, c1), exec(c.id, T, c2)]);
+      expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+      const lost = results.find((r) => r.status === 'rejected') as PromiseRejectedResult;
+      expect(lost.reason).toMatchObject({ code: 'CASE_STATE' });
+      expect(await n('select count(*)::int as n from loyalty_accounts where customer_id = $1', [p.survivor])).toBe(2);
+      expect(await n("select count(*)::int as n from audit_log where entity_id = $1 and action = 'identity_merge.executed'", [c.id])).toBe(1);
+    });
+  });
+
+  describe('R01C governed emergency rollback (available while new execution is closed)', () => {
+    const executed = async () => { const p = await pair(); const { c } = await readyCase(p); await service().execute(other, c.id); return { p, c }; };
+    const JUSTIFICATION = 'Operator matched the wrong customer; restoring the original records';
+    const closed = { ENVIRONMENT: 'production', IDENTITY_MERGE_EXECUTION_ENABLED: 'true' };
+
+    it('rolls back while execution is refused in production, with permission, fresh MFA and a recorded justification', async () => {
+      const { p, c } = await executed();
+      await expect(service({ env: closed }).execute(other, c.id)).rejects.toMatchObject({ code: 'IDENTITY_MERGE_CLOSED' });   // new execution is closed ...
+      await expect(service({ env: closed }).rollback(operator, c.id, JUSTIFICATION)).resolves.toMatchObject({ restored: { loyalty_accounts: 1 } }); // ... rollback is not
+      const row = await snapshotOf(c.id);
+      expect(row).toMatchObject({ status: 'rolled_back', rollback_justification: JUSTIFICATION });
+      expect(await customerOf('loyalty_accounts', p.move.account)).toBe(p.retired);
+      expect(await n('select count(*)::int as n from customers where id in ($1,$2)', [p.survivor, p.retired])).toBe(2);
+    });
+
+    it('is refused without permission, without a facility, with failed or stale MFA, or without a justification; nothing changes', async () => {
+      const { p, c } = await executed();
+      const stale = new Date(Date.now() - (MFA_MAX_AGE_MINUTES * 60_000 + 1_000));
+      const cases: Array<[string, Promise<unknown>, string]> = [
+        ['no authorizer', service({ authorizer: null }).rollback(operator, c.id, JUSTIFICATION), 'PERMISSION_DENIED'],
+        ['not permitted', service({ authorizer: { can: async () => false } }).rollback(operator, c.id, JUSTIFICATION), 'PERMISSION_DENIED'],
+        ['no MFA facility', service({ stepUp: null }).rollback(operator, c.id, JUSTIFICATION), 'MFA_UNAVAILABLE'],
+        ['MFA failed', service({ stepUp: { verify: async () => null } }).rollback(operator, c.id, JUSTIFICATION), 'MFA_REQUIRED'],
+        ['MFA stale', service({ stepUp: mfaAt(stale) }).rollback(operator, c.id, JUSTIFICATION), 'MFA_EXPIRED'],
+        ['no justification', service().rollback(operator, c.id, ''), 'VALIDATION_ERROR'],
+        ['short justification', service().rollback(operator, c.id, 'oops'), 'VALIDATION_ERROR'],
+        ['unknown case', service().rollback(operator, randomUUID(), JUSTIFICATION), 'NOT_FOUND'],
+      ];
+      for (const [label, attempt, code] of cases) await expect(attempt, label).rejects.toMatchObject({ code });
+      expect(await customerOf('loyalty_accounts', p.move.account)).toBe(p.survivor);
+      expect((await snapshotOf(c.id)).status).toBe('executed');
+    });
+
+    it('a duplicate rollback (sequential or concurrent) is refused; only an executed case inside its window can be rolled back', async () => {
+      const { c } = await executed();
+      const [c1, c2] = [await newClient(), await newClient()];
+      const results = await Promise.allSettled([service({ client: c1 }).rollback(operator, c.id, JUSTIFICATION), service({ client: c2 }).rollback(other, c.id, JUSTIFICATION)]);
+      expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+      expect((results.find((r) => r.status === 'rejected') as PromiseRejectedResult).reason).toMatchObject({ code: 'CASE_STATE' });
+      await expect(service().rollback(operator, c.id, JUSTIFICATION)).rejects.toMatchObject({ code: 'CASE_STATE' });
+      const unexecuted = await readyCase(await pair());
+      await expect(service().rollback(operator, unexecuted.c.id, JUSTIFICATION)).rejects.toMatchObject({ code: 'CASE_STATE' });
+      const late = await executed();
+      const later = () => new Date(Date.now() + 31 * 86_400_000);
+      await expect(service({ now: later, stepUp: mfaAt(later()) }).rollback(operator, late.c.id, JUSTIFICATION)).rejects.toMatchObject({ code: 'ROLLBACK_WINDOW_CLOSED' });
+    });
+
+    it('is never destructive: a moved record that changed, or activity under the merged account, refuses the rollback and nothing is altered', async () => {
+      const changed = await executed();
+      const third = await customer('t');
+      await db.query('update loyalty_accounts set customer_id = $2 where id = $1', [changed.p.move.account, third]);               // simulate drift after the merge
+      await expect(service().rollback(operator, changed.c.id, JUSTIFICATION)).rejects.toMatchObject({ code: 'ROLLBACK_CONFLICT' });
+      expect(await customerOf('business_customer_memberships', changed.p.move.membership)).toBe(changed.p.survivor);
+
+      const active = await executed();
+      await db.query(`insert into loyalty_purchase_events (business_id, customer_id, membership_id, loyalty_account_id, idempotency_key, qualifying_amount)
+        select business_id, customer_id, membership_id, id, $2, 5 from loyalty_accounts where id = $1`, [active.p.move.account, `post-merge-${randomUUID()}`]);
+      await expect(service().rollback(operator, active.c.id, JUSTIFICATION)).rejects.toMatchObject({ code: 'ROLLBACK_CONFLICT' });
+      expect(await customerOf('loyalty_accounts', active.p.move.account)).toBe(active.p.survivor);
+      expect((await db.query('select points from loyalty_accounts where id = $1', [active.p.move.account])).rows[0].points).toBe(40);
+      expect((await snapshotOf(active.c.id)).status).toBe('executed');
+    });
+
+    it('the case is final evidence: it cannot be deleted, edited after rollback, or have its executed evidence changed', async () => {
+      const { c } = await executed();
+      await expect(db.query("update identity_merge_cases set reason = 'a different reason entirely' where id = $1", [c.id])).rejects.toThrow(/only be rolled back/);
+      // Even the one permitted transition cannot rewrite the executed evidence on the way.
+      await expect(db.query("update identity_merge_cases set status = 'rolled_back', reason = 'a different reason entirely', rolled_back_by_user_id = $2, rolled_back_at = now(), rollback_justification = 'long enough justification', rollback_mfa_verified_at = now(), rollback_mfa_verified_by_user_id = $2 where id = $1", [c.id, operator])).rejects.toThrow(/executed evidence is immutable/);
+      await expect(db.query("update identity_merge_cases set status = 'approved' where id = $1", [c.id])).rejects.toThrow(/only be rolled back/);
+      await expect(db.query('delete from identity_merge_cases where id = $1', [c.id])).rejects.toThrow(/never deleted/);
+      await service().rollback(operator, c.id, JUSTIFICATION);
+      await expect(db.query("update identity_merge_cases set rollback_justification = 'rewritten history' where id = $1", [c.id])).rejects.toThrow(/final/);
+      await expect(db.query('delete from identity_merge_cases where id = $1', [c.id])).rejects.toThrow(/never deleted/);
+      await expect(db.query("update audit_log set action = 'x' where entity_id = $1", [c.id])).rejects.toThrow();
+      // The database also refuses a rolled-back row without its rollback evidence.
+      const bare = await executed();
+      await expect(db.query("update identity_merge_cases set status = 'rolled_back', rolled_back_by_user_id = $2, rolled_back_at = now() where id = $1", [bare.c.id, operator])).rejects.toThrow(/rollback_evidence/);
+    });
   });
 
   it('ownership proofs: both are required, wrong-customer, stale, wrong-purpose and reused proofs are refused, and the database refuses an executed case without evidence', async () => {
     const p = await pair(); const s = service();
     const c = await s.propose(operator, p.survivor, p.retired, 'Duplicate phone-only record created at the counter');
-    await expect(s.recordOwnershipProof(operator, c.id, 'survivor', await proof(p.retired))).rejects.toMatchObject({ code: 'PROOF_REJECTED' });    // someone else's proof
-    await expect(s.recordOwnershipProof(operator, c.id, 'survivor', await proof(p.survivor, 120))).rejects.toMatchObject({ code: 'PROOF_REJECTED' }); // stale
+    await expect(s.recordOwnershipProof(operator, c.id, 'survivor', await proof(p.retired))).rejects.toMatchObject({ code: 'PROOF_REJECTED' });
+    await expect(s.recordOwnershipProof(operator, c.id, 'survivor', await proof(p.survivor, 120))).rejects.toMatchObject({ code: 'PROOF_REJECTED' });
     await expect(s.recordOwnershipProof(operator, c.id, 'survivor', await proof(p.survivor, 1, 'email_registration'))).rejects.toMatchObject({ code: 'PROOF_REJECTED' });
     const good = await proof(p.survivor);
     await s.recordOwnershipProof(operator, c.id, 'survivor', good);
     const other2 = await pair(); const c2 = await s.propose(operator, other2.survivor, other2.retired, 'Duplicate phone-only record created at the counter');
     await expect(s.recordOwnershipProof(operator, c2.id, 'survivor', good)).rejects.toMatchObject({ code: expect.stringMatching(/PROOF_REJECTED|PROOF_REUSED/) });
-    // Approved without the retired holder's proof: execution refuses.
-    const digest = String((await db.query('select plan_digest from identity_merge_cases where id = $1', [c.id])).rows[0].plan_digest);
-    await s.recordOperatorStepUp(operator, c.id); await s.approve(approver, c.id, digest);
+    const digest = String((await snapshotOf(c.id)).plan_digest);
+    await s.recordOperatorStepUp(other, c.id); await s.approve(approver, c.id, digest);
     await expect(s.execute(other, c.id)).rejects.toMatchObject({ code: 'PROOF_REQUIRED' });
     await expect(db.query("update identity_merge_cases set status = 'executed' where id = $1", [c.id])).rejects.toThrow(/executed_evidence/);
   });
@@ -142,8 +333,6 @@ describe.skipIf(!process.env.DATABASE_URL)('identity merge cases (integration, d
     const history = await pair();
     await db.query("INSERT INTO customer_deletion_requests (customer_id, status, requested_at, scheduled_for) VALUES ($1,'pending', now(), now() + interval '30 days')", [history.retired]);
     await expect(s.propose(operator, history.survivor, history.retired, 'Duplicate phone-only record created at the counter')).rejects.toMatchObject({ message: expect.stringContaining('retired_deletion_pending') });
-    const ref = await pair();
-    await db.query("INSERT INTO notification_preferences (customer_id) VALUES ($1)", [ref.retired]).catch(async () => { await db.query("INSERT INTO customer_sessions (customer_id, token_hash, expires_at) VALUES ($1,$2, now() + interval '1 day')", [ref.retired, hex()]).catch(() => undefined); });
     const same = await pair();
     await expect(s.propose(operator, same.survivor, same.survivor, 'Duplicate phone-only record created at the counter')).rejects.toThrow('INVALID_PAIR');
     await expect(s.propose(operator, same.survivor, same.retired, 'short')).rejects.toMatchObject({ code: 'VALIDATION_ERROR' });
@@ -155,13 +344,13 @@ describe.skipIf(!process.env.DATABASE_URL)('identity merge cases (integration, d
     await expect(s.propose(operator, p.survivor, p.retired, 'Duplicate phone-only record created at the counter')).rejects.toMatchObject({ code: 'MERGE_CASE_OPEN' });
     await s.cancel(operator, first.id);
     const { c } = await readyCase(p);
-    await membership(p.retired, await business('late'), 5);                      // the retired record gains a relationship AFTER approval
+    await membership(p.retired, await business('late'), 5);
     await expect(service().execute(other, c.id)).rejects.toMatchObject({ code: 'PLAN_CHANGED' });
 
     const q = await pair(); const ready = await readyCase(q);
     await service().execute(other, ready.c.id);
     const later = () => new Date(Date.now() + 31 * 86_400_000);
-    await expect(service({ now: later }).rollback(other, ready.c.id)).rejects.toMatchObject({ code: 'ROLLBACK_WINDOW_CLOSED' });
+    await expect(service({ now: later, stepUp: mfaAt(later()) }).rollback(other, ready.c.id, 'Rolling back after the window to prove it is closed')).rejects.toMatchObject({ code: 'ROLLBACK_WINDOW_CLOSED' });
   });
 
   it('the movable list names real customer-owned tables and every one of them has an id and a customer foreign key', async () => {
