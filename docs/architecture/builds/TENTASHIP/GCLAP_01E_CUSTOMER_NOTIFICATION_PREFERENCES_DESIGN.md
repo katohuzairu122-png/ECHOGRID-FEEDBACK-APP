@@ -1,6 +1,6 @@
 # GCLAP-01E: customer notification preferences (design for Owner approval)
 
-Status: Owner approved the design with the recommendations for D1-D5 (instruction "Proceed with E1 using recommendations", 2026-12-25). Block E1 (schema, migration 0208, policy helper, inventory entry) is implemented and tested locally on a disposable database; it is not merged, not applied to staging or production, and changes no behaviour (no dispatch path calls the policy yet). E2 to E5 are not started. Roadmap reference: GCLAP-01 page 06.
+Status: Blocks E1 to E4 are implemented and tested locally (E1 schema and policy; E2 API; E3 enforcement at the business-campaign, Shuffle and Community senders; E4 preferences screen in Account settings with the approved D2 wording and the governed locale release). E5 acceptance evidence is local until hosted CI completes. Not merged, not applied to staging or production, nothing activated. Roadmap reference: GCLAP-01 page 06.
 
 ## 1. Finding
 

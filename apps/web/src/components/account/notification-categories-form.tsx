@@ -7,6 +7,8 @@ import { saveNotificationCategoriesAction, type NotificationCategoriesFormState 
 import { Button } from '@/components/ui';
 
 const initial: NotificationCategoriesFormState = {};
+/** A round, filled selector like the approved reference; the native checkbox stays underneath, so keyboard, focus and screen readers are unchanged. */
+const CHECK = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23052e24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>\")";
 
 /** GCLAP-01E (roadmap page 06). Required notifications are shown locked and are never submitted; the ten optional categories default to off. */
 export function NotificationCategoriesForm({ value }: { value: CustomerNotificationCategoriesDto }) {
@@ -45,7 +47,8 @@ export function NotificationCategoriesForm({ value }: { value: CustomerNotificat
                   type="checkbox"
                   name={category}
                   data-testid={`nc-${category}`}
-                  className="size-5 shrink-0 rounded-full accent-emerald-500"
+                  className="size-5 shrink-0 appearance-none rounded-full border-2 border-current/40 bg-center bg-no-repeat checked:border-emerald-500 checked:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
+                  style={checked[category] === true ? { backgroundImage: CHECK, backgroundSize: '70%' } : undefined}
                   checked={checked[category] === true}
                   onChange={(e) => setChecked((prev) => ({ ...prev, [category satisfies CustomerNotificationCategoryKey]: e.target.checked }))}
                 />
