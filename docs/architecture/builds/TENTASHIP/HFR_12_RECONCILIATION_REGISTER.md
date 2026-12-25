@@ -66,3 +66,17 @@ Isolated implementation, closed, no route: see `IDENTITY_RECONCILIATION_OPERATOR
 6. Staging activation of moderated Community publication (runbook: `HFR_12_COMMUNITY_STAGING_ACTIVATION_RUNBOOK.md`) and `deploy-staging`.
 7. Drops: approval to build the customer-facing Drops screens on top of the protocol, and any further origin kinds.
 8. Final public-release signature.
+
+## HFR-12-R01A-F: security hardening and post-merge reconciliation (follow-up PR)
+Start: main 28ca1836 (PR #1043 merged by the Owner). Nothing activated, deployed or applied to a shared database.
+| Stage | Result | Status |
+|---|---|---|
+| A separation of duties | Three distinct operators enforced in the service and by new database CHECK constraints (migration 0207; 0206 unchanged). Every prohibited combination tested. | implemented; tested |
+| B proof and MFA freshness | Re-validated inside the execution transaction; inclusive 30 / 15 minute boundaries; renewal path; concurrent execution tested. | implemented; tested |
+| C governed emergency rollback | Available while execution is closed; needs permission, fresh MFA, justification; refuses unauthorised, duplicate, concurrent, stale-window and conflicting rollbacks; evidence is final (trigger). Without an Owner-approved MFA facility and authorizer it is refused in production, as is execution. | implemented; tested |
+| D Drops capacity integrity | **Correction to the PR #1043 review: finding 4 was wrong.** The authoritative origin (`TicketService.claim`) caps ISSUED tickets in any state (`countIssued`), so a cancelled, expired or revoked ticket does NOT recover capacity. The pre-check already matched; it was a second copy of the rule. Now one function (`countIssuedTickets`) serves both the atomic claim and the availability check. Tested for claimed, active, expired and revoked, held-limit recovery, duplicate and last-unit races. | implemented; tested |
+| E observability | The coordinator logs one structured record per origin failure (kind, stage, error class, machine code, 12-character digest of the reference); never customer ids, references, messages or proofs; a failing logger changes nothing; still fails closed. | implemented; tested |
+| F acceptance | See the PR report: docs reconciled, 0206 byte-identical, 0207 additive and upgrade-tested on a rolled-back scratch schema, full chain migrates on a fresh PostgreSQL 16 database, hosted GitHub Actions run. Survey and feedback UAT defects re-checked (unit regressions plus hosted W4 survey acceptance). | see PR |
+
+Owner decisions still open (unchanged by this block): operator MFA facility and the `identity_merge:rollback` permission model; whether to authorise the merge flow at all; the 30-day window; promotion of 0204-0207 to production.
+

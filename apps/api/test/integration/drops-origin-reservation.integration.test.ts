@@ -97,4 +97,53 @@ describe.skipIf(!process.env.DATABASE_URL)('Drops origin reservation protocol (i
     expect(await (await coordinatorOnNewConnection()).reserve({ kind: 'external_site', reference: 'https://example.test' }, m)).toMatchObject({ mode: 'redirect', reserved: false, promise: 'none' });
     expect(await tickets(pub)).toBe(0);
   });
+
+  /** HFR-12-R01D: availability and the atomic claim use ONE capacity rule (`countIssuedTickets`): a unit is consumed when a ticket is issued, in ANY state. */
+  describe('capacity states agree between the availability check and the atomic claim', () => {
+    const setState = (pub: string, state: string) => admin.query("UPDATE tcsa_tickets SET state = $2, activated_at = CASE WHEN $2 = 'active' THEN now() ELSE activated_at END WHERE publication_id = $1", [pub, state]);
+
+    it.each(['claimed', 'active', 'expired', 'revoked'])('a ticket that is %s still consumes its unit: the next customer is told sold_out and nothing is issued', async (state) => {
+      const pub = await offer(1, 1, { starts: Date.now() - day, ends: Date.now() + 30 * day });
+      const first = await member(); const second = await member();
+      expect(await (await coordinatorOnNewConnection()).reserve({ kind: 'tcsa_offer', reference: pub }, first)).toMatchObject({ mode: 'reserved' });
+      await setState(pub, state);
+      const port = new TcsaDropOriginPort(buildDb(await connect()));
+      expect(await port.availability(pub, second)).toEqual({ open: false, reason: 'sold_out' });
+      expect(await (await coordinatorOnNewConnection()).reserve({ kind: 'tcsa_offer', reference: pub }, second)).toEqual({ mode: 'unavailable', reserved: false, reason: 'sold_out' });
+      expect(await tickets(pub)).toBe(1);
+    });
+
+    it('cancelling (deleting nothing) does not recover capacity, and the customer whose ticket ended is not handed a second unit of an exhausted offer', async () => {
+      const pub = await offer(1, 1, { starts: Date.now() - day, ends: Date.now() + 30 * day });
+      const holder = await member();
+      await (await coordinatorOnNewConnection()).reserve({ kind: 'tcsa_offer', reference: pub }, holder);
+      await setState(pub, 'revoked');
+      expect(await (await coordinatorOnNewConnection()).reserve({ kind: 'tcsa_offer', reference: pub }, holder)).toEqual({ mode: 'unavailable', reserved: false, reason: 'sold_out' });
+      expect(await tickets(pub)).toBe(1);
+    });
+
+    it('with units left, a customer whose earlier ticket expired may reserve again (the per-customer limit counts held tickets only), and availability said so first', async () => {
+      const pub = await offer(3, 1, { starts: Date.now() - day, ends: Date.now() + 30 * day });
+      const m = await member();
+      await (await coordinatorOnNewConnection()).reserve({ kind: 'tcsa_offer', reference: pub }, m);
+      await setState(pub, 'expired');
+      const port = new TcsaDropOriginPort(buildDb(await connect()));
+      expect(await port.availability(pub, m)).toMatchObject({ open: true, remaining: 2 });
+      expect(await (await coordinatorOnNewConnection()).reserve({ kind: 'tcsa_offer', reference: pub }, m)).toMatchObject({ mode: 'reserved', replay: false });
+      expect(await tickets(pub)).toBe(2);
+    });
+
+    it('the last unit: 10 customers race for 1 remaining unit, duplicated requests included -> exactly one new ticket, availability never over-reports', async () => {
+      const pub = await offer(2, 1, { starts: Date.now() - day, ends: Date.now() + 30 * day });
+      const early = await member();
+      await (await coordinatorOnNewConnection()).reserve({ kind: 'tcsa_offer', reference: pub }, early);
+      const ids = await Promise.all(Array.from({ length: 10 }, () => member()));
+      // every request (duplicates included) has its OWN connection: one pg client cannot interleave two transactions
+      const calls = await Promise.all([...ids, ...ids].map(async (id) => ({ id, c: await coordinatorOnNewConnection() })));
+      const results = await Promise.all(calls.map((r) => r.c.reserve({ kind: 'tcsa_offer', reference: pub }, r.id)));
+      expect(results.filter((r) => r.mode === 'reserved' && !r.replay)).toHaveLength(1);
+      expect(results.every((r) => r.mode === 'reserved' || (r.mode === 'unavailable' && r.reason === 'sold_out'))).toBe(true);
+      expect(await tickets(pub)).toBe(2);
+    });
+  });
 });

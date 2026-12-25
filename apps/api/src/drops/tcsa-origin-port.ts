@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm';
 import type { Database } from '../db/client';
 import { AppError } from '../lib/errors';
 import { TcsaService } from '../campaigns/tcsa/tcsa.service';
+import { countIssuedTickets } from '../campaigns/tcsa/tcsa.store';
 import type { DropOriginPort, OriginAvailability, OriginReservation } from './origin-reservation';
 
 type Row = Record<string, unknown>;
@@ -34,7 +35,7 @@ export class TcsaDropOriginPort implements DropOriginPort {
     if (at < pub.terms.starts) return { open: false, reason: 'not_open' };
     if (at >= pub.terms.ends) return { open: false, reason: 'expired' };
     if (await this.liveTicket(reference, customerId)) return { open: true, remaining: null, expiresAt: new Date(pub.terms.ends) };
-    const issued = Number(rowsOf(await this.db.execute(sql`select count(*)::int as n from tcsa_tickets where publication_id = ${reference}::uuid`))[0]?.n ?? 0);
+    const issued = await countIssuedTickets(this.db, reference); // the origin's own capacity rule, not a second copy
     const remaining = Math.max(0, pub.terms.quantity - issued);
     return remaining > 0 ? { open: true, remaining, expiresAt: new Date(pub.terms.ends) } : { open: false, reason: 'sold_out' };
   }
