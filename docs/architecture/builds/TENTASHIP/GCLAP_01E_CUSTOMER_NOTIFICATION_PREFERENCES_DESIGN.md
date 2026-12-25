@@ -1,6 +1,6 @@
 # GCLAP-01E: customer notification preferences (design for Owner approval)
 
-Status: DESIGN ONLY. Nothing here is implemented, migrated, deployed or activated. Roadmap reference: GCLAP-01 page 06.
+Status: Owner approved the design with the recommendations for D1-D5 (instruction "Proceed with E1 using recommendations", 2026-12-25). Block E1 (schema, migration 0208, policy helper, inventory entry) is implemented and tested locally on a disposable database; it is not merged, not applied to staging or production, and changes no behaviour (no dispatch path calls the policy yet). E2 to E5 are not started. Roadmap reference: GCLAP-01 page 06.
 
 ## 1. Finding
 
