@@ -31,3 +31,15 @@ END
 $fn$;
 --> statement-breakpoint
 CREATE TRIGGER identity_merge_cases_guard_trg BEFORE UPDATE OR DELETE ON identity_merge_cases FOR EACH ROW EXECUTE FUNCTION identity_merge_cases_guard();
+--> statement-breakpoint
+CREATE OR REPLACE FUNCTION identity_merge_truncate_denied() RETURNS trigger LANGUAGE plpgsql AS $fn$
+BEGIN
+  RAISE EXCEPTION 'identity_merge_cases evidence cannot be truncated' USING ERRCODE = 'check_violation';
+END
+$fn$;
+--> statement-breakpoint
+CREATE TRIGGER identity_merge_cases_no_truncate BEFORE TRUNCATE ON identity_merge_cases FOR EACH STATEMENT EXECUTE FUNCTION identity_merge_truncate_denied();
+--> statement-breakpoint
+ALTER TABLE identity_merge_cases ENABLE ALWAYS TRIGGER identity_merge_cases_no_truncate;
+--> statement-breakpoint
+ALTER TABLE identity_merge_cases ENABLE ALWAYS TRIGGER identity_merge_cases_guard_trg;

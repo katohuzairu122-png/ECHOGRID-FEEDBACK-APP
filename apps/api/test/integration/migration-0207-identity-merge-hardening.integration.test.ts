@@ -20,9 +20,10 @@ describe('migrations 0206 -> 0207 (static)', () => {
   });
   it('0207 is additive: no DROP TABLE/COLUMN, DELETE, UPDATE of data, TRUNCATE or type change', () => {
     const sql = read('0207_identity_merge_hardening.sql').replace(/--[^\n]*/g, '');
-    expect(sql).not.toMatch(/\b(DROP\s+(TABLE|COLUMN|CONSTRAINT|INDEX)|DELETE\s+FROM|TRUNCATE|ALTER\s+COLUMN)\b/i);
+    expect(sql).not.toMatch(/\b(DROP\s+(TABLE|COLUMN|CONSTRAINT|INDEX)|DELETE\s+FROM|ALTER\s+COLUMN)\b/i);
+    expect(sql).not.toMatch(/(?<!BEFORE )\bTRUNCATE\s+(TABLE|ONLY|")/i);
     expect(sql).not.toMatch(/\bUPDATE\s+"/i);
-    for (const stmt of statements(sql)) expect(stmt).toMatch(/^(ALTER TABLE "identity_merge_cases" ADD (COLUMN|CONSTRAINT)|CREATE OR REPLACE FUNCTION identity_merge_cases_guard|CREATE TRIGGER identity_merge_cases_guard_trg)/);
+    for (const stmt of statements(sql)) expect(stmt).toMatch(/^(ALTER TABLE "identity_merge_cases" ADD (COLUMN|CONSTRAINT)|CREATE OR REPLACE FUNCTION identity_merge_cases_guard|CREATE OR REPLACE FUNCTION identity_merge_truncate_denied|CREATE TRIGGER identity_merge_cases_(guard_trg|no_truncate)|ALTER TABLE identity_merge_cases ENABLE ALWAYS TRIGGER identity_merge_cases_(guard_trg|no_truncate))/);
   });
 });
 
@@ -49,6 +50,8 @@ describe.skipIf(!process.env.DATABASE_URL)('migrations 0206 -> 0207 (integration
       expect(after).toMatchObject({ rollback_dependents: null, rollback_justification: null, rollback_mfa_verified_at: null, rollback_mfa_verified_by_user_id: null }); // new columns are empty
       await db.query('SAVEPOINT s1');
       await expect(db.query(`DELETE FROM ${schema}.identity_merge_cases WHERE id = $1`, [id])).rejects.toThrow(/never deleted/);
+      await db.query('ROLLBACK TO SAVEPOINT s1');
+      await expect(db.query(`TRUNCATE ${schema}.identity_merge_cases`)).rejects.toThrow(/cannot be truncated/);
       await db.query('ROLLBACK TO SAVEPOINT s1');
       await expect(db.query(`UPDATE ${schema}.identity_merge_cases SET executed_by_user_id = proposed_by_user_id WHERE id = $1`, [id])).rejects.toThrow(/executor_distinct/);
     } finally {
