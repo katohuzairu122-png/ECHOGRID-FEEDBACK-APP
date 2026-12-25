@@ -37,7 +37,7 @@ test('customer sees a member offer, claims it, and holds the ticket (no overflow
   await expect(page.getByRole('heading', { name: 'Check your email' })).toBeVisible();
   await page.goto(await confirmationLink(page));
   await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard\/qr(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
   await pauseCustomerGuide(page);
 
   const seeded = await page.request.post(`${api}/__test/seed-tcsa-offer`, { headers: fixtureHeaders, data: { recipient } });

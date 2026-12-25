@@ -117,7 +117,7 @@ test('B/G — email proof completes once, creates a rotating session, and reject
   await expect(page.getByLabel('Email')).toHaveCount(0);
   await expect(page.getByLabel('Choose a password')).toHaveCount(0);
   await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard\/qr(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
 
   const issued = await context.cookies();
   const sessions = issued.filter((cookie) => cookie.name.startsWith('__Host-ff_customer_'));

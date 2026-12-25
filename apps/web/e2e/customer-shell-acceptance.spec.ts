@@ -64,7 +64,7 @@ test('customer workspace: all routes, ten widths, light/dark, RTL, 200% text', a
   await expect(page.getByRole('heading', { name: 'Check your email' })).toBeVisible();
   await page.goto(await confirmationLink(page, recipient));
   await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard\/qr(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
   await pauseCustomerGuide(page);
 
   const failures: string[] = [];
