@@ -88,14 +88,14 @@ describe('authenticated workspace layout boundaries', () => {
     const paths = (root: Element) => [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     const prefix = '/loyalty/dashboard';
     expect(paths(sidebar)).toEqual([
-      // UGS-01D loyalty-first order: loyalty, discovery and community first; account, tools and Help after.
-      ...['loyalties', 'discover', 'community', 'messages', 'notifications', 'profile', 'settings', 'qr', 'surveys', 'settlements', 'help']
+      // GCLAP-01: My QR first, then loyalty, discovery and community; account, tools and Help after.
+      ...['qr', 'loyalties', 'discover', 'community', 'messages', 'notifications', 'profile', 'settings', 'surveys', 'settlements', 'help']
         .map((part) => `${prefix}/${part}`),
       '/support',
       '/legal',
     ]);
-    // Loyalty-first on mobile: the card and the join QR sit beside My loyalties, then Community and Messages.
-    expect(paths(mobile)).toEqual(['loyalties', 'qr', 'community', 'messages'].map((part) => `${prefix}/${part}`));
+    // GCLAP-01 on mobile: My QR first, then My loyalties, Community and Messages.
+    expect(paths(mobile)).toEqual(['qr', 'loyalties', 'community', 'messages'].map((part) => `${prefix}/${part}`));
     for (const nav of [sidebar, mobile]) {
       expect(nav.querySelector('a[aria-current="page"]')).toHaveAttribute('href', `${prefix}/messages`);
     }
