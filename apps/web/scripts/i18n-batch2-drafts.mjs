@@ -68,7 +68,9 @@ const invariantBrandCopy = new Map([
   [`${community}.feed.eyebrow`, 'Tentaship Community'],
   [`${community}.feed.official`, 'Tentaship'],
 ]);
-const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+'], ['loyalty.surveyFormats.respond.charCount', '{count} / {max}']]);
+// GCLAP-01E: the approved feature names are product names and stay identical in every language.
+const invariantSymbols = new Map([[`${staffServe}.counter.international`, '+'], ['loyalty.surveyFormats.respond.charCount', '{count} / {max}'],
+  ['loyalty.customer.notificationCategories.labels.shuffle', 'Tentaship Shuffle'], ['loyalty.customer.notificationCategories.labels.drops', 'Tentaship Drops'], ['loyalty.customer.notificationCategories.labels.badges', 'Tentaship Badges']]);
 const displayNameCharacterCopy = new Set([
   `${customer}.profile.displayNameHint`,
   `${customer}.profile.errors.invalid_name`,
@@ -657,7 +659,7 @@ export function readEntryReview() {
         comments: messages.loyalty.customer.community.social.comments,
       },
     },
-    qrPage: messages.loyalty.customer.qrPage, accountHub: messages.loyalty.customer.accountHub, qrActivity: messages.loyalty.customer.qrActivity,
+    qrPage: messages.loyalty.customer.qrPage, accountHub: messages.loyalty.customer.accountHub, notificationCategories: messages.loyalty.customer.notificationCategories, qrActivity: messages.loyalty.customer.qrActivity,
   }, richEditor: messages.loyalty.richEditor, staff: {
     title: messages.loyalty.staff.title, subnav: messages.loyalty.staff.subnav,
     accounts: messages.loyalty.staff.accounts,

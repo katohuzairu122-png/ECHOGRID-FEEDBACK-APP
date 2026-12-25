@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CUSTOMER_NOTIFICATION_CATEGORY_KEYS, REQUIRED_NOTIFICATION_CATEGORY_KEYS, updateCustomerNotificationCategoriesSchema } from '@echo-grid-feedback/shared-types';
 import { CUSTOMER_NOTIFICATION_CATEGORIES } from '../db/schema/customer-notification-categories';
 import {
   REQUIRED_NOTIFICATION_CATEGORIES,
@@ -29,5 +30,16 @@ describe('notification category policy (pure)', () => {
     }
     expect(CUSTOMER_NOTIFICATION_CATEGORIES).toHaveLength(10);
     expect(REQUIRED_NOTIFICATION_CATEGORIES).toHaveLength(4);
+  });
+
+  it('the API keys and the shared (web) keys never drift apart, and the update body accepts only the optional ones', () => {
+    expect([...CUSTOMER_NOTIFICATION_CATEGORIES]).toEqual([...CUSTOMER_NOTIFICATION_CATEGORY_KEYS]);
+    expect([...REQUIRED_NOTIFICATION_CATEGORIES]).toEqual([...REQUIRED_NOTIFICATION_CATEGORY_KEYS]);
+    const parse = (v: unknown) => updateCustomerNotificationCategoriesSchema.safeParse(v).success;
+    expect(parse({ categories: { surveys: true } })).toBe(true);
+    expect(parse({ categories: { security_alerts: false } })).toBe(false);
+    expect(parse({ categories: { surveys: 'yes' } })).toBe(false);
+    expect(parse({ categories: {} })).toBe(false);
+    expect(parse({ categories: { surveys: true }, customerId: 'x' })).toBe(false);
   });
 });

@@ -1571,6 +1571,35 @@
         "contact": "Contact at verification",
         "linked": "Mga naka-link na account",
         "terms": "Mga tuntunin at privacy"
+      },
+      "notificationCategories": {
+        "intro": "Piliin kung ano ang matatanggap mo.",
+        "required": "Kinakailangan",
+        "optional": "Opsyonal",
+        "enableAll": "I-enable lahat",
+        "disableAll": "I-disable lahat",
+        "footnote": "Baguhin ang iyong mga kagustuhan anumang oras.",
+        "save": "I-save ang mga kagustuhan",
+        "saved": "Na-save ang mga kagustuhan.",
+        "saveFailed": "Hindi ma-save ang mga kagustuhan. Subukang muli.",
+        "unavailable": "Hindi available ngayon ang mga kagustuhan sa notification.",
+        "manageBusinesses": "Pamahalaan ang bawat negosyo",
+        "labels": {
+          "security_alerts": "Mga alerto sa seguridad",
+          "account_access_requests": "Mga kahilingan sa access ng account",
+          "transaction_confirmations": "Mga kumpirmasyon ng transaksyon",
+          "essential_service_notices": "Mahahalagang abiso ng serbisyo",
+          "tentaship_announcements": "Mga anunsyo ng Tentaship",
+          "advertisements": "Mga patalastas",
+          "business_campaigns": "Mga kampanya ng negosyo",
+          "business_promotions": "Mga promosyon ng negosyo",
+          "surveys": "Mga survey",
+          "shuffle": "Tentaship Shuffle",
+          "drops": "Tentaship Drops",
+          "badges": "Tentaship Badges",
+          "reward_reminders": "Mga paalala sa reward",
+          "community_activity": "Aktibidad ng komunidad"
+        }
       }
     },
     "staff": {

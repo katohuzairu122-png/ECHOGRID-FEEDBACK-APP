@@ -1571,6 +1571,35 @@
         "contact": "संपर्क और सत्यापन",
         "linked": "लिंक किए गए खाते",
         "terms": "शर्तें और गोपनीयता"
+      },
+      "notificationCategories": {
+        "intro": "चुनें कि आप क्या प्राप्त करें।",
+        "required": "आवश्यक",
+        "optional": "वैकल्पिक",
+        "enableAll": "सभी चालू करें",
+        "disableAll": "सभी बंद करें",
+        "footnote": "अपनी प्राथमिकताएं कभी भी बदलें।",
+        "save": "प्राथमिकताएं सहेजें",
+        "saved": "प्राथमिकताएं सहेज ली गईं।",
+        "saveFailed": "प्राथमिकताएं सहेजी नहीं जा सकीं। फिर से प्रयास करें।",
+        "unavailable": "सूचना प्राथमिकताएं अभी उपलब्ध नहीं हैं।",
+        "manageBusinesses": "प्रत्येक व्यवसाय प्रबंधित करें",
+        "labels": {
+          "security_alerts": "सुरक्षा अलर्ट",
+          "account_access_requests": "खाता एक्सेस अनुरोध",
+          "transaction_confirmations": "लेन-देन की पुष्टि",
+          "essential_service_notices": "आवश्यक सेवा सूचनाएं",
+          "tentaship_announcements": "Tentaship घोषणाएं",
+          "advertisements": "विज्ञापन",
+          "business_campaigns": "व्यवसाय अभियान",
+          "business_promotions": "व्यवसाय प्रमोशन",
+          "surveys": "सर्वेक्षण",
+          "shuffle": "Tentaship Shuffle",
+          "drops": "Tentaship Drops",
+          "badges": "Tentaship Badges",
+          "reward_reminders": "पुरस्कार अनुस्मारक",
+          "community_activity": "समुदाय गतिविधि"
+        }
       }
     },
     "staff": {

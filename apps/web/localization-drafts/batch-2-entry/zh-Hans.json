@@ -1571,6 +1571,35 @@
         "contact": "联系方式与验证",
         "linked": "已关联账户",
         "terms": "条款与隐私"
+      },
+      "notificationCategories": {
+        "intro": "选择您要接收的内容。",
+        "required": "必需",
+        "optional": "可选",
+        "enableAll": "全部启用",
+        "disableAll": "全部停用",
+        "footnote": "可随时更改您的偏好。",
+        "save": "保存偏好",
+        "saved": "偏好已保存。",
+        "saveFailed": "无法保存偏好。请重试。",
+        "unavailable": "通知偏好暂时不可用。",
+        "manageBusinesses": "管理各个商家",
+        "labels": {
+          "security_alerts": "安全提醒",
+          "account_access_requests": "账户访问请求",
+          "transaction_confirmations": "交易确认",
+          "essential_service_notices": "重要服务通知",
+          "tentaship_announcements": "Tentaship 公告",
+          "advertisements": "广告",
+          "business_campaigns": "商家活动",
+          "business_promotions": "商家促销",
+          "surveys": "调查",
+          "shuffle": "Tentaship Shuffle",
+          "drops": "Tentaship Drops",
+          "badges": "Tentaship Badges",
+          "reward_reminders": "奖励提醒",
+          "community_activity": "社区动态"
+        }
       }
     },
     "staff": {

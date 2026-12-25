@@ -4,6 +4,9 @@ import { isPrivacyCenterWebEnabled } from '@/lib/privacy-center';
 import { loadPrivacyCenter } from '@/lib/privacy-center-api';
 import { PrivacyCenterUnavailable, PrivacyCenterView } from '@/components/privacy-center/privacy-center-view';
 import { customerApiFetch } from '@/lib/customer-api-client';
+import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
+import type { CustomerNotificationCategoriesDto } from '@echo-grid-feedback/shared-types';
+import { NotificationCategoriesForm } from '@/components/account/notification-categories-form';
 import type { CustomerProfileDto } from '@/lib/customer-profile';
 import { LanguageSelector } from '@/components/language-selector';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui';
@@ -157,22 +160,32 @@ export async function PrivacySection() {
   );
 }
 
+/** GCLAP-01E (roadmap page 06): the customer's global notification categories inside the existing Account settings. Per-business choices stay on each business page. */
 export async function NotificationsSection() {
-  const profileT = await getTranslations('loyalty.customer.profile');
+  const [profileT, t, categories] = await Promise.all([
+    getTranslations('loyalty.customer.profile'),
+    getTranslations('loyalty.customer.notificationCategories'),
+    customerApiFetch<CustomerNotificationCategoriesDto>('/loyalty/me/notification-categories').catch((error: unknown) => {
+      rethrowControlFlow(error);
+      return null;
+    }),
+  ]);
   return (
     <section aria-labelledby="notification-preferences-title" className="flex flex-col gap-3">
-      <h2 id="notification-preferences-title" className="text-xl font-semibold">{profileT('notifications')}</h2>
+      <div>
+        <h2 id="notification-preferences-title" className="text-xl font-semibold">{profileT('notifications')}</h2>
+        <p className="mt-1 text-sm text-neutral-600">{t('intro')}</p>
+      </div>
       <Card>
-        <CardContent className="pt-6">
-          <p className="mb-3 text-sm text-neutral-600">
-            {profileT('notificationControlsDescription')}
-          </p>
-          <a
-            className="text-sm font-medium text-brand-700 underline"
-            href="/loyalty/dashboard/loyalties"
-          >
-            {profileT('manageNotifications')}
-          </a>
+        <CardContent className="flex flex-col gap-4 pt-6">
+          {categories ? (
+            <NotificationCategoriesForm value={categories} />
+          ) : (
+            <p role="status" data-testid="nc-unavailable" className="text-sm text-neutral-600">{t('unavailable')}</p>
+          )}
+          <Link className="text-sm font-medium text-brand-700 underline" href="/loyalty/dashboard/loyalties" data-testid="nc-manage-businesses">
+            {t('manageBusinesses')}
+          </Link>
         </CardContent>
       </Card>
     </section>
