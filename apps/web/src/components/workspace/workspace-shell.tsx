@@ -38,7 +38,7 @@ export function WorkspaceShell({
   /** The theme toggle is not shown in the toolbar: the caller places it in the toolbar's overflow menu (OD-02 A). */
   themeInMenu?: boolean;
 }) {
-  // The legal label and company name are locked to the bottom edge (one slim line; the full legal links open from it), so they never move with the page.
+  // GCLAP-01: the legal label and company name are one slim line at the end of the page in normal flow (the full legal links open from it).
   const resolvedFooter = footer ?? <CompactLegalFooter />;
   return (
     <WorkspaceThemeRoot {...(theme ? { theme } : {})} {...(density ? { density } : {})} {...(wrapToolbar ? { wrapToolbar } : {})} className={styles.workspace}>
