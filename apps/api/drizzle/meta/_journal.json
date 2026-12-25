@@ -1457,6 +1457,13 @@
       "when": 1798165736704,
       "tag": "0207_identity_merge_hardening",
       "breakpoints": true
+    },
+    {
+      "idx": 208,
+      "version": "7",
+      "when": 1798225198422,
+      "tag": "0208_customer_notification_categories",
+      "breakpoints": true
     }
   ]
 }

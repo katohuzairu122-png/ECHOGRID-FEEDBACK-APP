@@ -1071,6 +1071,15 @@
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "customer_notification_categories": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "GCLAP-01E (0208): the customer's own global on/off choice per optional notification category; service-layer access under customer authorization; removed only by the customer cascade, so no DELETE"
+    },
     "customer_reward_notifications": {
       "class": "RUNTIME",
       "verbs": [
