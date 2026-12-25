@@ -310,9 +310,9 @@ for (const locale of ['en', 'ar'] as const) {
     await context.addCookies([{ name: 'ff_locale', value: locale, url: origin }]);
     await page.goto(inbox);
     const sidebar = page.locator('aside nav');
-    // UGS-01D loyalty-first order: My loyalties, Discover, Community, Messages, then reward alerts.
+    // GCLAP-01: My QR first, then My loyalties, Discover, Community and Messages.
     expect(await sidebar.locator('a').evaluateAll((links) => links.slice(0, 5).map((a) => a.getAttribute('href')))).toEqual([
-      '/loyalty/dashboard/loyalties', '/loyalty/dashboard/discover', '/loyalty/dashboard/community', inbox, '/loyalty/dashboard/notifications',
+      '/loyalty/dashboard/qr', '/loyalty/dashboard/loyalties', '/loyalty/dashboard/discover', '/loyalty/dashboard/community', inbox,
     ]);
     await expect(sidebar.locator('a[href="/loyalty/dashboard/profile"]')).toHaveCount(1);
     const navLink = page.locator(`nav a[href="${inbox}"][aria-current="page"]:visible`);
