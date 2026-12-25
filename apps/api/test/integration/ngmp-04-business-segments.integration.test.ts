@@ -98,6 +98,7 @@ describe.skipIf(!process.env.DATABASE_URL)('NGMP-04 business saved segments (int
     await comm.setPolicy(bizA, owner, { frequencyMax: 5, frequencyWindowHours: 24, enabledChannels: ['email'] });
     await comm.grantConsent(cust.vip!, bizA, 'email');       // in the segment, consented
     await comm.grantConsent(cust.lapsed!, bizA, 'email');    // consented but NOT in the segment: must not be contacted
+    for (const id of [cust.vip!, cust.lapsed!]) await admin.query("INSERT INTO customer_notification_categories (customer_id, category, enabled) VALUES ($1, 'business_campaigns', true)", [id]); // GCLAP-01E: the global category layer is off by default
     const c = await comm.createCampaign(bizA, owner, { name: 'Targeted', channel: 'email', subject: 'Hi', body: 'Hello', audience: { kind: 'saved_segment', segmentId: s.id } });
     await comm.schedule(bizA, c.id, NOW);
     const provider = new SyntheticMessageProvider();

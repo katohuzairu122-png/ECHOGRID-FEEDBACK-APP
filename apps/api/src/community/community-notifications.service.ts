@@ -22,7 +22,7 @@ export type NotificationSpec = {
 
 /**
  * Best-effort emit: never throws, so a notification problem can never fail the action that caused it. Enforced in one SQL statement: the recipient must be
- * an active customer, never the actor, no block in either direction, and the recipient's opt-out for the kind is honoured (moderation outcomes cannot be opted out).
+ * an active customer, never the actor, no block in either direction, and the recipient's opt-out for the kind is honoured (moderation outcomes cannot be opted out). GCLAP-01E: every other kind also needs the customer's global `community_activity` switch, which is off by default.
  */
 export async function emitCommunityNotification(db: Executor, s: NotificationSpec): Promise<void> {
   try {
@@ -33,6 +33,8 @@ export async function emitCommunityNotification(db: Executor, s: NotificationSpe
          and (${s.actorId ?? null}::uuid is null or (${s.actorId ?? null}::uuid <> ${s.recipientId}::uuid and not exists (
               select 1 from community_customer_blocks b
                where (b.blocker_id = ${s.recipientId}::uuid and b.blocked_id = ${s.actorId ?? null}::uuid) or (b.blocker_id = ${s.actorId ?? null}::uuid and b.blocked_id = ${s.recipientId}::uuid))))
+         and (${s.kind} = 'moderation_outcome' or exists (
+              select 1 from customer_notification_categories g where g.customer_id = ${s.recipientId}::uuid and g.category = 'community_activity' and g.enabled = true))
          and (${s.kind} = 'moderation_outcome' or not exists (
               select 1 from community_notification_preferences p where p.customer_id = ${s.recipientId}::uuid and p.kind = ${s.kind} and p.enabled = false))
       on conflict (recipient_id, dedupe_key) do nothing`);

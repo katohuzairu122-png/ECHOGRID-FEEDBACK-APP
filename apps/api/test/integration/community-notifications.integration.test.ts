@@ -41,6 +41,14 @@ describe.skipIf(!process.env.DATABASE_URL)('Social notifications (integration)',
     expect((await inbox.preferences(c.author)).preferences.find((p) => p.kind === 'moderation_outcome')).toMatchObject({ enabled: true, locked: true });
   });
 
+  it('GCLAP-01E: social kinds are not delivered while the global community_activity switch is off (the default); the moderation outcome above was delivered regardless', async () => {
+    await social.follow(c.cy, c.author);
+    await likes.like(c.cy, post);
+    expect((await kinds('author')).filter((x) => x !== 'moderation_outcome')).toEqual([]);
+    // from here on the four fixture customers have opted in to Community activity, as the remaining tests (which exercise delivery itself) assume
+    for (const k of ['author', 'ann', 'bob', 'cy'] as const) await admin.query("INSERT INTO customer_notification_categories (customer_id, category, enabled) VALUES ($1, 'community_activity', true)", [c[k]]);
+  });
+
   it('follow, like and comment notify once, never the actor, and never twice for the same action', async () => {
     await social.follow(c.ann, c.author); await social.unfollow(c.ann, c.author); await social.follow(c.ann, c.author);
     await likes.like(c.ann, post); await likes.unlike(c.ann, post); await likes.like(c.ann, post);

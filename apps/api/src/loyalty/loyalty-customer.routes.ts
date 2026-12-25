@@ -8,10 +8,12 @@ import {
   issueRewardSchema,
   updateNotificationPreferencesSchema,
   CUSTOMER_NOTIFICATION_EVENT_TYPES,
+  updateCustomerNotificationCategoriesSchema,
   resolveBusinessQrActionsSchema,
 } from '@echo-grid-feedback/shared-types';
 import { z } from 'zod';
 import { RewardNotificationsService } from './reward-notifications.service';
+import { CustomerNotificationCategoriesService } from '../notifications/customer-notification-categories.service';
 import type { Bindings } from '../config/env';
 import { createDb, type Database } from '../db/client';
 import { createRepositories } from '../repositories';
@@ -560,4 +562,29 @@ loyaltyCustomerRoutes.patch('/notification-preferences/:businessId', async (c) =
     );
     return ok(c, preferences);
   });
+});
+
+/**
+ * GCLAP-01E block E2: the customer's own global notification categories. The customer id always comes from the verified token; no route takes a customer or
+ * business id. These switches only restrict: business consent and per-business preferences (above) are separate, second layers and are never changed here.
+ */
+loyaltyCustomerRoutes.get('/notification-categories', async (c) => {
+  c.header('Cache-Control', 'private, no-store');
+  return withDb(c, async (db) => ok(c, await new CustomerNotificationCategoriesService(db).read(c.get('customerId'))));
+});
+
+loyaltyCustomerRoutes.put('/notification-categories', async (c) => {
+  const body = await parseJsonBody(c.req.raw, updateCustomerNotificationCategoriesSchema);
+  c.header('Cache-Control', 'private, no-store');
+  return withDb(c, async (db) => ok(c, await new CustomerNotificationCategoriesService(db).update(c.get('customerId'), body.categories)));
+});
+
+loyaltyCustomerRoutes.post('/notification-categories/enable-all', async (c) => {
+  c.header('Cache-Control', 'private, no-store');
+  return withDb(c, async (db) => ok(c, await new CustomerNotificationCategoriesService(db).setAll(c.get('customerId'), true)));
+});
+
+loyaltyCustomerRoutes.post('/notification-categories/disable-all', async (c) => {
+  c.header('Cache-Control', 'private, no-store');
+  return withDb(c, async (db) => ok(c, await new CustomerNotificationCategoriesService(db).setAll(c.get('customerId'), false)));
 });

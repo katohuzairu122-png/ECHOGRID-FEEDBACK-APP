@@ -2,6 +2,7 @@ import { asc, eq } from 'drizzle-orm';
 import type { Db } from '../db/client';
 import { shuffleInvitations, shuffleNotificationDeliveries, shuffleNotificationIntents } from '../db/schema';
 import { AppError } from '../lib/errors';
+import { NotificationCategoryPolicy } from './notification-category-policy';
 import { evaluateDelivery, type BlockReason, type DeliveryIntent, type DeliveryProvider, type NotificationChannel, type PolicyRegistry, type RecipientConsent } from './tentaship-notification-policy';
 
 /** The template version a Shuffle invitation notification is written against. An Owner-approved class policy must name exactly this version, or the message is blocked (TEMPLATE_VERSION_MISMATCH). */
@@ -34,14 +35,15 @@ export class ShuffleNotificationDeliveryService {
     const channel = row.intent.channel as NotificationChannel;
     const di: DeliveryIntent = {
       intentId, recipientId: row.inv.customerId, notificationClass: 'campaign_invitation', channel, campaignVersionId: row.inv.campaignVersionId, templateVersion: SHUFFLE_INVITATION_TEMPLATE_VERSION,
-      expiresAt: row.inv.expiresAt, cancelled: (CANCELLING_INVITATION_STATUSES as readonly string[]).includes(row.inv.status), idempotencyKey: `shuffle_intent:${intentId}`,
+      expiresAt: row.inv.expiresAt, cancelled: (CANCELLING_INVITATION_STATUSES as readonly string[]).includes(row.inv.status), idempotencyKey: `shuffle_intent:${intentId}`, category: 'shuffle',
     };
     const provider = this.providers.find((p) => p.channel === channel);
     let state: DeliveryOutcome['state']; let reasons: string[] = []; let providerMessageId: string | undefined; let error: string | undefined;
     if (provider && !provider.synthetic) { state = 'blocked'; reasons = ['NOT_SYNTHETIC_PROVIDER']; }
     else {
-      const d = evaluateDelivery(di, consent, this.registry, { now, alreadyDelivered: new Set() });
-      if (!d.allowed) { reasons = d.reasons; state = d.reasons.includes('POLICY_NOT_APPROVED') || d.reasons.includes('MARKETING_CONSENT_MISSING') ? 'held' : 'blocked'; }
+      const categoryAllowed = await new NotificationCategoryPolicy(this.db).allows(row.inv.customerId, 'shuffle');
+      const d = evaluateDelivery(di, consent, this.registry, { now, alreadyDelivered: new Set(), categoryAllowed });
+      if (!d.allowed) { reasons = d.reasons; state = d.reasons.includes('POLICY_NOT_APPROVED') || d.reasons.includes('MARKETING_CONSENT_MISSING') || d.reasons.includes('CATEGORY_OFF') ? 'held' : 'blocked'; }
       else if (!provider) { state = 'held'; reasons = ['CHANNEL_NOT_APPROVED_FOR_CLASS' satisfies BlockReason]; }
       else if (prior.filter((p) => p.state === 'failed').length >= this.maxAttempts) { state = 'failed'; error = 'MAX_ATTEMPTS_REACHED'; }
       else {

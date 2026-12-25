@@ -9,7 +9,7 @@ const plans: PlanEntitlements[] = [{ planId: 'p1', features: ['marketing_email',
 const policy = { frequencyMax: 2, frequencyWindowHours: 24, enabledChannels: ['email', 'sms'] };
 const sub = { status: 'active', planId: 'p1' };
 const NOW = new Date('2026-12-02T12:00:00Z');
-const recipient = (over: Partial<RecipientFacts> = {}): RecipientFacts => ({ membershipStatus: 'active', consent: { email: 'granted' }, suppressedChannels: new Set(), recentMarketingSentAt: [], ...over });
+const recipient = (over: Partial<RecipientFacts> = {}): RecipientFacts => ({ membershipStatus: 'active', consent: { email: 'granted' }, suppressedChannels: new Set(), recentMarketingSentAt: [], categoryAllowed: true, ...over });
 const decide = (b: ReturnType<typeof buildBusinessFacts>, r = recipient()) => evaluateDelivery({ channel: 'email', kind: 'marketing' }, r, b, NOW);
 
 describe('validateCampaign', () => {

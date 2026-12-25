@@ -53,4 +53,14 @@ describe('Tentaship notification policy (fail closed; nothing is ever sent for r
     expect(await disp.dispatch(intent(), null, now)).toMatchObject({ state: 'blocked', reasons: ['NOT_SYNTHETIC_PROVIDER'] });
   });
   it('every class is known and the new classes do not share one consent rule by assumption', () => { expect(NOTIFICATION_CLASSES).toHaveLength(7); });
+  it('GCLAP-01E: an intent that names a global category is blocked unless that category is explicitly allowed (fail closed), and an allowed category never replaces consent or approval', () => {
+    const r = reg(policy({ requiresMarketingConsent: true }));
+    expect(evaluateDelivery(intent({ category: 'shuffle' }), { recipientId: 'r1', marketing: true }, r, ctx)).toMatchObject({ allowed: false, reasons: ['CATEGORY_OFF'] });
+    expect(evaluateDelivery(intent({ category: 'shuffle' }), { recipientId: 'r1', marketing: true }, r, { ...ctx, categoryAllowed: false })).toMatchObject({ allowed: false, reasons: ['CATEGORY_OFF'] });
+    expect(evaluateDelivery(intent({ category: 'shuffle' }), { recipientId: 'r1', marketing: true }, r, { ...ctx, categoryAllowed: true }).allowed).toBe(true);
+    expect(evaluateDelivery(intent({ category: 'shuffle' }), null, r, { ...ctx, categoryAllowed: true })).toMatchObject({ allowed: false, reasons: ['MARKETING_CONSENT_MISSING'] });
+    expect(evaluateDelivery(intent({ category: 'shuffle' }), null, EMPTY_POLICY_REGISTRY, { ...ctx, categoryAllowed: true })).toMatchObject({ allowed: false, reasons: ['POLICY_NOT_APPROVED'] });
+    // account security and transactional classes are never routed through here, so they are never gated by a category
+    expect(evaluateDelivery(intent({ notificationClass: 'transactional', category: 'shuffle' }), null, r, ctx)).toMatchObject({ allowed: false, reasons: ['EXISTING_BEHAVIOUR_NOT_GATED_HERE'] });
+  });
 });
