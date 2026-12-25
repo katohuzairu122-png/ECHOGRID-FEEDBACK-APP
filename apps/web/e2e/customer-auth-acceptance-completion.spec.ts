@@ -61,7 +61,7 @@ test('A/B — expired email proof cannot activate an identity; fresh proof creat
   const fresh = await register(page, email);
   await page.goto(fresh);
   await page.getByRole('button', { name: 'Create account', exact: true }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/qr(?:\?|$)/);
 });
 
 test('F/G — signed branch QR preserves login context, requires explicit consent and isolates the two businesses', async ({ page, context }) => {
@@ -111,7 +111,7 @@ test('G — a second customer cannot read or mutate the first customer’s real 
   try {
     const attacker = await other.newPage(); const proof = await register(attacker, attackerEmail);
     await attacker.goto(proof); await attacker.getByRole('button', { name: 'Create account', exact: true }).click();
-    await expect(attacker).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
+    await expect(attacker).toHaveURL(/\/loyalty\/dashboard\/qr(?:\?|$)/);
     const headers = { ...await bearer(other), 'X-Business-Id': businessId };
     for (const path of ['/loyalty/me/accounts/' + businessId, '/customer-memberships/' + businessId]) {
       expect((await attacker.request.get(api + '/api/v1' + path, { headers })).status()).toBe(404);

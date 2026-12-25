@@ -23,7 +23,7 @@ async function register(page: Page) {
   if (!link || new URL(link).origin !== 'http://localhost:3000') throw Error('Synthetic verification URL missing');
   await page.goto(link);
   await page.getByRole('button', { name: 'Create account' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/, { timeout: 30_000 });
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/qr(?:\?|$)/, { timeout: 30_000 });
   await pauseCustomerGuide(page);
 }
 
