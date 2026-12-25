@@ -798,7 +798,16 @@
         "autoRenew": "inahuishwa kiotomatiki",
         "renew": "Huisha QR",
         "replace": "Badilisha QR (batilisha misimbo ya awali)",
-        "renewError": "QR yako haikuweza kuhuishwa. Angalia muunganisho wako na ujaribu tena."
+        "renewError": "QR yako haikuweza kuhuishwa. Angalia muunganisho wako na ujaribu tena.",
+        "welcomeTitle": "Karibu kwenye Tentaship",
+        "welcomeTagline": "Akaunti moja. Kila uaminifu.",
+        "showToCashier": "Onyesha QR yako kwa keshia.",
+        "enlarge": "Kuza QR",
+        "countsLabel": "Muhtasari wa uaminifu wako",
+        "memberships": "Uanachama",
+        "rewards": "Zawadi",
+        "coupons": "Kuponi",
+        "countUnavailable": "Haipatikani"
       },
       "qrActivity": {
         "title": "Shughuli za hivi karibuni za uaminifu",

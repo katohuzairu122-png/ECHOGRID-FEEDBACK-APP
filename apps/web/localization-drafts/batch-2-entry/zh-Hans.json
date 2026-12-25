@@ -798,7 +798,16 @@
         "autoRenew": "自动更新",
         "renew": "更新二维码",
         "replace": "更换二维码（撤销之前的代码）",
-        "renewError": "无法更新你的二维码。请检查网络连接后重试。"
+        "renewError": "无法更新你的二维码。请检查网络连接后重试。",
+        "welcomeTitle": "欢迎使用 Tentaship",
+        "welcomeTagline": "一个账户，所有忠诚计划。",
+        "showToCashier": "请向收银员出示您的二维码。",
+        "enlarge": "放大二维码",
+        "countsLabel": "您的忠诚度概览",
+        "memberships": "会员资格",
+        "rewards": "奖励",
+        "coupons": "优惠券",
+        "countUnavailable": "不可用"
       },
       "qrActivity": {
         "title": "近期会员活动",

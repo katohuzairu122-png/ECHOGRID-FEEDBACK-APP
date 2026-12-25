@@ -798,7 +798,16 @@
         "autoRenew": "wird automatisch erneuert",
         "renew": "QR-Code erneuern",
         "replace": "QR-Code ersetzen (vorherige Codes widerrufen)",
-        "renewError": "Ihr QR-Code konnte nicht erneuert werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+        "renewError": "Ihr QR-Code konnte nicht erneuert werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+        "welcomeTitle": "Willkommen bei Tentaship",
+        "welcomeTagline": "Ein Konto. Alle Treueprogramme.",
+        "showToCashier": "Zeigen Sie Ihren QR-Code an der Kasse.",
+        "enlarge": "QR-Code vergrößern",
+        "countsLabel": "Ihre Treueübersicht",
+        "memberships": "Mitgliedschaften",
+        "rewards": "Prämien",
+        "coupons": "Gutscheine",
+        "countUnavailable": "Nicht verfügbar"
       },
       "qrActivity": {
         "title": "Letzte Treueaktivitäten",

@@ -358,7 +358,16 @@
       "autoRenew": "يتجدد تلقائيًا",
       "renew": "تجديد رمز QR",
       "replace": "استبدال رمز QR (إبطال الرموز السابقة)",
-      "renewError": "تعذر تجديد رمز QR. تحقق من اتصالك وحاول مرة أخرى."
+      "renewError": "تعذر تجديد رمز QR. تحقق من اتصالك وحاول مرة أخرى.",
+      "welcomeTitle": "مرحبًا بك في Tentaship",
+      "welcomeTagline": "حساب واحد. كل برامج الولاء.",
+      "showToCashier": "اعرض رمز QR الخاص بك على أمين الصندوق.",
+      "enlarge": "تكبير رمز QR",
+      "countsLabel": "ملخص الولاء الخاص بك",
+      "memberships": "العضويات",
+      "rewards": "المكافآت",
+      "coupons": "القسائم",
+      "countUnavailable": "غير متاح"
     },
     "qrActivity": {
       "title": "نشاط الولاء الأخير",

@@ -798,7 +798,16 @@
         "autoRenew": "yeezza buggya yokka",
         "renew": "Zza QR buggya",
         "replace": "Kyusa QR (sazaamu koodi ezaasooka)",
-        "renewError": "Tetwasobodde kuzza QR yo buggya. Kebera omukutu gwo, oddemu ogezeeko."
+        "renewError": "Tetwasobodde kuzza QR yo buggya. Kebera omukutu gwo, oddemu ogezeeko.",
+        "welcomeTitle": "Tukusiimye ku Tentaship",
+        "welcomeTagline": "Akawunti emu. Buli bwesigwa.",
+        "showToCashier": "Laga QR yo eri omusasulwa.",
+        "enlarge": "Kuza QR",
+        "countsLabel": "Ebikwata ku bwesigwa bwo",
+        "memberships": "Obumemba",
+        "rewards": "Ebirabo",
+        "coupons": "Kuponi",
+        "countUnavailable": "Tekiriwo"
       },
       "qrActivity": {
         "title": "Ebyakolebwa mu bwammemba gye buvuddeko",

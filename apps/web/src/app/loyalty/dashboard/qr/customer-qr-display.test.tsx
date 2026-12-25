@@ -36,7 +36,9 @@ describe('CustomerQrDisplay', () => {
     expect(container.querySelector('time')).toHaveTextContent('Server ICU label');
     expect(container.querySelector('time')).toHaveAttribute('dateTime', initial);
     // Automatic renewal happens when the tab returns to the foreground inside the renewal window; there is no manual control.
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    // HFR-08C: no manual rotate or revoke control. GCLAP-01 adds only a view control (Enlarge QR).
+    expect(screen.queryByRole('button', { name: /renew|rotate|revoke/i })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Enlarge QR']);
     cleanup();
     const near = render(<CustomerQrDisplay token="tok-2" expiresAt={inHours(0.2)} initialExpiryLabel="Server ICU label" />);
     await waitFor(() => expect(near.container.querySelector('time')).toHaveAttribute('dateTime', rotated));

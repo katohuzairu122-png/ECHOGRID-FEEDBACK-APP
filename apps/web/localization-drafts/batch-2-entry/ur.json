@@ -798,7 +798,16 @@
         "autoRenew": "خود بخود تجدید ہوتی ہے",
         "renew": "QR کی تجدید کریں",
         "replace": "QR بدلیں (پچھلے کوڈ منسوخ کریں)",
-        "renewError": "آپ کے QR کی تجدید نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔"
+        "renewError": "آپ کے QR کی تجدید نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
+        "welcomeTitle": "Tentaship میں خوش آمدید",
+        "welcomeTagline": "ایک اکاؤنٹ۔ ہر لائلٹی۔",
+        "showToCashier": "اپنا QR کیشیئر کو دکھائیں۔",
+        "enlarge": "QR بڑا کریں",
+        "countsLabel": "آپ کی لائلٹی کا خلاصہ",
+        "memberships": "رکنیتیں",
+        "rewards": "انعامات",
+        "coupons": "کوپن",
+        "countUnavailable": "دستیاب نہیں"
       },
       "qrActivity": {
         "title": "حالیہ لائلٹی سرگرمی",

@@ -358,7 +358,16 @@
       "autoRenew": "renouvellement automatique",
       "renew": "Renouveler le code QR",
       "replace": "Remplacer le code QR (révoquer les anciens codes)",
-      "renewError": "Impossible de renouveler votre code QR. Vérifiez votre connexion et réessayez."
+      "renewError": "Impossible de renouveler votre code QR. Vérifiez votre connexion et réessayez.",
+      "welcomeTitle": "Bienvenue sur Tentaship",
+      "welcomeTagline": "Un compte. Toutes vos fidélités.",
+      "showToCashier": "Présentez votre code QR en caisse.",
+      "enlarge": "Agrandir le QR",
+      "countsLabel": "Résumé de votre fidélité",
+      "memberships": "Adhésions",
+      "rewards": "Récompenses",
+      "coupons": "Coupons",
+      "countUnavailable": "Indisponible"
     },
     "qrActivity": {
       "title": "Activité de fidélité récente",

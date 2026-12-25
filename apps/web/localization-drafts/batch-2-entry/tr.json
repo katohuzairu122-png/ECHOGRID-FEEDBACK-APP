@@ -798,7 +798,16 @@
         "autoRenew": "otomatik yenilenir",
         "renew": "QR kodunu yenile",
         "replace": "QR kodunu değiştir (önceki kodları iptal et)",
-        "renewError": "QR kodunuz yenilenemedi. Bağlantınızı kontrol edip tekrar deneyin."
+        "renewError": "QR kodunuz yenilenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+        "welcomeTitle": "Tentaship'e hoş geldiniz",
+        "welcomeTagline": "Tek hesap. Tüm sadakat programları.",
+        "showToCashier": "QR kodunuzu kasiyere gösterin.",
+        "enlarge": "QR kodunu büyüt",
+        "countsLabel": "Sadakat özetiniz",
+        "memberships": "Üyelikler",
+        "rewards": "Ödüller",
+        "coupons": "Kuponlar",
+        "countUnavailable": "Kullanılamıyor"
       },
       "qrActivity": {
         "title": "Son sadakat etkinlikleri",

@@ -15,7 +15,7 @@ import { isQrExpired, msUntilRotation, QR_ROTATE_RETRY_MS } from '@/lib/customer
  * HFR-08C (owner decision): the customer has no manual rotate or revoke control; renewal is automatic, and emergency revocation is a
  * server-side operation that never touches the customer ID, memberships or ledgers (the revoke action remains in lib/actions).
  */
-export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel }: CustomerQrCredential & { initialExpiryLabel?: string }) {
+export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel, caption }: CustomerQrCredential & { initialExpiryLabel?: string; caption?: string }) {
   const t = useTranslations('loyalty.customer.qrPage');
   const format = useFormatter();
   const [qr, setQr] = useState<CustomerQrCredential>({ token, expiresAt });
@@ -23,6 +23,9 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel }: Cust
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const inFlight = useRef(false);
+  const enlarged = useRef<HTMLDialogElement>(null);
+  const [big, setBig] = useState(false);
+  const common = useTranslations('common.workspace');
 
   const run = useCallback(
     async (action: () => Promise<CustomerQrCredential>) => {
@@ -42,6 +45,10 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel }: Cust
     },
     [t],
   );
+
+  useEffect(() => {
+    if (big) enlarged.current?.showModal?.();
+  }, [big]);
 
   useEffect(() => {
     setNow(Date.now());
@@ -81,9 +88,27 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel }: Cust
         </>
       ) : (
         <>
-          <div data-keep-light="" className="w-fit max-w-full bg-white p-3 sm:p-4">
+          <div data-keep-light="" className="mx-auto w-fit max-w-full bg-white p-3 sm:p-4">
             <QRCode value={qr.token} size={220} title={t('qrTitle')} />
           </div>
+          {caption ? <p className="text-center">{caption}</p> : null}
+          <div className="flex justify-center">
+            <Button type="button" variant="ghost" onClick={() => setBig(true)}>
+              {t('enlarge')}
+            </Button>
+          </div>
+          <dialog ref={enlarged} aria-label={t('qrTitle')} onClose={() => setBig(false)} className="m-auto max-w-[calc(100vw-1.5rem)] rounded-lg p-3">
+            {big ? (
+              <>
+                <div data-keep-light="" className="w-fit max-w-full bg-white p-3">
+                  <QRCode value={qr.token} size={288} title={t('qrTitle')} />
+                </div>
+                <form method="dialog" className="mt-2 flex justify-end">
+                  <Button type="submit">{common('close')}</Button>
+                </form>
+              </>
+            ) : null}
+          </dialog>
           <details>
             <summary>{t('manualEntry')}</summary>
             <p className="break-all text-xs" dir="ltr">
