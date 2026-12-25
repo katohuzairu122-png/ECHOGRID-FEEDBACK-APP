@@ -1558,6 +1558,19 @@
           "joinFailed": "Hindi ka makasali ngayon. Pakisubukang muli.",
           "consentNeeded": "I-tick ang kahon ng pagpayag para sumali."
         }
+      },
+      "accountHub": {
+        "tab": "Aking account",
+        "title": "Aking account",
+        "listLabel": "Mga setting ng account",
+        "profileTitle": "Profile ng customer",
+        "verified": "Na-verify na account",
+        "notVerified": "Hindi pa kumpleto ang verification",
+        "switchToBusiness": "Lumipat sa negosyo",
+        "personal": "Personal na impormasyon",
+        "contact": "Contact at verification",
+        "linked": "Mga naka-link na account",
+        "terms": "Mga tuntunin at privacy"
       }
     },
     "staff": {

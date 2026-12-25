@@ -107,6 +107,7 @@ export function WorkspaceNavigation({
   groups,
   menuHeader,
   persistentDarkChrome = false,
+  equalTabs = false,
   utilities,
 }: {
   items: WorkspaceNavItem[];
@@ -123,6 +124,8 @@ export function WorkspaceNavigation({
   menuHeader?: ReactNode;
   /** Use the existing dark foreground tokens where the navigation chrome stays dark in Day mode. */
   persistentDarkChrome?: boolean;
+  /** Five-tab mobile bars: every tab gets the same width and a long label wraps inside it instead of squeezing its neighbours. */
+  equalTabs?: boolean;
   utilities: ReactNode;
 }) {
   const pathname = usePathname();
@@ -247,7 +250,7 @@ export function WorkspaceNavigation({
           <Logo variant="dark" iconSize={28} />
         </HomeLink>
       </header>
-      <nav className={styles.bottomNav} aria-label={label} {...chromeTheme}>
+      <nav className={styles.bottomNav} aria-label={label} {...chromeTheme} {...(equalTabs ? { 'data-equal-tabs': 'true' } : {})}>
         {links(primary)}
         <button
           ref={moreButton}

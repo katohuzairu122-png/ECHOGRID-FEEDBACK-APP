@@ -1558,6 +1558,19 @@
           "joinFailed": "Anda belum dapat bergabung sekarang. Silakan coba lagi.",
           "consentNeeded": "Centang kotak persetujuan untuk bergabung."
         }
+      },
+      "accountHub": {
+        "tab": "Akun",
+        "title": "Akun saya",
+        "listLabel": "Pengaturan akun",
+        "profileTitle": "Profil pelanggan",
+        "verified": "Akun terverifikasi",
+        "notVerified": "Verifikasi belum lengkap",
+        "switchToBusiness": "Beralih ke bisnis",
+        "personal": "Informasi pribadi",
+        "contact": "Kontak dan verifikasi",
+        "linked": "Akun tertaut",
+        "terms": "Ketentuan dan privasi"
       }
     },
     "staff": {

@@ -1558,6 +1558,19 @@
           "joinFailed": "Tewasobodde kwegatta kati. Gezaako nate.",
           "consentNeeded": "Teeka akabonero mu kasanduuko k'okukkiriza okwegatta."
         }
+      },
+      "accountHub": {
+        "tab": "Akawunti",
+        "title": "Akawunti yange",
+        "listLabel": "Enteekateeka za akawunti",
+        "profileTitle": "Ebikukwatako ng’omuguzi",
+        "verified": "Akawunti etegeddwa",
+        "notVerified": "Okukakasa tekunnaggwa",
+        "switchToBusiness": "Genda ku bizinensi",
+        "personal": "Ebikukwatako",
+        "contact": "Okukwatagana n’okukakasa",
+        "linked": "Akawunti ezigatibwa",
+        "terms": "Amateeka n’ekyama"
       }
     },
     "staff": {

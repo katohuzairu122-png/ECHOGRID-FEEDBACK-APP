@@ -1558,6 +1558,19 @@
           "joinFailed": "Der Beitritt war gerade nicht möglich. Bitte versuchen Sie es erneut.",
           "consentNeeded": "Setzen Sie zum Beitritt den Haken bei der Einwilligung."
         }
+      },
+      "accountHub": {
+        "tab": "Konto",
+        "title": "Mein Konto",
+        "listLabel": "Kontoeinstellungen",
+        "profileTitle": "Kundenprofil",
+        "verified": "Verifiziertes Konto",
+        "notVerified": "Verifizierung nicht abgeschlossen",
+        "switchToBusiness": "Zum Unternehmen wechseln",
+        "personal": "Persönliche Angaben",
+        "contact": "Kontakt und Verifizierung",
+        "linked": "Verknüpfte Konten",
+        "terms": "Nutzungsbedingungen und Datenschutz"
       }
     },
     "staff": {

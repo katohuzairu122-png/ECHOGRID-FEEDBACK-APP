@@ -657,7 +657,7 @@ export function readEntryReview() {
         comments: messages.loyalty.customer.community.social.comments,
       },
     },
-    qrPage: messages.loyalty.customer.qrPage, qrActivity: messages.loyalty.customer.qrActivity,
+    qrPage: messages.loyalty.customer.qrPage, accountHub: messages.loyalty.customer.accountHub, qrActivity: messages.loyalty.customer.qrActivity,
   }, richEditor: messages.loyalty.richEditor, staff: {
     title: messages.loyalty.staff.title, subnav: messages.loyalty.staff.subnav,
     accounts: messages.loyalty.staff.accounts,

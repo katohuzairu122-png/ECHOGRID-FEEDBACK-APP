@@ -1598,6 +1598,19 @@
         "joinFailed": "Impossible de rejoindre pour le moment. Veuillez réessayer.",
         "consentNeeded": "Cochez la case de consentement pour rejoindre."
       }
+    },
+    "accountHub": {
+      "tab": "Compte",
+      "title": "Mon compte",
+      "listLabel": "Paramètres du compte",
+      "profileTitle": "Profil client",
+      "verified": "Compte vérifié",
+      "notVerified": "Vérification incomplète",
+      "switchToBusiness": "Passer au compte commerce",
+      "personal": "Informations personnelles",
+      "contact": "Contact et vérification",
+      "linked": "Comptes liés",
+      "terms": "Conditions et confidentialité"
     }
   },
   "programmes": {

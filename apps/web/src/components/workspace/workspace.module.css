@@ -515,6 +515,11 @@
     cursor: pointer;
     font-family: inherit;
   }
+  .bottomNav[data-equal-tabs='true'] a,
+  .bottomNav[data-equal-tabs='true'] .moreButton {
+    flex: 1 1 0;
+    padding-inline: 2px;
+  }
   .bottomNav a[aria-current],
   .moreButton[data-active='true'],
   .moreButton[aria-expanded='true'] {

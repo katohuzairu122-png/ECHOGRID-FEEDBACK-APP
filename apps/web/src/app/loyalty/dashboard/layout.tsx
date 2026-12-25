@@ -51,6 +51,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
   const discovery = await getTranslations('common.discovery.customer');
   const settings = await getTranslations('loyalty.customer.settings');
   const offers = await getTranslations('loyalty.customer.offers');
+  const hub = await getTranslations('loyalty.customer.accountHub');
   // UGS-01D: My Loyalty, Discover, Community, Messages, Activity, Profile and Settings, then the remaining destinations. Routes are unchanged.
   // GCLAP-01 (owner correction): My QR is the first customer destination, then My loyalties; the rest follows unchanged.
   const items: WorkspaceNavItem[] = [
@@ -79,6 +80,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
       icon: 'bell',
       badgeSource: 'customer-rewards',
     },
+    { href: '/loyalty/dashboard/account', label: hub('title'), icon: 'users' },
     { href: '/loyalty/dashboard/profile', label: t('myProfile'), icon: 'users' },
     { href: '/loyalty/dashboard/settings', label: settings('title'), icon: 'settings' },
     { href: '/loyalty/dashboard/surveys', label: shell('surveys'), icon: 'chart' },
@@ -93,6 +95,7 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
     '/loyalty/dashboard/loyalties',
     '/loyalty/dashboard/community',
     '/loyalty/dashboard/messages',
+    '/loyalty/dashboard/account',
     '/loyalty/dashboard/profile',
     '/loyalty/dashboard/qr',
   ];
@@ -121,9 +124,10 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
           home="/loyalty/dashboard/loyalties"
           label={shell('customer')}
           menuLabel={shell('menu')}
-          moreLabel={shell('more')}
+          moreLabel={hub('tab')}
           closeLabel={shell('close')}
           persistentDarkChrome
+          equalTabs
           primaryHrefs={[
             '/loyalty/dashboard/qr',
             '/loyalty/dashboard/loyalties',

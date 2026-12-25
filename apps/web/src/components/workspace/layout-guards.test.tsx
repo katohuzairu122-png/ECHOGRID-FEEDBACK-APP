@@ -89,7 +89,7 @@ describe('authenticated workspace layout boundaries', () => {
     const prefix = '/loyalty/dashboard';
     expect(paths(sidebar)).toEqual([
       // GCLAP-01: My QR first, then loyalty, discovery and community; account, tools and Help after.
-      ...['qr', 'loyalties', 'discover', 'community', 'messages', 'notifications', 'profile', 'settings', 'surveys', 'settlements', 'help']
+      ...['qr', 'loyalties', 'discover', 'community', 'messages', 'notifications', 'account', 'profile', 'settings', 'surveys', 'settlements', 'help']
         .map((part) => `${prefix}/${part}`),
       '/support',
       '/legal',

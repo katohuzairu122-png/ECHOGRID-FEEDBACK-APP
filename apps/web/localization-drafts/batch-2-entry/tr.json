@@ -1558,6 +1558,19 @@
           "joinFailed": "Şu anda katılamadınız. Lütfen tekrar deneyin.",
           "consentNeeded": "Katılmak için onay kutusunu işaretleyin."
         }
+      },
+      "accountHub": {
+        "tab": "Hesap",
+        "title": "Hesabım",
+        "listLabel": "Hesap ayarları",
+        "profileTitle": "Müşteri profili",
+        "verified": "Doğrulanmış hesap",
+        "notVerified": "Doğrulama tamamlanmadı",
+        "switchToBusiness": "İşletmeye geç",
+        "personal": "Kişisel bilgiler",
+        "contact": "İletişim ve doğrulama",
+        "linked": "Bağlı hesaplar",
+        "terms": "Şartlar ve gizlilik"
       }
     },
     "staff": {

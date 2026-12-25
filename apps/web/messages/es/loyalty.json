@@ -1598,6 +1598,19 @@
         "joinFailed": "No pudiste unirte ahora. Inténtalo de nuevo.",
         "consentNeeded": "Marca la casilla de consentimiento para unirte."
       }
+    },
+    "accountHub": {
+      "tab": "Cuenta",
+      "title": "Mi cuenta",
+      "listLabel": "Ajustes de la cuenta",
+      "profileTitle": "Perfil de cliente",
+      "verified": "Cuenta verificada",
+      "notVerified": "Verificación incompleta",
+      "switchToBusiness": "Cambiar a negocio",
+      "personal": "Información personal",
+      "contact": "Contacto y verificación",
+      "linked": "Cuentas vinculadas",
+      "terms": "Términos y privacidad"
     }
   },
   "programmes": {

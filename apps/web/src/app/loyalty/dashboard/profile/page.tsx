@@ -55,7 +55,7 @@ export default async function CustomerProfilePage() {
               </CardContent>
             </Card>
           </section>
-          {linkStatus ? <LinkedAccountsCard side="customer" status={linkStatus} /> : null}
+          {linkStatus ? <div id="linked-accounts"><LinkedAccountsCard side="customer" status={linkStatus} /></div> : null}
         </>
       )}
       <ProfileCompleteness

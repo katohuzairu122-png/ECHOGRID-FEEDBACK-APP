@@ -1558,6 +1558,19 @@
           "joinFailed": "Hukuweza kujiunga sasa. Tafadhali jaribu tena.",
           "consentNeeded": "Weka tiki kwenye kisanduku cha idhini ili ujiunge."
         }
+      },
+      "accountHub": {
+        "tab": "Akaunti",
+        "title": "Akaunti yangu",
+        "listLabel": "Mipangilio ya akaunti",
+        "profileTitle": "Wasifu wa mteja",
+        "verified": "Akaunti imethibitishwa",
+        "notVerified": "Uthibitishaji haujakamilika",
+        "switchToBusiness": "Badili kwenda biashara",
+        "personal": "Taarifa binafsi",
+        "contact": "Mawasiliano na uthibitishaji",
+        "linked": "Akaunti zilizounganishwa",
+        "terms": "Masharti na faragha"
       }
     },
     "staff": {
