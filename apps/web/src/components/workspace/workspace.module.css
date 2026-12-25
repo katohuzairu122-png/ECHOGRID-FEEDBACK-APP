@@ -208,15 +208,11 @@
 .bottomNav {
   display: none;
 }
-/* The legal label and company name stay locked to the bottom edge while the page scrolls; on phones they sit just above the fixed bottom bar. */
+/* GCLAP-01: the legal label and company name sit in normal document flow at the end of the page (never sticky over forms, menus or the QR); the mobile body reserves the bottom navigation and safe-area space. */
 .lockedFooter {
-  position: sticky;
-  bottom: 0;
-  z-index: 30;
+  position: static;
   background: var(--ws-canvas);
   border-top: 1px solid var(--ws-border);
-  max-height: 60svh;
-  overflow-y: auto;
 }
 .overview {
   display: grid;
@@ -477,9 +473,6 @@
     z-index: 40;
   }
   /* NAV-UI-02: tabs size to their content (no equal-width grid, no minimum width) and share any spare room evenly. */
-  .lockedFooter {
-    bottom: calc(4.5rem + env(safe-area-inset-bottom));
-  }
   .bottomNav {
     display: flex;
     align-items: center;
