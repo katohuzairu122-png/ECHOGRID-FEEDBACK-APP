@@ -46,6 +46,10 @@ async function signIn() {
   fireEvent.change(screen.getByLabelText(auth.appealAccess.codeLabel), { target: { value: '123456' } });
   fireEvent.click(screen.getByRole('button', { name: auth.appealAccess.verify }));
   await screen.findByTestId('appeal-account-status');
+  // The status may render before the async verification transition finishes.
+  // Wait until sign-out can actually be clicked, rather than clicking a disabled
+  // button during the pending refresh under a loaded CI runner.
+  await waitFor(() => expect((screen.getByRole('button', { name: auth.appealAccess.signOut }) as HTMLButtonElement).disabled).toBe(false));
 }
 
 describe('MASTER-03E restricted appeals page', () => {
