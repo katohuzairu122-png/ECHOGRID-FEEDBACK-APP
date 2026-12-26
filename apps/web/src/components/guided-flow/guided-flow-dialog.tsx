@@ -11,8 +11,8 @@ export interface GuidedFlowLabels {
   steps: string; statusText: string; back: string; next: string; close: string;
   /** Final gate button. It names the consequence and is never the Next button. */
   confirm: string;
-  /** Shown only when the flow has unsaved edits and the user tries to leave. */
-  unsavedPrompt: string; keepEditing: string; discard: string;
+  /** Shown only when the flow has unsaved edits and the user tries to leave. Omit all three for a flow that holds nothing worth protecting. */
+  unsavedPrompt?: string; keepEditing?: string; discard?: string;
 }
 
 /**
@@ -31,7 +31,7 @@ export function GuidedFlowDialog({ open, onOpenChange, flow, steps, title, descr
 
   const requestClose = (next: boolean) => {
     if (next) { onOpenChange(true); return; }
-    if (dirty && !pending) { setAsking(true); return; }
+    if (dirty && !pending && labels.unsavedPrompt && labels.keepEditing && labels.discard) { setAsking(true); return; }
     onOpenChange(false);
   };
 
@@ -54,7 +54,7 @@ export function GuidedFlowDialog({ open, onOpenChange, flow, steps, title, descr
           <h3 ref={heading} tabIndex={-1} className="mb-2 text-base font-semibold outline-none">{steps.find((s) => s.id === flow.stepId)?.label}</h3>
           {children}
         </div>
-        {asking ? (
+        {asking && labels.unsavedPrompt ? (
           <div role="alertdialog" aria-label={labels.unsavedPrompt} className="mt-4 rounded-md border border-neutral-300 p-3 text-sm" data-testid="guided-unsaved">
             <p>{labels.unsavedPrompt}</p>
             <div className="mt-2 flex flex-wrap gap-2">
