@@ -13,6 +13,30 @@ const HANDLE = 'abcdefghijklmnopqrstuv';
 const form = (o: Record<string, string>) => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.set(k, v); return f; };
 beforeEach(() => vi.resetAllMocks());
 
+describe('community screening outcomes shown to the author', () => {
+  const draft = () => form({ kind: 'status', body: 'Fresh coffee at the cafe', contentLocale: 'en' });
+
+  it('distinguishes a post published by automatic screening', async () => {
+    fetcher.mockResolvedValue({ handle: HANDLE, state: 'published' });
+    expect(await createPostAction({}, draft())).toEqual({ ok: true, handle: HANDLE, published: true });
+  });
+
+  it('reports a pending post without claiming it was published', async () => {
+    fetcher.mockResolvedValue({ handle: HANDLE, state: 'pending' });
+    expect(await createPostAction({}, draft())).toEqual({ ok: true, handle: HANDLE });
+  });
+
+  it('explains authoritative 422 screening corrections instead of reporting an outage', async () => {
+    fetcher.mockRejectedValue(new ApiError('Correct your post', 422, 'COMMUNITY_POST_SCREENING'));
+    expect(await createPostAction({}, draft())).toEqual({ error: 'screening' });
+  });
+
+  it('does not convert a real service outage into a screening correction', async () => {
+    fetcher.mockRejectedValue(new ApiError('Screening unavailable', 503, 'SCREENING_UNAVAILABLE'));
+    expect(await createPostAction({}, draft())).toEqual({ error: 'unavailable' });
+  });
+});
+
 describe('social Server Actions never trust the client', () => {
   it.each([
     ['follow', () => followAction({}, form({ id: ID, follow: 'yes', customerId: ID }))],
