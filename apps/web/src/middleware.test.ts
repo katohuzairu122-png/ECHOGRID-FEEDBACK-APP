@@ -26,6 +26,7 @@ afterEach(() => {
 describe('middleware — public landing information', () => {
   it.each([
     '/support',
+    '/language-review',
     '/privacy',
     '/terms',
     '/refunds',
@@ -48,6 +49,7 @@ describe('middleware — public landing information', () => {
   it.each([
     '/landing/private',
     '/support/private',
+    '/language-review/admin',
     '/privacy-admin',
     '/dashboard/billing',
     '/platform',

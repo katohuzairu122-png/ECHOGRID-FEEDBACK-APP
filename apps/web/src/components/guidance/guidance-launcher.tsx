@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { tutorialForPath } from '@/lib/guidance/registry';
 import { HELP_ROUTES, RESUME_QUERY } from '@/lib/guidance/routes';
 import { OPEN_REPORT_EVENT } from '@/lib/quality-report-routes';
@@ -21,6 +21,7 @@ export function GuidanceLauncher() {
   const t = useTranslations('loyalty.guidance');
   const report = useTranslations('common.reportIssue');
   const actions = useTranslations('common.actions');
+  const locale = useLocale();
   const pathname = usePathname() ?? '/';
   const [open, setOpen] = useState(false);
   const [canReport, setCanReport] = useState(false);
@@ -66,6 +67,7 @@ export function GuidanceLauncher() {
           {canReport ? (
             <button type="button" className={item} onClick={() => { setOpen(false); window.dispatchEvent(new Event(OPEN_REPORT_EVENT)); }}>{report('title')}</button>
           ) : null}
+          {locale !== 'en' ? <Link className={item} href={`/language-review?locale=${locale}`}>{report('categories.WRONG_TRANSLATION')}</Link> : null}
           <button type="button" className={`${item} border-t border-neutral-200 text-neutral-700`} onClick={() => { setOpen(false); button.current?.focus(); }}>{actions('cancel')}</button>
         </div>
       ) : null}

@@ -107,6 +107,8 @@ const APPEAL_ACCESS_PATHS = new Set(['/appeal-access']);
 const PUBLIC_INFORMATION_PATHS = new Set([
   '/support',
   '/support/account-access',
+  // Public language review: a signed-out visitor may suggest a correction to a translated string (anonymous report, no identity).
+  '/language-review',
   '/privacy',
   '/terms',
   '/refunds',
