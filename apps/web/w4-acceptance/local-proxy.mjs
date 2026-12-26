@@ -27,6 +27,16 @@ createServer((incoming, outgoing) => {
     outgoing.end(JSON.stringify({ success: false, error: { code: 'W4_FIXTURE', message: 'Synthetic outage' } }));
     return;
   }
+  // Local synthetic faults for the customer composer only: the platform's screening answers a held post normally, so the
+  // correction (422) and outage (503) answers are injected here, on the disposable stack, by flag files a test creates and removes.
+  if (incoming.method === 'POST' && /^\/api\/v1\/[a-z/-]*community\/posts$/.test(incoming.url ?? '')) {
+    const fault = existsSync('test-results/w4-post-screening') ? [422, 'COMMUNITY_POST_SCREENING'] : existsSync('test-results/w4-post-outage') ? [503, 'SCREENING_UNAVAILABLE'] : null;
+    if (fault) {
+      outgoing.writeHead(fault[0], { 'Content-Type': 'application/json' });
+      outgoing.end(JSON.stringify({ success: false, error: { code: fault[1], message: 'Synthetic fixture' } }));
+      return;
+    }
+  }
   const upstream = request({
     hostname: '127.0.0.1', port: 8787, path: incoming.url,
     method: incoming.method, headers: incoming.headers,

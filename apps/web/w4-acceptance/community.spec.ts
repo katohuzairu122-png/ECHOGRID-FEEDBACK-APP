@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { createHmac, randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { settleApiBudget } from './api-budget';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import loyaltyEn from '../messages/en/loyalty.json';
@@ -133,6 +133,25 @@ for (const locale of ['en', 'ar'] as const) {
       await expect(page.getByText(social.mine.empty)).toBeVisible();
       expect(sql(`SELECT state FROM community_customer_posts WHERE author_customer_id='${a}'`)).toBe('withdrawn');
     });
+
+    for (const [flag, label, expected] of [['w4-post-screening', 'a correction answer (422)', states.correction], ['w4-post-outage', 'a screening outage (503)', social.errors.unavailable]] as const) {
+      test(`composes a post: ${label} keeps the draft and says what to do, and creates nothing`, async ({ page, context }) => {
+        const { run, a } = await seed(page, context, locale);
+        const flagPath = `test-results/${flag}`;
+        mkdirSync('test-results', { recursive: true });
+        writeFileSync(flagPath, '1');
+        try {
+          await page.goto('/loyalty/dashboard/community/people/compose');
+          const text = `Synthetic fault ${run}`;
+          await page.getByLabel(social.compose.body).fill(text);
+          await page.getByRole('button', { name: states.ready, exact: true }).click();
+          await expect(page.getByText(expected, { exact: false }).first()).toBeVisible();
+          await expect(page.getByLabel(social.compose.body)).toHaveValue(text); // the draft is kept
+          await expect(page.getByTestId('customer-post-created')).toHaveCount(0);
+        } finally { rmSync(flagPath, { force: true }); }
+        expect(sql(`SELECT count(*) FROM community_customer_posts WHERE author_customer_id='${a}'`)).toBe('0');
+      });
+    }
 
     test('Feed: like and share a member post and undo the share', async ({ page, context }) => {
       const { nameB } = await seed(page, context, locale);
