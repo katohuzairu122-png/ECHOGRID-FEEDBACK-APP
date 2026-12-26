@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { UnfinishedTasksService, type UnfinishedSource } from './unfinished-tasks.service';
+import { UnfinishedTasksService, isReminderVisible, type UnfinishedSource } from './unfinished-tasks.service';
 
 const db = {} as never;
 const source = (workflow: UnfinishedSource['workflow'], permissions: string[], count: number, last: string | null): UnfinishedSource => ({ workflow, permissions, count: async () => ({ count, lastEditedAt: last }) });
@@ -25,5 +25,19 @@ describe('UnfinishedTasksService', () => {
   it('exposes only the workflow, a count and a time: no names, content or ids', async () => {
     const [first] = await new UnfinishedTasksService(db, sources).list('b1', new Set(['survey:view']));
     expect(Object.keys(first!).sort()).toEqual(['count', 'lastEditedAt', 'workflow']);
+  });
+});
+
+describe('isReminderVisible (GUIDED-UX-01D phase 2)', () => {
+  const task = { workflow: 'survey' as const, count: 1, lastEditedAt: '2026-12-20T10:00:00.000Z' };
+  const now = new Date('2026-12-26T00:00:00.000Z');
+  it('is visible without a state, hidden while snoozed, visible after the snooze ends', () => {
+    expect(isReminderVisible(task, undefined, now)).toBe(true);
+    expect(isReminderVisible(task, { workflow: 'survey', snoozed_until: '2026-12-27T00:00:00.000Z', dismissed_at: null }, now)).toBe(false);
+    expect(isReminderVisible(task, { workflow: 'survey', snoozed_until: '2026-12-25T00:00:00.000Z', dismissed_at: null }, now)).toBe(true);
+  });
+  it('a dismissal hides until the drafts are edited after it', () => {
+    expect(isReminderVisible(task, { workflow: 'survey', snoozed_until: null, dismissed_at: '2026-12-21T00:00:00.000Z' }, now)).toBe(false);
+    expect(isReminderVisible({ ...task, lastEditedAt: '2026-12-22T00:00:00.000Z' }, { workflow: 'survey', snoozed_until: null, dismissed_at: '2026-12-21T00:00:00.000Z' }, now)).toBe(true);
   });
 });

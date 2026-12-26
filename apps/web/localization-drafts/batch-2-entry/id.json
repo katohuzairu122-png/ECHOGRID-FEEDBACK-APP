@@ -5241,7 +5241,10 @@
           "communication_campaign": "Kampanye komunikasi"
         },
         "draftCount": "Draf: {count}",
-        "lastEdited": "Terakhir diubah {date}"
+        "lastEdited": "Terakhir diubah {date}",
+        "snooze": "Ingatkan saya nanti",
+        "dismiss": "Abaikan",
+        "actionError": "Pengingat tidak dapat diperbarui. Coba lagi."
       }
     }
   },

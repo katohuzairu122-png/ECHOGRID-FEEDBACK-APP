@@ -312,7 +312,10 @@
         "communication_campaign": "حملة تواصل"
       },
       "draftCount": "المسودات: {count}",
-      "lastEdited": "آخر تعديل {date}"
+      "lastEdited": "آخر تعديل {date}",
+      "snooze": "ذكّرني لاحقًا",
+      "dismiss": "تجاهل",
+      "actionError": "تعذّر تحديث التذكير. حاول مرة أخرى."
     }
   },
   "restricted": {

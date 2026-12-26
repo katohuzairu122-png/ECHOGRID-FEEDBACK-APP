@@ -5241,7 +5241,10 @@
           "communication_campaign": "যোগাযোগ প্রচারণা"
         },
         "draftCount": "খসড়া: {count}",
-        "lastEdited": "সর্বশেষ সম্পাদনা {date}"
+        "lastEdited": "সর্বশেষ সম্পাদনা {date}",
+        "snooze": "পরে মনে করিয়ে দিন",
+        "dismiss": "বাদ দিন",
+        "actionError": "অনুস্মারক হালনাগাদ করা যায়নি। আবার চেষ্টা করুন।"
       }
     }
   },

@@ -71,6 +71,18 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     await expect(page.getByTestId('feature-menu-button')).toHaveCount(0);
   });
 
+  await test.step('a draft survey appears in Unfinished work; snooze hides it for this user and stores only workflow and timestamps', async () => {
+    const businessId = sql(`SELECT b.id FROM businesses b JOIN users u ON u.id = b.created_by WHERE u.email = '${slug}@example.test'`);
+    sql(`INSERT INTO surveys (owner_type, business_id, name, status) VALUES ('business', '${businessId}', 'W4 draft', 'draft')`);
+    await page.goto('/dashboard/overview');
+    const list = page.getByTestId('unfinished-tasks');
+    await expect(list).toContainText(dashboardEn.overview.unfinished.workflows.survey);
+    await list.getByRole('button', { name: dashboardEn.overview.unfinished.snooze }).click();
+    await expect(page.getByText(dashboardEn.overview.unfinished.empty)).toBeVisible();
+    expect(sql(`SELECT workflow || ':' || (snoozed_until IS NOT NULL) || ':' || (dismissed_at IS NULL) FROM guided_task_reminder_states WHERE business_id = '${businessId}'`)).toBe('survey:true:true');
+    expect(await noOverflow(page)).toBe(true);
+  });
+
   await test.step('the staff invitation is three guided steps; nothing is sent before the final gate', async () => {
     await page.goto('/dashboard/settings/team');
     await page.getByRole('button', { name: authEn.teamAccess.invite, exact: true }).click();

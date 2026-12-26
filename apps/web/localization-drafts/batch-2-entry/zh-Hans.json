@@ -5241,7 +5241,10 @@
           "communication_campaign": "沟通活动"
         },
         "draftCount": "草稿：{count}",
-        "lastEdited": "最后编辑于 {date}"
+        "lastEdited": "最后编辑于 {date}",
+        "snooze": "稍后提醒我",
+        "dismiss": "忽略",
+        "actionError": "无法更新提醒。请重试。"
       }
     }
   },

@@ -312,7 +312,10 @@
         "communication_campaign": "Campagne de communication"
       },
       "draftCount": "Brouillons : {count}",
-      "lastEdited": "Dernière modification : {date}"
+      "lastEdited": "Dernière modification : {date}",
+      "snooze": "Me le rappeler plus tard",
+      "dismiss": "Ignorer",
+      "actionError": "Le rappel n’a pas pu être mis à jour. Réessayez."
     }
   },
   "restricted": {

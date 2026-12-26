@@ -312,7 +312,10 @@
         "communication_campaign": "Campaña de comunicación"
       },
       "draftCount": "Borradores: {count}",
-      "lastEdited": "Última edición: {date}"
+      "lastEdited": "Última edición: {date}",
+      "snooze": "Recordármelo más tarde",
+      "dismiss": "Descartar",
+      "actionError": "No se pudo actualizar el recordatorio. Inténtalo de nuevo."
     }
   },
   "restricted": {

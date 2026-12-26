@@ -40,10 +40,10 @@ interface LocaleApprovalEvidence {
 const OWNER_DECISION_15_DEC_2026 =
   'Owner decision, 15 Dec 2026 (I18N-REL owner activation): publish this exact revision live now as an unreviewed AI draft, '
   + 'overriding the 04C qualified-review gate. Legal, consent and Community content stay on their governing locales. '
-  + 'Renewed 25 Dec 2026 (GCLAP-01B): the Owner chose a governed locale release for the nine new My QR customer strings; GCLAP-01D adds eleven account-list strings under the same renewal; GCLAP-01E adds twenty-five notification-category strings (the eight Owner-approved D2 labels, status messages and the fourteen category names) under the same renewal; GCLAP-01 closure adds nineteen account, opt-in prompt, discovery-card and Community wording strings (Community Points labels removed from the active page) and renames the Community section label to each locale existing Membership wording, under the same renewal; GUIDED-UX-01D adds eight Unfinished work panel strings to the Business Overview under the same renewal; the renewal takes effect only when the Owner merges the pull request that carries it.';
+  + 'Renewed 25 Dec 2026 (GCLAP-01B): the Owner chose a governed locale release for the nine new My QR customer strings; GCLAP-01D adds eleven account-list strings under the same renewal; GCLAP-01E adds twenty-five notification-category strings (the eight Owner-approved D2 labels, status messages and the fourteen category names) under the same renewal; GCLAP-01 closure adds nineteen account, opt-in prompt, discovery-card and Community wording strings (Community Points labels removed from the active page) and renames the Community section label to each locale existing Membership wording, under the same renewal; GUIDED-UX-01D adds eight Unfinished work panel strings to the Business Overview and three reminder strings (snooze, dismiss, error) under the same renewal; the renewal takes effect only when the Owner merges the pull request that carries it.';
 const unreviewed = (revision: string): LocaleApprovalEvidence => ({
   revision,
-  technical: { revision, evidence: 'Revision-bound renewal for GCLAP-01B: offline draft review of 4276 source keys per locale (the eight GUIDED-UX-01D Unfinished work strings added to the entry shards); exact-head CI on the GUIDED-UX-01D pull request' },
+  technical: { revision, evidence: 'Revision-bound renewal for GCLAP-01B: offline draft review of 4279 source keys per locale (the eight GUIDED-UX-01D Unfinished work strings added to the entry shards); exact-head CI on the GUIDED-UX-01D pull request' },
   linguistic: { revision, waiver: OWNER_UNREVIEWED_WAIVER, evidence: 'Unreviewed AI draft. No qualified linguistic review exists for this revision.' },
   owner: { revision, authorization: OWNER_DECISION_15_DEC_2026, active: true },
 });
@@ -55,18 +55,18 @@ const unreviewed = (revision: string): LocaleApprovalEvidence => ({
  * and fails CI until the record is renewed.
  */
 const RELEASE_APPROVALS: Readonly<Partial<Record<PriorityLocale, LocaleApprovalEvidence>>> = Object.freeze({
-  hi: unreviewed('sha256:528a685809d5932a41d549175195daa5cf645e088197a13a142a0414093e9a20'),
-  ur: unreviewed('sha256:de5f323350b784ef5aecc0eb7d7a1c2e26e214308912e1e555aa9e45d0b47e7c'),
-  fil: unreviewed('sha256:360a7d134afb98bab77ac3c369ab652c2253121ee5d2862a44d2c9defe26f4f4'),
-  bn: unreviewed('sha256:8f58266633c25a814bb720d11b70313837a4e0710c22929a935c5035d4f35aee'),
-  sw: unreviewed('sha256:8ff76cf1a7a4069b529738e827e33f5161d7478c31db247b7cdb3eca4e83d46a'),
-  lg: unreviewed('sha256:ff078e2461e12d2b85916356012752ef7cada17a4c0a3d912c823d8c78ee913a'),
-  tr: unreviewed('sha256:72224b76402ecfccbe2bbaf0cf342fbebed8f5633d8357bb194148e91d92772b'),
-  de: unreviewed('sha256:a4dec8032b09b6bccd6e5af0e9f4e1bc0a45e796e9f28ccda790ccb019299e93'),
-  pt: unreviewed('sha256:14c7c82e30187255bebaa6ae35c791f788a3ac8021bb9e56228f717d53859b3c'),
-  ru: unreviewed('sha256:0382325f484fe7bb60ba041787df1ab96a695bdfb0ec9f828ed6a7ffd4c2b6bc'),
-  id: unreviewed('sha256:ff90eb142635d7f9531eb7ad92bfa8d1689588975c3254ef993bfabdc9992bc3'),
-  'zh-Hans': unreviewed('sha256:ac221bc663922ca1af848d7a2a6b6a1964a3fc983d3384d673dba21d871b0053'),
+  hi: unreviewed('sha256:4f6b028ecfa5229fd4e19ff235b4c66e3e975dcaea297935a6aa4d97a66abc68'),
+  ur: unreviewed('sha256:4127608a23f676d594768939109c483426d91b3808ac7593a324eec2d34d8b78'),
+  fil: unreviewed('sha256:21e3bdac64f72046d24d81921bcd05d60bbaab239e7f07eecb2e9659101449cf'),
+  bn: unreviewed('sha256:55b62f1019f605cbc2907c037a512f9a2502137bf91ce362a522854f5f91ed00'),
+  sw: unreviewed('sha256:a4bc51b6ae5f8670e2cfc1eb079c553da8a440900558697b9a1ee2cabc1d9907'),
+  lg: unreviewed('sha256:fefe00cfa3a53ee2ee953e8b2ece1702f4908da590f9fce02ca452b8ebbd2fbd'),
+  tr: unreviewed('sha256:78bc7669019bc255001ca383a46ea8793768c72151b5705d06827dd9f9d732ff'),
+  de: unreviewed('sha256:6a72e041d84785184494747fcecfb14dc743ae6e70dcc22c702e7cbb60dac4df'),
+  pt: unreviewed('sha256:c0f9255c677bc3a95e01618b4309bfa312d87b0df8e8dd66dc42d22e99e38920'),
+  ru: unreviewed('sha256:48edfc8ea75b72b47d491149ae592bad4be14ef540c425056db76185f065f442'),
+  id: unreviewed('sha256:3d79abbb48dcf8a68c7dbd3b9c1d125765b3db31037789a0d184308c0a85b21d'),
+  'zh-Hans': unreviewed('sha256:ca42505af1236f60cc91d71d769ba84d4def89af967d8663391e38ccb6007377'),
 });
 const present = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0;
 

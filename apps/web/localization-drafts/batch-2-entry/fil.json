@@ -5241,7 +5241,10 @@
           "communication_campaign": "Kampanya sa komunikasyon"
         },
         "draftCount": "Mga draft: {count}",
-        "lastEdited": "Huling na-edit {date}"
+        "lastEdited": "Huling na-edit {date}",
+        "snooze": "Paalalahanan ako mamaya",
+        "dismiss": "Itabi",
+        "actionError": "Hindi ma-update ang paalala. Subukan muli."
       }
     }
   },

@@ -5241,7 +5241,10 @@
           "communication_campaign": "Kommunikationskampagne"
         },
         "draftCount": "Entwürfe: {count}",
-        "lastEdited": "Zuletzt bearbeitet: {date}"
+        "lastEdited": "Zuletzt bearbeitet: {date}",
+        "snooze": "Später erinnern",
+        "dismiss": "Verwerfen",
+        "actionError": "Die Erinnerung konnte nicht aktualisiert werden. Versuchen Sie es erneut."
       }
     }
   },

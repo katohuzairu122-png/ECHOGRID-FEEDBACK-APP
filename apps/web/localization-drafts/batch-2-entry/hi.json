@@ -5241,7 +5241,10 @@
           "communication_campaign": "संचार अभियान"
         },
         "draftCount": "ड्राफ़्ट: {count}",
-        "lastEdited": "अंतिम संपादन {date}"
+        "lastEdited": "अंतिम संपादन {date}",
+        "snooze": "बाद में याद दिलाएँ",
+        "dismiss": "हटाएँ",
+        "actionError": "अनुस्मारक अपडेट नहीं हो सका। फिर से कोशिश करें।"
       }
     }
   },

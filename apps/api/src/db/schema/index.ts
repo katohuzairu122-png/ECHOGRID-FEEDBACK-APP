@@ -59,6 +59,7 @@ export * from './loyalty-transactions';
 export * from './loyalty-settings';
 export * from './notification-preferences';
 export * from './customer-notification-categories';
+export * from './guided-task-reminders';
 export * from './notifications';
 export * from './business-notification-settings';
 export * from './business-appearance';

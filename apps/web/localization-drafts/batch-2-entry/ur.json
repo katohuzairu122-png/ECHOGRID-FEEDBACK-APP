@@ -5241,7 +5241,10 @@
           "communication_campaign": "مواصلاتی مہم"
         },
         "draftCount": "مسودے: {count}",
-        "lastEdited": "آخری ترمیم {date}"
+        "lastEdited": "آخری ترمیم {date}",
+        "snooze": "بعد میں یاد دلائیں",
+        "dismiss": "مسترد کریں",
+        "actionError": "یاد دہانی اپ ڈیٹ نہیں ہو سکی۔ دوبارہ کوشش کریں۔"
       }
     }
   },

@@ -5241,7 +5241,10 @@
           "communication_campaign": "Kampeni ya mawasiliano"
         },
         "draftCount": "Rasimu: {count}",
-        "lastEdited": "Ilihaririwa mara ya mwisho {date}"
+        "lastEdited": "Ilihaririwa mara ya mwisho {date}",
+        "snooze": "Nikumbushe baadaye",
+        "dismiss": "Ondoa",
+        "actionError": "Kikumbusho hakikuweza kusasishwa. Jaribu tena."
       }
     }
   },

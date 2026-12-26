@@ -5241,7 +5241,10 @@
           "communication_campaign": "İletişim kampanyası"
         },
         "draftCount": "Taslaklar: {count}",
-        "lastEdited": "Son düzenleme: {date}"
+        "lastEdited": "Son düzenleme: {date}",
+        "snooze": "Daha sonra hatırlat",
+        "dismiss": "Kapat",
+        "actionError": "Hatırlatıcı güncellenemedi. Tekrar deneyin."
       }
     }
   },

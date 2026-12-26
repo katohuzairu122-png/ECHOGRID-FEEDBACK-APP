@@ -5241,7 +5241,10 @@
           "communication_campaign": "Kampeyini y’ empuliziganya"
         },
         "draftCount": "Ebiwandiiko: {count}",
-        "lastEdited": "Kyaddamu okukyusibwa {date}"
+        "lastEdited": "Kyaddamu okukyusibwa {date}",
+        "snooze": "Mbijjukize oluvannyuma",
+        "dismiss": "Kyuka",
+        "actionError": "Ekijjukizo tekisobodde kuvvuunulwa. Gezaako nate."
       }
     }
   },

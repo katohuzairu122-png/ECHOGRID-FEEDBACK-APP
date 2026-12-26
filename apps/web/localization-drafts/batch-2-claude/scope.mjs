@@ -16,7 +16,7 @@ export const DOT_OWNED = [
     'viewData', 'forms', 'scanCustomer', 'recentFeedback', 'noFeedback', 'ratingOnly', 'review', 'noPriority', 'loyalty', 'loyaltyHint', 'noLoyalty', 'points',
     'visits', 'sentimentSummary'].map((k) => `dashboard.overview.${k}`),
   // GUIDED-UX-01D: unfinished-work panel on the Business Overview (governed locale release; entry shards own these keys).
-  ...['title', 'empty', 'unavailable', 'workflows.survey', 'workflows.loyalty_programme', 'workflows.communication_campaign', 'draftCount', 'lastEdited']
+  ...['title', 'empty', 'unavailable', 'workflows.survey', 'workflows.loyalty_programme', 'workflows.communication_campaign', 'draftCount', 'lastEdited', 'snooze', 'dismiss', 'actionError']
     .map((k) => `dashboard.overview.unfinished.${k}`),
 ];
 

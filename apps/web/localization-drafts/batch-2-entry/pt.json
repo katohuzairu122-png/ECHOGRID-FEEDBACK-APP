@@ -5241,7 +5241,10 @@
           "communication_campaign": "Campanha de comunicação"
         },
         "draftCount": "Rascunhos: {count}",
-        "lastEdited": "Última edição: {date}"
+        "lastEdited": "Última edição: {date}",
+        "snooze": "Lembrar mais tarde",
+        "dismiss": "Dispensar",
+        "actionError": "Não foi possível atualizar o lembrete. Tente novamente."
       }
     }
   },

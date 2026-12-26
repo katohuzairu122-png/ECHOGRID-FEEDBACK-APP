@@ -312,7 +312,10 @@
         "communication_campaign": "Communication campaign"
       },
       "draftCount": "Drafts: {count}",
-      "lastEdited": "Last edited {date}"
+      "lastEdited": "Last edited {date}",
+      "snooze": "Remind me later",
+      "dismiss": "Dismiss",
+      "actionError": "The reminder could not be updated. Try again."
     }
   },
   "restricted": {
