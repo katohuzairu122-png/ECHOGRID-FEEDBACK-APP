@@ -1,4 +1,8 @@
 /**
+ * NOT APPLIED BY THE ROOT LAYOUT (26 Dec 2026). The root layout is not re-rendered by client-side navigation (nor is a root template), so choosing the browser's
+ * message set there by path went stale: landing page -> sign-in showed raw translation keys until a reload. The layout now sends the full catalogue. These
+ * helpers are kept (with their tests) for a future per-segment provider design.
+ *
  * PERF-01: which translation namespaces the browser needs on the public entry pages.
  *
  * The root layout used to send EVERY namespace (about 350 KB of JSON, roughly 490 KB inside the HTML)
@@ -15,9 +19,6 @@ export const PATH_HEADER = 'x-ff-path';
 
 const ENTRY_NAMESPACES = ['common', 'auth', 'landing', 'legal'] as const;
 const ENTRY_PATHS: ReadonlySet<string> = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-password']);
-
-/** What the root layout always sends: the entry namespaces. Every other page gets the full catalogue from app/template.tsx (see there). */
-export const SHELL_NAMESPACES: readonly string[] = ENTRY_NAMESPACES;
 
 export function clientNamespacesForPath(pathname: string | null | undefined): readonly string[] | null {
   if (!pathname) return null;

@@ -11,8 +11,7 @@ import { canPreviewLanguages } from '@/i18n/local-preview';
 import { LanguagePreviewProvider } from '@/components/language-runtime-context';
 import { formats } from '@/i18n/formats';
 import './globals.css';
-import { cookies, headers } from 'next/headers';
-import { SHELL_NAMESPACES, pickMessages } from '@/i18n/client-namespaces';
+import { cookies } from 'next/headers';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { THEME_CHROME_COLOR, THEME_COOKIE, THEME_INIT_SCRIPT, initialResolvedTheme, parseThemePreference } from '@/lib/theme';
 
@@ -75,9 +74,9 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const [locale, messages, languagePreview] = await Promise.all([getLocale(), getMessages(), canPreviewLanguages()]);
   const themePreference = parseThemePreference((await cookies()).get(THEME_COOKIE)?.value);
-  // Always the small shell set. A root layout is NOT re-rendered by client-side navigation, so a path-dependent choice here went stale (raw keys after a
-  // soft navigation from the landing page). app/template.tsx supplies the full catalogue on every non-entry page, on hard loads and soft navigations alike.
-  const clientMessages = pickMessages(messages, SHELL_NAMESPACES);
+  // The FULL catalogue on every page. A root layout is not re-rendered by client-side navigation, so any path-dependent subset chosen here goes stale: a click
+  // from the landing page to sign-in used to show raw keys (see i18n/client-namespaces.ts). Correctness first; PERF-01 trimming needs per-segment providers.
+  const clientMessages = messages;
 
   return (
     <html
