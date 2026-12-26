@@ -1,16 +1,16 @@
-import type { CustomerRewardWalletDto } from '@echo-grid-feedback/shared-types';
 import { customerApiFetch } from '@/lib/customer-api-client';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
-import { RecentActivityPanel } from './recent-activity';
+import { Suspense } from 'react';
+import { DeferredRecentActivity } from './deferred-recent-activity';
 import { CustomerQrDisplay } from './customer-qr-display';
 import { NotificationOptInPrompt } from '@/components/account/notification-opt-in-prompt';
 import { QrHomeCounters } from './qr-home-counters';
-import { qrHomeCounts, type QrHomeCounts } from './qr-home-counts';
+import { QrHomeCountersStream } from './qr-home-counters-stream';
 export const dynamic = 'force-dynamic';
 export default async function CustomerQrPage() {
-  const [t, joinBusiness, format, qr, counts] = await Promise.all([
+  const [t, joinBusiness, format, qr] = await Promise.all([
     getTranslations('loyalty.customer.qrPage'),
     getTranslations('loyalty.customer.scanBusiness'),
     getFormatter(),
@@ -20,13 +20,6 @@ export default async function CustomerQrPage() {
       rethrowControlFlow(error);
       return null;
     }),
-    // GCLAP-01: counters come from the authoritative wallet; any failure shows them as unavailable, never as zero.
-    customerApiFetch<CustomerRewardWalletDto>('/loyalty/me/reward-wallet?offset=0', { cache: 'no-store' })
-      .then((wallet): QrHomeCounts | null => qrHomeCounts(wallet))
-      .catch((error: unknown) => {
-        rethrowControlFlow(error);
-        return null;
-      }),
   ]);
   if (!qr) {
     return (
@@ -55,7 +48,9 @@ export default async function CustomerQrPage() {
         caption={t('showToCashier')}
         initialExpiryLabel={format.dateTime(new Date(qr.expiresAt), { dateStyle: 'medium', timeStyle: 'short' })}
       />
-      <QrHomeCounters counts={counts} />
+      <Suspense fallback={<QrHomeCounters counts={null} />}>
+        <QrHomeCountersStream />
+      </Suspense>
       <Link
         className="inline-flex min-h-11 items-center justify-center rounded-lg border border-current/30 px-4 font-medium"
         href="/loyalty/dashboard/loyalties?guide=activation"
@@ -65,7 +60,7 @@ export default async function CustomerQrPage() {
       </Link>
       <p className="text-sm text-neutral-600">{t('scanningNote')}</p>
       <NotificationOptInPrompt />
-      <RecentActivityPanel />
+      <DeferredRecentActivity />
       <Link className="text-sm font-medium underline" href="/loyalty/dashboard/community">
         {t('backToCommunity')}
       </Link>
