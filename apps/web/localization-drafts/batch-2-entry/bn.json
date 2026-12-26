@@ -1571,6 +1571,35 @@
         "contact": "যোগাযোগ ও যাচাই",
         "linked": "সংযুক্ত অ্যাকাউন্ট",
         "terms": "শর্তাবলি ও গোপনীয়তা"
+      },
+      "notificationCategories": {
+        "intro": "আপনি কী পাবেন তা বেছে নিন।",
+        "required": "আবশ্যক",
+        "optional": "ঐচ্ছিক",
+        "enableAll": "সব চালু করুন",
+        "disableAll": "সব বন্ধ করুন",
+        "footnote": "যেকোনো সময় আপনার পছন্দ পরিবর্তন করুন।",
+        "save": "পছন্দ সংরক্ষণ করুন",
+        "saved": "পছন্দ সংরক্ষিত হয়েছে।",
+        "saveFailed": "পছন্দ সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+        "unavailable": "বিজ্ঞপ্তির পছন্দ এখন উপলভ্য নয়।",
+        "manageBusinesses": "প্রতিটি ব্যবসা পরিচালনা করুন",
+        "labels": {
+          "security_alerts": "নিরাপত্তা সতর্কতা",
+          "account_access_requests": "অ্যাকাউন্ট অ্যাক্সেসের অনুরোধ",
+          "transaction_confirmations": "লেনদেনের নিশ্চিতকরণ",
+          "essential_service_notices": "প্রয়োজনীয় পরিষেবা বিজ্ঞপ্তি",
+          "tentaship_announcements": "Tentaship ঘোষণা",
+          "advertisements": "বিজ্ঞাপন",
+          "business_campaigns": "ব্যবসায়িক ক্যাম্পেইন",
+          "business_promotions": "ব্যবসায়িক প্রচার",
+          "surveys": "জরিপ",
+          "shuffle": "Tentaship Shuffle",
+          "drops": "Tentaship Drops",
+          "badges": "Tentaship Badges",
+          "reward_reminders": "পুরস্কারের অনুস্মারক",
+          "community_activity": "কমিউনিটি কার্যকলাপ"
+        }
       }
     },
     "staff": {

@@ -1611,6 +1611,35 @@
       "contact": "الاتصال والتحقق",
       "linked": "الحسابات المرتبطة",
       "terms": "الشروط والخصوصية"
+    },
+    "notificationCategories": {
+      "intro": "اختر ما تتلقاه.",
+      "required": "مطلوبة",
+      "optional": "اختيارية",
+      "enableAll": "تفعيل الكل",
+      "disableAll": "تعطيل الكل",
+      "footnote": "يمكنك تغيير تفضيلاتك في أي وقت.",
+      "save": "حفظ التفضيلات",
+      "saved": "تم حفظ التفضيلات.",
+      "saveFailed": "تعذر حفظ التفضيلات. حاول مرة أخرى.",
+      "unavailable": "تفضيلات الإشعارات غير متاحة حاليًا.",
+      "manageBusinesses": "إدارة كل نشاط تجاري على حدة",
+      "labels": {
+        "security_alerts": "تنبيهات الأمان",
+        "account_access_requests": "طلبات الوصول إلى الحساب",
+        "transaction_confirmations": "تأكيدات المعاملات",
+        "essential_service_notices": "إشعارات الخدمة الأساسية",
+        "tentaship_announcements": "إعلانات Tentaship",
+        "advertisements": "الإعلانات",
+        "business_campaigns": "حملات الأنشطة التجارية",
+        "business_promotions": "عروض الأنشطة التجارية",
+        "surveys": "الاستطلاعات",
+        "shuffle": "Tentaship Shuffle",
+        "drops": "Tentaship Drops",
+        "badges": "Tentaship Badges",
+        "reward_reminders": "تذكيرات المكافآت",
+        "community_activity": "نشاط المجتمع"
+      }
     }
   },
   "programmes": {

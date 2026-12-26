@@ -1571,6 +1571,35 @@
         "contact": "رابطہ اور تصدیق",
         "linked": "منسلک اکاؤنٹس",
         "terms": "شرائط اور رازداری"
+      },
+      "notificationCategories": {
+        "intro": "منتخب کریں کہ آپ کیا وصول کریں۔",
+        "required": "لازمی",
+        "optional": "اختیاری",
+        "enableAll": "سب فعال کریں",
+        "disableAll": "سب غیر فعال کریں",
+        "footnote": "اپنی ترجیحات کسی بھی وقت تبدیل کریں۔",
+        "save": "ترجیحات محفوظ کریں",
+        "saved": "ترجیحات محفوظ ہو گئیں۔",
+        "saveFailed": "ترجیحات محفوظ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔",
+        "unavailable": "اطلاعات کی ترجیحات ابھی دستیاب نہیں ہیں۔",
+        "manageBusinesses": "ہر کاروبار کا انتظام کریں",
+        "labels": {
+          "security_alerts": "سیکیورٹی الرٹس",
+          "account_access_requests": "اکاؤنٹ تک رسائی کی درخواستیں",
+          "transaction_confirmations": "لین دین کی تصدیقات",
+          "essential_service_notices": "ضروری سروس نوٹسز",
+          "tentaship_announcements": "Tentaship اعلانات",
+          "advertisements": "اشتہارات",
+          "business_campaigns": "کاروباری مہمات",
+          "business_promotions": "کاروباری پروموشنز",
+          "surveys": "سروے",
+          "shuffle": "Tentaship Shuffle",
+          "drops": "Tentaship Drops",
+          "badges": "Tentaship Badges",
+          "reward_reminders": "انعام کی یاد دہانیاں",
+          "community_activity": "کمیونٹی سرگرمی"
+        }
       }
     },
     "staff": {

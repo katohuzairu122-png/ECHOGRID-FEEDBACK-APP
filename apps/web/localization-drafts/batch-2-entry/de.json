@@ -1571,6 +1571,35 @@
         "contact": "Kontakt und Verifizierung",
         "linked": "Verknüpfte Konten",
         "terms": "Nutzungsbedingungen und Datenschutz"
+      },
+      "notificationCategories": {
+        "intro": "Wählen Sie, was Sie erhalten.",
+        "required": "Erforderlich",
+        "optional": "Freiwillig",
+        "enableAll": "Alle aktivieren",
+        "disableAll": "Alle deaktivieren",
+        "footnote": "Ändern Sie Ihre Einstellungen jederzeit.",
+        "save": "Einstellungen speichern",
+        "saved": "Einstellungen gespeichert.",
+        "saveFailed": "Die Einstellungen konnten nicht gespeichert werden. Versuchen Sie es erneut.",
+        "unavailable": "Die Benachrichtigungseinstellungen sind derzeit nicht verfügbar.",
+        "manageBusinesses": "Einzelne Unternehmen verwalten",
+        "labels": {
+          "security_alerts": "Sicherheitswarnungen",
+          "account_access_requests": "Anfragen zum Kontozugriff",
+          "transaction_confirmations": "Transaktionsbestätigungen",
+          "essential_service_notices": "Wichtige Servicehinweise",
+          "tentaship_announcements": "Tentaship-Ankündigungen",
+          "advertisements": "Werbung",
+          "business_campaigns": "Unternehmenskampagnen",
+          "business_promotions": "Unternehmensaktionen",
+          "surveys": "Umfragen",
+          "shuffle": "Tentaship Shuffle",
+          "drops": "Tentaship Drops",
+          "badges": "Tentaship Badges",
+          "reward_reminders": "Belohnungserinnerungen",
+          "community_activity": "Community-Aktivität"
+        }
       }
     },
     "staff": {

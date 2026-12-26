@@ -11,6 +11,7 @@ import { businessCustomerMemberships } from '../db/schema/business-customer-memb
 import { businessSubscriptions } from '../db/schema/business-subscriptions';
 import { subscriptionPlans } from '../db/schema/subscription-plans';
 import { consentGrants } from '../db/schema/consent-grants';
+import { NotificationCategoryPolicy } from '../notifications/notification-category-policy';
 import { communicationCampaigns, communicationDeliveries, communicationPolicies, communicationSuppressions } from '../db/schema/communications';
 import { BusinessSegmentService } from './segment.service';
 import { RfmConfigService } from '../customer-intelligence/rfm-config.service';
@@ -141,6 +142,8 @@ export class CommunicationService {
       consent: active ? { [channel]: 'granted' } : revoked ? { [channel]: 'withdrawn' } : {},
       suppressedChannels: new Set(suppressed.map((s) => s.channel as DeliveryChannel)),
       recentMarketingSentAt: sent.flatMap((s) => (s.at ? [s.at] : [])),
+      // GCLAP-01E: business campaigns are the customer's `business_campaigns` category; off unless the customer switched it on.
+      categoryAllowed: await new NotificationCategoryPolicy(this.db).allows(customerId, 'business_campaigns'),
     };
   }
 

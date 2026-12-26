@@ -32,6 +32,8 @@ describe.skipIf(!process.env.DATABASE_URL)('Integrated social acceptance (integr
     const mk = async (name: string) => {
       const id = (await admin.query("INSERT INTO customers (status) VALUES ('active') RETURNING id")).rows[0].id as string;
       await new CommunityProfilesService(buildDb(admin) as never).upsertOwn(id, { displayName: `${name} ${run}`, discoverable: true });
+      // GCLAP-01E: the global community_activity switch is off by default; these acceptance customers opt in so the notification behaviour under test is exercised.
+      await admin.query("INSERT INTO customer_notification_categories (customer_id, category, enabled) VALUES ($1, 'community_activity', true)", [id]);
       return id;
     };
     author = await mk('author');

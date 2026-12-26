@@ -11,13 +11,14 @@ const policy = (over: Partial<ApprovedClassPolicy> = {}): PolicyRegistry => new 
 
 describe.skipIf(!databaseUrl)('G2 persisted notification delivery for Shuffle intents (real PostgreSQL)', () => {
   let client: Client; let f: ReturnType<typeof makeFixtures>; let admin: { id: string }; let biz: string; let rule: string;
-  const scenario = async () => { const s = await f.shuffleScenario({ creatorId: admin.id, businessId: biz, ruleId: rule, entries: 1 }); const [i] = await f.q(`SELECT n.id, n.invitation_id FROM shuffle_notification_intents n JOIN shuffle_invitations v ON v.id = n.invitation_id WHERE v.campaign_version_id = $1`, [s.versionId]); return { ...s, intentId: i.id as string, invitationId: i.invitation_id as string }; };
+  const optIn = (invitationId: string) => f.q(`INSERT INTO customer_notification_categories (customer_id, category, enabled) SELECT customer_id, 'shuffle', true FROM shuffle_invitations WHERE id = $1 ON CONFLICT DO NOTHING`, [invitationId]); // GCLAP-01E: the global category is off by default
+  const scenario = async (optedIn = true) => { const s = await f.shuffleScenario({ creatorId: admin.id, businessId: biz, ruleId: rule, entries: 1 }); const [i] = await f.q(`SELECT n.id, n.invitation_id FROM shuffle_notification_intents n JOIN shuffle_invitations v ON v.id = n.invitation_id WHERE v.campaign_version_id = $1`, [s.versionId]); if (optedIn) await optIn(i.invitation_id as string); return { ...s, intentId: i.id as string, invitationId: i.invitation_id as string }; };
 
   /** An invitation that has NOT been accepted (so it can still be declined/withdrawn). */
   const pending = async () => {
     const s = await f.shuffleScenario({ creatorId: admin.id, businessId: biz, ruleId: rule, entries: 0 }); const cid = await f.customer({ businessId: biz, purchase: true });
     await f.shuffle.takeEligibilitySnapshot(s.versionId, cid, f.ctx(admin.id)); const inv = await f.part.issueInvitation(s.versionId, cid, new Date(Date.now() + 3_600_000), f.ctx(admin.id));
-    const [i] = await f.q(`SELECT id FROM shuffle_notification_intents WHERE invitation_id = $1`, [inv.invitation.id]); return { invitationId: inv.invitation.id as string, intentId: i.id as string };
+    const [i] = await f.q(`SELECT id FROM shuffle_notification_intents WHERE invitation_id = $1`, [inv.invitation.id]); await optIn(inv.invitation.id as string); return { invitationId: inv.invitation.id as string, intentId: i.id as string };
   };
 
   beforeAll(async () => { client = new Client({ connectionString: databaseUrl }); await client.connect(); f = makeFixtures(client); admin = await f.user('g2-admin'); biz = await f.business('g2'); rule = await f.rule(admin.id); });
@@ -30,6 +31,13 @@ describe.skipIf(!databaseUrl)('G2 persisted notification delivery for Shuffle in
     const b = await svc.dispatch(s.intentId, null); expect(b).toMatchObject({ state: 'held', attempt: 1, replayed: true });
     expect(mock.sent).toHaveLength(0); expect(await svc.history(s.intentId)).toHaveLength(1);
     expect((await f.q(`SELECT delivery_state FROM shuffle_notification_intents WHERE id=$1`, [s.intentId]))[0].delivery_state).toBe('held');
+  });
+
+  it('GCLAP-01E: with the global shuffle category off (the default) an approved intent is HELD with CATEGORY_OFF, nothing is sent; switching it on delivers', async () => {
+    const s = await scenario(false); const mock = new MockDeliveryProvider('in_app'); const svc = new ShuffleNotificationDeliveryService(f.db, policy(), [mock]);
+    const a = await svc.dispatch(s.intentId, null); expect(a.state).toBe('held'); expect(a.reasons).toContain('CATEGORY_OFF'); expect(mock.sent).toHaveLength(0);
+    await optIn(s.invitationId);
+    const b = await svc.dispatch(s.intentId, null); expect(b.state).toBe('delivered'); expect(mock.sent).toHaveLength(1);
   });
 
   it('APPROVED synthetic policy: delivered exactly once; replay returns the stored outcome; wrong template version, expired and cancelled invitations never deliver; consent is never inferred', async () => {

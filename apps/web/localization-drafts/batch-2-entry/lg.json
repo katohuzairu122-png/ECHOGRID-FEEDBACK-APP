@@ -1571,6 +1571,35 @@
         "contact": "Okukwatagana n’okukakasa",
         "linked": "Akawunti ezigatibwa",
         "terms": "Amateeka n’ekyama"
+      },
+      "notificationCategories": {
+        "intro": "Londa by’oyagala okufuna.",
+        "required": "Byetaagisa",
+        "optional": "Byokwesalirawo",
+        "enableAll": "Kozesa byonna",
+        "disableAll": "Ggyawo byonna",
+        "footnote": "Kyusa by’oyagala buli kiseera.",
+        "save": "Tereka by’oyagala",
+        "saved": "By’oyagala bitereddwa.",
+        "saveFailed": "By’oyagala tebisobose kuterekebwa. Ddamu ogezeko.",
+        "unavailable": "By’oyagala ku bubaka tebiriwo kati.",
+        "manageBusinesses": "Kola ku buli bizinensi",
+        "labels": {
+          "security_alerts": "Okulabula ku by’obukuumi",
+          "account_access_requests": "Okusaba okuyingira ku akawunti",
+          "transaction_confirmations": "Okukakasa kw’emirimu gy’ensimbi",
+          "essential_service_notices": "Obubaka obukulu obw’empeereza",
+          "tentaship_announcements": "Ebirangiriro bya Tentaship",
+          "advertisements": "Ebirango",
+          "business_campaigns": "Kampeyini za bizinensi",
+          "business_promotions": "Okukendeeza kwa bizinensi",
+          "surveys": "Okunoonyereza",
+          "shuffle": "Tentaship Shuffle",
+          "drops": "Tentaship Drops",
+          "badges": "Tentaship Badges",
+          "reward_reminders": "Okujjukiza ebirabo",
+          "community_activity": "Emirimu gy’ekibiina"
+        }
       }
     },
     "staff": {

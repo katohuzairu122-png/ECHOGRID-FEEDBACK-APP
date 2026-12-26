@@ -1611,6 +1611,35 @@
       "contact": "Contacto y verificación",
       "linked": "Cuentas vinculadas",
       "terms": "Términos y privacidad"
+    },
+    "notificationCategories": {
+      "intro": "Elige lo que recibes.",
+      "required": "Obligatorias",
+      "optional": "Opcionales",
+      "enableAll": "Activar todo",
+      "disableAll": "Desactivar todo",
+      "footnote": "Cambia tus preferencias cuando quieras.",
+      "save": "Guardar preferencias",
+      "saved": "Preferencias guardadas.",
+      "saveFailed": "No se pudieron guardar las preferencias. Inténtalo de nuevo.",
+      "unavailable": "Las preferencias de notificación no están disponibles ahora.",
+      "manageBusinesses": "Gestionar cada negocio",
+      "labels": {
+        "security_alerts": "Alertas de seguridad",
+        "account_access_requests": "Solicitudes de acceso a la cuenta",
+        "transaction_confirmations": "Confirmaciones de transacciones",
+        "essential_service_notices": "Avisos esenciales del servicio",
+        "tentaship_announcements": "Anuncios de Tentaship",
+        "advertisements": "Publicidad",
+        "business_campaigns": "Campañas de negocios",
+        "business_promotions": "Promociones de negocios",
+        "surveys": "Encuestas",
+        "shuffle": "Tentaship Shuffle",
+        "drops": "Tentaship Drops",
+        "badges": "Tentaship Badges",
+        "reward_reminders": "Recordatorios de recompensas",
+        "community_activity": "Actividad de la comunidad"
+      }
     }
   },
   "programmes": {

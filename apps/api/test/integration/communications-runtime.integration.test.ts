@@ -26,10 +26,12 @@ describe.skipIf(!process.env.DATABASE_URL)('communications runtime (integration)
   let ownerId: string;
   const cust: Record<string, string> = {};
 
-  async function member(label: string, business: string, status = 'active') {
+  /** GCLAP-01E: optional categories are off by default, so a fixture customer who is meant to receive campaigns opts in to `business_campaigns` (the default behaviour is covered by its own test below). */
+  async function member(label: string, business: string, status = 'active', optIn = true) {
     const c = await repos.customers.create({ phone: `+1559${Math.floor(Math.random() * 1e9)}${Date.now() % 1000}`, fullName: label } as never);
     await repos.customerMemberships.create({ customerId: c.id, businessId: business, status: status as never, onboardingSource: 'integration_test', onboardingReference: 'auto' });
     cust[label] = c.id;
+    if (optIn) await admin.query("INSERT INTO customer_notification_categories (customer_id, category, enabled) VALUES ($1, 'business_campaigns', true)", [c.id]);
   }
   const campaign = async (over: Record<string, unknown> = {}) =>
     svc.createCampaign(bizA, ownerId, { name: 'Winter', channel: 'email', subject: 'Hi', body: 'Hello there', audience: { kind: 'all_members' }, ...over });
@@ -206,6 +208,28 @@ describe.skipIf(!process.env.DATABASE_URL)('communications runtime (integration)
     expect(b.audienceSize).toBe(1);
     // Reading an estimate never writes deliveries.
     expect((await admin.query('SELECT count(*)::int AS n FROM communication_deliveries WHERE business_id = $1', [bizA])).rows[0].n).toBe(before);
+  });
+
+  it('GCLAP-01E: a consented member whose global business_campaigns category is off is blocked (category_off); switching it on sends, and it never replaces business consent', async () => {
+    await member('catoff', bizA, 'active', false);
+    await svc.grantConsent(cust.catoff!, bizA, 'email');
+    await svc.setPolicy(bizA, ownerId, { frequencyMax: 5, frequencyWindowHours: 1, enabledChannels: ['email'] });
+    const p1 = new SyntheticMessageProvider();
+    const first = await go(p1, hrs(2000));
+    const blocked = await statusOf(first.c.id, 'catoff');
+    expect(blocked.block_reasons).toContain('category_off');
+    expect(blocked.block_reasons).not.toContain('no_consent');
+    expect(p1.sent.some((m) => JSON.stringify(m).includes(cust.catoff!))).toBe(false);
+    await admin.query("INSERT INTO customer_notification_categories (customer_id, category, enabled) VALUES ($1, 'business_campaigns', true)", [cust.catoff]);
+    const p2 = new SyntheticMessageProvider();
+    const second = await go(p2, hrs(2010));
+    expect((await statusOf(second.c.id, 'catoff')).status).toBe('sent');
+    // an enabled category with no business consent still sends nothing to that member
+    await member('catonly', bizA);
+    const third = await go(new SyntheticMessageProvider(), hrs(2020));
+    const only = await statusOf(third.c.id, 'catonly');
+    expect(only.status).not.toBe('sent');
+    expect(only.block_reasons).toContain('no_consent');
   });
 
   it('CCP-FINAL-03: previewDraft validates exactly as creation does and stores nothing', async () => {

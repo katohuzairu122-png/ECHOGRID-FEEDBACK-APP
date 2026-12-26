@@ -19,6 +19,7 @@ const MUTATING: Array<[string, string, string]> = [
   ['PATCH', '/loyalty/me', '/profile'], ['POST', '/loyalty/me', '/notifications/read-all'], ['POST', '/loyalty/me', `/notifications/${U}/read`],
   ['POST', '/loyalty/me', '/customer-qr/revoke'], ['POST', '/loyalty/me', '/actions/resolve-business'], ['POST', '/loyalty/me', '/join'],
   ['POST', '/loyalty/me', '/checkin'], ['PATCH', '/loyalty/me', `/notification-preferences/${U}`],
+  ['PUT', '/loyalty/me', '/notification-categories'], ['POST', '/loyalty/me', '/notification-categories/enable-all'], ['POST', '/loyalty/me', '/notification-categories/disable-all'],
   ['POST', '/messaging/me', `/conversations/${U}/read`], ['POST', '/messaging/me', `/conversations/${U}/messages`],
   ['POST', '/community/me', '/join'], ['POST', '/community/me', '/leave'],
   ['PUT', '/community/social', '/profile'], ['PUT', '/community/social', `/follows/${U}`], ['DELETE', '/community/social', `/follows/${U}`],

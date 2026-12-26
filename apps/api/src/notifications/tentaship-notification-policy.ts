@@ -21,19 +21,22 @@ export const EMPTY_POLICY_REGISTRY: PolicyRegistry = new Map();
 
 export type BlockReason =
   | 'EXISTING_BEHAVIOUR_NOT_GATED_HERE' | 'POLICY_NOT_APPROVED' | 'CHANNEL_NOT_APPROVED_FOR_CLASS' | 'MARKETING_CONSENT_MISSING' | 'TEMPLATE_VERSION_MISMATCH'
-  | 'EXPIRED' | 'CANCELLED' | 'DUPLICATE' | 'RECIPIENT_MISMATCH' | 'UNKNOWN_CLASS_OR_CHANNEL' | 'NOT_SYNTHETIC_PROVIDER';
+  | 'CATEGORY_OFF' | 'EXPIRED' | 'CANCELLED' | 'DUPLICATE' | 'RECIPIENT_MISMATCH' | 'UNKNOWN_CLASS_OR_CHANNEL' | 'NOT_SYNTHETIC_PROVIDER';
 export interface DeliveryIntent {
   intentId: string; recipientId: string; notificationClass: NotificationClass; channel: NotificationChannel; campaignVersionId: string | null; templateVersion: string;
   expiresAt: Date; cancelled: boolean; idempotencyKey: string;
+  /** GCLAP-01E: the customer's global notification category this intent belongs to. When set, delivery needs `ctx.categoryAllowed === true` (fail-closed). */
+  category?: string;
 }
 export interface RecipientConsent { recipientId: string; marketing: boolean | undefined }
 export type DeliveryDecision = { allowed: true; policy: ApprovedClassPolicy } | { allowed: false; reasons: BlockReason[] };
 
-export function evaluateDelivery(i: DeliveryIntent, consent: RecipientConsent | null, registry: PolicyRegistry, ctx: { now: Date; alreadyDelivered: ReadonlySet<string> }): DeliveryDecision {
+export function evaluateDelivery(i: DeliveryIntent, consent: RecipientConsent | null, registry: PolicyRegistry, ctx: { now: Date; alreadyDelivered: ReadonlySet<string>; categoryAllowed?: boolean }): DeliveryDecision {
   const reasons: BlockReason[] = [];
   if (!(NOTIFICATION_CLASSES as readonly string[]).includes(i.notificationClass) || !(NOTIFICATION_CHANNELS as readonly string[]).includes(i.channel)) return { allowed: false, reasons: ['UNKNOWN_CLASS_OR_CHANNEL'] };
   if (EXISTING_APPROVED_CLASSES.includes(i.notificationClass)) return { allowed: false, reasons: ['EXISTING_BEHAVIOUR_NOT_GATED_HERE'] }; // send these through the existing services, never through this path
   if (i.cancelled) reasons.push('CANCELLED');
+  if (i.category !== undefined && ctx.categoryAllowed !== true) reasons.push('CATEGORY_OFF');
   if (!(i.expiresAt.getTime() > ctx.now.getTime())) reasons.push('EXPIRED');
   if (ctx.alreadyDelivered.has(i.idempotencyKey)) reasons.push('DUPLICATE');
   if (consent && consent.recipientId !== i.recipientId) reasons.push('RECIPIENT_MISMATCH');

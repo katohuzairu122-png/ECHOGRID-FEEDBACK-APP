@@ -1571,6 +1571,35 @@
         "contact": "Mawasiliano na uthibitishaji",
         "linked": "Akaunti zilizounganishwa",
         "terms": "Masharti na faragha"
+      },
+      "notificationCategories": {
+        "intro": "Chagua unachopokea.",
+        "required": "Lazima",
+        "optional": "Hiari",
+        "enableAll": "Washa zote",
+        "disableAll": "Zima zote",
+        "footnote": "Badilisha mapendeleo yako wakati wowote.",
+        "save": "Hifadhi mapendeleo",
+        "saved": "Mapendeleo yamehifadhiwa.",
+        "saveFailed": "Mapendeleo hayakuweza kuhifadhiwa. Jaribu tena.",
+        "unavailable": "Mapendeleo ya arifa hayapatikani kwa sasa.",
+        "manageBusinesses": "Simamia kila biashara",
+        "labels": {
+          "security_alerts": "Tahadhari za usalama",
+          "account_access_requests": "Maombi ya kufikia akaunti",
+          "transaction_confirmations": "Uthibitisho wa miamala",
+          "essential_service_notices": "Notisi muhimu za huduma",
+          "tentaship_announcements": "Matangazo ya Tentaship",
+          "advertisements": "Utangazaji",
+          "business_campaigns": "Kampeni za biashara",
+          "business_promotions": "Ofa za biashara",
+          "surveys": "Tafiti",
+          "shuffle": "Tentaship Shuffle",
+          "drops": "Tentaship Drops",
+          "badges": "Tentaship Badges",
+          "reward_reminders": "Vikumbusho vya zawadi",
+          "community_activity": "Shughuli za jumuiya"
+        }
       }
     },
     "staff": {

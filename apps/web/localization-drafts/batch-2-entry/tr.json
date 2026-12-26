@@ -1571,6 +1571,35 @@
         "contact": "İletişim ve doğrulama",
         "linked": "Bağlı hesaplar",
         "terms": "Şartlar ve gizlilik"
+      },
+      "notificationCategories": {
+        "intro": "Ne alacağınızı seçin.",
+        "required": "Zorunlu",
+        "optional": "İsteğe bağlı",
+        "enableAll": "Tümünü etkinleştir",
+        "disableAll": "Tümünü devre dışı bırak",
+        "footnote": "Tercihlerinizi istediğiniz zaman değiştirin.",
+        "save": "Tercihleri kaydet",
+        "saved": "Tercihler kaydedildi.",
+        "saveFailed": "Tercihler kaydedilemedi. Tekrar deneyin.",
+        "unavailable": "Bildirim tercihleri şu anda kullanılamıyor.",
+        "manageBusinesses": "Her işletmeyi yönet",
+        "labels": {
+          "security_alerts": "Güvenlik uyarıları",
+          "account_access_requests": "Hesap erişim istekleri",
+          "transaction_confirmations": "İşlem onayları",
+          "essential_service_notices": "Temel hizmet bildirimleri",
+          "tentaship_announcements": "Tentaship duyuruları",
+          "advertisements": "Reklamlar",
+          "business_campaigns": "İşletme kampanyaları",
+          "business_promotions": "İşletme promosyonları",
+          "surveys": "Anketler",
+          "shuffle": "Tentaship Shuffle",
+          "drops": "Tentaship Drops",
+          "badges": "Tentaship Badges",
+          "reward_reminders": "Ödül hatırlatmaları",
+          "community_activity": "Topluluk etkinliği"
+        }
       }
     },
     "staff": {

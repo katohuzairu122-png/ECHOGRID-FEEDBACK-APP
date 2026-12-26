@@ -16,6 +16,7 @@ export type BlockReason =
   | 'membership_not_active'
   | 'no_consent'
   | 'consent_withdrawn'
+  | 'category_off'
   | 'suppressed'
   | 'frequency_cap_reached'
   | 'subscription_inactive'
@@ -31,6 +32,8 @@ export interface RecipientFacts {
   suppressedChannels: ReadonlySet<DeliveryChannel>;
   /** Times of marketing messages already sent to this customer by this business, on any channel. */
   recentMarketingSentAt: readonly Date[];
+  /** GCLAP-01E: the customer's GLOBAL category switch for this kind of message. A second layer: it can only block, and never substitutes for the business consent above. */
+  categoryAllowed: boolean;
 }
 
 export interface BusinessFacts {
@@ -62,6 +65,7 @@ export function evaluateDelivery(
     const state = recipient.consent[message.channel];
     if (state === 'withdrawn') reasons.push('consent_withdrawn');
     else if (state !== 'granted') reasons.push('no_consent');
+    if (recipient.categoryAllowed !== true) reasons.push('category_off');
   }
   if (recipient.suppressedChannels.has(message.channel)) reasons.push('suppressed');
 

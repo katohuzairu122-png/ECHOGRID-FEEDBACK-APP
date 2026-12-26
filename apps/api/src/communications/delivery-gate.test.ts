@@ -4,7 +4,7 @@ import { estimateRecipients, evaluateDelivery, type BusinessFacts, type Recipien
 const now = new Date('2026-12-02T12:00:00Z');
 const hoursAgo = (h: number) => new Date(now.getTime() - h * 3_600_000);
 const recipient = (over: Partial<RecipientFacts> = {}): RecipientFacts => ({
-  membershipStatus: 'active', consent: { email: 'granted', sms: 'granted' }, suppressedChannels: new Set(), recentMarketingSentAt: [], ...over,
+  membershipStatus: 'active', consent: { email: 'granted', sms: 'granted' }, suppressedChannels: new Set(), recentMarketingSentAt: [], categoryAllowed: true, ...over,
 });
 const business = (over: Partial<BusinessFacts> = {}): BusinessFacts => ({
   subscriptionActive: true, channelsInPlan: new Set(['email', 'sms', 'in_app']), remainingVolume: {}, frequencyCap: { max: 2, windowHours: 24 }, ...over,
@@ -81,3 +81,21 @@ describe('recipient estimate', () => {
     });
   });
 });
+
+describe('GCLAP-01E global category layer', () => {
+  const transactional = { channel: 'email', kind: 'transactional' } as const;
+  it('blocks marketing while the customer category is off, even with business consent', () => {
+    const d = evaluateDelivery(marketing, recipient({ categoryAllowed: false }), business(), now);
+    expect(d.allowed).toBe(false);
+    expect(d.reasons).toContain('category_off');
+    expect(d.reasons).not.toContain('no_consent');
+  });
+  it('an enabled category never replaces missing or withdrawn business consent', () => {
+    expect(evaluateDelivery(marketing, recipient({ consent: {}, categoryAllowed: true }), business(), now).reasons).toContain('no_consent');
+    expect(evaluateDelivery(marketing, recipient({ consent: { email: 'withdrawn' }, categoryAllowed: true }), business(), now).reasons).toContain('consent_withdrawn');
+  });
+  it('transactional messages are independent of the optional category', () => {
+    expect(evaluateDelivery(transactional, recipient({ categoryAllowed: false }), business(), now).reasons).not.toContain('category_off');
+  });
+});
+

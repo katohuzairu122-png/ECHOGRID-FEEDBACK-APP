@@ -1571,6 +1571,35 @@
         "contact": "Kontak dan verifikasi",
         "linked": "Akun tertaut",
         "terms": "Ketentuan dan privasi"
+      },
+      "notificationCategories": {
+        "intro": "Pilih apa yang Anda terima.",
+        "required": "Wajib",
+        "optional": "Opsional",
+        "enableAll": "Aktifkan semua",
+        "disableAll": "Nonaktifkan semua",
+        "footnote": "Ubah preferensi Anda kapan saja.",
+        "save": "Simpan preferensi",
+        "saved": "Preferensi disimpan.",
+        "saveFailed": "Preferensi tidak dapat disimpan. Coba lagi.",
+        "unavailable": "Preferensi notifikasi tidak tersedia saat ini.",
+        "manageBusinesses": "Kelola setiap bisnis",
+        "labels": {
+          "security_alerts": "Peringatan keamanan",
+          "account_access_requests": "Permintaan akses akun",
+          "transaction_confirmations": "Konfirmasi transaksi",
+          "essential_service_notices": "Pemberitahuan layanan penting",
+          "tentaship_announcements": "Pengumuman Tentaship",
+          "advertisements": "Iklan",
+          "business_campaigns": "Kampanye bisnis",
+          "business_promotions": "Promosi bisnis",
+          "surveys": "Survei",
+          "shuffle": "Tentaship Shuffle",
+          "drops": "Tentaship Drops",
+          "badges": "Tentaship Badges",
+          "reward_reminders": "Pengingat hadiah",
+          "community_activity": "Aktivitas komunitas"
+        }
       }
     },
     "staff": {

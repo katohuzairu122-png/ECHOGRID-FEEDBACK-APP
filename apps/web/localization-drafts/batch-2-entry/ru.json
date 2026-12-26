@@ -1571,6 +1571,35 @@
         "contact": "Контакты и подтверждение",
         "linked": "Связанные аккаунты",
         "terms": "Условия и конфиденциальность"
+      },
+      "notificationCategories": {
+        "intro": "Выберите, что вы получаете.",
+        "required": "Обязательные",
+        "optional": "Необязательные",
+        "enableAll": "Включить все",
+        "disableAll": "Отключить все",
+        "footnote": "Меняйте настройки в любое время.",
+        "save": "Сохранить настройки",
+        "saved": "Настройки сохранены.",
+        "saveFailed": "Не удалось сохранить настройки. Повторите попытку.",
+        "unavailable": "Настройки уведомлений сейчас недоступны.",
+        "manageBusinesses": "Управление отдельными компаниями",
+        "labels": {
+          "security_alerts": "Оповещения безопасности",
+          "account_access_requests": "Запросы доступа к аккаунту",
+          "transaction_confirmations": "Подтверждения транзакций",
+          "essential_service_notices": "Важные служебные уведомления",
+          "tentaship_announcements": "Объявления Tentaship",
+          "advertisements": "Реклама",
+          "business_campaigns": "Кампании компаний",
+          "business_promotions": "Акции компаний",
+          "surveys": "Опросы",
+          "shuffle": "Tentaship Shuffle",
+          "drops": "Tentaship Drops",
+          "badges": "Tentaship Badges",
+          "reward_reminders": "Напоминания о наградах",
+          "community_activity": "Активность сообщества"
+        }
       }
     },
     "staff": {
