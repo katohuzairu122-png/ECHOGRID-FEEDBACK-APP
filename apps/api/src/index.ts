@@ -73,6 +73,7 @@ import { tcsaRoutes, tcsaCustomerRoutes, tcsaReviewRoutes } from './campaigns/tc
 import { loyaltyCustomerRoutes } from './loyalty/loyalty-customer.routes';
 import { analyticsRoutes } from './analytics/analytics.routes';
 import { notificationsRoutes } from './notifications/notifications.routes';
+import { guidedRoutes } from './guided/unfinished-tasks.routes';
 import { platformOperationalInboxRoutes, businessOperationalInboxRoutes } from './notifications/operational-inbox.routes';
 import { platformBusinessRoutes } from './platform/business-directory.routes';
 import { platformB2bRoutes } from './platform/b2b.routes';
@@ -334,6 +335,7 @@ api.route('/platform/tcsa-reviews', tcsaReviewRoutes);
 api.route('/analytics', analyticsRoutes);
 api.route('/notifications', notificationsRoutes);
 api.route('/operational-inbox', businessOperationalInboxRoutes);
+api.route('/guided', guidedRoutes);
 api.route('/platform/operational-inbox', platformOperationalInboxRoutes);
 api.route('/messaging/me', messagingCustomerRoutes);
 api.route('/messaging', messagingRoutes);
