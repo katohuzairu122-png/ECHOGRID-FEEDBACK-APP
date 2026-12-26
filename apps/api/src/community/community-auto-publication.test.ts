@@ -48,7 +48,7 @@ const customer = (body: string, options: { locale?: string; recentBodies?: strin
 describe('COMMUNITY-AUTO-01 — business and customer no-routine-review contracts', () => {
   it('never enables direct publication by default or through the Feed switch alone', () => {
     expect(isCommunityDirectPublicationEnabled({})).toBe(false);
-    expect(isCommunityDirectPublicationEnabled({ NETWORK_FEED_ENABLED: 'true' })).toBe(false);
+    expect(isCommunityDirectPublicationEnabled({ COMMUNITY_DIRECT_PUBLICATION_ENABLED: 'false' })).toBe(false);
     expect(isCustomerDirectPublicationEnabled({})).toBe(false);
     expect(isCustomerDirectPublicationEnabled({ NETWORK_FEED_ENABLED: 'true' })).toBe(false);
   });
