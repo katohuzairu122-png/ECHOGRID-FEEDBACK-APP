@@ -796,7 +796,8 @@
           "rate": "Trop de tentatives. Patientez un instant.",
           "verify": "Vérifiez d’abord votre numéro de téléphone.",
           "closed": "Le délai de modification de 24 heures de cette publication est écoulé.",
-          "terms": "Lisez et acceptez les conditions mises à jour de la Communauté sur la page Communauté pour continuer."
+          "terms": "Lisez et acceptez les conditions mises à jour de la Communauté sur la page Communauté pour continuer.",
+        "screening": "Tentaship ne peut pas approuver ce texte. Retirez les coordonnées privées, le contenu interdit ou les répétitions, puis réessayez."
         },
         "profile": {
           "title": "Votre profil Communauté",
@@ -829,14 +830,15 @@
         "compose": {
           "title": "Écrire une publication",
           "pageTitle": "Nouvelle publication",
-          "review": "Les publications sont examinées avant d’être visibles par d’autres. L’image est facultative.",
+          "review": "Tentaship vérifie automatiquement les publications. Les textes admissibles peuvent paraître immédiatement ; les autres attendent un examen. Les images sont facultatives et examinées séparément.",
           "kind": "Type de publication",
           "body": "Votre publication",
           "image": "Image (facultative)",
           "imageHelp": "JPEG, PNG ou WebP, jusqu’à 3 Mo. Elle est vérifiée et affichée seulement après approbation.",
-          "send": "Envoyer pour examen",
+          "send": "Vérifier et publier",
           "sending": "Envoi…",
-          "sent": "Envoyée. Elle apparaîtra une fois approuvée.",
+          "sent": "Votre publication attend un examen. Consultez Mes publications pour suivre son état.",
+      "published": "Votre publication a passé les contrôles et est maintenant publiée.",
           "needProfile": "Créez d’abord votre profil Communauté (onglet Personnes).",
           "kinds": {
             "status": "Statut",
