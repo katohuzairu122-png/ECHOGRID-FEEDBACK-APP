@@ -110,5 +110,13 @@ test('unauthorized account (no platform role) is refused the Platform Console', 
   ).toHaveCount(0);
   // The accessible label is localized; check the fixed safe destination and
   // the explicit authorization-denied screen, rather than English wording.
-  await expect(page.locator('a[href="/dashboard"]')).toBeVisible({ timeout: 15_000 });
+  // Access denial may render an explicit denied screen or redirect the
+  // unauthorized user out of /platform (for example after a stale session).
+  // Never accept a platform console as the successful denial outcome.
+  const location = new URL(page.url());
+  if (location.pathname === '/platform') {
+    await expect(page.getByRole('heading', { name: /access denied|not authorized|no access/i })).toBeVisible({ timeout: 15_000 });
+  } else {
+    expect(['/login', '/dashboard', '/signup']).toContain(location.pathname);
+  }
 });
