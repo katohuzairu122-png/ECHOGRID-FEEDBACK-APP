@@ -796,7 +796,8 @@
           "rate": "Too many attempts. Please wait a moment.",
           "verify": "Verify your phone number first.",
           "closed": "The 24-hour editing period for this post has ended.",
-          "terms": "Please review and accept the updated Community terms on the Community page to continue."
+          "terms": "Please review and accept the updated Community terms on the Community page to continue.",
+        "screening": "Tentaship could not approve this text. Remove private contact details, prohibited content or repeated text, then try again."
         },
         "profile": {
           "title": "Your Community profile",
@@ -829,14 +830,15 @@
         "compose": {
           "title": "Write a post",
           "pageTitle": "New post",
-          "review": "Posts are reviewed before anyone else can see them. A picture is optional.",
+          "review": "Tentaship screens posts automatically. Eligible text posts may appear immediately; others may wait for review. Pictures are optional and reviewed separately.",
           "kind": "Type of post",
           "body": "Your post",
           "image": "Picture (optional)",
           "imageHelp": "JPEG, PNG or WebP, up to 3 MB. It is checked and shown only after approval.",
-          "send": "Send for review",
+          "send": "Screen and post",
           "sending": "Sending…",
-          "sent": "Sent. It will appear once approved.",
+          "sent": "Your post is awaiting review. Check My posts for its status.",
+      "published": "Your post passed screening and is now published.",
           "needProfile": "Create your Community profile first (People tab).",
           "kinds": {
             "status": "Status",
