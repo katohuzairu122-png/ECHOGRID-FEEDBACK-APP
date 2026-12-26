@@ -6,7 +6,7 @@ export const isReportPanelExcludedRoute = (pathname: string): boolean => EXCLUDE
  * QUALITY-01 batch 6: public pages where a signed-out visitor may send an anonymous report. An allow-list, never the reverse: any other signed-out page shows
  * nothing, and the excluded routes above (sign-in, sign-up, recovery, cashier, kiosk) always win.
  */
-const ANONYMOUS_ROUTES = ['/legal', '/terms', '/privacy', '/refunds', '/cookies', '/support', '/b'] as const;
+const ANONYMOUS_ROUTES = ['/legal', '/terms', '/privacy', '/refunds', '/cookies', '/support', '/language-review', '/b'] as const;
 export const isAnonymousReportRoute = (pathname: string): boolean =>
   !isReportPanelExcludedRoute(pathname) && (pathname === '/' || ANONYMOUS_ROUTES.some((p) => pathname === p || pathname.startsWith(`${p}/`)));
 
