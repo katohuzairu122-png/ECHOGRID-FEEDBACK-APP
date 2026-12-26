@@ -34,6 +34,18 @@ describe.skipIf(!process.env.DATABASE_URL)('Customer posts and feed composition 
   });
   afterAll(async () => { await admin.end(); });
 
+  it('TENTASHIP COMMUNITY-AUTO-03: posting and approval never create or change any points record for the author', async () => {
+    const tables = ['community_point_accounts', 'community_point_transactions', 'community_point_award_decisions', 'loyalty_accounts', 'loyalty_purchase_events', 'loyalty_program_progress'];
+    const counts = async () => { const out: Record<string, number> = {}; for (const t of tables) out[t] = (await admin.query(`SELECT count(*)::int n FROM ${t} WHERE customer_id = $1`, [c.reader])).rows[0].n as number; return out; };
+    const before = await counts();
+    const tag = `NOPTS-${run}`;
+    const { handle } = await posts.create(c.reader, { kind: 'status', body: `No points ${tag}`, contentLocale: 'en' });
+    expect(await counts()).toEqual(before);
+    await posts.decide(moderator, (await pendingRev(handle)).revision_id, { approve: true });
+    expect(await mine(c.other, tag)).toHaveLength(1);
+    expect(await counts()).toEqual(before);
+  });
+
   it('requires a discoverable profile and validates the body', async () => {
     await expect(posts.create(c.stranger, { kind: 'status', body: 'hi', contentLocale: 'en' })).rejects.toMatchObject({ code: 'COMMUNITY_PROFILE_REQUIRED' });
     await expect(posts.create(c.author, { kind: 'status', body: '<script>', contentLocale: 'en' })).rejects.toThrow();
