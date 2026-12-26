@@ -1,0 +1,90 @@
+import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { expect, test, type Page } from '@playwright/test';
+import { settleApiBudget } from './api-budget';
+import authEn from '../messages/en/auth.json';
+import dashboardEn from '../messages/en/dashboard.json';
+
+/**
+ * GUIDED-UX-01B and 01G in a REAL browser against the W4 local stack (disposable database, synthetic owner): the feature-local menu icon
+ * on Surveys (narrow screens only, same sections, closes on navigation) and the three-step staff invitation with its explicit gate.
+ */
+const origin = 'http://localhost:3000';
+const sql = (query: string) => execFileSync('psql', ['-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-h', '127.0.0.1', '-p', process.env.PGPORT ?? '5432', '-U', 'echogrid', '-d', 'echogrid_w4_test', '-c', query], {
+  encoding: 'utf8', env: { ...process.env, PGPASSWORD: 'echogrid' },
+}).trim();
+const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+const nav = dashboardEn.surveys.nav;
+
+test.use({ hasTouch: true });
+test.beforeEach(settleApiBudget);
+
+async function signedInOwner(page: Page, slug: string) {
+  await page.goto('/signup?role=business');
+  await page.getByLabel(authEn.signup.fullNameLabel, { exact: true }).fill('Synthetic Guided Owner');
+  await page.getByLabel(authEn.signup.emailLabel, { exact: true }).fill(`${slug}@example.test`);
+  await page.getByLabel(authEn.signup.passwordLabel, { exact: true }).fill('a-strong-test-password');
+  await page.locator('#acceptTerms').check();
+  await page.getByRole('button', { name: authEn.signup.submit, exact: true }).click();
+  await expect.poll(() => sql(`SELECT status FROM users WHERE email = '${slug}@example.test'`)).toBe('invited');
+  sql(`UPDATE users SET status = 'active', email_verified_at = now() WHERE email = '${slug}@example.test'`);
+  await page.goto('/login?role=business');
+  await page.getByLabel(authEn.login.emailLabel, { exact: true }).fill(`${slug}@example.test`);
+  await page.getByLabel(authEn.login.passwordLabel, { exact: true }).fill('a-strong-test-password');
+  await page.getByRole('button', { name: authEn.login.submit, exact: true }).click();
+  await page.getByLabel(dashboardEn.createBusiness.nameLabel, { exact: true }).fill('Guided W4 Cafe');
+  await page.getByRole('button', { name: dashboardEn.createBusiness.submit, exact: true }).click();
+  await expect.poll(() => sql(`SELECT b.id FROM businesses b JOIN users u ON u.id = b.created_by WHERE u.email = '${slug}@example.test'`)).not.toBe('');
+}
+
+test('feature menu on Surveys (narrow only) and the guided staff invitation', async ({ page, context }) => {
+  test.setTimeout(240_000);
+  const slug = 'w4g-' + randomUUID();
+  await context.addCookies([{ name: 'ff_locale', value: 'en', url: origin }]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signedInOwner(page, slug);
+
+  await test.step('the feature menu opens the Surveys sections, marks the current one, navigates and closes', async () => {
+    await page.goto('/dashboard/surveys/my');
+    await page.getByTestId('feature-menu-button').click();
+    const menu = page.getByTestId('feature-menu');
+    await expect(menu.getByRole('link', { name: nav.mySurveys, exact: true })).toHaveAttribute('aria-current', 'page');
+    await expect(menu.getByRole('link')).toHaveCount(7);
+    await menu.getByRole('link', { name: nav.templates, exact: true }).click();
+    await expect(page).toHaveURL(/\/dashboard\/surveys\/templates/);
+    await expect(page.getByTestId('feature-menu')).toHaveCount(0);
+    expect(await noOverflow(page)).toBe(true);
+  });
+
+  await test.step('on a wide screen the icon is not shown (the section tabs stay on the page)', async () => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/dashboard/surveys/my');
+    await expect(page.getByTestId('feature-menu-button')).toBeHidden();
+    await page.setViewportSize({ width: 390, height: 844 });
+  });
+
+  await test.step('there is no feature menu outside a feature (Overview)', async () => {
+    await page.goto('/dashboard/overview');
+    await expect(page.getByTestId('feature-menu-button')).toHaveCount(0);
+  });
+
+  await test.step('the staff invitation is three guided steps; nothing is sent before the final gate', async () => {
+    await page.goto('/dashboard/settings/team');
+    await page.getByRole('button', { name: authEn.teamAccess.invite, exact: true }).click();
+    const dialog = page.getByTestId('invite-dialog');
+    await expect(dialog.getByLabel(authEn.teamAccess.role, { exact: true })).toHaveCount(0);
+    await dialog.getByLabel(authEn.teamAccess.email, { exact: true }).fill('not-an-email');
+    await page.getByTestId('guided-next').click();
+    await expect(dialog.getByRole('alert')).toBeVisible();
+    await dialog.getByLabel(authEn.teamAccess.email, { exact: true }).fill(`${slug}-invitee@example.test`);
+    await page.getByTestId('guided-next').click();
+    await expect(dialog.getByLabel(authEn.teamAccess.role, { exact: true })).toBeVisible();
+    await page.getByTestId('guided-next').click();
+    await expect(page.getByTestId('invite-summary')).toContainText(`${slug}-invitee@example.test`);
+    expect(sql(`SELECT count(*) FROM team_invitations WHERE email = '${slug}-invitee@example.test'`)).toBe('0');
+    expect(await noOverflow(page)).toBe(true);
+    await page.getByTestId('guided-confirm').click();
+    await expect(page.getByRole('status').filter({ hasText: authEn.teamAccess.success.invited })).toBeVisible();
+    expect(sql(`SELECT count(*) FROM team_invitations WHERE email = '${slug}-invitee@example.test'`)).toBe('1');
+  });
+});
