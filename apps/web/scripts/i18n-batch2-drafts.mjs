@@ -174,6 +174,8 @@ const structuredCopy = new Map([
   ['dashboard.overview.points', 'countPlural'],
   ['dashboard.overview.visits', 'countPlural'],
   ['dashboard.overview.sentimentSummary', 'dashboardSentiment'],
+  ['dashboard.overview.unfinished.draftCount', ['count']],
+  ['dashboard.overview.unfinished.lastEdited', ['date']],
   ['notifications.preferences.channelAriaLabel', ['channel', 'event']],
   ['notifications.staff.welcomeGift.given', ['points']],
   ['businessCommunity.participation.suppressed', ['min']],

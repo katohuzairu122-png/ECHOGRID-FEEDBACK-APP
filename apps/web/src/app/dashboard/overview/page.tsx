@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getFormatter, getTranslations } from 'next-intl/server';
@@ -16,6 +17,7 @@ import {
 import { LandingIcon } from '@/components/landing/landing-icon';
 import { Button, SentimentTrendChart } from '@/components/ui';
 import styles from '@/components/workspace/workspace.module.css';
+import { UnfinishedTasksPanel } from './unfinished-tasks-panel';
 import { SentimentBreakdown } from '@/components/workspace/sentiment-breakdown';
 
 export default async function BusinessOverviewPage({
@@ -118,6 +120,7 @@ export default async function BusinessOverviewPage({
         />
       </div>
       <ShortcutGrid title={t('workspace')} shortcuts={shortcuts} />
+      <Suspense fallback={null}><UnfinishedTasksPanel businessId={business.id} /></Suspense>
       <div className={styles.overviewGrid}>
         <OverviewPanel
           title={t('trend')}

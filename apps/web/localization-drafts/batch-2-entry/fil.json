@@ -5230,7 +5230,19 @@
       "noLoyalty": "Wala pang loyalty account na maipapakita.",
       "points": "{count, plural, one {# puntos ng loyalty ng negosyo} other {# na puntos ng loyalty ng negosyo}}",
       "visits": "{count, plural, one {# pagbisita} other {# pagbisita}}",
-      "sentimentSummary": "{total, plural, one {# nauring puna} other {# nauring puna}} sa panahong ito: {positive, number} na positibo, {neutral, number} na neutral, {negative, number} na negatibo."
+      "sentimentSummary": "{total, plural, one {# nauring puna} other {# nauring puna}} sa panahong ito: {positive, number} na positibo, {neutral, number} na neutral, {negative, number} na negatibo.",
+      "unfinished": {
+        "title": "Hindi pa tapos na gawain",
+        "empty": "Walang hindi pa tapos. Lalabas dito ang mga draft na sisimulan mo.",
+        "unavailable": "Hindi ma-load ang mga hindi pa tapos na gawain.",
+        "workflows": {
+          "survey": "Sarbey",
+          "loyalty_programme": "Loyalty program",
+          "communication_campaign": "Kampanya sa komunikasyon"
+        },
+        "draftCount": "Mga draft: {count}",
+        "lastEdited": "Huling na-edit {date}"
+      }
     }
   },
   "notifications": {

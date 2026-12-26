@@ -301,7 +301,19 @@
     "branchFilterNote": "The branch filter applies to the sentiment chart and feedback lists. Loyalty accounts and the branch count are business-wide.",
     "branchFilterInvalid": "That branch is not available to you, so all branches are shown.",
     "branchFilterActive": "Filtered to {name}",
-    "sentimentSummary": "{total, plural, one {# classified feedback item} other {# classified feedback items}} in this period: {positive, number} positive, {neutral, number} neutral, {negative, number} negative."
+    "sentimentSummary": "{total, plural, one {# classified feedback item} other {# classified feedback items}} in this period: {positive, number} positive, {neutral, number} neutral, {negative, number} negative.",
+    "unfinished": {
+      "title": "Unfinished work",
+      "empty": "Nothing is unfinished. Drafts you start will appear here.",
+      "unavailable": "Unfinished work could not be loaded.",
+      "workflows": {
+        "survey": "Survey",
+        "loyalty_programme": "Loyalty programme",
+        "communication_campaign": "Communication campaign"
+      },
+      "draftCount": "Drafts: {count}",
+      "lastEdited": "Last edited {date}"
+    }
   },
   "restricted": {
     "unavailableTitle": "We couldn’t confirm your access",

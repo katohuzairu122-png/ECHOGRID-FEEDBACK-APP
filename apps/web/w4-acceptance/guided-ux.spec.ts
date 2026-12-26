@@ -63,8 +63,11 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     await page.setViewportSize({ width: 390, height: 844 });
   });
 
-  await test.step('there is no feature menu outside a feature (Overview)', async () => {
+  await test.step('Overview: no feature menu, and the Unfinished work panel shows its empty state', async () => {
     await page.goto('/dashboard/overview');
+    await expect(page.getByRole('heading', { name: dashboardEn.overview.unfinished.title })).toBeVisible();
+    await expect(page.getByText(dashboardEn.overview.unfinished.empty)).toBeVisible();
+    expect(await noOverflow(page)).toBe(true);
     await expect(page.getByTestId('feature-menu-button')).toHaveCount(0);
   });
 

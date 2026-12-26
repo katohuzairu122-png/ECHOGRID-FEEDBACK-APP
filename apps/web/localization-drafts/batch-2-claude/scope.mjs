@@ -15,6 +15,9 @@ export const DOT_OWNED = [
   ...['analyzed', 'positive', 'loyaltyPreview', 'priority', 'period', 'classifiedOnly', 'noClassified', 'upToFive', 'priorityHint', 'trend', 'viewAnalytics',
     'viewData', 'forms', 'scanCustomer', 'recentFeedback', 'noFeedback', 'ratingOnly', 'review', 'noPriority', 'loyalty', 'loyaltyHint', 'noLoyalty', 'points',
     'visits', 'sentimentSummary'].map((k) => `dashboard.overview.${k}`),
+  // GUIDED-UX-01D: unfinished-work panel on the Business Overview (governed locale release; entry shards own these keys).
+  ...['title', 'empty', 'unavailable', 'workflows.survey', 'workflows.loyalty_programme', 'workflows.communication_campaign', 'draftCount', 'lastEdited']
+    .map((k) => `dashboard.overview.unfinished.${k}`),
 ];
 
 /** Key prefixes deferred because an open PR replaces them. Empty now that PR #815 (new dashboard.surveys.* keys) has merged. */

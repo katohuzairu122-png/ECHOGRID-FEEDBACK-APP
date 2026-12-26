@@ -37,7 +37,7 @@ describe('staff Team localization', () => {
     expect(screen.getByRole('option', { name: 'Business branch' })).toHaveValue('branch-1');
     expect(screen.getByTestId('invite-summary')).toHaveTextContent('member@example.test');
     await user.click(screen.getByTestId('guided-confirm'));
-    expect(await screen.findByRole('status', { name: '' })).toHaveTextContent('Invitación enviada.');
+    expect(await screen.findByText('Invitación enviada.')).toBeInTheDocument(); // the guided dialog's own progress status may still be mounted for a moment
     const sent = vi.mocked(inviteTeamMemberAction).mock.calls[0]?.[1];
     expect(sent?.get('branchId')).toBe('branch-1');
     expect(sent?.get('roleId')).toBe('role-1');

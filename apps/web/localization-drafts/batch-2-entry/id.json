@@ -5230,7 +5230,19 @@
       "noLoyalty": "Belum ada akun loyalitas yang bisa ditampilkan.",
       "points": "{count, plural, other {# poin loyalitas bisnis}}",
       "visits": "{count, plural, other {# kunjungan}}",
-      "sentimentSummary": "{total, plural, other {# masukan terklasifikasi}} dalam periode ini: {positive, number} positif, {neutral, number} netral, {negative, number} negatif."
+      "sentimentSummary": "{total, plural, other {# masukan terklasifikasi}} dalam periode ini: {positive, number} positif, {neutral, number} netral, {negative, number} negatif.",
+      "unfinished": {
+        "title": "Pekerjaan belum selesai",
+        "empty": "Tidak ada yang belum selesai. Draf yang Anda mulai akan muncul di sini.",
+        "unavailable": "Pekerjaan yang belum selesai tidak dapat dimuat.",
+        "workflows": {
+          "survey": "Survei",
+          "loyalty_programme": "Program loyalitas",
+          "communication_campaign": "Kampanye komunikasi"
+        },
+        "draftCount": "Draf: {count}",
+        "lastEdited": "Terakhir diubah {date}"
+      }
     }
   },
   "notifications": {

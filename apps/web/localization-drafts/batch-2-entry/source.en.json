@@ -5230,7 +5230,19 @@
       "noLoyalty": "No loyalty accounts to display yet.",
       "points": "{count, plural, one {# business loyalty point} other {# business loyalty points}}",
       "visits": "{count, plural, one {# visit} other {# visits}}",
-      "sentimentSummary": "{total, plural, one {# classified feedback item} other {# classified feedback items}} in this period: {positive, number} positive, {neutral, number} neutral, {negative, number} negative."
+      "sentimentSummary": "{total, plural, one {# classified feedback item} other {# classified feedback items}} in this period: {positive, number} positive, {neutral, number} neutral, {negative, number} negative.",
+      "unfinished": {
+        "title": "Unfinished work",
+        "empty": "Nothing is unfinished. Drafts you start will appear here.",
+        "unavailable": "Unfinished work could not be loaded.",
+        "workflows": {
+          "survey": "Survey",
+          "loyalty_programme": "Loyalty programme",
+          "communication_campaign": "Communication campaign"
+        },
+        "draftCount": "Drafts: {count}",
+        "lastEdited": "Last edited {date}"
+      }
     }
   },
   "notifications": {

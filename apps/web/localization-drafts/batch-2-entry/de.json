@@ -5230,7 +5230,19 @@
       "noLoyalty": "Noch keine Treuekonten zum Anzeigen vorhanden.",
       "points": "{count, plural, one {# Treuepunkt des Unternehmens} other {# Treuepunkte des Unternehmens}}",
       "visits": "{count, plural, one {# Besuch} other {# Besuche}}",
-      "sentimentSummary": "{total, plural, one {# klassifizierte Rückmeldung} other {# klassifizierte Rückmeldungen}} in diesem Zeitraum: {positive, number} positiv, {neutral, number} neutral, {negative, number} negativ."
+      "sentimentSummary": "{total, plural, one {# klassifizierte Rückmeldung} other {# klassifizierte Rückmeldungen}} in diesem Zeitraum: {positive, number} positiv, {neutral, number} neutral, {negative, number} negativ.",
+      "unfinished": {
+        "title": "Unfertige Arbeiten",
+        "empty": "Nichts ist unfertig. Entwürfe, die Sie beginnen, erscheinen hier.",
+        "unavailable": "Unfertige Arbeiten konnten nicht geladen werden.",
+        "workflows": {
+          "survey": "Umfrage",
+          "loyalty_programme": "Treueprogramm",
+          "communication_campaign": "Kommunikationskampagne"
+        },
+        "draftCount": "Entwürfe: {count}",
+        "lastEdited": "Zuletzt bearbeitet: {date}"
+      }
     }
   },
   "notifications": {

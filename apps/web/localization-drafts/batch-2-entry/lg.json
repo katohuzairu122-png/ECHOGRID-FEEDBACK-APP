@@ -5230,7 +5230,19 @@
       "noLoyalty": "Tewali akawunti za bwesigwa za kulaga na kati.",
       "points": "{count, plural, one {akabonero # ak'obwesigwa bwa bizinensi} other {obubonero # obw'obwesigwa bwa bizinensi}}",
       "visits": "{count, plural, one {okukyalayo omulundi #} other {okukyalayo emirundi #}}",
-      "sentimentSummary": "{total, plural, one {endowooza # esengekeddwa} other {endowooza # ezisengekeddwa}} mu kiseera kino: {positive, number} ezisanyusa, {neutral, number} ezitali ku ludda, {negative, number} ezitasiima."
+      "sentimentSummary": "{total, plural, one {endowooza # esengekeddwa} other {endowooza # ezisengekeddwa}} mu kiseera kino: {positive, number} ezisanyusa, {neutral, number} ezitali ku ludda, {negative, number} ezitasiima.",
+      "unfinished": {
+        "title": "Emirimu egitannaggwa",
+        "empty": "Tewali kitannaggwa. Ebiwandiiko by’ otandika bijja kulabikira wano.",
+        "unavailable": "Emirimu egitannaggwa tegisobodde kuggulwa.",
+        "workflows": {
+          "survey": "Okunoonyereza",
+          "loyalty_programme": "Enteekateeka y’ obwesigwa",
+          "communication_campaign": "Kampeyini y’ empuliziganya"
+        },
+        "draftCount": "Ebiwandiiko: {count}",
+        "lastEdited": "Kyaddamu okukyusibwa {date}"
+      }
     }
   },
   "notifications": {

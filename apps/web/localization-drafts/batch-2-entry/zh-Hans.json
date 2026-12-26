@@ -5230,7 +5230,19 @@
       "noLoyalty": "暂无可显示的会员账户。",
       "points": "{count, plural, other {# 企业会员积分}}",
       "visits": "{count, plural, other {到访 # 次}}",
-      "sentimentSummary": "{total, plural, other {# 条已分类反馈}}（此时段）：正面 {positive, number} 条，中性 {neutral, number} 条，负面 {negative, number} 条。"
+      "sentimentSummary": "{total, plural, other {# 条已分类反馈}}（此时段）：正面 {positive, number} 条，中性 {neutral, number} 条，负面 {negative, number} 条。",
+      "unfinished": {
+        "title": "未完成的工作",
+        "empty": "没有未完成的工作。您开始的草稿将显示在这里。",
+        "unavailable": "无法加载未完成的工作。",
+        "workflows": {
+          "survey": "调查",
+          "loyalty_programme": "忠诚度计划",
+          "communication_campaign": "沟通活动"
+        },
+        "draftCount": "草稿：{count}",
+        "lastEdited": "最后编辑于 {date}"
+      }
     }
   },
   "notifications": {

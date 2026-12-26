@@ -301,7 +301,19 @@
     "branchFilterNote": "Le filtre par succursale s’applique au graphique de sentiment et aux listes d’avis. Les comptes de fidélité et le nombre de succursales concernent toute l’entreprise.",
     "branchFilterInvalid": "Cette succursale n’est pas disponible pour vous ; toutes les succursales sont affichées.",
     "branchFilterActive": "Filtré sur {name}",
-    "sentimentSummary": "{total, plural, one {# avis classé} many {# d’avis classés} other {# avis classés}} sur cette période : {positive, number} positifs, {neutral, number} neutres, {negative, number} négatifs."
+    "sentimentSummary": "{total, plural, one {# avis classé} many {# d’avis classés} other {# avis classés}} sur cette période : {positive, number} positifs, {neutral, number} neutres, {negative, number} négatifs.",
+    "unfinished": {
+      "title": "Travaux inachevés",
+      "empty": "Rien n’est inachevé. Les brouillons que vous commencez apparaîtront ici.",
+      "unavailable": "Impossible de charger les travaux inachevés.",
+      "workflows": {
+        "survey": "Enquête",
+        "loyalty_programme": "Programme de fidélité",
+        "communication_campaign": "Campagne de communication"
+      },
+      "draftCount": "Brouillons : {count}",
+      "lastEdited": "Dernière modification : {date}"
+    }
   },
   "restricted": {
     "unavailableTitle": "Impossible de confirmer votre accès",
