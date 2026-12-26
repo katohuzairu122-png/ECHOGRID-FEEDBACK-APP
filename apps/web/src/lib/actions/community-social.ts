@@ -10,7 +10,7 @@ import { IMAGE_TYPES, POST_KINDS, REPORT_REASONS } from '@/lib/community-social-
  * COM-LIVE web writes. Every action accepts ONLY the fields it names (anything else, including a forged customer id, is refused before any request),
  * and the customer always comes from the session. The API owns every rule; a 404 means the control is off.
  */
-export type SocialState = { ok?: true; error?: 'invalid' | 'unavailable' | 'off' | 'rate' | 'verify' | 'closed' | 'terms'; handle?: string; published?: true };
+export type SocialState = { ok?: true; error?: 'invalid' | 'unavailable' | 'off' | 'rate' | 'verify' | 'closed' | 'terms' | 'screening'; handle?: string; published?: true };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HANDLE = /^[A-Za-z0-9_-]{22}$/;
 const BASE = '/loyalty/dashboard/community';
@@ -72,7 +72,12 @@ export async function createPostAction(_p: SocialState, form: FormData): Promise
     if (typeof created?.handle !== 'string' || !HANDLE.test(created.handle)) return { error: 'unavailable' };
     handle = created.handle;
     published = created.state === 'published';
-  } catch (error) { return fail(error); }
+  } catch (error) {
+    // The authoritative customer-post API returns 422 for corrections or
+    // blocks. Never imply a server-side rules rejection was a network fault.
+    if (error instanceof ApiError && error.status === 422 && error.code === 'COMMUNITY_POST_SCREENING') return { error: 'screening' };
+    return fail(error);
+  }
   if (image instanceof File && image.size > 0) {
     try {
       await customerApiFetch(`/community/media/posts/${handle}`, { method: 'PUT', body: new Uint8Array(await image.arrayBuffer()), headers: { 'Content-Type': image.type } }, `${BASE}/people/compose`);

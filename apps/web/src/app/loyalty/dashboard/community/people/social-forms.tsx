@@ -27,7 +27,8 @@ function useAct(action: Act) {
 }
 function ErrorLine({ state }: { state: SocialState }) {
   const t = useTranslations('loyalty.customer.community.social');
-  return state.error ? <span role="alert" className={styles.err}>{t(`errors.${state.error}`)}</span> : null;
+  const policy = useTranslations('businessCommunity.posts.states');
+  return state.error ? <span role="alert" className={styles.err}>{state.error === 'screening' ? policy('correction') : t(`errors.${state.error}`)}</span> : null;
 }
 function Hidden({ values }: { values: Record<string, string> }): ReactNode {
   return Object.entries(values).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />);
@@ -68,17 +69,17 @@ export function ComposeForm({ locale, displayName }: { locale: string; displayNa
   const t = useTranslations('loyalty.customer.community.social.compose');
   const te = useTranslations('loyalty.richEditor');
   const { state, run, pending } = useAct(createPostAction);
-  const common = useTranslations('common.status');
   const [body, setBody] = useState('');
   // PCC-OD-03 D-4: the author chooses the post language; the interface language is only the starting value.
   const tb = useTranslations('businessCommunity.posts');
+  const policy = useTranslations('businessCommunity.posts.states');
   const [postLocale, setPostLocale] = useState(locale);
   const area = useRef<HTMLTextAreaElement>(null);
   const labels = { formatting: te('formatting'), heading: te('heading'), bold: te('bold'), italic: te('italic'), bullet: te('bullet'), numbered: te('numbered'), quote: te('quote'), link: te('link') };
   // A successful text creation is terminal for this form, even if the separate picture upload failed.
   if (state.handle) return (
     <section className={styles.panel} data-testid="customer-post-created">
-      <p role="status">{state.error ? t('imageFailedPostSaved') : state.published ? common('success') : t('sent')}</p>
+      <p role="status">{state.error ? t('imageFailedPostSaved') : state.published ? policy('published') : policy('targetedBody')}</p>
       <ErrorLine state={state} />
       <Link className={styles.button} href="/loyalty/dashboard/community/people/mine">{t('mine')}</Link>
     </section>
@@ -87,7 +88,7 @@ export function ComposeForm({ locale, displayName }: { locale: string; displayNa
     <form action={run} className={styles.panel} encType="multipart/form-data">
       <h2>{t('title')}</h2>
       {displayName ? <PublisherIdentity kind="customer" name={displayName} roleLabel={te('identityCustomer')} publishingAs={te('publishingAs')} /> : null}
-      <p className={styles.muted}>{t('review')}</p>
+      <p className={styles.muted}>{tb('screening.title')}</p>
       <div className={styles.field}><label htmlFor="cp-kind">{t('kind')}</label>
         <select id="cp-kind" name="kind" className={styles.select} defaultValue="status">{POST_KINDS.map((k) => <option key={k} value={k}>{t(`kinds.${k}`)}</option>)}</select></div>
       <div className={styles.field}><label htmlFor="cp-body">{t('body')}</label><FormatToolbar area={area} value={body} onChange={setBody} labels={labels} />
@@ -97,7 +98,7 @@ export function ComposeForm({ locale, displayName }: { locale: string; displayNa
       <div className={styles.field}><label htmlFor="cp-image">{t('image')}</label><input id="cp-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" className={styles.input} /><span className={styles.muted}>{t('imageHelp')}</span></div>
       <div className={styles.field}><label htmlFor="cp-locale">{tb('composer.language')}</label>
         <select id="cp-locale" name="contentLocale" className={styles.select} value={postLocale} onChange={(e) => setPostLocale(e.target.value)}>{POST_LOCALES.map((l) => <option key={l} value={l}>{tb(`languages.${l}`)}</option>)}</select></div>
-      <div className={styles.row}><button className={`${styles.button} ${styles.primary}`} disabled={pending}>{pending ? t('sending') : t('send')}</button>{state.ok ? <span role="status">{t('sent')}</span> : null}<ErrorLine state={state} /></div>
+      <div className={styles.row}><button className={`${styles.button} ${styles.primary}`} disabled={pending}>{pending ? t('sending') : tb('states.ready')}</button>{state.ok ? <span role="status">{t('sent')}</span> : null}<ErrorLine state={state} /></div>
     </form>
   );
 }
