@@ -5230,7 +5230,22 @@
       "noLoyalty": "Ainda não há contas de fidelidade para exibir.",
       "points": "{count, plural, one {# ponto de fidelidade da empresa} many {# pontos de fidelidade da empresa} other {# pontos de fidelidade da empresa}}",
       "visits": "{count, plural, one {# visita} many {# visitas} other {# visitas}}",
-      "sentimentSummary": "{total, plural, one {# comentário de feedback classificado} many {# comentários de feedback classificados} other {# comentários de feedback classificados}} neste período: {positive, number} positivos, {neutral, number} neutros, {negative, number} negativos."
+      "sentimentSummary": "{total, plural, one {# comentário de feedback classificado} many {# comentários de feedback classificados} other {# comentários de feedback classificados}} neste período: {positive, number} positivos, {neutral, number} neutros, {negative, number} negativos.",
+      "unfinished": {
+        "title": "Trabalho por concluir",
+        "empty": "Nada por concluir. Os rascunhos que iniciar aparecerão aqui.",
+        "unavailable": "Não foi possível carregar o trabalho por concluir.",
+        "workflows": {
+          "survey": "Pesquisa",
+          "loyalty_programme": "Programa de fidelidade",
+          "communication_campaign": "Campanha de comunicação"
+        },
+        "draftCount": "Rascunhos: {count}",
+        "lastEdited": "Última edição: {date}",
+        "snooze": "Lembrar mais tarde",
+        "dismiss": "Dispensar",
+        "actionError": "Não foi possível atualizar o lembrete. Tente novamente."
+      }
     }
   },
   "notifications": {

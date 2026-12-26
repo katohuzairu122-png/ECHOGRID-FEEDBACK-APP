@@ -301,7 +301,22 @@
     "branchFilterNote": "تنطبق تصفية الفرع على مخطط المشاعر وقوائم الملاحظات. حسابات الولاء وعدد الفروع تخص النشاط التجاري بالكامل.",
     "branchFilterInvalid": "هذا الفرع غير متاح لك، لذلك تُعرض جميع الفروع.",
     "branchFilterActive": "مُصفّى حسب {name}",
-    "sentimentSummary": "{total, plural, zero {لا توجد ملاحظات مصنفة} one {ملاحظة مصنفة واحدة} two {ملاحظتان مصنفتان} few {# ملاحظات مصنفة} many {# ملاحظة مصنفة} other {# ملاحظة مصنفة}} في هذه الفترة: {positive, number} إيجابية، {neutral, number} محايدة، {negative, number} سلبية."
+    "sentimentSummary": "{total, plural, zero {لا توجد ملاحظات مصنفة} one {ملاحظة مصنفة واحدة} two {ملاحظتان مصنفتان} few {# ملاحظات مصنفة} many {# ملاحظة مصنفة} other {# ملاحظة مصنفة}} في هذه الفترة: {positive, number} إيجابية، {neutral, number} محايدة، {negative, number} سلبية.",
+    "unfinished": {
+      "title": "أعمال غير مكتملة",
+      "empty": "لا يوجد عمل غير مكتمل. ستظهر هنا المسودات التي تبدأها.",
+      "unavailable": "تعذّر تحميل الأعمال غير المكتملة.",
+      "workflows": {
+        "survey": "استبيان",
+        "loyalty_programme": "برنامج الولاء",
+        "communication_campaign": "حملة تواصل"
+      },
+      "draftCount": "المسودات: {count}",
+      "lastEdited": "آخر تعديل {date}",
+      "snooze": "ذكّرني لاحقًا",
+      "dismiss": "تجاهل",
+      "actionError": "تعذّر تحديث التذكير. حاول مرة أخرى."
+    }
   },
   "restricted": {
     "unavailableTitle": "تعذر تأكيد صلاحية الوصول",

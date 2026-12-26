@@ -5230,7 +5230,22 @@
       "noLoyalty": "Bado hakuna akaunti za uaminifu za kuonyesha.",
       "points": "{count, plural, one {pointi # ya uaminifu wa biashara} other {pointi # za uaminifu wa biashara}}",
       "visits": "{count, plural, one {ziara #} other {ziara #}}",
-      "sentimentSummary": "{total, plural, one {oni # lililoainishwa} other {maoni # yaliyoainishwa}} katika kipindi hiki: {positive, number} chanya, {neutral, number} yasiyoegemea, {negative, number} hasi."
+      "sentimentSummary": "{total, plural, one {oni # lililoainishwa} other {maoni # yaliyoainishwa}} katika kipindi hiki: {positive, number} chanya, {neutral, number} yasiyoegemea, {negative, number} hasi.",
+      "unfinished": {
+        "title": "Kazi ambazo hazijakamilika",
+        "empty": "Hakuna kisichokamilika. Rasimu utakazoanza zitaonekana hapa.",
+        "unavailable": "Kazi ambazo hazijakamilika hazikuweza kupakiwa.",
+        "workflows": {
+          "survey": "Utafiti",
+          "loyalty_programme": "Mpango wa uaminifu",
+          "communication_campaign": "Kampeni ya mawasiliano"
+        },
+        "draftCount": "Rasimu: {count}",
+        "lastEdited": "Ilihaririwa mara ya mwisho {date}",
+        "snooze": "Nikumbushe baadaye",
+        "dismiss": "Ondoa",
+        "actionError": "Kikumbusho hakikuweza kusasishwa. Jaribu tena."
+      }
     }
   },
   "notifications": {

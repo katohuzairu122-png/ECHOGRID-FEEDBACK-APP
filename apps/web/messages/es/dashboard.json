@@ -301,7 +301,22 @@
     "branchFilterNote": "El filtro de sucursal se aplica al gráfico de sentimiento y a las listas de comentarios. Las cuentas de fidelización y el número de sucursales son de todo el negocio.",
     "branchFilterInvalid": "Esa sucursal no está disponible para usted, por lo que se muestran todas las sucursales.",
     "branchFilterActive": "Filtrado por {name}",
-    "sentimentSummary": "{total, plural, one {# comentario clasificado} many {# de comentarios clasificados} other {# comentarios clasificados}} en este período: {positive, number} positivos, {neutral, number} neutros, {negative, number} negativos."
+    "sentimentSummary": "{total, plural, one {# comentario clasificado} many {# de comentarios clasificados} other {# comentarios clasificados}} en este período: {positive, number} positivos, {neutral, number} neutros, {negative, number} negativos.",
+    "unfinished": {
+      "title": "Trabajo sin terminar",
+      "empty": "No hay nada sin terminar. Los borradores que empieces aparecerán aquí.",
+      "unavailable": "No se pudo cargar el trabajo sin terminar.",
+      "workflows": {
+        "survey": "Encuesta",
+        "loyalty_programme": "Programa de fidelidad",
+        "communication_campaign": "Campaña de comunicación"
+      },
+      "draftCount": "Borradores: {count}",
+      "lastEdited": "Última edición: {date}",
+      "snooze": "Recordármelo más tarde",
+      "dismiss": "Descartar",
+      "actionError": "No se pudo actualizar el recordatorio. Inténtalo de nuevo."
+    }
   },
   "restricted": {
     "unavailableTitle": "No pudimos confirmar su acceso",

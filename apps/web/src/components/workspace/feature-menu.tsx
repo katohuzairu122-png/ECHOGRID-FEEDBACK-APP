@@ -1,0 +1,63 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { featureMenuFor } from '@/lib/feature-menus';
+
+/**
+ * GUIDED-UX-01B: the contextual action icon (allowed in the standard header by GLOBAL-UX-02-OD-03) that opens the current feature's own
+ * destinations as a sheet. It lists only the feature's sections, never a second site map, and only when the feature root is in the caller's
+ * permission-filtered navigation. Below 1024 px only; wider screens keep the section tabs on the page.
+ */
+export function FeatureMenu({ authorizedHrefs }: { authorizedHrefs: readonly string[] }) {
+  const pathname = usePathname() ?? '';
+  const def = featureMenuFor(pathname, authorizedHrefs);
+  const [open, setOpen] = useState(false);
+  const tn = useTranslations('dashboard.surveys.nav');
+  const tf = useTranslations('loyalty.surveyFormats.nav');
+  const tc = useTranslations('common.actions');
+  useEffect(() => { setOpen(false); }, [pathname]);
+  if (!def) return null;
+  const label = (source: string, key: string) => (source === 'surveyFormatsNav' ? tf(key as 'create' | 'insights') : tn(key as 'overview'));
+  const current = def.entries.reduce<string | null>((best, e) => (pathname === e.href || (e.href !== def.root && pathname.startsWith(`${e.href}/`)) ? (best && best.length > e.href.length ? best : e.href) : best), null);
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label={tn('label')}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        data-testid="feature-menu-button"
+        className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 lg:hidden"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+      <DialogContent
+        data-testid="feature-menu"
+        className="max-sm:bottom-0 max-sm:left-0 max-sm:top-auto max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none"
+      >
+        <DialogTitle>{tn('label')}</DialogTitle>
+        <nav aria-label={tn('label')} className="mt-3">
+          <ul className="flex flex-col">
+            {def.entries.map((e) => (
+              <li key={e.href}>
+                <Link
+                  href={e.href}
+                  aria-current={current === e.href ? 'page' : undefined}
+                  className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-neutral-100 aria-[current=page]:bg-neutral-100 focus-visible:outline-2"
+                >
+                  {label(e.source, e.key)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <button type="button" onClick={() => setOpen(false)} className="mt-4 min-h-11 rounded-md border border-neutral-300 px-4 text-sm">{tc('close')}</button>
+      </DialogContent>
+    </Dialog>
+  );
+}

@@ -5230,7 +5230,22 @@
       "noLoyalty": "دکھانے کے لیے ابھی کوئی لائلٹی اکاؤنٹ نہیں۔",
       "points": "{count, plural, one {# کاروباری لائلٹی پوائنٹ} other {# کاروباری لائلٹی پوائنٹس}}",
       "visits": "{count, plural, one {# دورہ} other {# دورے}}",
-      "sentimentSummary": "{total, plural, one {# درجہ بند رائے} other {# درجہ بند آرا}} اس مدت میں: {positive, number} مثبت، {neutral, number} غیر جانب دار، {negative, number} منفی۔"
+      "sentimentSummary": "{total, plural, one {# درجہ بند رائے} other {# درجہ بند آرا}} اس مدت میں: {positive, number} مثبت، {neutral, number} غیر جانب دار، {negative, number} منفی۔",
+      "unfinished": {
+        "title": "نامکمل کام",
+        "empty": "کچھ بھی نامکمل نہیں ہے۔ آپ کے شروع کیے ہوئے مسودے یہاں نظر آئیں گے۔",
+        "unavailable": "نامکمل کام لوڈ نہیں ہو سکا۔",
+        "workflows": {
+          "survey": "سروے",
+          "loyalty_programme": "لائلٹی پروگرام",
+          "communication_campaign": "مواصلاتی مہم"
+        },
+        "draftCount": "مسودے: {count}",
+        "lastEdited": "آخری ترمیم {date}",
+        "snooze": "بعد میں یاد دلائیں",
+        "dismiss": "مسترد کریں",
+        "actionError": "یاد دہانی اپ ڈیٹ نہیں ہو سکی۔ دوبارہ کوشش کریں۔"
+      }
     }
   },
   "notifications": {
