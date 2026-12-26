@@ -5,6 +5,8 @@ import { settleApiBudget } from './api-budget';
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import loyaltyEn from '../messages/en/loyalty.json';
 import loyaltyAr from '../messages/ar/loyalty.json';
+import communityEn from '../messages/en/businessCommunity.json';
+import communityAr from '../messages/ar/businessCommunity.json';
 
 /**
  * COMMUNITY-FINAL-01: the customer Community journey in a REAL browser against the real Web server, the real API worker and a disposable PostgreSQL
@@ -75,6 +77,8 @@ const followName = (social: typeof loyaltyEn.customer.community.social, name: st
 for (const locale of ['en', 'ar'] as const) {
   const m = (locale === 'ar' ? loyaltyAr : loyaltyEn).customer.community;
   const social = m.social;
+  // COMMUNITY-AUTO-01/02: the composer's submit label and the post-submit status come from the shared, reviewed publication-status catalogue.
+  const states = (locale === 'ar' ? communityAr : communityEn).posts.states;
   test.describe(`${locale}: customer Community journey`, () => {
     test('opens Community (Points & Membership first), saves a profile, discovers and follows a member', async ({ page, context }) => {
       const { run, a, b, nameB } = await seed(page, context, locale, { annProfile: false });
@@ -120,8 +124,9 @@ for (const locale of ['en', 'ar'] as const) {
       const { run, a } = await seed(page, context, locale);
       await page.goto('/loyalty/dashboard/community/people/compose');
       await page.getByLabel(social.compose.body).fill(`Synthetic review-me ${run}`);
-      await page.getByRole('button', { name: social.compose.send, exact: true }).click();
-      await expect(page.getByRole('status').filter({ hasText: social.compose.sent })).toBeVisible();
+      await page.getByRole('button', { name: states.ready, exact: true }).click();
+      // The W4 stack keeps customer direct publication closed, so the authoritative server answer is the held state.
+      await expect(page.getByRole('status').filter({ hasText: states.targetedBody })).toBeVisible();
       await page.getByTestId('customer-post-created').getByRole('link', { name: social.compose.mine }).click();
       await expect(page.getByTestId('my-post-state')).toHaveText(social.mine.states.pending);
       await page.getByRole('button', { name: social.mine.withdraw }).click();
