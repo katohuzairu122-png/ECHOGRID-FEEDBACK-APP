@@ -6,6 +6,7 @@ import { WorkspaceShell } from '@/components/workspace/workspace-shell';
 import { getBusinesses, getActiveBusinessQuiet } from '@/lib/business';
 import { DashboardNav, authorizedBusinessItems } from './dashboard-nav';
 import { ContextTitle } from '@/components/workspace/context-title';
+import { FeatureMenu } from '@/components/workspace/feature-menu';
 import { ImpersonationBanner } from './impersonation-banner';
 import { getCurrentUser } from '@/lib/platform';
 import { businessLanding, classifyWorkspace, getMyAccess } from '@/lib/permissions';
@@ -70,6 +71,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       context={
         <>
           <ContextTitle items={registry.map(({ href, label }) => ({ href, label }))} fallback={t('business')} />
+          <FeatureMenu authorizedHrefs={registry.map((item) => item.href)} />
           {business && !impersonating && kind === 'management' && access.permissions.has('notifications:view') && access.permissions.has('loyalty:accounts:view') && (
             <OperationalInboxBadge key={business.id} scope="business" businessId={business.id} compact />
           )}
