@@ -1356,8 +1356,12 @@ describe.skipIf(!process.env.DATABASE_URL)('NETWORK-05 real HTTP-to-Postgres lif
             await browserExpect(
               page.getByRole('heading', { name: 'Community hub', exact: true }),
             ).toBeVisible();
+            // GCLAP-01 page 05 (Owner): the Community Points card is removed from the active page; membership stays, and the read-only Points API below is unchanged.
             await browserExpect(
               page.getByRole('heading', { name: 'Community Points', exact: true }),
+            ).toHaveCount(0);
+            await browserExpect(
+              page.getByRole('heading', { name: 'Membership', exact: true }),
             ).toBeVisible();
             await browserExpect(page.getByTestId('membership-status')).toHaveText('Not a member');
             await browserExpect(

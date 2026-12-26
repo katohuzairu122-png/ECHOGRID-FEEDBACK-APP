@@ -13,11 +13,11 @@ describe('CommunitySectionNav', () => {
     nav.pathname = '/loyalty/dashboard/community';
   });
 
-  it('adds the social sections only when they exist, as real links, and keeps Points & Membership current only off those pages', () => {
+  it('adds the social sections only when they exist, as real links, and keeps Membership current only off those pages', () => {
     nav.pathname = '/loyalty/dashboard/community/people/notifications';
     renderWithIntl(<CommunitySectionNav showFeed showPeople />);
     const links = screen.getAllByRole('link');
-    expect(links.map((l) => l.textContent)).toEqual(['Points & Membership', 'Feed', 'People', 'New post', 'Notifications', 'Journeys']);
+    expect(links.map((l) => l.textContent)).toEqual(['Membership', 'Feed', 'People', 'New post', 'Notifications', 'Journeys']);
     expect(links.filter((l) => l.getAttribute('aria-current') === 'page').map((l) => l.textContent)).toEqual(['Notifications']);
   });
 
@@ -26,16 +26,16 @@ describe('CommunitySectionNav', () => {
     const region = screen.getByRole('navigation', { name: 'Community sections' });
     expect(region).toBeInTheDocument();
     const links = screen.getAllByRole('link');
-    expect(links.map((l) => l.textContent)).toEqual(['Points & Membership', 'Feed']);
+    expect(links.map((l) => l.textContent)).toEqual(['Membership', 'Feed']);
     expect(links.map((l) => l.getAttribute('href'))).toEqual([
       '/loyalty/dashboard/community',
       '/loyalty/dashboard/community/feed',
     ]);
   });
 
-  it('marks Points & Membership current on the Community root', () => {
+  it('marks Membership current on the Community root', () => {
     renderWithIntl(<CommunitySectionNav showFeed />);
-    expect(screen.getByRole('link', { name: 'Points & Membership' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Membership' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'Feed' })).not.toHaveAttribute('aria-current');
   });
 
@@ -43,7 +43,7 @@ describe('CommunitySectionNav', () => {
     nav.pathname = '/loyalty/dashboard/community/feed';
     renderWithIntl(<CommunitySectionNav showFeed />);
     expect(screen.getByRole('link', { name: 'Feed' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'Points & Membership' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Membership' })).not.toHaveAttribute('aria-current');
   });
 });
 
@@ -77,11 +77,11 @@ describe('CommunityLayout', () => {
 
   it('MEDIA-02B: each section derives from its own capability; a closed or failing notifications service never hides New post, People or Journeys', () => {
     renderWithIntl(<CommunitySectionNav showFeed capabilities={{ people: 'open', compose: 'open', notifications: 'off', journeys: 'unavailable' }} />);
-    expect(screen.getAllByRole('link').map((l) => l.textContent)).toEqual(['Points & Membership', 'Feed', 'People', 'New post', 'Journeys']);
+    expect(screen.getAllByRole('link').map((l) => l.textContent)).toEqual(['Membership', 'Feed', 'People', 'New post', 'Journeys']);
   });
 
   it('MEDIA-02B: an account that is not yet eligible still sees New post (the destination explains); a closed control hides only its own section', () => {
     renderWithIntl(<CommunitySectionNav showFeed capabilities={{ people: 'off', compose: 'ineligible', notifications: 'off', journeys: 'off' }} />);
-    expect(screen.getAllByRole('link').map((l) => l.textContent)).toEqual(['Points & Membership', 'Feed', 'New post']);
+    expect(screen.getAllByRole('link').map((l) => l.textContent)).toEqual(['Membership', 'Feed', 'New post']);
   });
 });

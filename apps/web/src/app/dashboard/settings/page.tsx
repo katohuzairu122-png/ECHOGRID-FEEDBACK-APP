@@ -36,6 +36,7 @@ export default async function BusinessSettingsPage() {
   const t = await getTranslations('dashboard.settings');
   const nav = await getTranslations('dashboard.nav');
   const profile = await getTranslations('dashboard.profile');
+  const hub = await getTranslations('loyalty.customer.accountHub');
 
   return (
     <div className="flex flex-col gap-6">
@@ -84,7 +85,16 @@ export default async function BusinessSettingsPage() {
           <ChangePasswordForm />
         </CardContent>
       </Card>
-        {linkStatus ? <LinkedAccountsCard side="business" status={linkStatus} /> : null}
+        {linkStatus ? (
+          <>
+            {/* GCLAP-01 page 07: the same rotating-arrows action in both directions; it opens the existing re-authenticating switch below. */}
+            <a href="#linked-accounts" data-testid="account-switch-to-customer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-current/30 px-4 font-medium">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 11a8 8 0 0 0-14-4M4 4v4h4" /><path d="M4 13a8 8 0 0 0 14 4m2 3v-4h-4" /></svg>
+              {hub('switchToCustomer')}
+            </a>
+            <div id="linked-accounts"><LinkedAccountsCard side="business" status={linkStatus} /></div>
+          </>
+        ) : null}
       </section>
 
       {access.known && access.permissions.has('business:delete') && (

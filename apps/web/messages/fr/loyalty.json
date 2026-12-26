@@ -621,7 +621,7 @@
     "community": {
       "eyebrow": "Communauté Tentaship",
       "title": "Espace Communauté",
-      "description": "Votre adhésion à la Communauté, votre solde de points Communauté et votre activité récente.",
+      "description": "Votre adhésion à la Communauté et votre activité récente.",
       "points": {
         "title": "Points Communauté",
         "info": "Les points Communauté sont tenus dans leur propre registre, séparé des points de fidélité de chaque entreprise.",
@@ -707,8 +707,8 @@
       },
       "activity": {
         "title": "Activité récente",
-        "description": "Vos dernières écritures de points Communauté, les plus récentes d’abord.",
-        "empty": "Aucune activité de points Communauté pour le moment.",
+        "description": "Vos dernières écritures de la Communauté, de la plus récente à la plus ancienne.",
+        "empty": "Aucune activité de la Communauté pour le moment.",
         "unavailable": "Votre activité n’a pas pu être chargée pour le moment.",
         "forbidden": "Votre activité n’est pas disponible avec votre accès actuel.",
         "at": "Chez {name}",
@@ -742,7 +742,7 @@
       "retry": "Réessayer",
       "sections": {
         "label": "Sections de la Communauté",
-        "points": "Points et adhésion",
+        "points": "Adhésion",
         "feed": "Fil d’actualité",
         "people": "Personnes",
         "compose": "Nouvelle publication",
@@ -1610,7 +1610,16 @@
       "personal": "Informations personnelles",
       "contact": "Contact et vérification",
       "linked": "Comptes liés",
-      "terms": "Conditions et confidentialité"
+      "terms": "Conditions et confidentialité",
+      "appearance": "Apparence",
+      "devices": "Appareils et sessions",
+      "devicesEmpty": "Aucune connexion active.",
+      "devicesUnavailable": "Impossible de charger les connexions.",
+      "lastUsed": "Dernière utilisation : {date}",
+      "themeLight": "Clair",
+      "themeDark": "Sombre",
+      "themeSystem": "Réglage de l’appareil",
+      "switchToCustomer": "Passer au client"
     },
     "notificationCategories": {
       "intro": "Choisissez ce que vous recevez.",
@@ -1639,7 +1648,16 @@
         "badges": "Tentaship Badges",
         "reward_reminders": "Rappels de récompenses",
         "community_activity": "Activité de la communauté"
-      }
+      },
+      "choose": "Choisir",
+      "notNow": "Pas maintenant"
+    },
+    "discovery": {
+      "shuffleBody": "Découvrez des commerces.",
+      "dropsBody": "Offres des commerces.",
+      "badgesBody": "Reconnaissance et réussites.",
+      "open": "Ouvrir",
+      "unavailable": "Pas encore disponible"
     }
   },
   "programmes": {

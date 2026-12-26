@@ -621,7 +621,7 @@
     "community": {
       "eyebrow": "Tentaship Community",
       "title": "Community hub",
-      "description": "Your Community membership, Community Points balance and recent Community activity.",
+      "description": "Your Community membership and recent Community activity.",
       "points": {
         "title": "Community Points",
         "info": "Community Points are kept in their own ledger, separate from the loyalty points each business gives you.",
@@ -707,8 +707,8 @@
       },
       "activity": {
         "title": "Recent activity",
-        "description": "Your latest Community Points ledger entries, newest first.",
-        "empty": "No Community Points activity yet.",
+        "description": "Your latest Community ledger entries, newest first.",
+        "empty": "No Community activity yet.",
         "unavailable": "Your activity could not be loaded right now.",
         "forbidden": "Your activity is not available with your current access.",
         "at": "At {name}",
@@ -742,7 +742,7 @@
       "retry": "Try again",
       "sections": {
         "label": "Community sections",
-        "points": "Points & Membership",
+        "points": "Membership",
         "feed": "Feed",
         "people": "People",
         "compose": "New post",
@@ -1610,7 +1610,16 @@
       "personal": "Personal information",
       "contact": "Contact and verification",
       "linked": "Linked accounts",
-      "terms": "Terms and privacy"
+      "terms": "Terms and privacy",
+      "appearance": "Appearance",
+      "devices": "Devices and sessions",
+      "devicesEmpty": "No active sign-ins.",
+      "devicesUnavailable": "Sign-ins could not be loaded.",
+      "lastUsed": "Last used {date}",
+      "themeLight": "Light",
+      "themeDark": "Dark",
+      "themeSystem": "Device setting",
+      "switchToCustomer": "Switch to customer"
     },
     "notificationCategories": {
       "intro": "Choose what you receive.",
@@ -1639,7 +1648,16 @@
         "badges": "Tentaship Badges",
         "reward_reminders": "Reward reminders",
         "community_activity": "Community activity"
-      }
+      },
+      "choose": "Choose",
+      "notNow": "Not now"
+    },
+    "discovery": {
+      "shuffleBody": "Discover businesses.",
+      "dropsBody": "Business offers.",
+      "badgesBody": "Recognition and achievements.",
+      "open": "Open",
+      "unavailable": "Not available yet"
     }
   },
   "programmes": {

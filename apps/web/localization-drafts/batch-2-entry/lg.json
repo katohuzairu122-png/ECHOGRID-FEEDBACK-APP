@@ -1023,7 +1023,7 @@
       "community": {
         "eyebrow": "Tentaship Community",
         "title": "Ekifo ky'Ekibiina",
-        "description": "Obwammemba bwo mu Kibiina, obubonero bwo obusigadde n'ebyo ebikoleddwa gye buvuddeko mu Kibiina.",
+        "description": "Obwa memba bwo mu Kibiina n’emirimu egy’oggwa nga.",
         "points": {
           "title": "Obubonero bw'Ekibiina",
           "info": "Obubonero bw'Ekibiina buterekebwa mu kitabo kyabwo, obutafaanana na bubonero bwa bwesigwa buli bizinensi bw'ekuwa.",
@@ -1109,8 +1109,8 @@
         },
         "activity": {
           "title": "Ebikoleddwa gye buvuddeko",
-          "description": "Ebyawandiikibwa mu kitabo ky’Obubonero bw’Ekibiina, ebipya nga bye bisooka.",
-          "empty": "Tewannabaawo bikolwa bya Bubonero bwa Kibiina.",
+          "description": "Ebiwandiiko byo ebisembyeyo eby’Ekibiina, ebipya okusooka.",
+          "empty": "Tewannabaawo mirimu gya Kibiina.",
           "unavailable": "Ebikoleddwa byo tebisobodde kulagibwa kati.",
           "forbidden": "Olukusa lw’olina kati terukukkiriza kulaba bikoleddwa byo.",
           "at": "Mu {name}",
@@ -1143,7 +1143,7 @@
         },
         "sections": {
           "label": "Ebitundu by’Ekibiina",
-          "points": "Obubonero n’obwammemba",
+          "points": "Obwammemba",
           "feed": "Ebipya",
           "people": "Abantu",
           "compose": "Ekiwandiiko ekipya",
@@ -1570,7 +1570,16 @@
         "personal": "Ebikukwatako",
         "contact": "Okukwatagana n’okukakasa",
         "linked": "Akawunti ezigatibwa",
-        "terms": "Amateeka n’ekyama"
+        "terms": "Amateeka n’ekyama",
+        "appearance": "Endabika",
+        "devices": "Ebyuma n’ebiseera",
+        "devicesEmpty": "Tewali kuyingira okukyali.",
+        "devicesUnavailable": "Okuyingira tekusobodde kuggyibwa.",
+        "lastUsed": "Kyakozesebwa ku nkomerero {date}",
+        "themeLight": "Ekitangaala",
+        "themeDark": "Ekizikiza",
+        "themeSystem": "Enteekateeka y’ekyuma",
+        "switchToCustomer": "Genda ku mukozesa"
       },
       "notificationCategories": {
         "intro": "Londa by’oyagala okufuna.",
@@ -1599,7 +1608,16 @@
           "badges": "Tentaship Badges",
           "reward_reminders": "Okujjukiza ebirabo",
           "community_activity": "Emirimu gy’ekibiina"
-        }
+        },
+        "choose": "Londa",
+        "notNow": "Si kati"
+      },
+      "discovery": {
+        "shuffleBody": "Zuula bizinensi.",
+        "dropsBody": "Ebiweebwa bya bizinensi.",
+        "badgesBody": "Okutegeera n’ebituukiddwako.",
+        "open": "Ggulawo",
+        "unavailable": "Tekinnaba kubaawo"
       }
     },
     "staff": {

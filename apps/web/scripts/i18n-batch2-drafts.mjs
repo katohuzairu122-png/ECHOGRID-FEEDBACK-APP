@@ -262,6 +262,7 @@ const structuredCopy = new Map([
   ...['joined', 'restored'].map((key) => [`${community}.selfService.${key}`, 'count']),
   [`${community}.points.accountStatus`, 'status'],
   ...['activeOn', 'leftOn', 'suspendedOn'].map((key) => [`${community}.membership.${key}`, 'date']),
+  [`${customer}.accountHub.lastUsed`, 'date'],
   [`${community}.membership.policyVersion`, ['version']],
   [`${programme}.offpeak.multiplier`, 'multiplier'],
   [`${programme}.offpeak.bonus`, 'signedPoints'],
@@ -659,7 +660,7 @@ export function readEntryReview() {
         comments: messages.loyalty.customer.community.social.comments,
       },
     },
-    qrPage: messages.loyalty.customer.qrPage, accountHub: messages.loyalty.customer.accountHub, notificationCategories: messages.loyalty.customer.notificationCategories, qrActivity: messages.loyalty.customer.qrActivity,
+    qrPage: messages.loyalty.customer.qrPage, accountHub: messages.loyalty.customer.accountHub, notificationCategories: messages.loyalty.customer.notificationCategories, discovery: messages.loyalty.customer.discovery, qrActivity: messages.loyalty.customer.qrActivity,
   }, richEditor: messages.loyalty.richEditor, staff: {
     title: messages.loyalty.staff.title, subnav: messages.loyalty.staff.subnav,
     accounts: messages.loyalty.staff.accounts,

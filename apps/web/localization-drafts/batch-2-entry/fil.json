@@ -1023,7 +1023,7 @@
       "community": {
         "eyebrow": "Tentaship Community",
         "title": "Sentro ng Komunidad",
-        "description": "Ang pagiging miyembro mo sa Komunidad, balanse ng mga Puntos ng Komunidad at kamakailang aktibidad sa Komunidad.",
+        "description": "Ang iyong pagiging miyembro ng Community at kamakailang aktibidad.",
         "points": {
           "title": "Mga Puntos ng Komunidad",
           "info": "May sariling talaan ang mga Puntos ng Komunidad, hiwalay sa mga loyalty point na ibinibigay ng bawat negosyo.",
@@ -1109,8 +1109,8 @@
         },
         "activity": {
           "title": "Kamakailang aktibidad",
-          "description": "Mga pinakabagong tala sa ledger ng Mga Puntos ng Komunidad, pinakabago muna.",
-          "empty": "Wala pang aktibidad sa Mga Puntos ng Komunidad.",
+          "description": "Ang iyong pinakabagong entry sa ledger ng Community, pinakabago muna.",
+          "empty": "Wala pang aktibidad sa Community.",
           "unavailable": "Hindi ma-load sa ngayon ang aktibidad mo.",
           "forbidden": "Hindi mo makikita ang aktibidad gamit ang kasalukuyan mong access.",
           "at": "Sa {name}",
@@ -1143,7 +1143,7 @@
         },
         "sections": {
           "label": "Mga seksiyon ng Komunidad",
-          "points": "Mga puntos at pagiging miyembro",
+          "points": "Pagiging miyembro",
           "feed": "Mga update",
           "people": "Mga tao",
           "compose": "Bagong post",
@@ -1570,7 +1570,16 @@
         "personal": "Personal na impormasyon",
         "contact": "Contact at verification",
         "linked": "Mga naka-link na account",
-        "terms": "Mga tuntunin at privacy"
+        "terms": "Mga tuntunin at privacy",
+        "appearance": "Hitsura",
+        "devices": "Mga device at session",
+        "devicesEmpty": "Walang aktibong sign-in.",
+        "devicesUnavailable": "Hindi ma-load ang mga sign-in.",
+        "lastUsed": "Huling ginamit {date}",
+        "themeLight": "Maliwanag",
+        "themeDark": "Madilim",
+        "themeSystem": "Setting ng device",
+        "switchToCustomer": "Lumipat sa customer"
       },
       "notificationCategories": {
         "intro": "Piliin kung ano ang matatanggap mo.",
@@ -1599,7 +1608,16 @@
           "badges": "Tentaship Badges",
           "reward_reminders": "Mga paalala sa reward",
           "community_activity": "Aktibidad ng komunidad"
-        }
+        },
+        "choose": "Pumili",
+        "notNow": "Hindi muna"
+      },
+      "discovery": {
+        "shuffleBody": "Tuklasin ang mga negosyo.",
+        "dropsBody": "Mga alok ng negosyo.",
+        "badgesBody": "Pagkilala at mga tagumpay.",
+        "open": "Buksan",
+        "unavailable": "Hindi pa available"
       }
     },
     "staff": {
