@@ -16,6 +16,9 @@ export const PATH_HEADER = 'x-ff-path';
 const ENTRY_NAMESPACES = ['common', 'auth', 'landing', 'legal'] as const;
 const ENTRY_PATHS: ReadonlySet<string> = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-password']);
 
+/** What the root layout always sends: the entry namespaces. Every other page gets the full catalogue from app/template.tsx (see there). */
+export const SHELL_NAMESPACES: readonly string[] = ENTRY_NAMESPACES;
+
 export function clientNamespacesForPath(pathname: string | null | undefined): readonly string[] | null {
   if (!pathname) return null;
   return ENTRY_PATHS.has(pathname) ? ENTRY_NAMESPACES : null;
