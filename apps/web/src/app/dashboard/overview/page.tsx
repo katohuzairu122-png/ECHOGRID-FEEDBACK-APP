@@ -32,17 +32,21 @@ export default async function BusinessOverviewPage({
   const rawBranch = (await searchParams)?.branch;
   const requestedBranch =
     typeof rawBranch === 'string' && rawBranch.length <= 64 ? rawBranch : undefined;
-  const [t, format, user, data] = await Promise.all([
+  // PERF-02: navigation permissions, localization, user identity and the
+  // business-scoped overview are independent reads AFTER the management gate.
+  // Resolve them in parallel instead of waiting for the overview API before
+  // beginning navigation and translation lookups.
+  const [t, format, user, data, navigation, chart, branchesT, listing] = await Promise.all([
     getTranslations('dashboard.overview'),
     getFormatter(),
     getCurrentUser(),
     getBusinessOverview(business.id, requestedBranch),
+    authorizedBusinessItems(),
+    getTranslations('analytics.page.chart'),
+    getTranslations('branches'),
+    getTranslations('dashboard.publicProfile'),
   ]);
-  const { items: authorized } = await authorizedBusinessItems();
-  const shortcuts = authorized.filter((i) => i.href !== '/dashboard/overview' && i.href !== '/support' && i.href !== '/legal' && i.href !== '/dashboard/profile');
-  const chart = await getTranslations('analytics.page.chart');
-  const branchesT = await getTranslations('branches');
-  const listing = await getTranslations('dashboard.publicProfile');
+  const shortcuts = navigation.items.filter((i) => i.href !== '/dashboard/overview' && i.href !== '/support' && i.href !== '/legal' && i.href !== '/dashboard/profile');
   const totals = data.trend.status === 'ready' ? trendTotals(data.trend.data) : null;
   const unavailable = (status: string) => t(status === 'forbidden' ? 'forbidden' : 'unavailable');
   const count = (value: number) => format.number(value);
