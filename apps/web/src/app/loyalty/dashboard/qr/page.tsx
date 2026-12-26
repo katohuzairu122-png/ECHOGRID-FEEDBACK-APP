@@ -3,7 +3,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { Suspense } from 'react';
-import { RecentActivityPanel } from './recent-activity';
+import { DeferredRecentActivity } from './deferred-recent-activity';
 import { CustomerQrDisplay } from './customer-qr-display';
 import { NotificationOptInPrompt } from '@/components/account/notification-opt-in-prompt';
 import { QrHomeCounters } from './qr-home-counters';
@@ -60,7 +60,7 @@ export default async function CustomerQrPage() {
       </Link>
       <p className="text-sm text-neutral-600">{t('scanningNote')}</p>
       <NotificationOptInPrompt />
-      <RecentActivityPanel />
+      <DeferredRecentActivity />
       <Link className="text-sm font-medium underline" href="/loyalty/dashboard/community">
         {t('backToCommunity')}
       </Link>
