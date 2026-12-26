@@ -30,13 +30,18 @@ export default async function LoyaltyDashboardPage() {
   const blocked = await managementGate();
   if (blocked) return blocked;
 
-  const format = await getFormatter();
-  const t = await getTranslations('loyalty.staff');
-
-  const accounts = await apiFetch<LoyaltyAccountWithCustomerDto[]>(
-    `/loyalty/accounts?limit=${PAGE_SIZE}`,
-    { businessId: business.id },
-  );
+  // PERF-03: begin independent locale formatting and the first page of
+  // business-scoped accounts concurrently, after the management gate. The
+  // accounts API remains the authorization authority and still returns only
+  // the first 20 accounts, not a complete customer count.
+  const [format, t, accounts] = await Promise.all([
+    getFormatter(),
+    getTranslations('loyalty.staff'),
+    apiFetch<LoyaltyAccountWithCustomerDto[]>(
+      `/loyalty/accounts?limit=${PAGE_SIZE}`,
+      { businessId: business.id },
+    ),
+  ]);
 
   // UGS-01B: the activation guide is optional and never makes an existing loyalty workspace unavailable. Its state is read from the backend here.
   let guide: React.ReactNode = null;

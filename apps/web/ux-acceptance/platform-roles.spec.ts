@@ -108,5 +108,10 @@ test('unauthorized account (no platform role) is refused the Platform Console', 
   await expect(
     page.locator('a[href="/platform/staff"], a[href="/platform/businesses"]'),
   ).toHaveCount(0);
-  await expect(page.getByRole('link', { name: /dashboard/i }).first()).toBeVisible();
+  // The denial heading is localized, so assert the explicit server-rendered denial screen by its stable test id. The route must stay on /platform (no
+  // console is rendered and nothing redirects into one), the screen must offer only the way back to the dashboard, and no console link may exist.
+  await expect(page).toHaveURL(/\/platform\/?$/);
+  await expect(page.getByTestId('platform-access-denied')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId('platform-access-denied').locator('a')).toHaveAttribute('href', '/dashboard');
+  await expect(page.locator('a[href^="/platform/"]')).toHaveCount(0);
 });
