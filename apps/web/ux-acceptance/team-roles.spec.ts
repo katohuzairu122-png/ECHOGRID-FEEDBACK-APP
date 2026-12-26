@@ -125,6 +125,10 @@ test('manager and staff: dashboard routes are clean and permission-filtered', as
   mkdirSync(OUT, { recursive: true });
   const unique = Date.now();
   await collapseDevelopmentChrome(page);
+  // The preceding owner/platform journeys share the same per-address API budget.
+  // Drain it before the initial sign-up as well as before each invited-member flow;
+  // otherwise rate-limited onboarding can never open the activation dialog.
+  await drainApiWindow(page);
   await signUpBusinessOwner(page, {
     fullName: 'UX Team Owner',
     email: `ux-team-owner-${unique}@example.test`,
