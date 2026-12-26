@@ -35,6 +35,28 @@ describe('QR recent activity performance boundary', () => {
     expect(disconnect).toHaveBeenCalled();
   });
 
+  it('does not start activity or polling after an offscreen observation', async () => {
+    let notify: IntersectionObserverCallback | undefined;
+    const disconnect = vi.fn();
+    class Observer {
+      constructor(callback: IntersectionObserverCallback) {
+        notify = callback;
+      }
+      observe = vi.fn();
+      disconnect = disconnect;
+      unobserve = vi.fn();
+      takeRecords = () => [];
+    }
+    vi.stubGlobal('IntersectionObserver', Observer);
+    const { unmount } = render(<DeferredRecentActivity />);
+    await act(async () => {
+      notify?.([{ isIntersecting: false } as IntersectionObserverEntry], {} as IntersectionObserver);
+    });
+    expect(screen.queryByText('Recent activity loaded')).toBeNull();
+    unmount();
+    expect(disconnect).toHaveBeenCalled();
+  });
+
   it('loads activity when IntersectionObserver is unavailable', async () => {
     vi.stubGlobal('IntersectionObserver', undefined);
     render(<DeferredRecentActivity />);
