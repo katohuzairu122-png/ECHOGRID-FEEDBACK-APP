@@ -796,8 +796,7 @@
           "rate": "Demasiados intentos. Espera un momento.",
           "verify": "Primero verifica tu número de teléfono.",
           "closed": "El plazo de edición de 24 horas de esta publicación ha terminado.",
-          "terms": "Revise y acepte los términos actualizados de la Comunidad en la página de la Comunidad para continuar.",
-        "screening": "Tentaship no pudo aprobar este texto. Elimina datos privados de contacto, contenido prohibido o texto repetido y vuelve a intentarlo."
+          "terms": "Revise y acepte los términos actualizados de la Comunidad en la página de la Comunidad para continuar."
         },
         "profile": {
           "title": "Tu perfil de Comunidad",
@@ -830,15 +829,14 @@
         "compose": {
           "title": "Escribe una publicación",
           "pageTitle": "Nueva publicación",
-          "review": "Tentaship revisa las publicaciones automáticamente. Los textos aptos pueden aparecer al instante; otros esperan revisión. Las imágenes son opcionales y se revisan por separado.",
+          "review": "Las publicaciones se revisan antes de que alguien más las vea. La imagen es opcional.",
           "kind": "Tipo de publicación",
           "body": "Tu publicación",
           "image": "Imagen (opcional)",
           "imageHelp": "JPEG, PNG o WebP, hasta 3 MB. Se revisa y solo se muestra tras su aprobación.",
-          "send": "Revisar y publicar",
+          "send": "Enviar a revisión",
           "sending": "Enviando…",
-          "sent": "Tu publicación está pendiente de revisión. Consulta Mis publicaciones para ver su estado.",
-      "published": "Tu publicación pasó la revisión automática y ya está publicada.",
+          "sent": "Enviada. Aparecerá cuando se apruebe.",
           "needProfile": "Primero crea tu perfil de Comunidad (pestaña Personas).",
           "kinds": {
             "status": "Estado",
