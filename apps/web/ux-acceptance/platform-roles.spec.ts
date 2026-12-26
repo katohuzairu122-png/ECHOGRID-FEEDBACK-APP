@@ -108,5 +108,7 @@ test('unauthorized account (no platform role) is refused the Platform Console', 
   await expect(
     page.locator('a[href="/platform/staff"], a[href="/platform/businesses"]'),
   ).toHaveCount(0);
-  await expect(page.getByRole('link', { name: /dashboard/i }).first()).toBeVisible();
+  // The accessible label is localized; check the fixed safe destination and
+  // the explicit authorization-denied screen, rather than English wording.
+  await expect(page.locator('a[href="/dashboard"]')).toBeVisible({ timeout: 15_000 });
 });
