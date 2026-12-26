@@ -11,8 +11,7 @@ import { canPreviewLanguages } from '@/i18n/local-preview';
 import { LanguagePreviewProvider } from '@/components/language-runtime-context';
 import { formats } from '@/i18n/formats';
 import './globals.css';
-import { cookies, headers } from 'next/headers';
-import { PATH_HEADER, clientNamespacesForPath, pickMessages } from '@/i18n/client-namespaces';
+import { cookies } from 'next/headers';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { THEME_CHROME_COLOR, THEME_COOKIE, THEME_INIT_SCRIPT, initialResolvedTheme, parseThemePreference } from '@/lib/theme';
 
@@ -75,7 +74,9 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const [locale, messages, languagePreview] = await Promise.all([getLocale(), getMessages(), canPreviewLanguages()]);
   const themePreference = parseThemePreference((await cookies()).get(THEME_COOKIE)?.value);
-  const clientMessages = pickMessages(messages, clientNamespacesForPath((await headers()).get(PATH_HEADER)));
+  // The FULL catalogue on every page. A root layout is not re-rendered by client-side navigation, so any path-dependent subset chosen here goes stale: a click
+  // from the landing page to sign-in used to show raw keys (see i18n/client-namespaces.ts). Correctness first; PERF-01 trimming needs per-segment providers.
+  const clientMessages = messages;
 
   return (
     <html
