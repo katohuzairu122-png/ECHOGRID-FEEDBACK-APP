@@ -51,3 +51,13 @@ Reuse existing test infrastructure instead of building a new auth bypass:
 The production API/web have updated deployments, but a version timestamp is not proof of an exact Git SHA. Correlate deployment run artifacts/provenance with Cloudflare deployment IDs before claiming PERF-01/03 are present on production. The repo's protected production release workflow requires exact `main` SHA, approved GitHub Environment and typed confirmation. No release is authorized by this audit.
 
 **Next decision:** approve execution of synthetic authenticated relinking benchmark in an isolated local/staging test environment. Any production deployment remains separately owner-controlled.
+
+## PERF-04 development continuation — executable authenticated evidence (same branch)
+
+**Code added, hosted acceptance not yet confirmed:**
+- `apps/web/ux-acceptance/relink-perf.ts` captures route-level wall-clock time from immediately before navigation to the existing ready-locator check, plus aggregate HTTP/API failures and redirect destination. It explicitly does not claim to measure Web Vitals, true usability, or production performance.
+- Existing `team-roles.spec.ts` now records owner, manager and staff samples; existing `platform-roles.spec.ts` records admin, support and billing samples. Original real authentication, permission checks, synthetic identities and local-database restrictions are preserved.
+- `relink-perf-summary.mjs` writes `relink-perf-04-summary.json` (p50/p95, sample count, readiness count, errors) from `relink-perf-04.ndjson`. `.github/workflows/ux-acceptance-browser.yml` runs it even after a failed test and uploads the redacted, route-level artifact.
+- Samples use existing navigation repetitions. **Their sample counts are exploratory, not a five-run benchmark or SLA certification.** The summarizer reports n explicitly. Browser jobs must pass before treating results as accepted.
+- Customer and dedicated cashier journeys remain out of scope of this first instrumented pass; the earlier matrix remains the target. Any complete five-persona/3-width/RTL production readiness claim remains **PENDING**.
+- No product runtime source, production feature flag, migration or deployment changed.
