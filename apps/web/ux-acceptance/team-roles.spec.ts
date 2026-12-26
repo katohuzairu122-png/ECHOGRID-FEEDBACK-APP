@@ -51,6 +51,13 @@ async function limited<T extends { status(): number; json(): Promise<unknown> }>
   return res;
 }
 
+/**
+ * The disposable API enforces its real per-address floor (300 requests per 60 s) and every browser in this suite arrives from one address. A member journey
+ * (sign-up, sign-in, invitation acceptance) sends about 150 requests, so it is started only after the previous burst has left the window. The limiter is
+ * not raised, skipped or bypassed; only the test's start time moves.
+ */
+const drainApiWindow = (page: Page) => page.waitForTimeout(61_000);
+
 async function memberContext(
   browser: Browser,
   ownerPage: Page,
@@ -96,6 +103,7 @@ async function memberContext(
     `UPDATE team_invitations SET token_hash = '${createHash('sha256').update(token).digest('hex')}' WHERE email = '${email}' AND accepted_at IS NULL`,
   );
   await whilePending?.();
+  await drainApiWindow(ownerPage);
   const ctx = await browser.newContext({ baseURL: 'http://localhost:3000' });
   const page = await ctx.newPage();
   await collapseDevelopmentChrome(page);

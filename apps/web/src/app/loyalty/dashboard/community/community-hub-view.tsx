@@ -8,6 +8,7 @@ import type {
   HubSection,
 } from '@/lib/community-hub-types';
 import { membershipKind, membershipStatusDate } from '@/lib/community-hub-view';
+import { DiscoveryCards } from './discovery-cards';
 import styles from './community.module.css';
 
 type Tone = 'mint' | 'violet' | 'warning' | 'neutral' | 'danger';
@@ -64,10 +65,6 @@ export function CommunityHubView({
           ? 'neutral'
           : 'violet';
 
-  // ---- points ----
-  const pointsSection = data.points;
-  const account = pointsSection.status === 'ready' ? pointsSection.data.account : null;
-
   // ---- activity ----
   const activity = data.transactions;
 
@@ -79,46 +76,9 @@ export function CommunityHubView({
         <p className={styles.muted}>{t('description')}</p>
       </header>
 
-      <div className={styles.hero}>
-        <section className={styles.pointsCard} aria-labelledby="community-points-title">
-          <span className={styles.iconTile} aria-hidden="true">
-            <LandingIcon name="gift" width={26} height={26} />
-          </span>
-          <div className={styles.pointsBody}>
-            <h2 id="community-points-title" className={styles.cardLabel}>
-              {t('points.title')}
-            </h2>
-            {pointsSection.status !== 'ready' ? (
-              <SectionNotice
-                section={pointsSection}
-                unavailable={t('points.unavailable')}
-                forbidden={t('points.forbidden')}
-                {...retryProps}
-              />
-            ) : account ? (
-              <>
-                <p className={styles.balance} data-testid="community-balance">
-                  {format.number(account.pointsBalance)}
-                </p>
-                <p className={styles.muted}>{t('points.balanceHint')}</p>
-                {account.status !== 'active' && (
-                  <p className={styles.badgeRow}>
-                    <span className={styles.badge} data-tone="warning">
-                      {t('points.accountStatus', { status: t(`accountStatus.${account.status}`) })}
-                    </span>
-                  </p>
-                )}
-                {account.status === 'suspended' && (
-                  <p className={styles.muted}>{t('points.accountSuspendedNote')}</p>
-                )}
-              </>
-            ) : (
-              <p className={styles.muted}>{t('points.noAccount')}</p>
-            )}
-            <p className={styles.fineprint}>{t('points.info')}</p>
-          </div>
-        </section>
+      <DiscoveryCards />
 
+      <div className={styles.hero}>
         <section className={styles.membershipCard} aria-labelledby="community-membership-title">
           <span className={styles.iconTile} data-tone="violet" aria-hidden="true">
             <LandingIcon name="users" width={26} height={26} />

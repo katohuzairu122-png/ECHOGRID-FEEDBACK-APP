@@ -55,10 +55,10 @@ function data(over: Partial<CommunityHubData> = {}): CommunityHubData {
 }
 
 describe('CommunityHubView', () => {
-  it('shows an active member with the real balance, real activity and the business name', () => {
+  it('shows an active member with real activity and the business name, and no Community Points balance card', () => {
     renderWithIntl(<CommunityHubView data={data()} />);
     expect(screen.getByTestId('membership-status')).toHaveTextContent('Active member');
-    expect(screen.getByTestId('community-balance')).toHaveTextContent('1,240');
+    expect(screen.queryByTestId('community-balance')).not.toBeInTheDocument(); // GCLAP-01 page 05: Community Points labels are removed from the active UI
     expect(screen.getByText('Member since', { exact: false })).toBeInTheDocument();
     const row = screen.getByText('Survey completion').closest('li')!;
     expect(within(row).getByText('Earned')).toBeInTheDocument();
@@ -67,7 +67,7 @@ describe('CommunityHubView', () => {
     expect(row.querySelector('time')).toHaveAttribute('datetime', '2026-11-01T09:00:00.000Z');
   });
 
-  it('shows a legitimate zero balance as 0, not as missing or unavailable', () => {
+  it('shows the empty activity message without any balance figure', () => {
     renderWithIntl(
       <CommunityHubView
         data={data({
@@ -79,8 +79,8 @@ describe('CommunityHubView', () => {
         })}
       />,
     );
-    expect(screen.getByTestId('community-balance')).toHaveTextContent('0');
-    expect(screen.getByText('No Community Points activity yet.')).toBeInTheDocument();
+    expect(screen.queryByTestId('community-balance')).not.toBeInTheDocument();
+    expect(screen.getByText('No Community activity yet.')).toBeInTheDocument();
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
   });
 
@@ -100,7 +100,7 @@ describe('CommunityHubView', () => {
     expect(screen.getByTestId('membership-status')).toHaveTextContent('Not a member');
     expect(screen.queryByText('Active member')).not.toBeInTheDocument();
     expect(screen.queryByTestId('community-balance')).not.toBeInTheDocument();
-    expect(screen.getByText(/No Community Points account has been recorded/)).toBeInTheDocument();
+    expect(screen.queryByText(/No Community Points account has been recorded/)).not.toBeInTheDocument(); // the Points card is gone from the active UI
     expect(screen.getByText(/You have not joined the Community/)).toBeInTheDocument();
   });
 
@@ -122,7 +122,7 @@ describe('CommunityHubView', () => {
     expect(screen.getByText(/Left on/)).toBeInTheDocument();
   });
 
-  it('shows suspended membership and a suspended points account without hiding the recorded balance', () => {
+  it('shows suspended membership without a Community Points card', () => {
     renderWithIntl(
       <CommunityHubView
         data={data({
@@ -142,8 +142,8 @@ describe('CommunityHubView', () => {
     );
     expect(screen.getByTestId('membership-status')).toHaveTextContent('Membership suspended');
     expect(screen.getByText(/Suspended on/)).toBeInTheDocument();
-    expect(screen.getByText('Points account: Suspended')).toBeInTheDocument();
-    expect(screen.getByTestId('community-balance')).toHaveTextContent('1,240');
+    expect(screen.queryByText('Points account: Suspended')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('community-balance')).not.toBeInTheDocument();
   });
 
   it('reports unavailable and forbidden sections explicitly instead of zero or empty values', () => {
@@ -159,10 +159,9 @@ describe('CommunityHubView', () => {
     expect(
       screen.getByText('Your membership status is not available with your current access.'),
     ).toBeInTheDocument();
-    expect(screen.getByText('Your balance could not be loaded right now.')).toBeInTheDocument();
     expect(screen.getByText('Your activity could not be loaded right now.')).toBeInTheDocument();
     expect(screen.queryByTestId('community-balance')).not.toBeInTheDocument();
-    expect(screen.queryByText('No Community Points activity yet.')).not.toBeInTheDocument();
+    expect(screen.queryByText('No Community activity yet.')).not.toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Try again' })[0]).toHaveAttribute(
       'href',
       '/loyalty/dashboard/community',
@@ -212,5 +211,16 @@ describe('CommunityHubView', () => {
     expect(
       screen.queryByRole('link', { name: /join|leave|redeem|adjust|survey/i }),
     ).not.toBeInTheDocument();
+  });
+
+  it('shows the three discovery cards: Shuffle opens discovery, Drops and Badges are not available yet', () => {
+    renderWithIntl(<CommunityHubView data={data()} />);
+    expect(screen.getByTestId('discovery-card-shuffle')).toHaveTextContent('Tentaship Shuffle');
+    expect(screen.getByTestId('discovery-card-drops')).toHaveTextContent('Tentaship Drops');
+    expect(screen.getByTestId('discovery-card-badges')).toHaveTextContent('Tentaship Badges');
+    expect(screen.getByTestId('discovery-open-shuffle')).toHaveAttribute('href', '/loyalty/dashboard/discover');
+    expect(screen.getByTestId('discovery-unavailable-drops')).toBeInTheDocument();
+    expect(screen.getByTestId('discovery-unavailable-badges')).toBeInTheDocument();
+    expect(screen.queryByTestId('discovery-open-drops')).not.toBeInTheDocument();
   });
 });

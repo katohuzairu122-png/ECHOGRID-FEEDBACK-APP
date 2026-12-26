@@ -13,6 +13,7 @@ import {
 } from '@echo-grid-feedback/shared-types';
 import { z } from 'zod';
 import { RewardNotificationsService } from './reward-notifications.service';
+import { listCustomerDeviceSessions } from '../customer-auth/customer-device-sessions.service';
 import { CustomerNotificationCategoriesService } from '../notifications/customer-notification-categories.service';
 import type { Bindings } from '../config/env';
 import { createDb, type Database } from '../db/client';
@@ -587,4 +588,10 @@ loyaltyCustomerRoutes.post('/notification-categories/enable-all', async (c) => {
 loyaltyCustomerRoutes.post('/notification-categories/disable-all', async (c) => {
   c.header('Cache-Control', 'private, no-store');
   return withDb(c, async (db) => ok(c, await new CustomerNotificationCategoriesService(db).setAll(c.get('customerId'), false)));
+});
+
+/** GCLAP-01: the customer's own active sign-ins (read-only). The customer id comes only from the verified token. */
+loyaltyCustomerRoutes.get('/sessions', async (c) => {
+  c.header('Cache-Control', 'private, no-store');
+  return withDb(c, async (db) => ok(c, { items: await listCustomerDeviceSessions(db, c.get('customerId')) }));
 });

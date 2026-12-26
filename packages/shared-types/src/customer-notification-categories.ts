@@ -38,3 +38,12 @@ export const updateCustomerNotificationCategoriesSchema = z
   })
   .strict();
 export type UpdateCustomerNotificationCategoriesInput = z.infer<typeof updateCustomerNotificationCategoriesSchema>;
+
+/** GCLAP-01: one active sign-in of the signed-in customer (Account > Devices and sessions). Read-only. */
+export interface CustomerDeviceSessionDto {
+  id: string;
+  deviceLabel: string | null;
+  authMethod: 'otp' | 'password' | 'recovery';
+  createdAt: string;
+  lastUsedAt: string;
+}

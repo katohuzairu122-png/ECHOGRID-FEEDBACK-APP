@@ -21,7 +21,7 @@ export default async function CustomerAccountPage() {
   const labels: Record<string, string> = {
     personal: t('personal'), contact: t('contact'), linked: t('linked'), security: profileT('passwordSecurity'),
     privacy: profileT('privacyPermissions'), notifications: profileT('notifications'), language: profileT('languageRegion'),
-    terms: t('terms'), help: profileT('helpSupport'), manage: profileT('accountManagement'),
+    terms: t('terms'), devices: t('devices'), appearance: t('appearance'), help: profileT('helpSupport'), manage: profileT('accountManagement'),
   };
   const items = accountHubItems(isCustomerDeletionWebEnabled());
   // A status that cannot be read is not shown as verified.

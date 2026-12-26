@@ -1023,7 +1023,7 @@
       "community": {
         "eyebrow": "Tentaship Community",
         "title": "Kituo cha Jumuiya",
-        "description": "Uanachama wako wa Jumuiya, salio la Pointi za Jumuiya na shughuli za karibuni za Jumuiya.",
+        "description": "Uanachama wako wa Jumuiya na shughuli za hivi karibuni.",
         "points": {
           "title": "Pointi za Jumuiya",
           "info": "Pointi za Jumuiya zina daftari lake, tofauti na pointi za uaminifu unazopewa na kila biashara.",
@@ -1109,8 +1109,8 @@
         },
         "activity": {
           "title": "Shughuli za hivi karibuni",
-          "description": "Rekodi mpya zaidi za daftari la Pointi za Jumuiya, mpya zikiwa juu.",
-          "empty": "Bado hakuna shughuli za Pointi za Jumuiya.",
+          "description": "Rekodi zako za hivi karibuni za Jumuiya, mpya kwanza.",
+          "empty": "Bado hakuna shughuli za Jumuiya.",
           "unavailable": "Shughuli zako hazikuweza kupakiwa kwa sasa.",
           "forbidden": "Huwezi kuona shughuli kwa ruhusa zako za sasa.",
           "at": "Katika {name}",
@@ -1143,7 +1143,7 @@
         },
         "sections": {
           "label": "Sehemu za Jumuiya",
-          "points": "Pointi na uanachama",
+          "points": "Uanachama",
           "feed": "Machapisho",
           "people": "Watu",
           "compose": "Chapisho jipya",
@@ -1570,7 +1570,16 @@
         "personal": "Taarifa binafsi",
         "contact": "Mawasiliano na uthibitishaji",
         "linked": "Akaunti zilizounganishwa",
-        "terms": "Masharti na faragha"
+        "terms": "Masharti na faragha",
+        "appearance": "Mwonekano",
+        "devices": "Vifaa na vipindi",
+        "devicesEmpty": "Hakuna kuingia kunakoendelea.",
+        "devicesUnavailable": "Kuingia kumeshindwa kupakiwa.",
+        "lastUsed": "Ilitumika mwisho {date}",
+        "themeLight": "Mwanga",
+        "themeDark": "Giza",
+        "themeSystem": "Mpangilio wa kifaa",
+        "switchToCustomer": "Badili kwenda mteja"
       },
       "notificationCategories": {
         "intro": "Chagua unachopokea.",
@@ -1599,7 +1608,16 @@
           "badges": "Tentaship Badges",
           "reward_reminders": "Vikumbusho vya zawadi",
           "community_activity": "Shughuli za jumuiya"
-        }
+        },
+        "choose": "Chagua",
+        "notNow": "Si sasa"
+      },
+      "discovery": {
+        "shuffleBody": "Gundua biashara.",
+        "dropsBody": "Ofa za biashara.",
+        "badgesBody": "Utambuzi na mafanikio.",
+        "open": "Fungua",
+        "unavailable": "Bado haipatikani"
       }
     },
     "staff": {

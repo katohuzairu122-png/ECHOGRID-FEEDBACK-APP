@@ -1023,7 +1023,7 @@
       "community": {
         "eyebrow": "Tentaship Community",
         "title": "Topluluk merkezi",
-        "description": "Topluluk üyeliğiniz, Topluluk Puanı bakiyeniz ve son Topluluk etkinlikleriniz.",
+        "description": "Topluluk üyeliğiniz ve son etkinlikleriniz.",
         "points": {
           "title": "Topluluk Puanları",
           "info": "Topluluk Puanları, her işletmenin verdiği sadakat puanlarından ayrı bir defterde tutulur.",
@@ -1109,8 +1109,8 @@
         },
         "activity": {
           "title": "Son etkinlikler",
-          "description": "Topluluk Puanları defterindeki son kayıtlar, en yeniler önce.",
-          "empty": "Henüz Topluluk Puanı etkinliği yok.",
+          "description": "En son Topluluk defteri kayıtlarınız, en yeniden en eskiye.",
+          "empty": "Henüz Topluluk etkinliği yok.",
           "unavailable": "Etkinliğiniz şu anda yüklenemedi.",
           "forbidden": "Mevcut erişiminizle etkinliğinizi göremezsiniz.",
           "at": "Konum: {name}",
@@ -1143,7 +1143,7 @@
         },
         "sections": {
           "label": "Topluluk bölümleri",
-          "points": "Puanlar ve üyelik",
+          "points": "Üyelik",
           "feed": "Akış",
           "people": "Kişiler",
           "compose": "Yeni gönderi",
@@ -1570,7 +1570,16 @@
         "personal": "Kişisel bilgiler",
         "contact": "İletişim ve doğrulama",
         "linked": "Bağlı hesaplar",
-        "terms": "Şartlar ve gizlilik"
+        "terms": "Şartlar ve gizlilik",
+        "appearance": "Görünüm",
+        "devices": "Cihazlar ve oturumlar",
+        "devicesEmpty": "Etkin oturum yok.",
+        "devicesUnavailable": "Oturumlar yüklenemedi.",
+        "lastUsed": "Son kullanım {date}",
+        "themeLight": "Açık",
+        "themeDark": "Koyu",
+        "themeSystem": "Cihaz ayarı",
+        "switchToCustomer": "Müşteriye geç"
       },
       "notificationCategories": {
         "intro": "Ne alacağınızı seçin.",
@@ -1599,7 +1608,16 @@
           "badges": "Tentaship Badges",
           "reward_reminders": "Ödül hatırlatmaları",
           "community_activity": "Topluluk etkinliği"
-        }
+        },
+        "choose": "Seç",
+        "notNow": "Şimdi değil"
+      },
+      "discovery": {
+        "shuffleBody": "İşletmeleri keşfedin.",
+        "dropsBody": "İşletme teklifleri.",
+        "badgesBody": "Tanınma ve başarılar.",
+        "open": "Aç",
+        "unavailable": "Henüz kullanılamıyor"
       }
     },
     "staff": {

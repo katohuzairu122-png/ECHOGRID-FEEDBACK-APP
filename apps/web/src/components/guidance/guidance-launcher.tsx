@@ -62,6 +62,7 @@ export function GuidanceLauncher() {
           )}
           {resume ? <Link className={item} href={`${resume.href}?${RESUME_QUERY}`}>{t('resume')}</Link> : null}
           <Link className={item} href={HELP_ROUTES[guidance.workspace]}>{t('launcher.center')}</Link>
+          {guidance.workspace === 'customer' ? <Link className={item} href="/loyalty/dashboard/support">{t('center.support.contact')}</Link> : <Link className={item} href="/dashboard/support">{t('center.support.contact')}</Link>}
           {canReport ? (
             <button type="button" className={item} onClick={() => { setOpen(false); window.dispatchEvent(new Event(OPEN_REPORT_EVENT)); }}>{report('title')}</button>
           ) : null}
@@ -75,10 +76,10 @@ export function GuidanceLauncher() {
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-neutral-300 bg-white px-4 text-sm font-medium text-neutral-900 shadow-sm hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+        data-testid="help-launcher-button"
+        className="inline-flex size-11 items-center justify-center rounded-full border border-neutral-300 bg-white text-lg font-semibold text-neutral-900 shadow-sm hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
       >
-        <span aria-hidden="true" className="font-semibold">?</span>
-        <span>{t('center.support.title')}</span>
+        <span aria-hidden="true">{open ? '\u00d7' : '?'}</span>
       </button>
     </div>
   );

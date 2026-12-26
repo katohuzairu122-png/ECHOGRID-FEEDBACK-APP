@@ -14,7 +14,7 @@ import { signCustomerAccessToken } from '../../src/customer-auth/customer-jwt';
 const SECRET = 'customer-403-sweep-fixture-secret-do-not-use';
 const ROUTES = [
   '/customer-profile', '/customer-language', '/customer-memberships', '/customer-identity-links', '/consents', '/consents/legal-acceptance',
-  '/loyalty/me/accounts', '/loyalty/me/notification-categories', '/loyalty/me/customer-qr', '/loyalty/me/notifications', '/loyalty/me/notifications/unread-count', '/loyalty/me/profile',
+  '/loyalty/me/accounts', '/loyalty/me/notification-categories', '/loyalty/me/sessions', '/loyalty/me/customer-qr', '/loyalty/me/notifications', '/loyalty/me/notifications/unread-count', '/loyalty/me/profile',
   '/loyalty/me/recent-activity', '/loyalty/me/reward-wallet', '/messaging/me/conversations', '/messaging/me/unread-count',
   '/community/me', '/community/me/terms', '/community-points/me', '/community-points/me/transactions',
   '/community/social/profile', '/community/social/suggestions', '/community/social/following', '/community/social/blocks', '/community/notifications',

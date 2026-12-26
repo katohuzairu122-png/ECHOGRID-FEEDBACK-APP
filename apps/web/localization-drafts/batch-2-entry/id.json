@@ -1023,7 +1023,7 @@
       "community": {
         "eyebrow": "Tentaship Community",
         "title": "Pusat Komunitas",
-        "description": "Keanggotaan Komunitas Anda, saldo Poin Komunitas, dan aktivitas Komunitas terbaru.",
+        "description": "Keanggotaan Komunitas dan aktivitas terbaru Anda.",
         "points": {
           "title": "Poin Komunitas",
           "info": "Poin Komunitas dicatat dalam buku besar tersendiri, terpisah dari poin loyalitas yang diberikan tiap bisnis.",
@@ -1109,8 +1109,8 @@
         },
         "activity": {
           "title": "Aktivitas terbaru",
-          "description": "Entri terbaru di buku besar Poin Komunitas, dari yang paling baru.",
-          "empty": "Belum ada aktivitas Poin Komunitas.",
+          "description": "Entri buku besar Komunitas terbaru Anda, yang terbaru lebih dulu.",
+          "empty": "Belum ada aktivitas Komunitas.",
           "unavailable": "Aktivitas Anda tidak dapat dimuat saat ini.",
           "forbidden": "Aktivitas Anda tidak tersedia dengan akses saat ini.",
           "at": "Di {name}",
@@ -1143,7 +1143,7 @@
         },
         "sections": {
           "label": "Bagian Komunitas",
-          "points": "Poin dan keanggotaan",
+          "points": "Keanggotaan",
           "feed": "Umpan",
           "people": "Orang",
           "compose": "Postingan baru",
@@ -1570,7 +1570,16 @@
         "personal": "Informasi pribadi",
         "contact": "Kontak dan verifikasi",
         "linked": "Akun tertaut",
-        "terms": "Ketentuan dan privasi"
+        "terms": "Ketentuan dan privasi",
+        "appearance": "Tampilan",
+        "devices": "Perangkat dan sesi",
+        "devicesEmpty": "Tidak ada masuk yang aktif.",
+        "devicesUnavailable": "Sesi masuk tidak dapat dimuat.",
+        "lastUsed": "Terakhir digunakan {date}",
+        "themeLight": "Terang",
+        "themeDark": "Gelap",
+        "themeSystem": "Pengaturan perangkat",
+        "switchToCustomer": "Beralih ke pelanggan"
       },
       "notificationCategories": {
         "intro": "Pilih apa yang Anda terima.",
@@ -1599,7 +1608,16 @@
           "badges": "Tentaship Badges",
           "reward_reminders": "Pengingat hadiah",
           "community_activity": "Aktivitas komunitas"
-        }
+        },
+        "choose": "Pilih",
+        "notNow": "Nanti saja"
+      },
+      "discovery": {
+        "shuffleBody": "Temukan bisnis.",
+        "dropsBody": "Penawaran bisnis.",
+        "badgesBody": "Pengakuan dan pencapaian.",
+        "open": "Buka",
+        "unavailable": "Belum tersedia"
       }
     },
     "staff": {

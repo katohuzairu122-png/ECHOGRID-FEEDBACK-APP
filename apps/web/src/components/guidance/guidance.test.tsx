@@ -249,16 +249,18 @@ describe('UGS-01G help launcher and Help & Tutorials', () => {
     mount.remove();
   });
 
-  it('is one floating Get help button whose menu can be cancelled, and the Report an issue button steps aside for it', async () => {
+  it('is one circular floating help button (question mark, no label) whose menu can be cancelled, and the Report an issue button steps aside for it', async () => {
     const user = userEvent.setup();
     localStorage.setItem('tentaship:guidance:v2:s', JSON.stringify({ suggestions: false }));
     const { container } = render(<GuidanceProvider scope="s" workspace="business" audience="management" eligible={['rewards']}><GuidanceLauncher /></GuidanceProvider>);
     expect(container.querySelector('[data-guide="guidance-launcher"]')).toBeNull(); // portalled to the page, not left in the header
     const trigger = await screen.findByRole('button', { name: 'Help and tutorials' });
-    expect(trigger).toHaveTextContent('Get help');
+    expect(trigger).toHaveTextContent('?'); // GCLAP-01 page 08: a circular question mark that expands on demand
+    expect(trigger).not.toHaveTextContent('Get help');
     expect(document.body.dataset.helpLauncher).toBe('1');
     await user.click(trigger);
     expect(screen.getByRole('link', { name: 'Help & Tutorials' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Contact support' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(screen.queryByRole('link', { name: 'Help & Tutorials' })).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();

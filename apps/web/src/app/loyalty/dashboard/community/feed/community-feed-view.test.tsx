@@ -126,7 +126,7 @@ describe('CommunityFeedView', () => {
     expect(screen.getByRole('link', { name: 'Verify phone in your account' })).toHaveAttribute(
       'href', '/loyalty/dashboard/phone?next=%2Floyalty%2Fdashboard%2Fcommunity%2Ffeed%3Fcursor%3Dolder_page-2',
     );
-    expect(screen.getByRole('link', { name: 'Points & Membership' })).toHaveAttribute('href', '/loyalty/dashboard/community');
+    expect(screen.getByRole('link', { name: 'Membership' })).toHaveAttribute('href', '/loyalty/dashboard/community');
     expect(screen.queryByRole('article')).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
     expect(refresh).not.toHaveBeenCalled();

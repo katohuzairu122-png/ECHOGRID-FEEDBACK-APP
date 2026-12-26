@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
 import { RecentActivityPanel } from './recent-activity';
 import { CustomerQrDisplay } from './customer-qr-display';
+import { NotificationOptInPrompt } from '@/components/account/notification-opt-in-prompt';
 import { QrHomeCounters } from './qr-home-counters';
 import { qrHomeCounts, type QrHomeCounts } from './qr-home-counts';
 export const dynamic = 'force-dynamic';
@@ -62,10 +63,8 @@ export default async function CustomerQrPage() {
       >
         + {joinBusiness('title')}
       </Link>
-      <div>
-        <p>{t('instructions')}</p>
-        <p className="mt-2 text-sm text-neutral-600">{t('scanningNote')}</p>
-      </div>
+      <p className="text-sm text-neutral-600">{t('scanningNote')}</p>
+      <NotificationOptInPrompt />
       <RecentActivityPanel />
       <Link className="text-sm font-medium underline" href="/loyalty/dashboard/community">
         {t('backToCommunity')}

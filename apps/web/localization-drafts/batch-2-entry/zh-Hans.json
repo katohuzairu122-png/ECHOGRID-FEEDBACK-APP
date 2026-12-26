@@ -1023,7 +1023,7 @@
       "community": {
         "eyebrow": "Tentaship Community",
         "title": "社区中心",
-        "description": "查看您的社区会员资格、社区积分余额和近期社区活动。",
+        "description": "您的社区会员资格和近期活动。",
         "points": {
           "title": "社区积分",
           "info": "社区积分单独记账，与各商家发放的会员积分分开记录。",
@@ -1109,8 +1109,8 @@
         },
         "activity": {
           "title": "近期活动",
-          "description": "您的社区积分账本最新记录，按从新到旧排列。",
-          "empty": "暂无社区积分活动。",
+          "description": "您最新的社区账目条目，最新的在前。",
+          "empty": "暂无社区活动。",
           "unavailable": "暂时无法加载您的活动。",
           "forbidden": "您当前的访问权限无法查看活动。",
           "at": "商家：{name}",
@@ -1143,7 +1143,7 @@
         },
         "sections": {
           "label": "社区栏目",
-          "points": "积分和会员资格",
+          "points": "会员资格",
           "feed": "动态",
           "people": "用户",
           "compose": "发帖",
@@ -1570,7 +1570,16 @@
         "personal": "个人信息",
         "contact": "联系方式与验证",
         "linked": "已关联账户",
-        "terms": "条款与隐私"
+        "terms": "条款与隐私",
+        "appearance": "外观",
+        "devices": "设备和会话",
+        "devicesEmpty": "没有活跃的登录。",
+        "devicesUnavailable": "无法加载登录记录。",
+        "lastUsed": "上次使用 {date}",
+        "themeLight": "浅色",
+        "themeDark": "深色",
+        "themeSystem": "跟随设备",
+        "switchToCustomer": "切换到客户"
       },
       "notificationCategories": {
         "intro": "选择您要接收的内容。",
@@ -1599,7 +1608,16 @@
           "badges": "Tentaship Badges",
           "reward_reminders": "奖励提醒",
           "community_activity": "社区动态"
-        }
+        },
+        "choose": "选择",
+        "notNow": "暂不"
+      },
+      "discovery": {
+        "shuffleBody": "发现商家。",
+        "dropsBody": "商家优惠。",
+        "badgesBody": "认可与成就。",
+        "open": "打开",
+        "unavailable": "暂不可用"
       }
     },
     "staff": {
