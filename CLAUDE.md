@@ -65,3 +65,6 @@ Starter set-up continuation (D12-MASTER-R01): the flow runs in one window per de
 ## Design and follow-up register
 
 Record every new design, directive or requirement the Owner gives in `docs/architecture/builds/TENTASHIP/FOLLOW_UP_SCHEDULE.md` (design register and ordered schedule) in the same session, starting from the present state of development. Keep its status words strict: implemented, tested, CI verified, merged, deployed, activated, accepted.
+
+Transition runtime (D12-MASTER-R02): an Owner-only, executable programme transition exists on top of the ordinary activation (`POST /loyalty/programmes/:id/transition/preview` and `/transition`). It needs the previewed impact digest, an explicit acknowledgement and an idempotency key, runs in one transaction under the business lock and never converts, erases or re-prices balances, earned rewards or history. A cross-family switch with outstanding obligations stays refused until the Owner authorises a conversion policy; the Starter cost-acceptance gate cannot be bypassed. No migration. Details and the open items: `docs/architecture/builds/TENTASHIP/D12_MASTER_R02_TRANSITION_RUNTIME.md`.
+
