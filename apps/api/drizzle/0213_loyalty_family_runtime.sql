@@ -190,3 +190,16 @@ $$;
 CREATE TRIGGER loyalty_cashback_ledger_no_update_delete BEFORE UPDATE OR DELETE ON loyalty_cashback_ledger FOR EACH ROW EXECUTE FUNCTION loyalty_family_ledger_immutable();
 --> statement-breakpoint
 CREATE TRIGGER loyalty_coalition_liability_no_update_delete BEFORE UPDATE OR DELETE ON loyalty_coalition_liability_entries FOR EACH ROW EXECUTE FUNCTION loyalty_family_ledger_immutable();
+--> statement-breakpoint
+CREATE OR REPLACE FUNCTION loyalty_family_truncate_denied() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  RAISE EXCEPTION 'loyalty family ledgers are append-only (TRUNCATE on %)', TG_TABLE_NAME USING ERRCODE = 'integrity_constraint_violation';
+END $$;
+--> statement-breakpoint
+CREATE TRIGGER loyalty_cashback_ledger_no_truncate BEFORE TRUNCATE ON loyalty_cashback_ledger FOR EACH STATEMENT EXECUTE FUNCTION loyalty_family_truncate_denied();
+--> statement-breakpoint
+ALTER TABLE loyalty_cashback_ledger ENABLE ALWAYS TRIGGER loyalty_cashback_ledger_no_truncate;
+--> statement-breakpoint
+CREATE TRIGGER loyalty_coalition_liability_entries_no_truncate BEFORE TRUNCATE ON loyalty_coalition_liability_entries FOR EACH STATEMENT EXECUTE FUNCTION loyalty_family_truncate_denied();
+--> statement-breakpoint
+ALTER TABLE loyalty_coalition_liability_entries ENABLE ALWAYS TRIGGER loyalty_coalition_liability_entries_no_truncate;
