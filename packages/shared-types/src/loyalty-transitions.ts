@@ -47,3 +47,47 @@ export function assessCombination(families: readonly LoyaltyFamily[]): Combinati
   const distinct = new Set(families.filter((f) => (LOYALTY_FAMILIES as readonly string[]).includes(f)));
   return { compatible: distinct.size <= 1, reason: distinct.size <= 1 ? 'NONE' : 'SINGLE_ACTIVE_PROGRAMME', stacking: 'one_reward_per_redemption', duplicateIssuance: 'refused' };
 }
+
+/**
+ * D12-MASTER-R02 (R03): the EXECUTABLE transition contract. A transition replaces the one active programme with a validated or paused one inside a single
+ * database transaction. It never converts, erases or re-prices anything: balances, earned entitlements, unconfirmed redemptions and history are not touched. The impact is read
+ * under the business lock and bound to the preview by a digest, so an Owner can only execute what they were shown.
+ */
+export const TRANSITION_KEY_PATTERN = /^[A-Za-z0-9._:-]{8,100}$/;
+
+export interface TransitionImpact {
+  currentProgrammeId: string | null;
+  currentType: string | null;
+  currentVersion: number | null;
+  targetProgrammeId: string;
+  targetType: string;
+  targetVersion: number;
+  targetStatus: string;
+  /** Sum of every member's points balance for the business. Preserved as is. */
+  outstandingPoints: number;
+  accountsWithBalance: number;
+  /** Earned single-use entitlements not yet redeemed (any programme). Preserved under the terms they were earned. */
+  availableEntitlements: number;
+  /** Issued or requested redemptions not yet confirmed. Preserved. */
+  unconfirmedRedemptions: number;
+}
+
+/** Stable text form of the impact. The server hashes it; only the exact previewed state can be executed. */
+export function canonicalTransitionImpact(i: TransitionImpact): string {
+  return JSON.stringify([
+    i.currentProgrammeId, i.currentType, i.currentVersion, i.targetProgrammeId, i.targetType, i.targetVersion, i.targetStatus,
+    i.outstandingPoints, i.accountsWithBalance, i.availableEntitlements, i.unconfirmedRedemptions,
+  ]);
+}
+
+export type TransitionEligibilityReason = 'NO_ACTIVE_PROGRAMME' | 'TARGET_ALREADY_ACTIVE' | 'TARGET_STATUS_NOT_ACTIVATABLE' | 'TARGET_TYPE_UNAVAILABLE';
+
+/** Programme-level eligibility only (no data access). The caller supplies the facts it read under lock. */
+export function transitionEligibility(input: { hasActive: boolean; targetIsActive: boolean; targetStatus: string; targetAvailable: boolean }): TransitionEligibilityReason[] {
+  const reasons: TransitionEligibilityReason[] = [];
+  if (!input.hasActive) reasons.push('NO_ACTIVE_PROGRAMME');
+  if (input.targetIsActive) reasons.push('TARGET_ALREADY_ACTIVE');
+  if (!['validated', 'inactive'].includes(input.targetStatus)) reasons.push('TARGET_STATUS_NOT_ACTIVATABLE');
+  if (!input.targetAvailable) reasons.push('TARGET_TYPE_UNAVAILABLE');
+  return reasons;
+}
