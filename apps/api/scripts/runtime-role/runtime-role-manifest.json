@@ -1253,6 +1253,16 @@
       ],
       "reason": "verbs observed in application source (ORM calls and raw SQL); SELECT added wherever a write exists (RETURNING/WHERE need it)"
     },
+    "feedback_form_drafts": {
+      "class": "RUNTIME",
+      "verbs": [
+        "DELETE",
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "GUIDED-UX-01E (0210): the builder's own work-in-progress copy of a new feedback form per staff member and business (name and bounded question definitions, no customer data); upserted and read under feedback:manage, deleted when published; never a live form version"
+    },
     "feedback_form_versions": {
       "class": "RUNTIME",
       "verbs": [

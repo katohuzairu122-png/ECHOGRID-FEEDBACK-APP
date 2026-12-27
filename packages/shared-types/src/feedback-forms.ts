@@ -48,6 +48,23 @@ export const createFeedbackFormSchema = z.object({
 });
 export type CreateFeedbackFormInput = z.infer<typeof createFeedbackFormSchema>;
 
+/**
+ * GUIDED-UX-01E: the work-in-progress copy of a NEW feedback form, saved on the server so it survives a closed tab or another device. It is
+ * deliberately looser than the publish schema (empty labels, a half-typed key, a choice question with no options yet are all fine in a draft) and
+ * bounded in size; publishing still runs the strict schema above. A draft is never visible to customers and is not a form version.
+ */
+export const feedbackFormDraftSchema = z.object({
+  name: z.string().max(200),
+  questions: z.array(z.object({
+    key: z.string().max(100),
+    label: z.string().max(500),
+    type: feedbackQuestionTypeSchema,
+    required: z.boolean(),
+    options: z.array(z.string().max(200)).max(50).optional(),
+  }).strict()).max(50),
+}).strict();
+export type FeedbackFormDraftInput = z.infer<typeof feedbackFormDraftSchema>;
+
 export const assignFeedbackFormSchema = z.object({
   qrCodeId: z.uuid(),
   versionId: z.uuid(),
