@@ -211,6 +211,7 @@ DECLARE
     ['loyalty_redemption_schedules', 'INSERT, SELECT'],
     ['loyalty_rewards', 'INSERT, SELECT, UPDATE'],
     ['loyalty_settings', 'INSERT, SELECT, UPDATE'],
+    ['loyalty_starter_drafts', 'INSERT, SELECT, UPDATE'],
     ['loyalty_tiers', 'INSERT, SELECT, UPDATE'],
     ['loyalty_transactions', 'INSERT, SELECT, UPDATE'],
     ['messages', 'INSERT, SELECT, UPDATE'],
