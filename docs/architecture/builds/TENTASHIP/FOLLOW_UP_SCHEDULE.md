@@ -1038,3 +1038,6 @@ Owner directive 2026-12-27 ("Build it"): UX-01E feedback form server draft (D11)
 Owner directive 2026-12-27 ("Next dev in line"): feedback drafts in the Overview Unfinished work list (migration 0211 as a file only, stacked on the feedback draft PR). Status: implemented and tested locally; hosted CI pending; migration not applied; not merged, deployed, activated or accepted.
 
 Owner directive 2026-12-27 ("Next unfinished development"): UX-01H integrated acceptance, first slice: Arabic 320 px browser pass over the guided surfaces. Status: implemented and tested locally (Chromium); hosted CI pending; not merged, deployed, activated or accepted.
+
+Owner direction 2026-12-27 ("Keep going"): enforce the approved D5 default (30 days after last edit) on the Unfinished work reminders; read path only, nothing deleted. Status: implemented and tested locally; hosted CI pending; not merged, deployed, activated or accepted.
+

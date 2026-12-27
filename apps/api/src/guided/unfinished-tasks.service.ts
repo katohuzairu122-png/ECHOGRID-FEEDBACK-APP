@@ -31,11 +31,15 @@ export interface UnfinishedTask { workflow: UnfinishedSource['workflow']; count:
 export type ReminderAction = 'snooze' | 'dismiss';
 /** A snoozed reminder returns after this long; a dismissed one returns only when the drafts are edited again. */
 export const SNOOZE_HOURS = 72;
+/** D5: a reminder lapses this many days after the last edit. Only the reminder row closes: the draft itself is never deleted and stays reachable from its own feature page. */
+export const DRAFT_EXPIRY_DAYS = 30;
 type ReminderRow = { workflow: UnfinishedSource['workflow']; snoozed_until: Date | string | null; dismissed_at: Date | string | null };
 const ts = (v: Date | string | null) => (v ? new Date(v).getTime() : null);
 
 /** GUIDED-UX-01D phase 2: a row is hidden while snoozed, or after a dismissal until a draft is edited later than the dismissal. */
 export function isReminderVisible(task: UnfinishedTask, state: ReminderRow | undefined, now: Date): boolean {
+  // An unknown edit time is never treated as expired: an unreadable date must not hide real work.
+  if (task.lastEditedAt && now.getTime() - new Date(task.lastEditedAt).getTime() > DRAFT_EXPIRY_DAYS * 86_400_000) return false;
   if (!state) return true;
   const snoozed = ts(state.snoozed_until);
   if (snoozed !== null && snoozed > now.getTime()) return false;
