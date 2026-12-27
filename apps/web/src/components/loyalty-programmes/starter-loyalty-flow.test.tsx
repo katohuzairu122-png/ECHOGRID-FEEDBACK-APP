@@ -90,3 +90,22 @@ it('resumes at the exact saved stage with every saved value kept', () => {
   expect(screen.getByLabelText('Reward name', { selector: 'input' })).toHaveValue('Free coffee');
   expect(screen.getByLabelText('Points needed to redeem')).toHaveValue('150');
 });
+
+it('re-requires cost acceptance after returning to edit a reward', async () => {
+  const user = userEvent.setup();
+  renderWithIntl(<StarterLoyaltyFlow currency="USD" hasActiveProgramme={false} businessName="Royal Coffee" />);
+  await next(user);
+  await user.type(screen.getByLabelText('Reward name'), 'Free coffee');
+  for (let i = 0; i < 4; i++) await next(user);
+  await user.click(screen.getByTestId('starter-accept'));
+  expect(screen.getByTestId('starter-activate')).toBeEnabled();
+  for (let i = 0; i < 4; i++) await user.click(screen.getByTestId('starter-back'));
+  await user.clear(screen.getByLabelText('Points needed to redeem'));
+  await user.type(screen.getByLabelText('Points needed to redeem'), '125');
+  for (let i = 0; i < 4; i++) await next(user);
+  expect(screen.getByTestId('starter-accept')).not.toBeChecked();
+  expect(screen.getByTestId('starter-activate')).toBeDisabled();
+  await user.click(screen.getByTestId('starter-accept'));
+  await user.click(screen.getByTestId('starter-activate'));
+  expect(vi.mocked(starterLoyaltyAction).mock.calls[0]?.[1].get('rewardThreshold')).toBe('125');
+});
