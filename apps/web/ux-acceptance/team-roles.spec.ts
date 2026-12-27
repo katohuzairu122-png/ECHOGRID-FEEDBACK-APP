@@ -6,6 +6,7 @@ import path from 'node:path';
 import { collapseDevelopmentChrome, gotoSettled, measureSettled } from './helpers';
 import { signInThroughForm, signUpBusinessOwner, skipProgrammeSetup } from '../e2e/helpers/signup';
 import { measure } from './measure';
+import { beginRelinkProbe } from './relink-perf';
 
 /**
  * GLOBAL-UX-02-OD-03 batch 3: business team identities (manager and staff) through the product's own invitation flow. The
@@ -138,7 +139,9 @@ test('manager and staff: dashboard routes are clean and permission-filtered', as
   await page.getByRole('button', { name: 'Create business' }).click();
   await skipProgrammeSetup(page);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await gotoSettled(page, '/dashboard/overview');
+  const finishOwnerProbe = beginRelinkProbe(page, { role: 'owner', route: '/dashboard/overview', viewport: 1280 });
+  const ownerResponse = await gotoSettled(page, '/dashboard/overview');
+  finishOwnerProbe(await page.locator('[data-testid="context-title"]').first().isVisible(), ownerResponse?.status() ?? null);
   const ownerNav = new Set((await measure(page, '/dashboard/overview', 1280, 'light')).navLinks);
 
   const whilePending = async () => {
@@ -176,6 +179,7 @@ test('manager and staff: dashboard routes are clean and permission-filtered', as
       for (const route of ROUTES) {
         for (const width of WIDTHS) {
           await p.setViewportSize({ width, height: 900 });
+          const finishProbe = beginRelinkProbe(p, { role: label, route, viewport: width });
           const response = await p.goto(route).catch(async () => {
             await p.waitForTimeout(1500); // a redirect still settling after acceptance interrupts the first navigation
             return p.goto(route);
@@ -185,6 +189,8 @@ test('manager and staff: dashboard routes are clean and permission-filtered', as
             .first()
             .waitFor({ state: 'visible', timeout: 15_000 })
             .catch(() => undefined);
+          const ready = await p.locator('[data-testid="context-title"]').first().isVisible();
+          finishProbe(ready, response?.status() ?? null);
           if (response && response.status() >= 400) continue;
           const m = await measureSettled(p, () => measure(p, route, width, theme));
           if (p.url().replace(/\?.*/, '').endsWith(route) === false)

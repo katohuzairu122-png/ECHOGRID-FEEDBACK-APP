@@ -48,7 +48,10 @@ export function ProgrammeForm({ type, programmeId, config, rewards, currency, se
   // A form `action` makes React reset every field after the server answers, which wiped the typed settings after Preview. Dispatch the same action from onSubmit instead (no reset), carrying the submitter's intent.
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget, (event.nativeEvent as SubmitEvent).submitter);
+    const form = event.currentTarget;
+    // The browser cannot focus a required field on a hidden step, so it would block the save silently. Validate here and return to the first step.
+    if (!form.checkValidity()) { flow.goTo('configure'); requestAnimationFrame(() => form.reportValidity()); return; }
+    const data = new FormData(form, (event.nativeEvent as SubmitEvent).submitter);
     startTransition(() => action(data));
   };
   const show = (id: (typeof GUIDED_STEPS)[number]) => !guided || flow.stepId === id;
@@ -56,7 +59,7 @@ export function ProgrammeForm({ type, programmeId, config, rewards, currency, se
   if (!Fields) return <p role="status">{t('cards.reason.IN_DEVELOPMENT')}</p>;
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-6" aria-labelledby="programme-form-title">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-6" aria-labelledby="programme-form-title">
       <input type="hidden" name="type" value={type} />
       <input type="hidden" name="programmeId" value={programmeId ?? state.programmeId ?? ''} />
       {guidanceBusinessId ? <input type="hidden" name="guidanceBusinessId" value={guidanceBusinessId} /> : null}

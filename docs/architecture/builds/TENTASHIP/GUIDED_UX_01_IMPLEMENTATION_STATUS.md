@@ -44,3 +44,4 @@ UX-01E feedback form server draft (Owner direction 2026-12-27, "Build it"; decis
 - Not done here: the Overview "Unfinished work" list does not yet include feedback drafts (a source addition after 0210 is applied); draft expiry (D5, 30 days) is not enforced.
 - Status: implemented and tested locally (real PostgreSQL integration 4 tests on a fully migrated database, runtime-role 16/16, builder unit tests); not CI verified, merged, deployed, activated or accepted.
 
+UX-01F follow-up: the loyalty programme form validates in its submit handler (noValidate) and returns to the first step when a required field is empty, because the browser cannot focus a required field on a hidden step and would block the save silently. Test added. Status: implemented and tested locally; not CI verified, merged, deployed, activated or accepted.
