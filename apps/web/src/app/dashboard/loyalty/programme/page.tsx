@@ -34,6 +34,7 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
     apiFetch<ProgrammeTemplateDto[]>('/loyalty/programme-templates', { businessId: business.id }),
   ]);
   const t = await getTranslations('loyalty.programmes');
+  const starterT = await getTranslations('loyalty.starter');
   const active = overview.programmes.find((p) => p.status === 'active');
   const editing = edit ? overview.programmes.find((p) => p.id === edit && p.status !== 'retired' && p.status !== 'inactive') : undefined;
   const formType: LoyaltyProgramType | undefined = editing?.type ?? (typeParam && isProgramAvailable(typeParam) ? typeParam : undefined);
@@ -74,6 +75,14 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
         <p className="text-sm text-neutral-600">{active ? t('switch.body') : t('choose.body')}</p>
         <ProgrammeCards registry={overview.registry} activeType={active?.type} setup={isSetup} />
       </section>
+
+      {formType || isSetup || active ? null : (
+        <section aria-labelledby="starter-entry-title" className="flex flex-col gap-2 rounded-lg border p-4" data-testid="starter-entry">
+          <h2 id="starter-entry-title" className="font-semibold">{starterT('title')}</h2>
+          <p className="text-sm text-neutral-600">{starterT('entry.body')}</p>
+          <Link href="/dashboard/loyalty/starter" className="self-start text-sm font-medium underline">{starterT('entry.cta')}</Link>
+        </section>
+      )}
 
       {formType ? null : <TemplateStarter templates={templates} rewards={eligiblePrizeRewards(rewards, 'LP-01').map((r) => ({ id: r.id, name: r.name }))} />}
 

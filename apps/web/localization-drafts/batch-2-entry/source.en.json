@@ -3631,6 +3631,35 @@
         "create": "Create survey",
         "insights": "Insights"
       }
+    },
+    "starter": {
+      "title": "Tentaship Starter Loyalty",
+      "steps": {
+        "earning": "Earning",
+        "reward": "Reward",
+        "costs": "Costs",
+        "preview": "Preview",
+        "activate": "Activate"
+      },
+      "rewardName": "Reward name",
+      "rewardDescription": "What the customer receives (optional)",
+      "rewardThreshold": "Points needed to redeem",
+      "rewardCost": "Your estimated cost per reward ({currency}, optional)",
+      "costsTitle": "Estimated costs and obligations",
+      "estimateNote": "These figures are estimates worked out from your own numbers. They are not platform charges.",
+      "spendLine": "At this rate a customer reaches the reward after spending about {amount}.",
+      "costLine": "At your estimated cost of {cost} per reward, the reward costs you about {share} of the spending that earns it.",
+      "obligationsTitle": "Your obligations",
+      "obligationFunded": "You fund every reward you offer.",
+      "obligationNoCash": "Points have no cash value.",
+      "obligationOwnBusiness": "Points and rewards can only be used at your business.",
+      "previewReward": "Customers can redeem “{name}” at {points} points.",
+      "accept": "I have read this statement and accept it.",
+      "activeExists": "Another loyalty programme is already active. You can save this as a draft; use the programme screen to switch programmes.",
+      "entry": {
+        "body": "New to loyalty? Earn 1 point per currency unit, then reward customers at 100 points. Every value is yours to change before you activate.",
+        "cta": "Start guided setup"
+      }
     }
   },
   "messaging": {

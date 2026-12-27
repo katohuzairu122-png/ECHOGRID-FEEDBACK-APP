@@ -362,6 +362,13 @@ const ROUTES: Route[] = [
     allowedFor: 'programmeWrite',
   },
   {
+    label: 'starter loyalty save or activate (D12)',
+    method: 'POST',
+    path: '/loyalty/starter',
+    body: {},
+    allowedFor: 'programmeWrite',
+  },
+  {
     label: 'programme preview',
     method: 'POST',
     path: '/loyalty/programmes/preview',

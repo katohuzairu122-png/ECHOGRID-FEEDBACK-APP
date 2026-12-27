@@ -3631,6 +3631,35 @@
         "create": "Buat survei",
         "insights": "Wawasan"
       }
+    },
+    "starter": {
+      "title": "Tentaship Loyalitas Pemula",
+      "steps": {
+        "earning": "Perolehan",
+        "reward": "Hadiah",
+        "costs": "Biaya",
+        "preview": "Pratinjau",
+        "activate": "Aktifkan"
+      },
+      "rewardName": "Nama hadiah",
+      "rewardDescription": "Yang diterima pelanggan (opsional)",
+      "rewardThreshold": "Poin yang diperlukan untuk menukar",
+      "rewardCost": "Perkiraan biaya Anda per hadiah ({currency}, opsional)",
+      "costsTitle": "Perkiraan biaya dan kewajiban",
+      "estimateNote": "Angka ini adalah perkiraan dari angka Anda sendiri. Bukan biaya dari platform.",
+      "spendLine": "Dengan tarif ini, pelanggan mencapai hadiah setelah membelanjakan sekitar {amount}.",
+      "costLine": "Dengan perkiraan biaya {cost} per hadiah, hadiah ini menghabiskan sekitar {share} dari belanja yang menghasilkannya.",
+      "obligationsTitle": "Kewajiban Anda",
+      "obligationFunded": "Anda mendanai setiap hadiah yang Anda tawarkan.",
+      "obligationNoCash": "Poin tidak memiliki nilai tunai.",
+      "obligationOwnBusiness": "Poin dan hadiah hanya dapat digunakan di bisnis Anda.",
+      "previewReward": "Pelanggan dapat menukar “{name}” dengan {points} poin.",
+      "accept": "Saya telah membaca pernyataan ini dan menerimanya.",
+      "activeExists": "Program loyalitas lain sudah aktif. Anda dapat menyimpan ini sebagai draf; gunakan layar program untuk berganti.",
+      "entry": {
+        "body": "Baru di program loyalitas? Beri 1 poin per satuan mata uang, lalu beri hadiah pada 100 poin. Setiap nilai dapat Anda ubah sebelum mengaktifkan.",
+        "cta": "Mulai penyiapan terpandu"
+      }
     }
   },
   "messaging": {

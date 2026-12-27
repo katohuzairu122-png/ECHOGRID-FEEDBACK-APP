@@ -3631,6 +3631,35 @@
         "create": "Tondawo okunoonyereza",
         "insights": "Ebiggyamu"
       }
+    },
+    "starter": {
+      "title": "Tentaship Obwesigwa obw’Okutandika",
+      "steps": {
+        "earning": "Okufuna",
+        "reward": "Ekirabo",
+        "costs": "Ensimbi",
+        "preview": "Okulaba nga tonnakola",
+        "activate": "Tandika"
+      },
+      "rewardName": "Erinnya ly’ekirabo",
+      "rewardDescription": "Kye afuna kasitoma (si kya mukisa)",
+      "rewardThreshold": "Obubonero obwetaagisa okukyusa",
+      "rewardCost": "Ensimbi zo ezikyaba ku kirabo ({currency}, si kya mukisa)",
+      "costsTitle": "Ensimbi ezikyaba n’obuvunaanyizibwa",
+      "estimateNote": "Ennamba zino bye bigerageranyo ebivudde mu bibalo byo. Si nsimbi ezisasulwa platform.",
+      "spendLine": "Ku mutindo guno, kasitoma atuuka ku kirabo ng’amaze okukozesa nga {amount}.",
+      "costLine": "Ku nsimbi zo ezikyaba eza {cost} ku kirabo, ekirabo kikutwalira nga {share} ku nsimbi ezikifunyisa.",
+      "obligationsTitle": "Obuvunaanyizibwa bwo",
+      "obligationFunded": "Ggwe osasula buli kirabo ky’owa.",
+      "obligationNoCash": "Obubonero tebulina muwendo gwa ssente.",
+      "obligationOwnBusiness": "Obubonero n’ebirabo bikozesebwa mu bizinensi yo yokka.",
+      "previewReward": "Bakasitoma basobola okukyusa “{name}” ku bubonero {points}.",
+      "accept": "Nsomye ebigambo bino era mbikkiriza.",
+      "activeExists": "Enteekateeka endala ey’obwesigwa y’ekola dda. Osobola okugitereka nga ddulafu; kozesa ekifaananyi ky’enteekateeka okukyusa.",
+      "entry": {
+        "body": "Oli mupya mu bwesigwa? Wa akabonero 1 ku buli kimu eky’ensimbi, owe bakasitoma ekirabo ku bubonero 100. Osobola okukyusa buli muwendo nga tonnatandika.",
+        "cta": "Tandika okuteekawo n’obulagirizi"
+      }
     }
   },
   "messaging": {

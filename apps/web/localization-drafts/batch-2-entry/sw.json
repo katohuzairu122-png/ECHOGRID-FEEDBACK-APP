@@ -3631,6 +3631,35 @@
         "create": "Unda utafiti",
         "insights": "Maarifa"
       }
+    },
+    "starter": {
+      "title": "Tentaship Uaminifu wa Kuanzia",
+      "steps": {
+        "earning": "Kupata",
+        "reward": "Zawadi",
+        "costs": "Gharama",
+        "preview": "Hakikisho",
+        "activate": "Washa"
+      },
+      "rewardName": "Jina la zawadi",
+      "rewardDescription": "Kile anachopata mteja (si lazima)",
+      "rewardThreshold": "Pointi zinazohitajika kukomboa",
+      "rewardCost": "Gharama yako inayokadiriwa kwa kila zawadi ({currency}, si lazima)",
+      "costsTitle": "Gharama zinazokadiriwa na wajibu",
+      "estimateNote": "Namba hizi ni makadirio yanayotokana na thamani zako mwenyewe. Si ada za jukwaa.",
+      "spendLine": "Kwa kiwango hiki, mteja hufikia zawadi baada ya kutumia takriban {amount}.",
+      "costLine": "Kwa gharama yako inayokadiriwa ya {cost} kwa kila zawadi, zawadi inakugharimu takriban {share} ya matumizi yanayoipatia.",
+      "obligationsTitle": "Wajibu wako",
+      "obligationFunded": "Unagharamia kila zawadi unayotoa.",
+      "obligationNoCash": "Pointi hazina thamani ya fedha taslimu.",
+      "obligationOwnBusiness": "Pointi na zawadi zinaweza kutumika katika biashara yako pekee.",
+      "previewReward": "Wateja wanaweza kukomboa “{name}” kwa pointi {points}.",
+      "accept": "Nimesoma taarifa hii na ninaikubali.",
+      "activeExists": "Programu nyingine ya uaminifu tayari inatumika. Unaweza kuihifadhi hii kama rasimu; tumia skrini ya programu kubadilisha.",
+      "entry": {
+        "body": "Mgeni kwenye uaminifu? Toa pointi 1 kwa kila kipimo cha sarafu, kisha tuza wateja kwa pointi 100. Unaweza kubadilisha kila thamani kabla ya kuwasha.",
+        "cta": "Anza usanidi unaoongozwa"
+      }
     }
   },
   "messaging": {

@@ -15,7 +15,7 @@ Open until the Owner answers. Recommendations are engineering defaults, not deci
 | D9 | Migration approval (staging first, then production) for the index table | Approve at UX-01D phase 2 only | UX-01D |
 | D10 | Reminder timings (24 h first, 72 h minimum interval) | Adopt package defaults, configurable | UX-01D |
 | D11 | Feedback forms need a server draft | Yes; decide schema (draft version) at UX-01E | UX-01E |
-| D12 | Starter loyalty programme parameters and cost-acceptance wording | Owner supplies; Claude invents no figures | UX-01F |
+| D12 | Starter loyalty programme parameters and cost-acceptance wording | RESOLVED 2026-12-27 (Owner, TENTASHIP D12 IMPLEMENTATION AUTHORIZATION): 1 point per currency unit; reward threshold 100 points; reward type and value set by the merchant; every parameter editable before activation; programme creation free; rewards funded entirely by the issuing merchant; no automatic cash value or cross-business redemption; explicit merchant acceptance before activation, approved wording `STARTER_COST_ACCEPTANCE_WORDING` (`packages/shared-types/src/starter-loyalty.ts`, version `tentaship-starter-cost-acceptance-v1`). Implemented as Tentaship Starter Loyalty (`/dashboard/loyalty/starter`, `POST /loyalty/starter`). Status: implemented and tested locally; not merged, deployed, activated or accepted. | UX-01F |
 | D13 | Business registration fields beyond what the API accepts today (category, location) | Add only where API and legal already support them | UX-01G |
 | D14 | Product and service workflow | Out of scope for this repository; handled in the partner-commerce architecture | none |
 | D15 | Order of adoption after the survey wizard | Business post, then communications, then profile, then loyalty | UX-01C onward |

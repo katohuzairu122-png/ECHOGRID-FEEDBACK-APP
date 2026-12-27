@@ -3631,6 +3631,35 @@
         "create": "Gumawa ng survey",
         "insights": "Mga insight"
       }
+    },
+    "starter": {
+      "title": "Tentaship Panimulang Loyalty",
+      "steps": {
+        "earning": "Pagkita ng puntos",
+        "reward": "Gantimpala",
+        "costs": "Gastos",
+        "preview": "Paunang tingin",
+        "activate": "I-activate"
+      },
+      "rewardName": "Pangalan ng gantimpala",
+      "rewardDescription": "Ano ang matatanggap ng customer (opsyonal)",
+      "rewardThreshold": "Puntos na kailangan para i-redeem",
+      "rewardCost": "Tinatayang gastos mo kada gantimpala ({currency}, opsyonal)",
+      "costsTitle": "Tinatayang gastos at mga obligasyon",
+      "estimateNote": "Ang mga numerong ito ay mga pagtatantya mula sa sarili mong mga halaga. Hindi ito mga singil ng platform.",
+      "spendLine": "Sa rate na ito, naaabot ng customer ang gantimpala pagkatapos gumastos ng humigit-kumulang {amount}.",
+      "costLine": "Sa tinatayang gastos mong {cost} kada gantimpala, ang gantimpala ay nagkakahalaga sa iyo ng humigit-kumulang {share} ng gastos na nagbibigay nito.",
+      "obligationsTitle": "Ang mga obligasyon mo",
+      "obligationFunded": "Ikaw ang nagpopondo sa bawat gantimpalang iniaalok mo.",
+      "obligationNoCash": "Walang halagang cash ang mga puntos.",
+      "obligationOwnBusiness": "Magagamit lang ang mga puntos at gantimpala sa iyong negosyo.",
+      "previewReward": "Maaaring i-redeem ng mga customer ang “{name}” sa {points} puntos.",
+      "accept": "Nabasa ko ang pahayag na ito at tinatanggap ko ito.",
+      "activeExists": "May iba nang aktibong loyalty programme. Maaari mo itong i-save bilang draft; gamitin ang screen ng programme para magpalit.",
+      "entry": {
+        "body": "Bago sa loyalty? Magbigay ng 1 puntos kada yunit ng pera at gantimpalaan ang mga customer sa 100 puntos. Mababago mo ang bawat halaga bago mag-activate.",
+        "cta": "Simulan ang may-gabay na setup"
+      }
     }
   },
   "messaging": {

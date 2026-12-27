@@ -3329,5 +3329,34 @@
       "create": "Crear encuesta",
       "insights": "Resultados"
     }
+  },
+  "starter": {
+    "title": "Tentaship Starter Loyalty",
+    "steps": {
+      "earning": "Acumulación",
+      "reward": "Recompensa",
+      "costs": "Costes",
+      "preview": "Vista previa",
+      "activate": "Activar"
+    },
+    "rewardName": "Nombre de la recompensa",
+    "rewardDescription": "Qué recibe el cliente (opcional)",
+    "rewardThreshold": "Puntos necesarios para canjear",
+    "rewardCost": "Su coste estimado por recompensa ({currency}, opcional)",
+    "costsTitle": "Costes estimados y obligaciones",
+    "estimateNote": "Estas cifras son estimaciones calculadas a partir de sus propios números. No son cargos de la plataforma.",
+    "spendLine": "Con esta tasa, un cliente alcanza la recompensa tras gastar aproximadamente {amount}.",
+    "costLine": "Con su coste estimado de {cost} por recompensa, la recompensa le cuesta aproximadamente {share} del gasto que la genera.",
+    "obligationsTitle": "Sus obligaciones",
+    "obligationFunded": "Usted financia cada recompensa que ofrece.",
+    "obligationNoCash": "Los puntos no tienen valor en efectivo.",
+    "obligationOwnBusiness": "Los puntos y las recompensas solo se pueden usar en su negocio.",
+    "previewReward": "Los clientes pueden canjear «{name}» con {points} puntos.",
+    "accept": "He leído esta declaración y la acepto.",
+    "activeExists": "Ya hay otro programa de fidelidad activo. Puede guardar este como borrador; use la pantalla de programas para cambiar de programa.",
+    "entry": {
+      "body": "¿Nuevo en fidelización? Acumule 1 punto por unidad de moneda y premie a los clientes a los 100 puntos. Cada valor puede cambiarlo antes de activar.",
+      "cta": "Iniciar configuración guiada"
+    }
   }
 }

@@ -3329,5 +3329,34 @@
       "create": "Créer un sondage",
       "insights": "Analyses"
     }
+  },
+  "starter": {
+    "title": "Tentaship Starter Loyalty",
+    "steps": {
+      "earning": "Gain",
+      "reward": "Récompense",
+      "costs": "Coûts",
+      "preview": "Aperçu",
+      "activate": "Activer"
+    },
+    "rewardName": "Nom de la récompense",
+    "rewardDescription": "Ce que reçoit le client (facultatif)",
+    "rewardThreshold": "Points nécessaires pour l’utiliser",
+    "rewardCost": "Votre coût estimé par récompense ({currency}, facultatif)",
+    "costsTitle": "Coûts estimés et obligations",
+    "estimateNote": "Ces chiffres sont des estimations calculées à partir de vos propres valeurs. Ce ne sont pas des frais de la plateforme.",
+    "spendLine": "À ce rythme, un client atteint la récompense après avoir dépensé environ {amount}.",
+    "costLine": "Avec votre coût estimé de {cost} par récompense, celle-ci vous coûte environ {share} des dépenses qui la génèrent.",
+    "obligationsTitle": "Vos obligations",
+    "obligationFunded": "Vous financez chaque récompense que vous proposez.",
+    "obligationNoCash": "Les points n’ont aucune valeur en espèces.",
+    "obligationOwnBusiness": "Les points et les récompenses ne peuvent être utilisés que dans votre commerce.",
+    "previewReward": "Les clients peuvent obtenir « {name} » à {points} points.",
+    "accept": "J’ai lu cette déclaration et je l’accepte.",
+    "activeExists": "Un autre programme de fidélité est déjà actif. Vous pouvez l’enregistrer comme brouillon ; utilisez l’écran des programmes pour en changer.",
+    "entry": {
+      "body": "Nouveau dans la fidélité ? Gagnez 1 point par unité monétaire, puis récompensez les clients à 100 points. Chaque valeur peut être modifiée avant l’activation.",
+      "cta": "Démarrer la configuration guidée"
+    }
   }
 }

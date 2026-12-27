@@ -3631,6 +3631,35 @@
         "create": "Criar inquérito",
         "insights": "Resultados"
       }
+    },
+    "starter": {
+      "title": "Tentaship Fidelização Inicial",
+      "steps": {
+        "earning": "Acumular",
+        "reward": "Recompensa",
+        "costs": "Custos",
+        "preview": "Pré-visualização",
+        "activate": "Ativar"
+      },
+      "rewardName": "Nome da recompensa",
+      "rewardDescription": "O que o cliente recebe (opcional)",
+      "rewardThreshold": "Pontos necessários para resgatar",
+      "rewardCost": "O seu custo estimado por recompensa ({currency}, opcional)",
+      "costsTitle": "Custos estimados e obrigações",
+      "estimateNote": "Estes valores são estimativas calculadas a partir dos seus próprios números. Não são cobranças da plataforma.",
+      "spendLine": "Com esta taxa, um cliente chega à recompensa após gastar cerca de {amount}.",
+      "costLine": "Com o seu custo estimado de {cost} por recompensa, a recompensa custa-lhe cerca de {share} das despesas que a geram.",
+      "obligationsTitle": "As suas obrigações",
+      "obligationFunded": "Você financia cada recompensa que oferece.",
+      "obligationNoCash": "Os pontos não têm valor em dinheiro.",
+      "obligationOwnBusiness": "Os pontos e as recompensas só podem ser usados no seu negócio.",
+      "previewReward": "Os clientes podem resgatar “{name}” com {points} pontos.",
+      "accept": "Li esta declaração e aceito-a.",
+      "activeExists": "Já existe outro programa de fidelidade ativo. Pode guardar este como rascunho; use o ecrã de programas para mudar.",
+      "entry": {
+        "body": "Novo na fidelização? Acumule 1 ponto por unidade monetária e recompense os clientes aos 100 pontos. Pode alterar cada valor antes de ativar.",
+        "cta": "Iniciar configuração guiada"
+      }
     }
   },
   "messaging": {
