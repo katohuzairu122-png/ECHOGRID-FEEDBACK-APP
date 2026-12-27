@@ -1,6 +1,6 @@
 import { findStarterCardDesign } from './card-design-starters';
 import { and, desc, eq } from 'drizzle-orm';
-import type { Database } from '../../db/client';
+import type { Database, Db } from '../../db/client';
 import { loyaltyCardDesigns, loyaltyPrograms } from '../../db/schema';
 import { AppError } from '../../lib/errors';
 import { BusinessAssetService, ownedAssetIdsForDesign, SLOT_KIND } from '../../assets/business-asset.service';
@@ -28,7 +28,7 @@ const validate = (input: Record<string, unknown>): CardDesign => {
  * Nothing here touches points, stamps, rewards or money.
  */
 export class LoyaltyCardDesignService {
-  constructor(private readonly db: Database) {}
+  constructor(private readonly db: Db) {}
 
   private async lockProgramme(tx: Tx, businessId: string, programId: string) {
     const [programme] = await tx.select({ id: loyaltyPrograms.id, status: loyaltyPrograms.status }).from(loyaltyPrograms)
