@@ -20,6 +20,8 @@ import {
   resolveCandidateSchema,
   lookupPurchaseSchema,
   purchasePreviewSchema,
+  starterSetupSchema,
+  STARTER_COST_ACCEPTANCE_VERSION,
 } from '@echo-grid-feedback/shared-types';
 import type { Bindings } from '../config/env';
 import { createDb, type Database } from '../db/client';
@@ -45,6 +47,7 @@ import { NotificationService } from '../notifications/notification.service';
 import { syncRewardNotifications } from './reward-notifications.service';
 import { LoyaltyActionResolver } from './loyalty-action-resolver';
 import { LoyaltyProgramService, resolveActiveProgramme } from './programs/program.service';
+import { StarterLoyaltyService } from './programs/starter-loyalty.service';
 import { isCardDesignsEnabled } from './card-design/card-design-flag';
 import { publishedCashierCardAsset, publishedFace, readyImageSlots } from './programs/programme-card.service';
 import { isCashierCardMediaSlot } from './programs/programme-media';
@@ -817,6 +820,26 @@ loyaltyRoutes.post('/programmes/preview', requirePermission('rewards:manage'), r
     const service = new LoyaltyProgramService(db);
     const checked = await service.checkConfig(c.get('businessId'), body.type, body.config);
     return ok(c, { config: checked.config, currency: checked.currency, examples: isProgramAvailable(body.type) ? previewPurchases(body.type, checked.config, checked.currency, body.amounts) : [] });
+  });
+});
+
+// TENTASHIP-D12: Tentaship Starter Loyalty (see StarterLoyaltyService): saves an inactive draft, or activates with the approved cost acceptance. Owner-only activation.
+const starterSetupBodySchema = starterSetupSchema.extend({ programmeId: z.uuid().optional(), rewardId: z.uuid().optional() }).strict();
+loyaltyRoutes.post('/starter', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  const body = await parseJsonBody(c.req.raw, starterSetupBodySchema);
+  return withDb(c, async (db) => {
+    const result = await new StarterLoyaltyService(db, (id) => moneyScaleFor(db, id)).save(c.get('businessId'), c.get('userId'), body);
+    c.set('auditMetadata', {
+      action: result.status === 'active' ? 'loyalty.starter_activated' : 'loyalty.starter_saved',
+      entityType: 'loyalty_program',
+      entityId: result.programmeId,
+      details: {
+        rewardId: result.rewardId, pointsPerCurrencyUnit: body.pointsPerCurrencyUnit, pointsPerCheckin: body.pointsPerCheckin, rewardThresholdPoints: body.reward.pointsCost,
+        ...(body.estimatedRewardCost !== undefined ? { estimatedRewardCost: body.estimatedRewardCost } : {}),
+        ...(result.status === 'active' ? { costAcceptance: STARTER_COST_ACCEPTANCE_VERSION } : {}),
+      },
+    });
+    return ok(c, result, 201);
   });
 });
 

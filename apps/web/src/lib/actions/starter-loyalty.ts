@@ -1,0 +1,75 @@
+'use server';
+
+import { revalidatePath } from 'next/cache';
+import { starterSetupSchema, STARTER_COST_ACCEPTANCE_VERSION, validateProgramConfig } from '@echo-grid-feedback/shared-types';
+import { ApiError } from '@/lib/api-error';
+import { apiFetch } from '@/lib/api-client';
+import { getActiveBusiness } from '@/lib/business';
+
+export interface StarterFormState {
+  /** A stable code the screen translates; never raw server text. */
+  errorCode?: 'NO_BUSINESS' | 'INVALID' | 'ACCEPTANCE_REQUIRED' | 'OWNER_REQUIRED' | 'ALREADY_ACTIVE' | 'NOT_ALLOWED' | 'FAILED';
+  saved?: 'draft' | 'active';
+  programmeId?: string;
+  rewardId?: string;
+}
+
+interface StarterResult { programmeId: string; rewardId: string; status: 'draft' | 'active' }
+
+const uuid = (value: FormDataEntryValue | null): string | undefined => (typeof value === 'string' && /^[0-9a-f-]{36}$/i.test(value) ? value : undefined);
+const decimal = (value: FormDataEntryValue | null): number | undefined => {
+  const text = String(value ?? '').trim();
+  return text === '' ? undefined : Number(text);
+};
+
+/**
+ * TENTASHIP-D12: save (intent `draft`) or activate (intent `activate`) Tentaship Starter Loyalty. The screen's values are checked with the shared rules for
+ * field-level feedback and sent to the API, which validates again and is the only authority (Owner-only activation, the exact approved cost-acceptance
+ * version, no displacing an active programme). Activation always saves the draft FIRST, so a refused activation (for example a non-Owner) keeps the work
+ * as an inactive draft and the returned ids make the next save an update, never a duplicate.
+ */
+export async function starterLoyaltyAction(_prev: StarterFormState, formData: FormData): Promise<StarterFormState> {
+  const business = await getActiveBusiness();
+  if (!business) return { errorCode: 'NO_BUSINESS' };
+  const intent = String(formData.get('intent') ?? '');
+  if (intent !== 'draft' && intent !== 'activate') return { errorCode: 'INVALID' };
+  const activating = intent === 'activate';
+  if (activating && formData.get('accept') !== 'yes') return { errorCode: 'ACCEPTANCE_REQUIRED' };
+
+  const draft = starterSetupSchema.safeParse({
+    pointsPerCurrencyUnit: String(formData.get('pointsPerCurrencyUnit') ?? ''),
+    pointsPerCheckin: decimal(formData.get('pointsPerCheckin')) ?? 0,
+    reward: {
+      name: String(formData.get('rewardName') ?? ''),
+      ...(String(formData.get('rewardDescription') ?? '').trim() ? { description: String(formData.get('rewardDescription')) } : {}),
+      pointsCost: decimal(formData.get('rewardThreshold')),
+    },
+    ...(decimal(formData.get('estimatedRewardCost')) !== undefined ? { estimatedRewardCost: decimal(formData.get('estimatedRewardCost')) } : {}),
+    activate: false,
+  });
+  if (!draft.success) return { errorCode: 'INVALID' };
+  const checked = validateProgramConfig('LP-03', { pointsPerCurrencyUnit: draft.data.pointsPerCurrencyUnit, pointsPerCheckin: draft.data.pointsPerCheckin }, { currency: business.defaultCurrency });
+  if (!checked.ok) return { errorCode: 'INVALID' };
+
+  const ids = { programmeId: uuid(formData.get('programmeId')), rewardId: uuid(formData.get('rewardId')) };
+  const send = (body: Record<string, unknown>) => apiFetch<StarterResult>('/loyalty/starter', { method: 'POST', businessId: business.id, body: JSON.stringify(body) });
+  let saved: StarterResult | undefined;
+  try {
+    saved = await send({ ...draft.data, ...(ids.programmeId ? { programmeId: ids.programmeId } : {}), ...(ids.rewardId ? { rewardId: ids.rewardId } : {}) });
+    if (!activating) { revalidatePath('/dashboard/loyalty/programme'); return { saved: 'draft', programmeId: saved.programmeId, rewardId: saved.rewardId }; }
+    const done = await send({ ...draft.data, activate: true, acceptCosts: STARTER_COST_ACCEPTANCE_VERSION, programmeId: saved.programmeId, rewardId: saved.rewardId });
+    revalidatePath('/dashboard/loyalty/programme');
+    revalidatePath('/dashboard/loyalty');
+    return { saved: 'active', programmeId: done.programmeId, rewardId: done.rewardId };
+  } catch (error) {
+    const keep = saved ? { programmeId: saved.programmeId, rewardId: saved.rewardId } : {};
+    if (error instanceof ApiError) {
+      if (error.code === 'STARTER_COST_ACCEPTANCE_REQUIRED') return { errorCode: 'ACCEPTANCE_REQUIRED', ...keep };
+      if (error.code === 'STARTER_PROGRAMME_ALREADY_ACTIVE') return { errorCode: 'ALREADY_ACTIVE', ...keep };
+      if (error.code === 'PROGRAM_OWNER_REQUIRED') return { errorCode: 'OWNER_REQUIRED', ...keep };
+      if (error.code === 'PROGRAM_CONFIG_INVALID') return { errorCode: 'INVALID', ...keep };
+      if (error.status === 403 || error.status === 409) return { errorCode: 'NOT_ALLOWED', ...keep };
+    }
+    return { errorCode: 'FAILED', ...keep };
+  }
+}

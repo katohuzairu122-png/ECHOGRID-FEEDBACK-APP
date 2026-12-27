@@ -3631,6 +3631,35 @@
         "create": "创建调查",
         "insights": "洞察"
       }
+    },
+    "starter": {
+      "title": "Tentaship 入门会员计划",
+      "steps": {
+        "earning": "积分",
+        "reward": "奖励",
+        "costs": "成本",
+        "preview": "预览",
+        "activate": "启用"
+      },
+      "rewardName": "奖励名称",
+      "rewardDescription": "顾客获得的内容（可选）",
+      "rewardThreshold": "兑换所需积分",
+      "rewardCost": "您预估的每份奖励成本（{currency}，可选）",
+      "costsTitle": "预估成本与责任",
+      "estimateNote": "这些数字是根据您自己的数据得出的估算，并非平台收费。",
+      "spendLine": "按此比例，顾客消费约 {amount} 后即可获得奖励。",
+      "costLine": "按您预估的每份奖励成本 {cost} 计算，奖励约占产生该奖励的消费额的 {share}。",
+      "obligationsTitle": "您的责任",
+      "obligationFunded": "您提供的每项奖励均由您自行承担费用。",
+      "obligationNoCash": "积分没有现金价值。",
+      "obligationOwnBusiness": "积分和奖励只能在您的商家使用。",
+      "previewReward": "顾客可用 {points} 积分兑换“{name}”。",
+      "accept": "我已阅读并接受此声明。",
+      "activeExists": "已有另一个会员计划处于启用状态。您可以将此计划保存为草稿；如需切换，请使用计划页面。",
+      "entry": {
+        "body": "刚接触会员计划？每消费一个货币单位获得 1 积分，满 100 积分即可兑换奖励。启用前可修改每一项数值。",
+        "cta": "开始引导式设置"
+      }
     }
   },
   "messaging": {

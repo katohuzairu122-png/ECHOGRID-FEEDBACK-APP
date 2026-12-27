@@ -3631,6 +3631,35 @@
         "create": "Anket oluştur",
         "insights": "Analizler"
       }
+    },
+    "starter": {
+      "title": "Tentaship Başlangıç Sadakati",
+      "steps": {
+        "earning": "Kazanım",
+        "reward": "Ödül",
+        "costs": "Maliyet",
+        "preview": "Önizleme",
+        "activate": "Etkinleştir"
+      },
+      "rewardName": "Ödül adı",
+      "rewardDescription": "Müşterinin aldığı şey (isteğe bağlı)",
+      "rewardThreshold": "Kullanmak için gereken puan",
+      "rewardCost": "Ödül başına tahmini maliyetiniz ({currency}, isteğe bağlı)",
+      "costsTitle": "Tahmini maliyetler ve yükümlülükler",
+      "estimateNote": "Bu rakamlar kendi değerlerinizden hesaplanan tahminlerdir. Platform ücreti değildir.",
+      "spendLine": "Bu oranla bir müşteri yaklaşık {amount} harcadıktan sonra ödüle ulaşır.",
+      "costLine": "Ödül başına tahmini {cost} maliyetle, ödül size onu kazandıran harcamanın yaklaşık {share} kadarına mal olur.",
+      "obligationsTitle": "Yükümlülükleriniz",
+      "obligationFunded": "Sunduğunuz her ödülü siz finanse edersiniz.",
+      "obligationNoCash": "Puanların nakit değeri yoktur.",
+      "obligationOwnBusiness": "Puanlar ve ödüller yalnızca işletmenizde kullanılabilir.",
+      "previewReward": "Müşteriler “{name}” ödülünü {points} puanla kullanabilir.",
+      "accept": "Bu beyanı okudum ve kabul ediyorum.",
+      "activeExists": "Başka bir sadakat programı zaten etkin. Bunu taslak olarak kaydedebilirsiniz; program değiştirmek için program ekranını kullanın.",
+      "entry": {
+        "body": "Sadakatte yeni misiniz? Para birimi başına 1 puan kazandırın, müşterileri 100 puanda ödüllendirin. Etkinleştirmeden önce her değeri değiştirebilirsiniz.",
+        "cta": "Rehberli kurulumu başlat"
+      }
     }
   },
   "messaging": {

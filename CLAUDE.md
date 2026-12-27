@@ -50,6 +50,10 @@ Permanent requirement: the standard header contains only an icon-only back arrow
 
 Surveys are one engine with seven independent formats (multiple choice, yes/no, rating scale, open-ended, checklist, visual reaction, ranking), one primary format per survey. Format logic (config schemas, config-to-question compilation, the single answer validator and the analytics adapters) lives in `packages/shared-types/src/survey-formats.ts`; the server derives engine questions from a validated configuration and never trusts client-chosen question types. Legacy surveys (no format) keep working. Aggregate analytics never carry respondent text (`survey:responses:view` only), cashiers have no survey access, and the block grants no loyalty points, publishes nothing to Community and sends no notification. Register, migration 0195 gate and deferred items: `docs/architecture/builds/TENTASHIP/SURVEY_01_MODULAR_ENGINE.md`.
 
+## Tentaship Starter Loyalty (D12)
+
+Owner decision D12 (resolved): the starter programme earns 1 point per currency unit and offers a reward at 100 points; reward type and value are the merchant's; every parameter is editable before activation; creating a programme is free; the issuing merchant funds 100% of rewards; points have no automatic cash value and no cross-business redemption rights; activation requires explicit merchant acceptance of the approved wording (`STARTER_COST_ACCEPTANCE_WORDING`, shown verbatim, never translated or paraphrased; estimates are labelled as estimates, not platform charges). Built on the existing spend-and-earn programme (LP-03) and reward services through `POST /loyalty/starter`; unfinished work stays an inactive draft; activation stays Owner-only. Merchant loyalty points stay separate from Community Points, Tentaship takes on no payment obligation, and Tentaship Digital Commerce stays separate. Details: `GUIDED-UX-01A/OWNER_DECISION_REGISTER.md` (D12).
+
 ## Standing release rules
 
 - The Owner merges pull requests. Do not merge.

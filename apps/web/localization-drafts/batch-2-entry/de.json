@@ -3631,6 +3631,35 @@
         "create": "Umfrage erstellen",
         "insights": "Auswertung"
       }
+    },
+    "starter": {
+      "title": "Tentaship Treue-Start",
+      "steps": {
+        "earning": "Sammeln",
+        "reward": "Prämie",
+        "costs": "Kosten",
+        "preview": "Vorschau",
+        "activate": "Aktivieren"
+      },
+      "rewardName": "Name der Prämie",
+      "rewardDescription": "Was der Kunde erhält (optional)",
+      "rewardThreshold": "Zum Einlösen nötige Punkte",
+      "rewardCost": "Ihre geschätzten Kosten pro Prämie ({currency}, optional)",
+      "costsTitle": "Geschätzte Kosten und Pflichten",
+      "estimateNote": "Diese Zahlen sind Schätzungen auf Basis Ihrer eigenen Angaben. Es sind keine Gebühren der Plattform.",
+      "spendLine": "Bei diesem Satz erreicht ein Kunde die Prämie nach Ausgaben von etwa {amount}.",
+      "costLine": "Bei Ihren geschätzten Kosten von {cost} pro Prämie kostet die Prämie Sie etwa {share} der Umsätze, die sie auslösen.",
+      "obligationsTitle": "Ihre Pflichten",
+      "obligationFunded": "Sie finanzieren jede Prämie, die Sie anbieten.",
+      "obligationNoCash": "Punkte haben keinen Barwert.",
+      "obligationOwnBusiness": "Punkte und Prämien können nur in Ihrem Unternehmen genutzt werden.",
+      "previewReward": "Kunden können „{name}“ ab {points} Punkten einlösen.",
+      "accept": "Ich habe diese Erklärung gelesen und akzeptiere sie.",
+      "activeExists": "Ein anderes Treueprogramm ist bereits aktiv. Sie können dieses als Entwurf speichern; zum Wechseln nutzen Sie die Programmansicht.",
+      "entry": {
+        "body": "Neu bei Treueprogrammen? Sammeln Sie 1 Punkt pro Währungseinheit und belohnen Sie Kunden ab 100 Punkten. Jeden Wert können Sie vor der Aktivierung ändern.",
+        "cta": "Geführte Einrichtung starten"
+      }
     }
   },
   "messaging": {
