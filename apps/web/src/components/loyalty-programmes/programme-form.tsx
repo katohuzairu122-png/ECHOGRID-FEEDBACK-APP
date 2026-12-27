@@ -27,13 +27,15 @@ export interface ProgrammeFormProps {
   /** Guide creates a validated draft before explicit activation on a later step. */
   guidanceBusinessId?: string | undefined;
   onDraftSaved?: (() => void) | undefined;
+  /** Opens on this step (a static rendering of one step for the visual fixtures). Defaults to the first. */
+  initialStep?: (typeof GUIDED_STEPS)[number] | undefined;
 }
 
 /**
  * The configuration screen of ONE programme type: its own fields, a server-side preview of the customer's earning experience, "Save draft", and
  * an explicit, confirmed activation. Nothing is activated without the confirmation box, and activation is Owner-only on the API.
  */
-export function ProgrammeForm({ type, programmeId, config, rewards, currency, setup, replaces, guidanceBusinessId, onDraftSaved }: ProgrammeFormProps) {
+export function ProgrammeForm({ type, programmeId, config, rewards, currency, setup, replaces, guidanceBusinessId, onDraftSaved, initialStep }: ProgrammeFormProps) {
   const [state, action, pending] = useActionState(programmeAction, initial);
   const t = useTranslations('loyalty.programmes');
   useEffect(() => { if (guidanceBusinessId && state.saved === 'draft') onDraftSaved?.(); }, [guidanceBusinessId, state.saved, onDraftSaved]);
@@ -42,7 +44,7 @@ export function ProgrammeForm({ type, programmeId, config, rewards, currency, se
   // GUIDED-UX-01F: three steps (configure, preview, activate) when this form can activate. The guide's own flow only saves a draft, so it keeps one page.
   const guided = !guidanceBusinessId;
   const hasPreview = Boolean(state.preview);
-  const flow = useGuidedFlow({ steps: guided ? GUIDED_STEPS : ['configure'], issueCount: (id) => (id === 'preview' && !hasPreview ? 1 : 0), lenientSteps: ['configure', 'activate'] });
+  const flow = useGuidedFlow({ steps: guided ? GUIDED_STEPS : ['configure'], issueCount: (id) => (id === 'preview' && !hasPreview ? 1 : 0), lenientSteps: ['configure', 'activate'], ...(initialStep ? { initialStepId: initialStep } : {}) });
   // A form `action` makes React reset every field after the server answers, which wiped the typed settings after Preview. Dispatch the same action from onSubmit instead (no reset), carrying the submitter's intent.
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
