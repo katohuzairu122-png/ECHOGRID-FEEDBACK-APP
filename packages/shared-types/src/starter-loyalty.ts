@@ -21,7 +21,31 @@ export const STARTER_COST_ACCEPTANCE_VERSION = 'tentaship-starter-cost-acceptanc
 export const STARTER_COST_ACCEPTANCE_WORDING =
   'Creating a loyalty programme is free. Your business is responsible for the cost of rewards you offer. Tentaship does not fund, reimburse or guarantee those rewards. Review your earning rules and reward costs before activating your programme.';
 
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+export const STARTER_STEPS = ['earning', 'reward', 'identity', 'costs', 'preview', 'activate'] as const;
+export type StarterStep = (typeof STARTER_STEPS)[number];
+/** D12-MASTER-R01: the programme identity. Defaults come from the business; the card-design module re-validates (allowlist, contrast, owned asset). */
+export const starterIdentitySchema = z.strictObject({
+  programmeName: z.string().trim().min(1).max(40),
+  backgroundColor: hex,
+  textColor: hex,
+  accentColor: hex,
+  /** A ready, business-owned card logo asset (the existing asset service); absent keeps the inherited business identity. */
+  logoAssetId: z.uuid().optional(),
+});
+export type StarterIdentity = z.infer<typeof starterIdentitySchema>;
+
+/** The default customer-facing programme name from the business name, within the 40-character card-design limit. */
+export function defaultProgrammeName(businessName: string, suffix = 'Rewards'): string {
+  const room = 40 - suffix.length - 1;
+  const base = businessName.trim().slice(0, Math.max(1, room)).trim();
+  return base ? `${base} ${suffix}` : suffix;
+}
+
 export const starterSetupSchema = z.strictObject({
+  /** The stage the merchant is on; remembered with the draft so a resume lands on the exact unfinished stage. */
+  step: z.enum(STARTER_STEPS).optional(),
+  identity: starterIdentitySchema.optional(),
   /** Exact decimal text (the LP-03 rule); validated again by the programme engine. */
   pointsPerCurrencyUnit: z.string().trim().min(1).max(20),
   pointsPerCheckin: z.number().int().min(0).max(100_000).default(0),

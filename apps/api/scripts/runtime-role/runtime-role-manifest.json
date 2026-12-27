@@ -1393,6 +1393,15 @@
       ],
       "reason": "GUIDED-UX-01D phase 2 (0209): the staff member own in-app snooze or dismiss choice per workflow (workflow key and two timestamps, no draft content); service-layer upsert under business-wide staff authorization; removed only by the user or business cascade, so no DELETE"
     },
+    "loyalty_starter_drafts": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "D12-MASTER-R01 (0212): the exact unfinished stage and programme-identity selections of a Starter Loyalty set-up (no rule, balance or money field); service-layer upsert under rewards:manage and business-wide access; completion is a timestamp, so no DELETE"
+    },
     "heta_provenance_comparisons": {
       "class": "RUNTIME",
       "verbs": [

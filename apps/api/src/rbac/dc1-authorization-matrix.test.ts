@@ -362,6 +362,12 @@ const ROUTES: Route[] = [
     allowedFor: 'programmeWrite',
   },
   {
+    label: 'starter loyalty open draft (D12-MASTER-R01)',
+    method: 'GET',
+    path: '/loyalty/starter/draft',
+    allowedFor: 'programmeWrite',
+  },
+  {
     label: 'starter loyalty save or activate (D12)',
     method: 'POST',
     path: '/loyalty/starter',
@@ -784,6 +790,8 @@ describe('no customer-directory or enumeration route exists', () => {
         '/rewards',
         '/rewards/:id/dashboard',
         '/settings',
+        // D12-MASTER-R01: the business's OWN unfinished Starter set-up (stage and identity choices; no customer data). Reviewed: rewards:manage plus business-wide access.
+        '/starter/draft',
         '/tiers',
       ].sort(),
     );
