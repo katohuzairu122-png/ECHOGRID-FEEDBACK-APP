@@ -3700,6 +3700,17 @@
           "member": "Cartão de membro",
           "poweredBy": "Com tecnologia Tentaship",
           "sample": "Pré-visualização de exemplo: os pontos apresentados são uma amostra."
+        },
+        "brand": {
+          "title": "Cores da marca do negócio",
+          "description": "Guardadas uma vez para o seu negócio. Os programas partem destas cores e podem substituí-las.",
+          "primary": "Cor principal",
+          "secondary": "Cor secundária (texto)",
+          "accent": "Cor de destaque",
+          "use": "Usar as cores do meu negócio",
+          "save": "Guardar cores do negócio",
+          "saved": "Cores do negócio guardadas.",
+          "error": "Não foi possível guardar as cores. Verifique se o texto é fácil de ler sobre a cor principal."
         }
       }
     },

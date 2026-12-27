@@ -3700,6 +3700,17 @@
           "member": "Member card",
           "poweredBy": "Powered by Tentaship",
           "sample": "Example preview: the points shown are a sample."
+        },
+        "brand": {
+          "title": "Business brand colours",
+          "description": "Saved once for your business. Programmes start from these colours and can override them.",
+          "primary": "Primary colour",
+          "secondary": "Secondary (text) colour",
+          "accent": "Accent colour",
+          "use": "Use my business colours",
+          "save": "Save business colours",
+          "saved": "Business colours saved.",
+          "error": "The colours could not be saved. Check that the text is easy to read on the primary colour."
         }
       }
     },

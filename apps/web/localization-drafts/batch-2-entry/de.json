@@ -3700,6 +3700,17 @@
           "member": "Mitgliedskarte",
           "poweredBy": "Unterstützt von Tentaship",
           "sample": "Beispielvorschau: Die angezeigten Punkte sind ein Muster."
+        },
+        "brand": {
+          "title": "Markenfarben des Unternehmens",
+          "description": "Einmal für Ihr Unternehmen gespeichert. Programme starten mit diesen Farben und können sie überschreiben.",
+          "primary": "Primärfarbe",
+          "secondary": "Sekundärfarbe (Text)",
+          "accent": "Akzentfarbe",
+          "use": "Meine Unternehmensfarben verwenden",
+          "save": "Unternehmensfarben speichern",
+          "saved": "Unternehmensfarben gespeichert.",
+          "error": "Die Farben konnten nicht gespeichert werden. Prüfen Sie, ob der Text auf der Primärfarbe gut lesbar ist."
         }
       }
     },

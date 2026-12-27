@@ -3398,6 +3398,17 @@
         "member": "Tarjeta de socio",
         "poweredBy": "Con tecnología de Tentaship",
         "sample": "Vista previa de ejemplo: los puntos mostrados son una muestra."
+      },
+      "brand": {
+        "title": "Colores de marca del negocio",
+        "description": "Se guardan una vez para tu negocio. Los programas parten de estos colores y pueden cambiarlos.",
+        "primary": "Color principal",
+        "secondary": "Color secundario (texto)",
+        "accent": "Color de acento",
+        "use": "Usar los colores de mi negocio",
+        "save": "Guardar colores del negocio",
+        "saved": "Colores del negocio guardados.",
+        "error": "No se pudieron guardar los colores. Comprueba que el texto se lea bien sobre el color principal."
       }
     }
   },

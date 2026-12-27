@@ -1402,6 +1402,85 @@
       ],
       "reason": "D12-MASTER-R01 (0212): the exact unfinished stage and programme-identity selections of a Starter Loyalty set-up (no rule, balance or money field); service-layer upsert under rewards:manage and business-wide access; completion is a timestamp, so no DELETE"
     },
+    "loyalty_family_settings": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "D12-MASTER-R02 (0213): per-business restricted family configuration and status (default draft, activation Owner-only behind a default-disabled control); no delete"
+    },
+    "loyalty_transition_runs": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "D12-MASTER-R02 (0213): executing transition run state machine (previewed, approved, executing, executed, failed); history is kept, so no delete"
+    },
+    "loyalty_referrals": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "D12-MASTER-R02 (0213): referral invitation, attribution, qualification and one-time reward state; no delete"
+    },
+    "loyalty_cashback_ledger": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "D12-MASTER-R02 (0213): append-only merchant-funded store-credit ledger; a trigger refuses UPDATE and DELETE"
+    },
+    "loyalty_membership_plans": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "D12-MASTER-R02 (0213): merchant membership plan definitions; retired by status, never deleted"
+    },
+    "loyalty_memberships": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "D12-MASTER-R02 (0213): member subscription lifecycle with synthetic payment reference only; no delete"
+    },
+    "loyalty_coalitions": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "D12-MASTER-R02 (0213): coalition governance record owned by one business; suspended by status, never deleted"
+    },
+    "loyalty_coalition_members": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "D12-MASTER-R02 (0213): explicit per-business consent and agreed liability share; withdrawn by state, never deleted"
+    },
+    "loyalty_coalition_liability_entries": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT"
+      ],
+      "reason": "D12-MASTER-R02 (0213): append-only auditable liability allocation; a trigger refuses UPDATE and DELETE"
+    },
     "heta_provenance_comparisons": {
       "class": "RUNTIME",
       "verbs": [

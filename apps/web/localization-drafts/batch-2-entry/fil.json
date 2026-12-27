@@ -3700,6 +3700,17 @@
           "member": "Kard ng miyembro",
           "poweredBy": "Pinapagana ng Tentaship",
           "sample": "Halimbawang preview: sample lang ang mga puntos."
+        },
+        "brand": {
+          "title": "Mga kulay ng brand ng negosyo",
+          "description": "Isang beses na sine-save para sa iyong negosyo. Nagsisimula ang mga programa sa mga kulay na ito at puwede itong baguhin.",
+          "primary": "Pangunahing kulay",
+          "secondary": "Pangalawang kulay (teksto)",
+          "accent": "Kulay ng accent",
+          "use": "Gamitin ang mga kulay ng aking negosyo",
+          "save": "I-save ang mga kulay ng negosyo",
+          "saved": "Na-save ang mga kulay ng negosyo.",
+          "error": "Hindi ma-save ang mga kulay. Tiyaking madaling basahin ang teksto sa pangunahing kulay."
         }
       }
     },

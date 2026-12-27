@@ -25,7 +25,7 @@ function hrefOf(entry: FamilyEntry): string | null {
  * shared registry, gated families are shown disabled with their reason and cannot be selected. Other available families open their existing
  * screens. Nothing is saved until the merchant reaches the flow's own draft/activation controls.
  */
-export function ProgrammeFamilyStart({ currency, hasActiveProgramme, businessName, resume }: { currency: string; hasActiveProgramme: boolean; businessName: string; resume?: StarterResume | null }) {
+export function ProgrammeFamilyStart({ currency, hasActiveProgramme, businessName, resume, brand }: { currency: string; hasActiveProgramme: boolean; businessName: string; resume?: StarterResume | null; brand?: { primaryColor: string | null; secondaryColor: string | null; accentColor: string | null } | null }) {
   const router = useRouter();
   const t = useTranslations('loyalty.families');
   const ts = useTranslations('loyalty.starter');
@@ -44,7 +44,7 @@ export function ProgrammeFamilyStart({ currency, hasActiveProgramme, businessNam
       </DialogContent>
     </Dialog>
   );
-  if (stage === 'flow') return window(<StarterLoyaltyFlow currency={currency} hasActiveProgramme={hasActiveProgramme} initialStep={initialStep} businessName={businessName} resume={resume ?? null} />);
+  if (stage === 'flow') return window(<StarterLoyaltyFlow currency={currency} hasActiveProgramme={hasActiveProgramme} initialStep={initialStep} businessName={businessName} resume={resume ?? null} brand={brand ?? null} />);
 
   const availability = familyAvailability(chosen);
   const entry = availability.available ? availability.entry : null;
