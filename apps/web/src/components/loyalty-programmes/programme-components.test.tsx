@@ -6,6 +6,7 @@ import { renderWithIntl as render } from '@/test-utils';
 vi.mock('@/lib/actions/loyalty-programmes', () => ({ programmeAction: vi.fn() }));
 vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
 
+import { programmeAction } from '@/lib/actions/loyalty-programmes';
 import { ProgrammeCards, type RegistryCard } from './programme-cards';
 import { ProgrammeForm } from './programme-form';
 import { ActiveProgrammePanel, OtherProgrammesPanel } from './programme-panels';
@@ -42,6 +43,15 @@ describe('programme selector cards', () => {
     expect(screen.getByText(/Needs: points per currency unit/)).toBeVisible();
   });
 });
+
+const next = () => userEvent.click(screen.getByTestId('programme-next'));
+async function goToActivation() {
+  vi.mocked(programmeAction).mockResolvedValue({ preview: { kind: 'lines', lines: [] } });
+  await next(); // step 2: preview, blocked until a preview exists
+  await userEvent.click(screen.getByRole('button', { name: 'Preview' }));
+  await screen.findByRole('heading', { name: 'What customers will see' });
+  await next(); // step 3: activation
+}
 
 describe('each programme has its OWN configuration form', () => {
   const open = (type: Parameters<typeof ProgrammeForm>[0]['type'], config: Record<string, unknown> = {}, extra: Partial<Parameters<typeof ProgrammeForm>[0]> = {}) =>
@@ -102,8 +112,12 @@ describe('each programme has its OWN configuration form', () => {
     render(<ProgrammeForm type="LP-04" config={{}} rewards={[]} currency="USD" />);
     expect(screen.getByRole('note')).toHaveTextContent(/Points rewards are not offered here/);
   });
-  it('requires an explicit confirmation and explains what stays, what changes and what needs consent', () => {
+  it('requires an explicit confirmation and explains what stays, what changes and what needs consent', async () => {
     open('LP-03', {}, { replaces: 'Fixed points per purchase' });
+    // GUIDED-UX-01F: the activation notice is the last of three steps; the preview step needs a preview first.
+    expect(screen.queryByRole('group', { name: 'Before you activate' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Validate and activate' })).toBeNull();
+    await goToActivation();
     const activation = screen.getByRole('group', { name: 'Before you activate' });
     expect(within(activation).getByText(/points balance, past transactions, earned rewards, tiers/)).toBeVisible();
     expect(within(activation).getByText(/never rewritten/)).toBeVisible();
@@ -111,7 +125,33 @@ describe('each programme has its OWN configuration form', () => {
     expect(within(activation).getByText('This will replace the active programme: Fixed points per purchase.')).toBeVisible();
     expect(within(activation).getByRole('checkbox')).not.toBeChecked();
     expect(within(activation).getByText(/Only the business Owner/)).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Preview' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Preview' })).toBeNull(); // the preview was the previous step
+    expect(screen.getByTestId('programme-back')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Save draft' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Validate and activate' })).toBeVisible();
+  });
+  it('GUIDED-UX-01F: Next on the preview step is blocked until a preview was generated, and typed settings survive the preview', async () => {
+    vi.mocked(programmeAction).mockResolvedValue({ preview: { kind: 'lines', lines: [] } });
+    open('LP-03');
+    const input = screen.getByLabelText(/Points per .*spent/) as HTMLInputElement;
+    await userEvent.clear(input);
+    await userEvent.type(input, '7');
+    await next();
+    expect(screen.queryByRole('group', { name: 'Before you activate' })).toBeNull();
+    await next(); // still on the preview step: no preview yet
+    expect(screen.queryByRole('group', { name: 'Before you activate' })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Preview' }));
+    await screen.findByRole('heading', { name: 'What customers will see' });
+    expect((screen.getByLabelText(/Points per .*spent/, { selector: 'input' }) as HTMLInputElement).value).toBe('7');
+    await next();
+    expect(screen.getByRole('group', { name: 'Before you activate' })).toBeVisible();
+    expect(vi.mocked(programmeAction).mock.calls.at(-1)?.[1].get('intent')).toBe('preview');
+  });
+  it('Save draft stays available on every step; activation exists only on the last', async () => {
+    open('LP-03');
+    expect(screen.getByRole('button', { name: 'Save draft' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Validate and activate' })).toBeNull();
+    await goToActivation();
     expect(screen.getByRole('button', { name: 'Save draft' })).toBeVisible();
     expect(screen.getByRole('button', { name: 'Validate and activate' })).toBeVisible();
   });

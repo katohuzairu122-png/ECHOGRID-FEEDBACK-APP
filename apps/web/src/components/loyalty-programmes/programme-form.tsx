@@ -1,13 +1,16 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { startTransition, useActionState, useEffect, type FormEvent } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { LoyaltyProgramType } from '@echo-grid-feedback/shared-types';
 import { programmeAction, type ProgrammeFormState } from '@/lib/actions/loyalty-programmes';
 import { Button } from '@/components/ui';
+import { GuidedProgress, useGuidedFlow } from '@/components/guided-flow';
 import { Lp01Fields, Lp02Fields, Lp03Fields, Lp04Fields, Lp05Fields, Lp06Fields, Lp07Fields, type PrizeReward } from './programme-fields';
 
 const initial: ProgrammeFormState = {};
+
+const GUIDED_STEPS = ['configure', 'preview', 'activate'] as const;
 
 const FIELDS = { 'LP-01': Lp01Fields, 'LP-02': Lp02Fields, 'LP-03': Lp03Fields, 'LP-04': Lp04Fields, 'LP-05': Lp05Fields, 'LP-06': Lp06Fields, 'LP-07': Lp07Fields } as const;
 
@@ -35,11 +38,23 @@ export function ProgrammeForm({ type, programmeId, config, rewards, currency, se
   const t = useTranslations('loyalty.programmes');
   useEffect(() => { if (guidanceBusinessId && state.saved === 'draft') onDraftSaved?.(); }, [guidanceBusinessId, state.saved, onDraftSaved]);
   const format = useFormatter();
+  const tb = useTranslations('dashboard.surveys.builder');
+  // GUIDED-UX-01F: three steps (configure, preview, activate) when this form can activate. The guide's own flow only saves a draft, so it keeps one page.
+  const guided = !guidanceBusinessId;
+  const hasPreview = Boolean(state.preview);
+  const flow = useGuidedFlow({ steps: guided ? GUIDED_STEPS : ['configure'], issueCount: (id) => (id === 'preview' && !hasPreview ? 1 : 0), lenientSteps: ['configure', 'activate'] });
+  // A form `action` makes React reset every field after the server answers, which wiped the typed settings after Preview. Dispatch the same action from onSubmit instead (no reset), carrying the submitter's intent.
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget, (event.nativeEvent as SubmitEvent).submitter);
+    startTransition(() => action(data));
+  };
+  const show = (id: (typeof GUIDED_STEPS)[number]) => !guided || flow.stepId === id;
   const Fields = FIELDS[type as keyof typeof FIELDS];
   if (!Fields) return <p role="status">{t('cards.reason.IN_DEVELOPMENT')}</p>;
 
   return (
-    <form action={action} className="flex flex-col gap-6" aria-labelledby="programme-form-title">
+    <form onSubmit={submit} className="flex flex-col gap-6" aria-labelledby="programme-form-title">
       <input type="hidden" name="type" value={type} />
       <input type="hidden" name="programmeId" value={programmeId ?? state.programmeId ?? ''} />
       {guidanceBusinessId ? <input type="hidden" name="guidanceBusinessId" value={guidanceBusinessId} /> : null}
@@ -47,7 +62,11 @@ export function ProgrammeForm({ type, programmeId, config, rewards, currency, se
       <h2 id="programme-form-title" className="text-lg font-semibold">{t(`types.${type}.name`)}</h2>
       <p className="text-sm text-neutral-600">{t(`types.${type}.summary`)}</p>
 
-      <Fields config={config} rewards={rewards} currency={currency} />
+      {guided ? (
+        <GuidedProgress steps={GUIDED_STEPS.map((id) => ({ id, label: id === 'configure' ? t('configure.title') : id === 'preview' ? t('preview.title') : t('activation.title') }))} currentId={flow.stepId} label={tb('stepsLabel')} statusText={`${flow.index + 1}/${flow.count}`} completed={flow.completed} />
+      ) : null}
+
+      <div hidden={!show('configure')} className="flex flex-col gap-6"><Fields config={config} rewards={rewards} currency={currency} /></div>
 
       {state.errorCode ? (
         <div role="alert" className="rounded-lg border border-danger/40 bg-danger/5 p-3 text-sm text-danger">
@@ -64,8 +83,11 @@ export function ProgrammeForm({ type, programmeId, config, rewards, currency, se
         </div>
       ) : null}
 
+      {guided && flow.stepId === 'preview' && !state.preview ? (
+        <p role="status" className="text-sm text-neutral-600">{t('preview.title')}: {t('actions.preview')}</p>
+      ) : null}
       {state.preview ? (
-        <section aria-labelledby="preview-title" className="rounded-lg border bg-neutral-50 p-4">
+        <section aria-labelledby="preview-title" hidden={!show('preview')} className="rounded-lg border bg-neutral-50 p-4">
           <h3 id="preview-title" className="text-sm font-semibold">{t('preview.title')}</h3>
           {state.preview.kind === 'table' ? (
             <table className="mt-2 w-full text-sm">
@@ -99,7 +121,7 @@ export function ProgrammeForm({ type, programmeId, config, rewards, currency, se
         <p role="status" className="rounded-lg border border-success/40 bg-success/5 p-3 text-sm text-success">{t(`saved.${state.saved}`)}</p>
       ) : null}
 
-      {!guidanceBusinessId && <fieldset className="rounded-lg border p-4">
+      {!guidanceBusinessId && <fieldset hidden={!show('activate')} className="rounded-lg border p-4">
         <legend className="px-1 text-sm font-semibold">{t('activation.title')}</legend>
         <ul className="list-disc ps-5 text-sm text-neutral-700">
           <li>{t('activation.keeps')}</li>
@@ -115,9 +137,11 @@ export function ProgrammeForm({ type, programmeId, config, rewards, currency, se
       </fieldset>}
 
       <div className="flex flex-wrap gap-3">
-        <Button type="submit" name="intent" value="preview" variant="outline" disabled={pending}>{t('actions.preview')}</Button>
+        {guided && !flow.isFirst ? <Button type="button" variant="outline" onClick={flow.back} data-testid="programme-back">{tb('back')}</Button> : null}
+        {guided && !flow.isLast ? <Button type="button" onClick={() => { flow.next(); }} data-testid="programme-next">{tb('next')}</Button> : null}
+        {show('configure') || show('preview') ? <Button type="submit" name="intent" value="preview" variant="outline" disabled={pending}>{t('actions.preview')}</Button> : null}
         <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending}>{t('actions.saveDraft')}</Button>
-        {!guidanceBusinessId && <Button type="submit" name="intent" value="activate" disabled={pending}>{pending ? t('actions.working') : t('actions.activate')}</Button>}
+        {!guidanceBusinessId && show('activate') && <Button type="submit" name="intent" value="activate" disabled={pending}>{pending ? t('actions.working') : t('actions.activate')}</Button>}
       </div>
     </form>
   );
