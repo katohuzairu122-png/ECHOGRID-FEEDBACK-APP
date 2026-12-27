@@ -57,6 +57,20 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     expect(await noOverflow(page)).toBe(true);
   });
 
+  await test.step('Loyalty and Community get their own feature menu with the sections those features already show', async () => {
+    await page.goto('/dashboard/loyalty/programme');
+    await page.getByTestId('feature-menu-button').click();
+    const loyaltyMenu = page.getByTestId('feature-menu');
+    await expect(loyaltyMenu.getByRole('link', { name: loyaltyEn.staff.subnav.programme, exact: true })).toHaveAttribute('aria-current', 'page');
+    await expect(loyaltyMenu.getByRole('link', { name: loyaltyEn.staff.subnav.rewards, exact: true })).toBeVisible();
+    await loyaltyMenu.getByRole('link', { name: loyaltyEn.staff.subnav.rewards, exact: true }).click();
+    await expect(page).toHaveURL(/\/dashboard\/loyalty\/rewards/);
+    await page.goto('/dashboard/community/posts');
+    await page.getByTestId('feature-menu-button').click();
+    await expect(page.getByTestId('feature-menu').getByRole('link')).toHaveCount(5);
+    expect(await noOverflow(page)).toBe(true);
+  });
+
   await test.step('on a wide screen the icon is not shown (the section tabs stay on the page)', async () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/dashboard/surveys/my');
