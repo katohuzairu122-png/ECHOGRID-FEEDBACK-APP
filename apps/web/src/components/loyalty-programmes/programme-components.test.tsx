@@ -194,3 +194,16 @@ describe('programme management panels', () => {
     expect(container).toBeEmptyDOMElement();
   });
 });
+
+describe('GUIDED-UX-01F: required fields on an earlier step', () => {
+  it('returns to the first step instead of being blocked silently when a required field is empty', async () => {
+    vi.mocked(programmeAction).mockClear();
+    render(<ProgrammeForm type="LP-04" config={{}} rewards={[]} currency="KWD" />);
+    const user = userEvent.setup();
+    await user.click(screen.getByTestId('programme-next'));
+    await user.click(screen.getByRole('button', { name: /^Save draft$/ }));
+    expect(programmeAction).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('programme-back')).toBeNull(); // back on step 1
+  });
+});
+

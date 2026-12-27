@@ -5,6 +5,7 @@ import path from 'node:path';
 import { collapseDevelopmentChrome } from './helpers';
 import { signInThroughForm, signUpBusinessOwner } from '../e2e/helpers/signup';
 import { measure, type PageMetrics } from './measure';
+import { beginRelinkProbe } from './relink-perf';
 
 /**
  * GLOBAL-UX-02-OD-03 batch 3: authenticated Platform Console identities. Accounts are synthetic and created through the real
@@ -68,12 +69,15 @@ for (const role of ['admin', 'support', 'billing'] as const) {
       for (const route of ROUTES) {
         for (const width of WIDTHS) {
           await page.setViewportSize({ width, height: 900 });
+          const finishProbe = beginRelinkProbe(page, { role: `platform-${role}`, route, viewport: width });
           const response = await page.goto(route);
           await page
             .locator('[data-testid="context-title"]')
             .first()
             .waitFor({ state: 'visible', timeout: 15_000 })
             .catch(() => undefined);
+          const ready = await page.locator('[data-testid="context-title"]').first().isVisible();
+          finishProbe(ready, response?.status() ?? null);
           if (response && response.status() >= 400) {
             seen[route] = [`status ${response.status()}`];
             continue;
