@@ -39,3 +39,32 @@ describe('FeatureMenu', () => {
     expect(links.filter((l) => l.getAttribute('aria-current') === 'page').map((l) => l.textContent)).toEqual(['My Surveys']);
   });
 });
+
+describe('FeatureMenu with server-built menus (Loyalty, Community)', () => {
+  const menus = [
+    { id: 'loyalty', root: '/dashboard/loyalty', label: 'Loyalty sections', entries: [{ href: '/dashboard/loyalty', label: 'Accounts' }, { href: '/dashboard/loyalty/redeem', label: 'Redeem' }] },
+    { id: 'community', root: '/dashboard/community', label: 'Community sections', entries: [] },
+  ];
+  const withMenus = (authorized: string[]) => render(<NextIntlClientProvider locale="en" messages={messages}><FeatureMenu authorizedHrefs={authorized} menus={menus} /></NextIntlClientProvider>);
+
+  it('shows only the entries the server supplied, with the current one marked', () => {
+    path = '/dashboard/loyalty/redeem';
+    withMenus(['/dashboard/loyalty']);
+    const button = screen.getByTestId('feature-menu-button');
+    expect(button.getAttribute('aria-label')).toBe('Loyalty sections');
+    fireEvent.click(button);
+    expect(screen.getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/dashboard/loyalty', '/dashboard/loyalty/redeem']);
+    expect(screen.getAllByRole('link').filter((l) => l.getAttribute('aria-current') === 'page').map((l) => l.textContent)).toEqual(['Redeem']);
+  });
+
+  it('is absent when the feature root is not authorized or the server supplied no entries', () => {
+    path = '/dashboard/loyalty/redeem';
+    const a = withMenus(['/dashboard/surveys']);
+    expect(a.container.querySelector('[data-testid="feature-menu-button"]')).toBeNull();
+    a.unmount();
+    path = '/dashboard/community/posts';
+    const b = withMenus(['/dashboard/community']);
+    expect(b.container.querySelector('[data-testid="feature-menu-button"]')).toBeNull();
+  });
+});
+

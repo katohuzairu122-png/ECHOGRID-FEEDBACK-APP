@@ -51,6 +51,8 @@ test('1. the business owner writes a post and submits it for review (direct publ
   await collapseBadge(page);
   await page.getByRole('button', { name: 'New post' }).first().click();
   await page.getByLabel('Post text').fill(BODY);
+  await page.getByTestId('post-next').click(); // GUIDED-UX-01F: write, preview, then submit
+  await page.getByTestId('post-next').click();
   await page.getByRole('button', { name: 'Save and submit for review' }).click();
   await expect(page.getByText('Awaiting review').first()).toBeVisible({ timeout: 15000 });
   handle = sql(`select p.handle from network_posts p where p.business_id='${seed.bizA.businessId}' order by created_at desc limit 1`);

@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { settleApiBudget } from './api-budget';
 import authEn from '../messages/en/auth.json';
 import dashboardEn from '../messages/en/dashboard.json';
+import loyaltyEn from '../messages/en/loyalty.json';
 
 /**
  * GUIDED-UX-01B and 01G in a REAL browser against the W4 local stack (disposable database, synthetic owner): the feature-local menu icon
@@ -53,6 +54,20 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     await menu.getByRole('link', { name: nav.templates, exact: true }).click();
     await expect(page).toHaveURL(/\/dashboard\/surveys\/templates/);
     await expect(page.getByTestId('feature-menu')).toHaveCount(0);
+    expect(await noOverflow(page)).toBe(true);
+  });
+
+  await test.step('Loyalty and Community get their own feature menu with the sections those features already show', async () => {
+    await page.goto('/dashboard/loyalty/programme');
+    await page.getByTestId('feature-menu-button').click();
+    const loyaltyMenu = page.getByTestId('feature-menu');
+    await expect(loyaltyMenu.getByRole('link', { name: loyaltyEn.staff.subnav.programme, exact: true })).toHaveAttribute('aria-current', 'page');
+    await expect(loyaltyMenu.getByRole('link', { name: loyaltyEn.staff.subnav.rewards, exact: true })).toBeVisible();
+    await loyaltyMenu.getByRole('link', { name: loyaltyEn.staff.subnav.rewards, exact: true }).click();
+    await expect(page).toHaveURL(/\/dashboard\/loyalty\/rewards/);
+    await page.goto('/dashboard/community/posts');
+    await page.getByTestId('feature-menu-button').click();
+    await expect(page.getByTestId('feature-menu').getByRole('link')).toHaveCount(5);
     expect(await noOverflow(page)).toBe(true);
   });
 

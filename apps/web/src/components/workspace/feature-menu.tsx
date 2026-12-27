@@ -12,23 +12,32 @@ import { featureMenuFor } from '@/lib/feature-menus';
  * destinations as a sheet. It lists only the feature's sections, never a second site map, and only when the feature root is in the caller's
  * permission-filtered navigation. Below 1024 px only; wider screens keep the section tabs on the page.
  */
-export function FeatureMenu({ authorizedHrefs }: { authorizedHrefs: readonly string[] }) {
+/** A feature menu whose already permission-filtered, already translated destinations are computed on the server (Loyalty, Community). */
+export interface ServerFeatureMenu { id: string; root: string; label: string; entries: readonly { href: string; label: string }[] }
+
+export function FeatureMenu({ authorizedHrefs, menus = [] }: { authorizedHrefs: readonly string[]; menus?: readonly ServerFeatureMenu[] }) {
   const pathname = usePathname() ?? '';
-  const def = featureMenuFor(pathname, authorizedHrefs);
+  const server = menus.find((m) => (pathname === m.root || pathname.startsWith(`${m.root}/`)) && authorizedHrefs.includes(m.root) && m.entries.length > 0);
+  const def = server ? null : featureMenuFor(pathname, authorizedHrefs);
   const [open, setOpen] = useState(false);
   const tn = useTranslations('dashboard.surveys.nav');
   const tf = useTranslations('loyalty.surveyFormats.nav');
   const tc = useTranslations('common.actions');
   useEffect(() => { setOpen(false); }, [pathname]);
-  if (!def) return null;
+  if (!def && !server) return null;
   const label = (source: string, key: string) => (source === 'surveyFormatsNav' ? tf(key as 'create' | 'insights') : tn(key as 'overview'));
-  const current = def.entries.reduce<string | null>((best, e) => (pathname === e.href || (e.href !== def.root && pathname.startsWith(`${e.href}/`)) ? (best && best.length > e.href.length ? best : e.href) : best), null);
+  const menuLabel = server ? server.label : tn('label');
+  const root = server ? server.root : (def?.root ?? '');
+  const rows: readonly { href: string; text: string }[] = server
+    ? server.entries.map((e) => ({ href: e.href, text: e.label }))
+    : (def?.entries ?? []).map((e) => ({ href: e.href, text: label(e.source, e.key) }));
+  const current = rows.reduce<string | null>((best, e) => (pathname === e.href || (e.href !== root && pathname.startsWith(`${e.href}/`)) ? (best && best.length > e.href.length ? best : e.href) : best), null);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={tn('label')}
+        aria-label={menuLabel}
         aria-haspopup="dialog"
         aria-expanded={open}
         data-testid="feature-menu-button"
@@ -40,17 +49,17 @@ export function FeatureMenu({ authorizedHrefs }: { authorizedHrefs: readonly str
         data-testid="feature-menu"
         className="max-sm:bottom-0 max-sm:left-0 max-sm:top-auto max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none"
       >
-        <DialogTitle>{tn('label')}</DialogTitle>
-        <nav aria-label={tn('label')} className="mt-3">
+        <DialogTitle>{menuLabel}</DialogTitle>
+        <nav aria-label={menuLabel} className="mt-3">
           <ul className="flex flex-col">
-            {def.entries.map((e) => (
+            {rows.map((e) => (
               <li key={e.href}>
                 <Link
                   href={e.href}
                   aria-current={current === e.href ? 'page' : undefined}
                   className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-neutral-100 aria-[current=page]:bg-neutral-100 focus-visible:outline-2"
                 >
-                  {label(e.source, e.key)}
+                  {e.text}
                 </Link>
               </li>
             ))}
