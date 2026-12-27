@@ -3639,7 +3639,8 @@
         "reward": "Gantimpala",
         "costs": "Gastos",
         "preview": "Paunang tingin",
-        "activate": "I-activate"
+        "activate": "I-activate",
+        "identity": "Pagkakakilanlan"
       },
       "rewardName": "Pangalan ng gantimpala",
       "rewardDescription": "Ano ang matatanggap ng customer (opsyonal)",
@@ -3659,6 +3660,79 @@
       "entry": {
         "body": "Bago sa loyalty? Magbigay ng 1 puntos kada yunit ng pera at gantimpalaan ang mga customer sa 100 puntos. Mababago mo ang bawat halaga bago mag-activate.",
         "cta": "Simulan ang may-gabay na setup"
+      },
+      "identity": {
+        "title": "I-customize ang pagkakakilanlan ng iyong loyalty",
+        "business": "Pangalan ng negosyo",
+        "name": "Pangalan ng programa",
+        "defaultSuffix": "Mga gantimpala",
+        "logo": "Logo ng negosyo",
+        "logoHint": "Opsyonal. PNG, JPEG o WebP. Kung walang logo, neutral na icon ng tindahan ang ipapakita.",
+        "logoReady": "Naidagdag ang logo.",
+        "logoUploading": "Ina-upload…",
+        "logoRestore": "Alisin ang logo",
+        "logoErrors": {
+          "unavailable": "Hindi pa available ang pag-upload ng logo.",
+          "invalid": "Hindi magagamit ang larawang ito. Pumili ng PNG, JPEG o WebP.",
+          "tooLarge": "Masyadong malaki ang larawang ito. Ang limitasyon ay 1 MB."
+        },
+        "palette": "Mga kulay ng negosyo",
+        "colour": {
+          "brown": "Kayumanggi",
+          "navy": "Asul na navy",
+          "green": "Berde",
+          "red": "Pula",
+          "purple": "Lila",
+          "black": "Itim",
+          "teal": "Berdeng-asul"
+        },
+        "custom": {
+          "backgroundColor": "Pangunahing kulay",
+          "textColor": "Kulay ng teksto",
+          "accentColor": "Kulay ng diin"
+        },
+        "contrast": "Mahirap basahin ang mga kulay na ito nang magkasama. Pumili ng mas madilim na pangunahing kulay o mas maliwanag na teksto.",
+        "card": {
+          "eyebrow": "Pagiging miyembro sa loyalty",
+          "balance": "Balanse ng iyong puntos",
+          "points": "{count} puntos",
+          "remaining": "{count} pang puntos para ma-unlock ang gantimpala",
+          "member": "Kard ng miyembro",
+          "poweredBy": "Pinapagana ng Tentaship",
+          "sample": "Halimbawang preview: sample lang ang mga puntos."
+        }
+      }
+    },
+    "families": {
+      "title": "Piliin ang iyong programme",
+      "recommended": "Inirerekomendang default",
+      "unavailable": "Hindi pa available",
+      "customize": {
+        "title": "I-customize ang iyong programme?",
+        "intro": "Itakda ngayon ang mga patakaran sa pagkita ng puntos at mga gantimpala, o panatilihin ang mga available na default at suriin ang iyong programme.",
+        "now": "I-customize ngayon",
+        "preview": "Magpatuloy sa preview",
+        "later": "I-save at ipagpatuloy mamaya"
+      },
+      "name": {
+        "frequency": "Dalas",
+        "points": "Puntos",
+        "tiered": "May antas",
+        "cashback": "Balik-pera",
+        "subscription": "Suskrisyon",
+        "referral": "Rekomendasyon",
+        "achievement": "Tagumpay",
+        "coalition": "Koalisyon"
+      },
+      "example": {
+        "frequency": "Bumili ng 5 kape, libre ang 1.",
+        "points": "Gumastos ng 10, kumita ng 10 puntos; 100 puntos ang magbubukas ng gantimpala.",
+        "tiered": "Bronze, Silver, Gold: mas malaking gastos, mas magandang benepisyo.",
+        "cashback": "Gumastos ng 20, makabalik ng 1 bilang store credit.",
+        "subscription": "Magbayad buwan-buwan, makakuha ng benepisyo ng miyembro.",
+        "referral": "Mag-imbita ng 2 kaibigan, makakuha ng kupon.",
+        "achievement": "Tapusin ang hamon, makakuha ng gantimpala.",
+        "coalition": "Kumita rito, i-redeem sa katuwang na negosyo."
       }
     }
   },

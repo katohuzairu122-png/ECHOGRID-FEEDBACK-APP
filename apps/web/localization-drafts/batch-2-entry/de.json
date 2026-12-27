@@ -3639,7 +3639,8 @@
         "reward": "Prämie",
         "costs": "Kosten",
         "preview": "Vorschau",
-        "activate": "Aktivieren"
+        "activate": "Aktivieren",
+        "identity": "Identität"
       },
       "rewardName": "Name der Prämie",
       "rewardDescription": "Was der Kunde erhält (optional)",
@@ -3659,6 +3660,79 @@
       "entry": {
         "body": "Neu bei Treueprogrammen? Sammeln Sie 1 Punkt pro Währungseinheit und belohnen Sie Kunden ab 100 Punkten. Jeden Wert können Sie vor der Aktivierung ändern.",
         "cta": "Geführte Einrichtung starten"
+      },
+      "identity": {
+        "title": "Identität Ihres Treueprogramms anpassen",
+        "business": "Name des Unternehmens",
+        "name": "Programmname",
+        "defaultSuffix": "Prämien",
+        "logo": "Firmenlogo",
+        "logoHint": "Optional. PNG, JPEG oder WebP. Ohne Logo zeigt die Karte ein neutrales Shop-Symbol.",
+        "logoReady": "Logo hinzugefügt.",
+        "logoUploading": "Wird hochgeladen…",
+        "logoRestore": "Logo entfernen",
+        "logoErrors": {
+          "unavailable": "Der Logo-Upload ist noch nicht verfügbar.",
+          "invalid": "Dieses Bild kann nicht verwendet werden. Wählen Sie ein PNG-, JPEG- oder WebP-Bild.",
+          "tooLarge": "Dieses Bild ist zu groß. Das Limit beträgt 1 MB."
+        },
+        "palette": "Firmenfarben",
+        "colour": {
+          "brown": "Braun",
+          "navy": "Marineblau",
+          "green": "Grün",
+          "red": "Rot",
+          "purple": "Violett",
+          "black": "Schwarz",
+          "teal": "Petrol"
+        },
+        "custom": {
+          "backgroundColor": "Hauptfarbe",
+          "textColor": "Textfarbe",
+          "accentColor": "Akzentfarbe"
+        },
+        "contrast": "Diese Farben sind zusammen schlecht lesbar. Wählen Sie eine dunklere Hauptfarbe oder eine hellere Textfarbe.",
+        "card": {
+          "eyebrow": "Treuemitgliedschaft",
+          "balance": "Ihr Punktestand",
+          "points": "{count} Punkte",
+          "remaining": "Noch {count} Punkte bis zur Prämie",
+          "member": "Mitgliedskarte",
+          "poweredBy": "Unterstützt von Tentaship",
+          "sample": "Beispielvorschau: Die angezeigten Punkte sind ein Muster."
+        }
+      }
+    },
+    "families": {
+      "title": "Wählen Sie Ihr Programm",
+      "recommended": "Empfohlene Standardauswahl",
+      "unavailable": "Noch nicht verfügbar",
+      "customize": {
+        "title": "Programm anpassen?",
+        "intro": "Legen Sie jetzt Ihre Sammelregeln und Prämien fest oder behalten Sie die Standardwerte und prüfen Sie Ihr Programm.",
+        "now": "Jetzt anpassen",
+        "preview": "Weiter zur Vorschau",
+        "later": "Speichern und später fortfahren"
+      },
+      "name": {
+        "frequency": "Häufigkeit",
+        "points": "Punkte",
+        "tiered": "Stufen",
+        "cashback": "Geld zurück",
+        "subscription": "Abonnement",
+        "referral": "Empfehlung",
+        "achievement": "Erfolge",
+        "coalition": "Allianz"
+      },
+      "example": {
+        "frequency": "Kaufen Sie 5 Kaffees, 1 gratis.",
+        "points": "10 ausgeben, 10 Punkte sammeln; 100 Punkte schalten eine Prämie frei.",
+        "tiered": "Bronze, Silber, Gold: mehr Umsatz, bessere Vorteile.",
+        "cashback": "20 ausgeben, 1 als Guthaben im Geschäft erhalten.",
+        "subscription": "Monatlich zahlen, Mitgliedervorteile erhalten.",
+        "referral": "2 Freunde einladen, einen Gutschein verdienen.",
+        "achievement": "Eine Herausforderung abschließen, eine Prämie verdienen.",
+        "coalition": "Hier sammeln, bei einem Partnerunternehmen einlösen."
       }
     }
   },

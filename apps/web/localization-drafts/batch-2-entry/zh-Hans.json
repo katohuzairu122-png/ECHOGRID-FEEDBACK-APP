@@ -3639,7 +3639,8 @@
         "reward": "奖励",
         "costs": "成本",
         "preview": "预览",
-        "activate": "启用"
+        "activate": "启用",
+        "identity": "标识"
       },
       "rewardName": "奖励名称",
       "rewardDescription": "顾客获得的内容（可选）",
@@ -3659,6 +3660,79 @@
       "entry": {
         "body": "刚接触会员计划？每消费一个货币单位获得 1 积分，满 100 积分即可兑换奖励。启用前可修改每一项数值。",
         "cta": "开始引导式设置"
+      },
+      "identity": {
+        "title": "自定义您的忠诚度标识",
+        "business": "商家名称",
+        "name": "计划名称",
+        "defaultSuffix": "奖励",
+        "logo": "商家徽标",
+        "logoHint": "可选。PNG、JPEG 或 WebP。没有徽标时，卡片显示中性店铺图标。",
+        "logoReady": "已添加徽标。",
+        "logoUploading": "正在上传…",
+        "logoRestore": "移除徽标",
+        "logoErrors": {
+          "unavailable": "徽标上传暂不可用。",
+          "invalid": "无法使用此图片。请选择 PNG、JPEG 或 WebP 图片。",
+          "tooLarge": "此图片过大。上限为 1 MB。"
+        },
+        "palette": "商家颜色",
+        "colour": {
+          "brown": "棕色",
+          "navy": "藏青色",
+          "green": "绿色",
+          "red": "红色",
+          "purple": "紫色",
+          "black": "黑色",
+          "teal": "青绿色"
+        },
+        "custom": {
+          "backgroundColor": "主色",
+          "textColor": "文字颜色",
+          "accentColor": "强调色"
+        },
+        "contrast": "这些颜色搭配难以阅读。请选择更深的主色或更浅的文字颜色。",
+        "card": {
+          "eyebrow": "忠诚度会员",
+          "balance": "您的积分余额",
+          "points": "{count} 积分",
+          "remaining": "再获得 {count} 积分即可解锁奖励",
+          "member": "会员卡",
+          "poweredBy": "由 Tentaship 提供支持",
+          "sample": "示例预览：显示的积分仅为样本。"
+        }
+      }
+    },
+    "families": {
+      "title": "选择您的计划",
+      "recommended": "推荐默认",
+      "unavailable": "暂不可用",
+      "customize": {
+        "title": "要自定义您的计划吗？",
+        "intro": "现在设置积分规则和奖励，或保留可用的默认值并查看您的计划。",
+        "now": "立即自定义",
+        "preview": "继续预览",
+        "later": "保存并稍后继续"
+      },
+      "name": {
+        "frequency": "频次",
+        "points": "积分",
+        "tiered": "等级",
+        "cashback": "返现",
+        "subscription": "订阅",
+        "referral": "推荐",
+        "achievement": "成就",
+        "coalition": "联盟"
+      },
+      "example": {
+        "frequency": "买 5 杯咖啡，送 1 杯。",
+        "points": "消费 10，获得 10 积分；100 积分可解锁奖励。",
+        "tiered": "青铜、白银、黄金：消费越多，权益越好。",
+        "cashback": "消费 20，返还 1 作为店内抵用金。",
+        "subscription": "按月付费，享受会员权益。",
+        "referral": "邀请 2 位朋友，赢得优惠券。",
+        "achievement": "完成挑战，赢得奖励。",
+        "coalition": "在这里赚取，在合作商家兑换。"
       }
     }
   },

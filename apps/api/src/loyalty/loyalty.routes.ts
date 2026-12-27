@@ -828,13 +828,14 @@ const starterSetupBodySchema = starterSetupSchema.extend({ programmeId: z.uuid()
 loyaltyRoutes.post('/starter', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
   const body = await parseJsonBody(c.req.raw, starterSetupBodySchema);
   return withDb(c, async (db) => {
-    const result = await new StarterLoyaltyService(db, (id) => moneyScaleFor(db, id)).save(c.get('businessId'), c.get('userId'), body);
+    const result = await new StarterLoyaltyService(db, (id) => moneyScaleFor(db, id), isCardDesignsEnabled(c.env)).save(c.get('businessId'), c.get('userId'), body);
     c.set('auditMetadata', {
       action: result.status === 'active' ? 'loyalty.starter_activated' : 'loyalty.starter_saved',
       entityType: 'loyalty_program',
       entityId: result.programmeId,
       details: {
         rewardId: result.rewardId, pointsPerCurrencyUnit: body.pointsPerCurrencyUnit, pointsPerCheckin: body.pointsPerCheckin, rewardThresholdPoints: body.reward.pointsCost,
+        identity: result.identity, step: body.step ?? 'earning',
         ...(body.estimatedRewardCost !== undefined ? { estimatedRewardCost: body.estimatedRewardCost } : {}),
         ...(result.status === 'active' ? { costAcceptance: STARTER_COST_ACCEPTANCE_VERSION } : {}),
       },
@@ -842,6 +843,10 @@ loyaltyRoutes.post('/starter', requirePermission('rewards:manage'), requireBusin
     return ok(c, result, 201);
   });
 });
+
+// D12-MASTER-R01: the open (unfinished) Starter set-up of this business, to resume at the exact stage. Same permission as saving it; nothing else is exposed.
+loyaltyRoutes.get('/starter/draft', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) =>
+  withDb(c, async (db) => ok(c, await new StarterLoyaltyService(db, (id) => moneyScaleFor(db, id)).openDraft(c.get('businessId')))));
 
 loyaltyRoutes.get('/programmes/:id', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
   const id = programmeIdParam.parse(c.req.param('id'));

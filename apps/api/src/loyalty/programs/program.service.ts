@@ -1,6 +1,7 @@
 import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import {
   allowedRewardTypes,
+  STARTER_COST_ACCEPTANCE_VERSION,
   isProgramAvailable,
   programRegistry,
   programRewardIds,
@@ -9,7 +10,7 @@ import {
   type LoyaltyProgramType,
   type ProgramConfigIssue,
 } from '@echo-grid-feedback/shared-types';
-import type { Database } from '../../db/client';
+import type { Database, Db } from '../../db/client';
 import {
   businesses,
   loyaltyProgramEvents,
@@ -17,6 +18,7 @@ import {
   loyaltyProgramSetup,
   loyaltyProgramVersions,
   loyaltyPrograms,
+  loyaltyStarterDrafts,
   roles,
   userBusinessRoles,
 } from '../../db/schema';
@@ -67,7 +69,7 @@ export async function resolveActiveProgramme(db: Executor, businessId: string): 
 }
 
 export class LoyaltyProgramService {
-  constructor(private readonly db: Database) {}
+  constructor(private readonly db: Db) {}
 
   /** The eight programme cards: availability comes from the canonical registry, never from the client. */
   registry() {
@@ -184,7 +186,7 @@ export class LoyaltyProgramService {
    * Owner may do this. Balances, ledger rows, rewards, tiers and the previous programme's history are untouched; the previous programme's
    * progress is frozen, never converted. If anything fails the whole transaction rolls back and the previous programme stays active.
    */
-  async activate(businessId: string, actorUserId: string, programId: string): Promise<{ activated: ProgrammeView; previous: LoyaltyProgramRow | null }> {
+  async activate(businessId: string, actorUserId: string, programId: string, options: { starterCostAcceptance?: typeof STARTER_COST_ACCEPTANCE_VERSION } = {}): Promise<{ activated: ProgrammeView; previous: LoyaltyProgramRow | null }> {
     return this.db.transaction(async (tx) => {
       await this.lockBusiness(tx, businessId);
       await this.requireOwner(tx, actorUserId, businessId);
@@ -195,6 +197,14 @@ export class LoyaltyProgramService {
       if (!isProgramAvailable(target.type)) {
         throw new AppError('This programme is not available for activation.', 422, 'PROGRAM_UNAVAILABLE');
       }
+      // A paired Starter must pass the Starter endpoint's cost-acceptance gate
+      // on its FIRST activation. A previously completed setup can use normal
+      // programme lifecycle operations. The option is internal, never a route input.
+      const [starterDraft] = await tx.select({ completedAt: loyaltyStarterDrafts.completedAt })
+        .from(loyaltyStarterDrafts).where(and(eq(loyaltyStarterDrafts.businessId, businessId), eq(loyaltyStarterDrafts.programId, target.id))).limit(1);
+      const acceptingStarter = options.starterCostAcceptance === STARTER_COST_ACCEPTANCE_VERSION;
+      if (acceptingStarter && (!starterDraft || starterDraft.completedAt)) throw new AppError('No open Starter draft is bound to this programme.', 409, 'STARTER_DRAFT_PAIR_REQUIRED');
+      if (starterDraft && !starterDraft.completedAt && !acceptingStarter) throw new AppError('Accept the cost terms on the Starter Loyalty screen.', 422, 'STARTER_COST_ACCEPTANCE_REQUIRED');
       const config = await this.currentConfig(tx, target);
       await this.requireValidReferences(tx, businessId, target.type, this.requireValidConfig(target.type, config, await this.currencyOf(tx, businessId)));
 
@@ -205,6 +215,7 @@ export class LoyaltyProgramService {
         .where(and(eq(loyaltyPrograms.businessId, businessId), eq(loyaltyPrograms.status, 'active')))
         .for('update');
       let previous: LoyaltyProgramRow | null = null;
+      if (current && acceptingStarter) throw new AppError('Another loyalty programme is already active. Use the programme screen to switch.', 409, 'STARTER_PROGRAMME_ALREADY_ACTIVE');
       if (current) {
         const [paused] = await tx
           .update(loyaltyPrograms)
@@ -229,7 +240,7 @@ export class LoyaltyProgramService {
         toStatus: 'active',
         version: activated.currentVersion,
         actorUserId,
-        metadata: previous ? { replaced: previous.id } : {},
+        metadata: { ...(previous ? { replaced: previous.id } : {}), ...(acceptingStarter ? { starterCostAcceptance: STARTER_COST_ACCEPTANCE_VERSION } : {}) },
       });
       await tx
         .insert(loyaltyProgramSetup)

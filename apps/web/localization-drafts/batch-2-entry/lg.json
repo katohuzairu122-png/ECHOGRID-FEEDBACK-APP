@@ -3639,7 +3639,8 @@
         "reward": "Ekirabo",
         "costs": "Ensimbi",
         "preview": "Okulaba nga tonnakola",
-        "activate": "Tandika"
+        "activate": "Tandika",
+        "identity": "Endagamuntu"
       },
       "rewardName": "Erinnya ly’ekirabo",
       "rewardDescription": "Kye afuna kasitoma (si kya mukisa)",
@@ -3659,6 +3660,79 @@
       "entry": {
         "body": "Oli mupya mu bwesigwa? Wa akabonero 1 ku buli kimu eky’ensimbi, owe bakasitoma ekirabo ku bubonero 100. Osobola okukyusa buli muwendo nga tonnatandika.",
         "cta": "Tandika okuteekawo n’obulagirizi"
+      },
+      "identity": {
+        "title": "Teekawo endagamuntu y'enteekateeka yo ey'obwesigwa",
+        "business": "Erinnya ly'ekitongole",
+        "name": "Erinnya ly'enteekateeka",
+        "defaultSuffix": "Ebirabo",
+        "logo": "Akabonero k'ekitongole",
+        "logoHint": "Si kya buwaze. PNG, JPEG oba WebP. Bw'otaba na kabonero, kaadi eraga akabonero k'edduuka akatalina ludda.",
+        "logoReady": "Akabonero kateekeddwawo.",
+        "logoUploading": "Kiriko kitikkibwa…",
+        "logoRestore": "Ggyawo akabonero",
+        "logoErrors": {
+          "unavailable": "Okuteekako akabonero tekunnaba kubaawo.",
+          "invalid": "Ekifaananyi kino tekisobola kukozesebwa. Londa ekifaananyi kya PNG, JPEG oba WebP.",
+          "tooLarge": "Ekifaananyi kino kinene nnyo. Ekkomo ye 1 MB."
+        },
+        "palette": "Langi z'ekitongole",
+        "colour": {
+          "brown": "Kitaka",
+          "navy": "Bbulu ogwa kiddugavu",
+          "green": "Kmajja",
+          "red": "Kimyufu",
+          "purple": "Kyenvu ekimyufu",
+          "black": "Kiddugavu",
+          "teal": "Bbulu ow'akamyufu"
+        },
+        "custom": {
+          "backgroundColor": "Langi enkulu",
+          "textColor": "Langi y'ebiwandiiko",
+          "accentColor": "Langi ey'okussaako essira"
+        },
+        "contrast": "Langi zino zizibu okusoma wamu. Londa langi enkulu enzirugavu oba y'ebiwandiiko ennyonjo.",
+        "card": {
+          "eyebrow": "Obwa memba obw'obwesigwa",
+          "balance": "Omuwendo gw'obubonero bwo",
+          "points": "Obubonero {count}",
+          "remaining": "Obubonero {count} obulala okuggulawo ekirabo kyo",
+          "member": "Kaadi ya memba",
+          "poweredBy": "Kiweebwa Tentaship",
+          "sample": "Ekyokulabirako: obubonero obulagiddwa bwa kyakulabirako."
+        }
+      }
+    },
+    "families": {
+      "title": "Londa enteekateeka yo",
+      "recommended": "Ekirondeddwa",
+      "unavailable": "Tekinnaba kubaawo",
+      "customize": {
+        "title": "Okukyusa enteekateeka yo?",
+        "intro": "Teekawo kati amateeka g’okufuna n’ebirabo, oba kuuma by’olina ogwe enteekateeka yo.",
+        "now": "Kyusa kati",
+        "preview": "Weyongereyo okulaba",
+        "later": "Tereka ofunzenga oluvannyuma"
+      },
+      "name": {
+        "frequency": "Emirundi",
+        "points": "Obubonero",
+        "tiered": "Emitendera",
+        "cashback": "Ssente okuddizibwa",
+        "subscription": "Okwewandiisa",
+        "referral": "Okuleeta abalala",
+        "achievement": "Ebituukiddwaako",
+        "coalition": "Omukago"
+      },
+      "example": {
+        "frequency": "Gula ebikopo bya kaawa 5, ofune 1 ku bwereere.",
+        "points": "Kozesa 10, ofune obubonero 10; obubonero 100 bukkula ekirabo.",
+        "tiered": "Bronze, Silver, Gold: ensaasaanya nnyingi, emigaso mirungi.",
+        "cashback": "Kozesa 20, oddizibwe 1 nga kiredit y’edduuka.",
+        "subscription": "Sasula buli mwezi, ofune emigaso gy’omuny’ekibiina.",
+        "referral": "Yita mikwano 2, ofune kapuni.",
+        "achievement": "Tuukiriza okusoomoozebwa, ofune ekirabo.",
+        "coalition": "Funira wano, kozesa ku bizinensi omukwano."
       }
     }
   },

@@ -3639,7 +3639,8 @@
         "reward": "Reward",
         "costs": "Costs",
         "preview": "Preview",
-        "activate": "Activate"
+        "activate": "Activate",
+        "identity": "Identity"
       },
       "rewardName": "Reward name",
       "rewardDescription": "What the customer receives (optional)",
@@ -3659,6 +3660,79 @@
       "entry": {
         "body": "New to loyalty? Earn 1 point per currency unit, then reward customers at 100 points. Every value is yours to change before you activate.",
         "cta": "Start guided setup"
+      },
+      "identity": {
+        "title": "Customize your loyalty identity",
+        "business": "Business name",
+        "name": "Programme name",
+        "defaultSuffix": "Rewards",
+        "logo": "Business logo",
+        "logoHint": "Optional. PNG, JPEG or WebP. Without a logo the card shows a neutral store mark.",
+        "logoReady": "Logo added.",
+        "logoUploading": "Uploading…",
+        "logoRestore": "Remove logo",
+        "logoErrors": {
+          "unavailable": "Logo upload is not available yet.",
+          "invalid": "This image cannot be used. Choose a PNG, JPEG or WebP image.",
+          "tooLarge": "This image is too large. The limit is 1 MB."
+        },
+        "palette": "Business colours",
+        "colour": {
+          "brown": "Brown",
+          "navy": "Navy",
+          "green": "Green",
+          "red": "Red",
+          "purple": "Purple",
+          "black": "Black",
+          "teal": "Teal"
+        },
+        "custom": {
+          "backgroundColor": "Main colour",
+          "textColor": "Text colour",
+          "accentColor": "Accent colour"
+        },
+        "contrast": "These colours are hard to read together. Choose a darker main colour or a lighter text colour.",
+        "card": {
+          "eyebrow": "Loyalty membership",
+          "balance": "Your points balance",
+          "points": "{count} points",
+          "remaining": "{count} more points to unlock your reward",
+          "member": "Member card",
+          "poweredBy": "Powered by Tentaship",
+          "sample": "Example preview: the points shown are a sample."
+        }
+      }
+    },
+    "families": {
+      "title": "Choose your programme",
+      "recommended": "Recommended default",
+      "unavailable": "Not available yet",
+      "customize": {
+        "title": "Customize your programme?",
+        "intro": "Set your earning rules and rewards now, or keep the available defaults and review your programme.",
+        "now": "Customize now",
+        "preview": "Continue to preview",
+        "later": "Save and continue later"
+      },
+      "name": {
+        "frequency": "Frequency",
+        "points": "Points",
+        "tiered": "Tiered",
+        "cashback": "Cashback",
+        "subscription": "Subscription",
+        "referral": "Referral",
+        "achievement": "Achievement",
+        "coalition": "Coalition"
+      },
+      "example": {
+        "frequency": "Buy 5 coffees, get 1 free.",
+        "points": "Spend 10, earn 10 points; 100 points unlock a reward.",
+        "tiered": "Bronze, Silver, Gold: more spending, better benefits.",
+        "cashback": "Spend 20, get 1 back as store credit.",
+        "subscription": "Pay monthly, get member benefits.",
+        "referral": "Invite 2 friends, earn a coupon.",
+        "achievement": "Complete a challenge, earn a reward.",
+        "coalition": "Earn here, redeem at a partner business."
       }
     }
   },
