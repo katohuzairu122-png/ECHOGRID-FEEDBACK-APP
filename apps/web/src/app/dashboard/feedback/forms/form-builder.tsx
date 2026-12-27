@@ -6,10 +6,13 @@ import {
   createFeedbackFormSchema,
   feedbackQuestionTypeSchema,
   type CreateFeedbackFormInput,
+  type FeedbackFormDraftInput,
 } from '@echo-grid-feedback/shared-types';
 import {
   createFeedbackFormAction,
   createFeedbackFormVersionAction,
+  discardFeedbackFormDraftAction,
+  saveFeedbackFormDraftAction,
 } from '@/lib/actions/feedback-forms';
 import { Button, Input, Select } from '@/components/ui';
 
@@ -20,13 +23,16 @@ interface FormBuilderProps {
   formId?: string;
   initialName?: string;
   initialQuestions?: Question[];
+  /** GUIDED-UX-01E: the caller's saved server draft of a NEW form (ignored when editing an existing form). */
+  initialDraft?: FeedbackFormDraftInput;
 }
 
-export function FormBuilder({ formId, initialName = '', initialQuestions }: FormBuilderProps = {}) {
+export function FormBuilder({ formId, initialName = '', initialQuestions, initialDraft }: FormBuilderProps = {}) {
+  const draft = formId ? undefined : initialDraft;
   const t = useTranslations('feedback.formBuilder');
-  const [name, setName] = useState(initialName);
+  const [name, setName] = useState(draft?.name ?? initialName);
   const [questions, setQuestions] = useState<DraftQuestion[]>(() =>
-    (initialQuestions ?? [{ key: 'experience', label: '', type: 'textarea', required: true }]).map(
+    (draft?.questions.length ? draft.questions : (initialQuestions ?? [{ key: 'experience', label: '', type: 'textarea', required: true }])).map(
       (question, rowId) => ({
         ...question,
         rowId,
@@ -38,6 +44,9 @@ export function FormBuilder({ formId, initialName = '', initialQuestions }: Form
   const [pending, startTransition] = useTransition();
   const [invalid, setInvalid] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
+  const [draftSaved, setDraftSaved] = useState(false);
+  const tb = useTranslations('dashboard.surveys.builder');
+  const tp = useTranslations('dashboard.publicProfile');
   const tc = useTranslations('common');
 
   function update(rowId: number, patch: Partial<DraftQuestion>) {
@@ -56,6 +65,26 @@ export function FormBuilder({ formId, initialName = '', initialQuestions }: Form
         ...all,
         { rowId, key: `question_${suffix}`, label: '', type: 'text', required: false },
       ];
+    });
+  }
+
+  function toDraft(): FeedbackFormDraftInput {
+    return {
+      name,
+      questions: questions.map(({ rowId: _rowId, optionsText, ...question }) => ({
+        ...question,
+        ...(optionsText !== undefined ? { options: optionsText.split(',').map((value) => value.trim()).filter(Boolean) } : {}),
+      })),
+    };
+  }
+
+  /** Saves what is typed so far on the server (never a published form); a failure keeps the editor as it is and says so. */
+  function saveDraft() {
+    if (pending) return;
+    startTransition(async () => {
+      setSaveFailed(false); setDraftSaved(false);
+      const outcome = await saveFeedbackFormDraftAction(toDraft());
+      if (outcome.ok) setDraftSaved(true); else setSaveFailed(true);
     });
   }
 
@@ -85,6 +114,8 @@ export function FormBuilder({ formId, initialName = '', initialQuestions }: Form
       // HFR-12B: a rejected or failed publish keeps everything the owner typed and says so; only a SAVED new form resets the whole editor (name and questions together).
       if (!outcome.ok) { setInvalid(outcome.reason === 'invalid'); setSaveFailed(outcome.reason !== 'invalid'); return; }
       if (!formId) {
+        await discardFeedbackFormDraftAction(); // the published form replaces the work-in-progress copy
+        setDraftSaved(false);
         setName('');
         nextRowId.current = 1;
         setQuestions([{ key: 'experience', label: '', type: 'textarea', required: true, rowId: 0 }]);
@@ -191,6 +222,7 @@ export function FormBuilder({ formId, initialName = '', initialQuestions }: Form
           {t('invalid')}
         </p>
       )}
+      {draftSaved && <p role="status" className="text-sm text-neutral-700">{tp('savedDraft')}</p>}
       {saveFailed && (
         <p role="alert" className="text-sm text-danger">
           {tc('status.error')}
@@ -205,6 +237,7 @@ export function FormBuilder({ formId, initialName = '', initialQuestions }: Form
         >
           {t('add')}
         </Button>
+        {!formId && <Button type="button" variant="outline" onClick={saveDraft} disabled={pending} data-testid="feedback-form-save-draft">{tb('saveDraft')}</Button>}
         <Button type="submit" disabled={pending}>
           {pending ? t('publishing') : formId ? t('publishVersion') : t('publish')}
         </Button>

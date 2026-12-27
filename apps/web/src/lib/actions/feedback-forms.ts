@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import type { QrCodeDto } from '@echo-grid-feedback/shared-types';
+import type { FeedbackFormDraftInput, QrCodeDto } from '@echo-grid-feedback/shared-types';
 import { apiFetch, ApiError } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
 import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
@@ -60,3 +60,30 @@ export async function assignFeedbackFormAction(
   }
 }
 
+
+/** GUIDED-UX-01E: save, discard and read the caller's own server draft of a new form. A failure is a result, never a throw, so the editor keeps what was typed. */
+export type FeedbackFormDraftResult = { ok: true } | { ok: false };
+
+export async function saveFeedbackFormDraftAction(draft: FeedbackFormDraftInput): Promise<FeedbackFormDraftResult> {
+  const business = await getActiveBusiness();
+  if (!business) return { ok: false };
+  try {
+    await apiFetch('/feedback-forms/draft', { method: 'PUT', businessId: business.id, body: JSON.stringify(draft) });
+    return { ok: true };
+  } catch (error) {
+    rethrowControlFlow(error);
+    return { ok: false };
+  }
+}
+
+export async function discardFeedbackFormDraftAction(): Promise<FeedbackFormDraftResult> {
+  const business = await getActiveBusiness();
+  if (!business) return { ok: false };
+  try {
+    await apiFetch('/feedback-forms/draft', { method: 'DELETE', businessId: business.id });
+    return { ok: true };
+  } catch (error) {
+    rethrowControlFlow(error);
+    return { ok: false };
+  }
+}

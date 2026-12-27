@@ -172,6 +172,7 @@ DECLARE
     ['email_verification_tokens', 'INSERT, SELECT, UPDATE'],
     ['feedback', 'INSERT, SELECT, UPDATE'],
     ['feedback_answers', 'INSERT, SELECT'],
+    ['feedback_form_drafts', 'DELETE, INSERT, SELECT, UPDATE'],
     ['feedback_form_versions', 'INSERT, SELECT'],
     ['feedback_forms', 'INSERT, SELECT'],
     ['feedback_questions', 'INSERT, SELECT'],
