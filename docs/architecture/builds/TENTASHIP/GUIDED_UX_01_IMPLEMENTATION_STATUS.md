@@ -45,3 +45,11 @@ UX-01E feedback form server draft (Owner direction 2026-12-27, "Build it"; decis
 - Status: implemented and tested locally (real PostgreSQL integration 4 tests on a fully migrated database, runtime-role 16/16, builder unit tests); not CI verified, merged, deployed, activated or accepted.
 
 UX-01F follow-up: the loyalty programme form validates in its submit handler (noValidate) and returns to the first step when a required field is empty, because the browser cannot focus a required field on a hidden step and would block the save silently. Test added. Status: implemented and tested locally; not CI verified, merged, deployed, activated or accepted.
+
+UX-01E follow-up, feedback drafts in Unfinished work (Owner direction 2026-12-27, "Next dev in line"; stacked on the feedback draft PR):
+- The Overview "Unfinished work" list gains a fourth source, `feedback_form`: the caller's OWN server draft of a new form (never a colleague's), shown only with `feedback:manage`, linking to `/dashboard/feedback/forms`. Snooze and dismiss work the same way as for the other sources.
+- Migration `0211_guided_reminders_feedback_form.sql` (drizzle-kit generated; FILE ONLY, NOT applied) widens the workflow CHECK on `guided_task_reminder_states` to include `feedback_form`. It depends on 0209 and 0210; apply all three, in order, with the runtime-role grants, before this code runs against that database.
+- Sources are now independent: a source that cannot be read (for example a table whose migration is still pending) leaves out its own row and no longer takes the whole list down.
+- The row label reuses the existing "Feedback forms" string (no new copy, no locale release); a dedicated string can follow the next governed locale release.
+- Status: implemented and tested locally (real PostgreSQL integration with all migrations applied, runtime-role 16/16, panel unit tests, API suite, web suite); not CI verified, merged, deployed, activated or accepted.
+

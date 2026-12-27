@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import en from '../../../../messages/en/dashboard.json';
+import feedbackEn from '../../../../messages/en/feedback.json';
 
 vi.mock('server-only', () => ({}));
 vi.mock('@/lib/actions/guided', () => ({ setReminderAction: vi.fn(async () => ({})) }));
@@ -13,7 +14,7 @@ vi.mock('@/lib/unfinished-tasks', async () => ({
 }));
 vi.mock('next-intl/server', async () => {
   const { createTranslator, createFormatter } = await import('next-intl');
-  const messages = { dashboard: en };
+  const messages = { dashboard: en, feedback: feedbackEn };
   return {
     getTranslations: async (ns: string) => createTranslator({ locale: 'en', messages, namespace: ns as 'dashboard' }),
     getFormatter: async () => createFormatter({ locale: 'en' }),
@@ -29,6 +30,13 @@ const show = async () => {
 beforeEach(() => vi.clearAllMocks());
 
 describe('UnfinishedTasksPanel (GUIDED-UX-01D)', () => {
+  it('GUIDED-UX-01E: a feedback form draft is listed with the form workspace name and links to the form builder', async () => {
+    m.load.mockResolvedValue({ status: 'ready', tasks: [{ workflow: 'feedback_form', count: 1, lastEditedAt: null }] });
+    await show();
+    const link = screen.getByRole('link');
+    expect(link.getAttribute('href')).toBe('/dashboard/feedback/forms');
+    expect(link).toHaveTextContent('Feedback forms · Drafts: 1');
+  });
   it('lists each workflow with its draft count and a link to the feature page, and shows no draft text', async () => {
     m.load.mockResolvedValue({ status: 'ready', tasks: [
       { workflow: 'survey', count: 2, lastEditedAt: '2026-12-20T10:00:00.000Z' },

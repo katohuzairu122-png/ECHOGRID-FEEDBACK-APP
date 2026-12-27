@@ -5,10 +5,11 @@ type Executor = Pick<Db, 'execute'>;
 
 /** One workflow whose existing server-side draft state can be listed. Only counts and the last edit time leave the service: never names or content. */
 export interface UnfinishedSource {
-  workflow: 'survey' | 'loyalty_programme' | 'communication_campaign';
+  workflow: 'survey' | 'loyalty_programme' | 'communication_campaign' | 'feedback_form';
   /** Every key is required: the caller must hold ALL of them (the same keys the feature's own routes demand). */
   permissions: readonly string[];
-  count: (db: Executor, businessId: string) => Promise<{ count: number; lastEditedAt: string | null }>;
+  /** `userId` is passed for sources whose drafts belong to one staff member (the caller's own drafts are counted, never a colleague's). */
+  count: (db: Executor, businessId: string, userId?: string) => Promise<{ count: number; lastEditedAt: string | null }>;
 }
 
 const one = async (db: Executor, query: ReturnType<typeof sql>) => {
@@ -22,6 +23,8 @@ export const UNFINISHED_SOURCES: readonly UnfinishedSource[] = [
   { workflow: 'survey', permissions: ['survey:view'], count: (db, id) => one(db, sql`SELECT count(*)::int AS n, max(updated_at) AS last FROM surveys WHERE business_id = ${id} AND owner_type = 'business' AND status = 'draft'`) },
   { workflow: 'loyalty_programme', permissions: ['loyalty:view'], count: (db, id) => one(db, sql`SELECT count(*)::int AS n, max(updated_at) AS last FROM loyalty_programs WHERE business_id = ${id} AND status = 'draft'`) },
   { workflow: 'communication_campaign', permissions: ['loyalty:accounts:view'], count: (db, id) => one(db, sql`SELECT count(*)::int AS n, max(created_at) AS last FROM communication_campaigns WHERE business_id = ${id} AND status = 'draft'`) },
+  // GUIDED-UX-01E: the caller's OWN server draft of a new feedback form (table from migration 0210).
+  { workflow: 'feedback_form', permissions: ['feedback:manage'], count: (db, id, userId) => (userId ? one(db, sql`SELECT count(*)::int AS n, max(updated_at) AS last FROM feedback_form_drafts WHERE business_id = ${id} AND user_id = ${userId}`) : Promise.resolve({ count: 0, lastEditedAt: null })) },
 ];
 
 export interface UnfinishedTask { workflow: UnfinishedSource['workflow']; count: number; lastEditedAt: string | null }
@@ -55,7 +58,8 @@ export class UnfinishedTasksService {
   async list(businessId: string, permissions: ReadonlySet<string>, userId?: string, now: Date = new Date()): Promise<UnfinishedTask[]> {
     const allowed = this.allowed(permissions);
     const [rows, states] = await Promise.all([
-      Promise.all(allowed.map(async (s) => ({ workflow: s.workflow, ...(await s.count(this.db, businessId)) }))),
+      // Sources are independent: one that cannot be read (for example a table whose migration is still pending) leaves its own row out, never the others.
+      Promise.all(allowed.map(async (s) => ({ workflow: s.workflow, ...(await s.count(this.db, businessId, userId).catch(() => ({ count: 0, lastEditedAt: null }))) }))),
       userId
         ? this.db.execute(sql`SELECT workflow, snoozed_until, dismissed_at FROM guided_task_reminder_states WHERE user_id = ${userId} AND business_id = ${businessId}`)
         : Promise.resolve({ rows: [] as unknown[] }),
