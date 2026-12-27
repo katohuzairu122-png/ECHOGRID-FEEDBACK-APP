@@ -32,6 +32,7 @@ async function register(page: Page, context: BrowserContext, label: string, plat
   await page.goto('/signup?role=business');
   await page.getByLabel(authEn.signup.fullNameLabel, { exact: true }).fill(`Synthetic ${label}`);
   await page.getByLabel(authEn.signup.emailLabel, { exact: true }).fill(email);
+  await page.getByTestId('signup-next').click();
   await page.getByLabel(authEn.signup.passwordLabel, { exact: true }).fill(password);
   await page.locator('#acceptTerms').check();
   await page.getByRole('button', { name: authEn.signup.submit, exact: true }).click();

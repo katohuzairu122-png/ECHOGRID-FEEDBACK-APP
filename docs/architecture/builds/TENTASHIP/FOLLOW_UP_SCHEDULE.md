@@ -1039,5 +1039,6 @@ Owner directive 2026-12-27 ("Next dev in line"): feedback drafts in the Overview
 
 Owner directive 2026-12-27 ("Next unfinished development"): UX-01H integrated acceptance, first slice: Arabic 320 px browser pass over the guided surfaces. Status: implemented and tested locally (Chromium); hosted CI pending; not merged, deployed, activated or accepted.
 
+Owner choice 2026-12-27 (sign-up conversion, "Build, keep consent as is"): business registration as two guided steps with the consent checkbox, wording and order unchanged. Status: implemented and tested locally; hosted CI pending; not merged, deployed, activated or accepted.
 Owner direction 2026-12-27 ("Keep going"): enforce the approved D5 default (30 days after last edit) on the Unfinished work reminders; read path only, nothing deleted. Status: implemented and tested locally; hosted CI pending; not merged, deployed, activated or accepted.
 

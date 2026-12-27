@@ -26,6 +26,7 @@ async function signedInOwner(page: Page, slug: string) {
   await page.goto('/signup?role=business');
   await page.getByLabel(authEn.signup.fullNameLabel, { exact: true }).fill('Synthetic Guided Owner');
   await page.getByLabel(authEn.signup.emailLabel, { exact: true }).fill(`${slug}@example.test`);
+  await page.getByTestId('signup-next').click();
   await page.getByLabel(authEn.signup.passwordLabel, { exact: true }).fill('a-strong-test-password');
   await page.locator('#acceptTerms').check();
   await page.getByRole('button', { name: authEn.signup.submit, exact: true }).click();
