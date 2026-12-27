@@ -14,6 +14,8 @@ export interface UseGuidedFlowOptions {
   issueCount: (stepId: string) => number;
   /** Steps where Next is never blocked (read-only preview and the final gate). */
   lenientSteps?: readonly string[];
+  /** Step to open on (a deep link, or a static rendering of one step). Defaults to the first; an unknown id falls back to it. */
+  initialStepId?: string;
 }
 
 export interface GuidedFlow {
@@ -32,8 +34,8 @@ export interface GuidedFlow {
   reset: () => void;
 }
 
-export function useGuidedFlow({ steps, issueCount, lenientSteps = [] }: UseGuidedFlowOptions): GuidedFlow {
-  const [index, setIndex] = useState(0);
+export function useGuidedFlow({ steps, issueCount, lenientSteps = [], initialStepId }: UseGuidedFlowOptions): GuidedFlow {
+  const [index, setIndex] = useState(() => Math.max(0, initialStepId ? steps.indexOf(initialStepId) : 0));
   const [showErrors, setShowErrors] = useState(false);
   const [completed, setCompleted] = useState<ReadonlySet<string>>(() => new Set());
   const safeIndex = Math.min(index, Math.max(steps.length - 1, 0));

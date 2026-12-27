@@ -18,9 +18,13 @@ import ar from '../../messages/ar/common.json';
 import es from '../../messages/es/common.json';
 import fr from '../../messages/fr/common.json';
 import enLoyalty from '../../messages/en/loyalty.json';
+import enDashboard from '../../messages/en/dashboard.json';
 import arLoyalty from '../../messages/ar/loyalty.json';
+import arDashboard from '../../messages/ar/dashboard.json';
 import esLoyalty from '../../messages/es/loyalty.json';
+import esDashboard from '../../messages/es/dashboard.json';
 import frLoyalty from '../../messages/fr/loyalty.json';
+import frDashboard from '../../messages/fr/dashboard.json';
 import { ProgrammeCards } from '../../src/components/loyalty-programmes/programme-cards';
 import { ProgrammeForm } from '../../src/components/loyalty-programmes/programme-form';
 import { ActiveProgrammePanel } from '../../src/components/loyalty-programmes/programme-panels';
@@ -41,6 +45,7 @@ import { parseGovernanceCase, parseSponsorApplication } from '../../src/lib/tent
 export const FIXTURE_DIR = path.resolve(__dirname, '../../node_modules/.cache/tentaship-component-fixtures');
 const LOCALES = { en, ar, es, fr } as const;
 const LOYALTY = { en: enLoyalty, ar: arLoyalty, es: esLoyalty, fr: frLoyalty } as const;
+const DASHBOARD = { en: enDashboard, ar: arDashboard, es: esDashboard, fr: frDashboard } as const;
 const REGISTRY = [...(['LP-01', 'LP-02', 'LP-03', 'LP-04', 'LP-05', 'LP-06', 'LP-07'] as const).map((type) => ({ type, available: true })), { type: 'LP-08' as const, available: false, unavailableReason: 'NEEDS_ITEM_LEVEL_EVIDENCE' as const }];
 const PRIZES = [{ id: '6f0f1c5e-0000-4000-8000-0000000000a1', name: 'Free coffee' }, { id: '6f0f1c5e-0000-4000-8000-0000000000a2', name: 'Voucher' }];
 const report = { sponsorshipId: 's1', status: 'available', metrics: { total: 120, available: 40, reserved: 20, allocated: 30, collected: 20, allocationsExpired: 10, reservationsCreated: 95, holdsReleased: 3, holdsExpired: 2, outstandingCollection: 30, collectionCompletionRate: 0.4, reconciled: true } };
@@ -99,7 +104,7 @@ describe('render static fixtures for the real-browser spec', () => {
     expect(css.length).toBeGreaterThan(1000);
     mkdirSync(FIXTURE_DIR, { recursive: true });
     const page = (locale: keyof typeof LOCALES, body: React.ReactElement, theme?: 'light' | 'dark') => {
-      const markup = renderToStaticMarkup(createElement(NextIntlClientProvider as never, { locale, timeZone: 'UTC', messages: { common: LOCALES[locale], loyalty: LOYALTY[locale] } } as never, body));
+      const markup = renderToStaticMarkup(createElement(NextIntlClientProvider as never, { locale, timeZone: 'UTC', messages: { common: LOCALES[locale], loyalty: LOYALTY[locale], dashboard: DASHBOARD[locale] } } as never, body));
       return `<!doctype html><html lang="${locale}" dir="${locale === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>${css}</style></head>${theme ? `<body style="margin:0"><div data-ws-root="" data-ws-theme="${theme}" style="min-height:100vh;background:var(--ws-canvas);padding:16px"><main class="mx-auto max-w-xl space-y-4">${markup}</main></div></body>` : `<body class="bg-neutral-50 p-4"><main class="mx-auto max-w-xl space-y-4">${markup}</main></body>`}</html>`;
     };
     for (const locale of Object.keys(LOCALES) as (keyof typeof LOCALES)[]) {
@@ -109,6 +114,7 @@ describe('render static fixtures for the real-browser spec', () => {
       writeFileSync(path.join(FIXTURE_DIR, `governance-${locale}.html`), page(locale, createElement('div', { className: 'space-y-4' }, createElement(SponsorApplicationStatus, { result: parseSponsorApplication(sponsorApp) }), createElement(GovernanceCaseSummary, { result: parseGovernanceCase(govCase) }))));
       writeFileSync(path.join(FIXTURE_DIR, `programme-cards-${locale}.html`), page(locale, createElement('div', { className: 'space-y-4' }, createElement(ActiveProgrammePanel, { active: undefined }), createElement(ProgrammeCards, { registry: REGISTRY, activeType: 'LP-03' }))));
       writeFileSync(path.join(FIXTURE_DIR, `programme-lp06-${locale}.html`), page(locale, createElement(ProgrammeForm, { type: 'LP-06', config: {}, rewards: PRIZES, currency: 'KWD', replaces: 'LP-03' })));
+      writeFileSync(path.join(FIXTURE_DIR, `programme-lp06-activate-${locale}.html`), page(locale, createElement(ProgrammeForm, { type: 'LP-06', config: {}, rewards: PRIZES, currency: 'KWD', replaces: 'LP-03', initialStep: 'activate' })));
       writeFileSync(path.join(FIXTURE_DIR, `programme-lp04-${locale}.html`), page(locale, createElement(ProgrammeForm, { type: 'LP-04', config: {}, rewards: PRIZES, currency: 'KWD' })));
       const grid = (cards: React.ReactElement[]) => createElement('div', { className: 'grid gap-4 md:grid-cols-2' }, ...cards.map((c, i) => createElement('div', { key: i, 'data-testid': 'lp01-cell' }, c)));
       writeFileSync(path.join(FIXTURE_DIR, `lp01-templates-${locale}.html`), page(locale, grid(STARTER_STYLES.map((st) => createElement(CustomerProgrammeCard, { card: lp01Card(lp01Design(st), 3, 0, false) })))));
