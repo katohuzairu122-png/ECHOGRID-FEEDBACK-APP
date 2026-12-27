@@ -1,5 +1,9 @@
 # Tentaship follow-up schedule and design register
 
+## TENTASHIP-D12 — Starter draft/activation integrity hardening
+
+Owner continuation (2026-12-27): D12 current migration-0212 branch preserved; atomic pair writes with existing transaction lock, server-owned pairing, inactive insert, no direct first-activation bypass, stale consent invalidation, safe error-state IDs. No new migration or applied grant. Optional cost estimate is not persisted in 0212; re-enter on resume. Existing unbound legacy draft recovery needs reconciliation. Local generator/isolated source verification; hosted PostgreSQL/browser/typecheck pending. See `D12_MASTER_R01_TRANSITIONS_AND_FAMILIES.md`.
+
 ## TENTASHIP-CI-FEDERATION-04 — self-hosted verification pilot
 
 Owner direction (2026-12-21): prepare repository and runner configuration; select permanent host later. Manual main-only Linux x64 smoke workflow with repository-scoped read permission and isolated disposable PostgreSQL/browser checks. Host registration, live smoke acceptance and any required-check cutover remain pending. Existing GitHub-hosted workflows, CircleCI, migration/deployment gates, branch protections and shared infrastructure unchanged. [Setup and acceptance runbook](CI_FEDERATION_04_SELF_HOSTED_RUNNER.md).
