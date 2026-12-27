@@ -4,6 +4,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { settleApiBudget } from './api-budget';
 import authEn from '../messages/en/auth.json';
 import dashboardEn from '../messages/en/dashboard.json';
+import loyaltyEn from '../messages/en/loyalty.json';
 
 /**
  * GUIDED-UX-01B and 01G in a REAL browser against the W4 local stack (disposable database, synthetic owner): the feature-local menu icon
@@ -81,6 +82,34 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     await expect(page.getByText(dashboardEn.overview.unfinished.empty)).toBeVisible();
     expect(sql(`SELECT workflow || ':' || (snoozed_until IS NOT NULL) || ':' || (dismissed_at IS NULL) FROM guided_task_reminder_states WHERE business_id = '${businessId}'`)).toBe('survey:true:true');
     expect(await noOverflow(page)).toBe(true);
+  });
+
+  await test.step('loyalty programme is three guided steps: typed settings survive the preview, activation is only on the last step, a draft saves', async () => {
+    const businessId = sql(`SELECT b.id FROM businesses b JOIN users u ON u.id = b.created_by WHERE u.email = '${slug}@example.test'`);
+    const pg = loyaltyEn.programmes;
+    await page.goto('/dashboard/loyalty/programme?type=LP-03');
+    // The fixed first-visit tour offer would cover the step buttons at phone width; it is not part of what this step verifies.
+    const offer = page.getByTestId('guidance-offer');
+    if (await offer.isVisible()) await offer.getByRole('button', { name: 'Not now' }).click();
+    const points = page.getByLabel(/Points per .*spent/);
+    await points.fill('7');
+    await expect(page.getByRole('button', { name: pg.actions.activate })).toHaveCount(0);
+    await page.getByTestId('programme-next').click();
+    await page.getByTestId('programme-next').click(); // blocked: no preview yet
+    await expect(page.getByRole('group', { name: pg.activation.title })).toBeHidden();
+    await page.getByRole('button', { name: pg.actions.preview, exact: true }).click();
+    await expect(page.getByRole('heading', { name: pg.preview.title })).toBeVisible();
+    await page.getByTestId('programme-back').click();
+    await expect(points).toHaveValue('7');
+    await page.getByTestId('programme-next').click();
+    await page.getByTestId('programme-next').click();
+    await expect(page.getByRole('group', { name: pg.activation.title })).toBeVisible();
+    await expect(page.getByRole('button', { name: pg.actions.activate })).toBeVisible();
+    expect(sql(`SELECT count(*) FROM loyalty_programs WHERE business_id = '${businessId}'`)).toBe('0');
+    expect(await noOverflow(page)).toBe(true);
+    await page.getByRole('button', { name: pg.actions.saveDraft, exact: true }).click();
+    await expect(page.getByText(pg.saved.draft)).toBeVisible();
+    expect(sql(`SELECT status FROM loyalty_programs WHERE business_id = '${businessId}'`)).toBe('draft');
   });
 
   await test.step('the staff invitation is three guided steps; nothing is sent before the final gate', async () => {

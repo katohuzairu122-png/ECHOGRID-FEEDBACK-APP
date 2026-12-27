@@ -41,20 +41,35 @@ for (const locale of ['en', 'ar', 'es', 'fr'] as const) {
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `programme-cards-${locale}-${info.project.name}.png`), fullPage: true });
     });
 
-    test(`LP-06 form: weekday groups, local times, confirmation, accessible names and no overflow (${locale})`, async ({ page }, info) => {
+    // GUIDED-UX-01F: the form is three steps (configure, preview, activate). The static fixtures render step 1 and step 3; every original assertion is kept, split by the step it belongs to.
+    test(`LP-06 form, configure step: weekday groups, local times, preview and no activation yet (${locale})`, async ({ page }, info) => {
       await open(page, 'programme-lp06', locale);
       expect(await direction(page)).toBe(locale === 'ar' ? 'rtl' : 'ltr');
       expect(await noOverflow(page)).toBe(true);
       await expect(page.locator('input[type="checkbox"][name="windows.0.days"]')).toHaveCount(7);
       await expect(page.locator('input[type="time"]')).toHaveCount(2);
       expect(await unnamedControls(page)).toEqual([]);
+      await expect(page.locator('button[name="intent"][value="preview"]')).toBeVisible();
+      await expect(page.getByTestId('programme-next')).toBeVisible();
+      await expect(page.locator('input[name="confirm"]')).toBeHidden(); // activation lives on the last step
+      await expect(page.locator('button[name="intent"][value="activate"]')).toHaveCount(0);
+      for (const button of await page.locator('button:visible').all()) { const box = await button.boundingBox(); expect(box!.height).toBeGreaterThanOrEqual(36); }
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `programme-lp06-${locale}-${info.project.name}.png`), fullPage: true });
+    });
+
+    test(`LP-06 form, activation step: confirmation, accessible names and no overflow (${locale})`, async ({ page }, info) => {
+      await open(page, 'programme-lp06-activate', locale);
+      expect(await direction(page)).toBe(locale === 'ar' ? 'rtl' : 'ltr');
+      expect(await noOverflow(page)).toBe(true);
+      expect(await unnamedControls(page)).toEqual([]);
       const confirm = page.locator('input[name="confirm"]');
       await expect(confirm).toBeVisible();
       await expect(confirm).not.toBeChecked();
       await expect(page.locator('button[name="intent"][value="activate"]')).toBeVisible();
-      await expect(page.locator('button[name="intent"][value="preview"]')).toBeVisible();
-      for (const button of await page.locator('button').all()) { const box = await button.boundingBox(); expect(box!.height).toBeGreaterThanOrEqual(36); }
-      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `programme-lp06-${locale}-${info.project.name}.png`), fullPage: true });
+      await expect(page.locator('button[name="intent"][value="draft"]')).toBeVisible();
+      await expect(page.getByTestId('programme-back')).toBeVisible();
+      for (const button of await page.locator('button:visible').all()) { const box = await button.boundingBox(); expect(box!.height).toBeGreaterThanOrEqual(36); }
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `programme-lp06-activate-${locale}-${info.project.name}.png`), fullPage: true });
     });
 
     test(`LP-04 form: milestone fields, reward choices and the not-a-tier statement (${locale})`, async ({ page }) => {
