@@ -202,6 +202,7 @@ export class LoyaltyRewardService {
     businessId: string,
     input: CreateRewardInput,
     createdBy: string,
+    options: { initialStatus?: 'inactive' } = {},
   ): Promise<LoyaltyReward> {
     await this.assertBranchBelongsToBusiness(input.branchId, businessId);
     return this.repos.loyaltyRewards.create({
@@ -210,6 +211,9 @@ export class LoyaltyRewardService {
       description: input.description,
       pointsCost: input.pointsCost,
       createdBy,
+      // Internal lifecycle callers may insert a draft invisible to the customer catalog.
+      // The public reward creation route still uses its existing default.
+      ...(options.initialStatus ? { status: options.initialStatus } : {}),
       ...(await this.convertCampaignFields(input, businessId)),
     });
   }
