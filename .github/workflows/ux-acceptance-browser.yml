@@ -56,6 +56,9 @@ jobs:
       - run: pnpm --filter @echo-grid-feedback/web exec playwright install --with-deps chromium
       - name: Authenticated business-owner routes (real sign-up, real sign-in, synthetic data only)
         run: pnpm --filter @echo-grid-feedback/web exec playwright test --config playwright.ux-acceptance.config.ts
+      - name: Summarize privacy-safe PERF-04 navigation measurements
+        if: always()
+        run: node apps/web/ux-acceptance/relink-perf-summary.mjs "$UX_OUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
