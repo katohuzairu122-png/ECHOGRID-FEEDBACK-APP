@@ -1,6 +1,6 @@
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, eq, isNull, sql } from 'drizzle-orm';
 import { STARTER_COST_ACCEPTANCE_VERSION, type StarterIdentity, type StarterSetupInput, type StarterStep } from '@echo-grid-feedback/shared-types';
-import type { Database } from '../../db/client';
+import type { Db } from '../../db/client';
 import { loyaltyRewards, loyaltyStarterDrafts } from '../../db/schema';
 import { createRepositories } from '../../repositories';
 import { AppError } from '../../lib/errors';
@@ -28,7 +28,7 @@ export class StarterLoyaltyService {
   private readonly programmes: LoyaltyProgramService;
   private readonly rewards: LoyaltyRewardService;
   private readonly designs: LoyaltyCardDesignService;
-  constructor(private readonly db: Database, moneyScale: (businessId: string) => Promise<number>, private readonly cardDesignsEnabled = false) {
+  constructor(private readonly db: Db, private readonly moneyScale: (businessId: string) => Promise<number>, private readonly cardDesignsEnabled = false) {
     this.programmes = new LoyaltyProgramService(db);
     this.rewards = new LoyaltyRewardService(createRepositories(db), moneyScale);
     this.designs = new LoyaltyCardDesignService(db);
@@ -38,44 +38,58 @@ export class StarterLoyaltyService {
     if (input.activate && input.acceptCosts !== STARTER_COST_ACCEPTANCE_VERSION) {
       throw new AppError('Accept the cost terms before activating.', 422, 'STARTER_COST_ACCEPTANCE_REQUIRED');
     }
+    // Use the same transaction-level advisory lock as every programme
+    // mutation, across the whole starter pair (incl. saved identity/design).
+    // Nested service transactions share this handle and use savepoints.
+    if (Boolean(input.programmeId) !== Boolean(input.rewardId)) {
+      throw new AppError('Both saved Starter draft identifiers are required.', 409, 'STARTER_DRAFT_PAIR_REQUIRED');
+    }
+    return this.db.transaction(async (tx) => {
+      await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtextextended(${'loyalty-programme:' + businessId}, 0))`);
+      return new StarterLoyaltyService(tx, this.moneyScale, this.cardDesignsEnabled).saveLocked(businessId, userId, input);
+    });
+  }
+
+  private async saveLocked(businessId: string, userId: string, input: StarterLoyaltyInput): Promise<StarterLoyaltyResult> {
     if (input.activate && (await this.programmes.list(businessId)).some((p) => p.status === 'active')) {
       throw new AppError('Another loyalty programme is already active. Use the programme screen to switch.', 409, 'STARTER_PROGRAMME_ALREADY_ACTIVE');
     }
     const config = { pointsPerCurrencyUnit: input.pointsPerCurrencyUnit, pointsPerCheckin: input.pointsPerCheckin };
-    // No duplicate drafts: without an explicit id, the business's open set-up is resumed (a stale one, whose programme can no longer be edited, is closed first).
-    let resumeProgrammeId = input.programmeId;
-    let resumeRewardId = input.rewardId;
-    if (!resumeProgrammeId) {
-      const open = await this.openDraft(businessId);
-      if (open) { resumeProgrammeId = open.programmeId; resumeRewardId ??= open.rewardId ?? undefined; }
-      else await this.db.update(loyaltyStarterDrafts).set({ completedAt: new Date() }).where(and(eq(loyaltyStarterDrafts.businessId, businessId), isNull(loyaltyStarterDrafts.completedAt)));
+    // The server-owned open draft is the sole authority for pair identity.
+    // Explicit IDs are hints, not a way to bind or edit another reward.
+    const open = await this.openDraft(businessId);
+    if (input.programmeId && (!open || input.programmeId !== open.programmeId || input.rewardId !== open.rewardId)) {
+      throw new AppError('Starter draft is not bound to these identifiers.', 409, 'STARTER_DRAFT_PAIR_REQUIRED');
     }
     let programmeId: string;
-    if (resumeProgrammeId) {
-      const existing = await this.programmes.get(businessId, resumeProgrammeId);
+    let rewardId: string;
+    const fields = { name: input.reward.name, description: input.reward.description, pointsCost: input.reward.pointsCost };
+    if (open) {
+      const existing = await this.programmes.get(businessId, open.programmeId);
       if (existing.type !== 'LP-03' || !['draft', 'validated'].includes(existing.status)) {
         throw new AppError('Only an unfinished starter programme can be changed here.', 409, 'STARTER_PROGRAMME_NOT_EDITABLE');
       }
-      programmeId = (await this.programmes.saveConfig(businessId, userId, resumeProgrammeId, config)).id;
+      const reward = open.rewardId ? await createRepositories(this.db).loyaltyRewards.lockForUpdate(open.rewardId, businessId) : undefined;
+      if (!reward || reward.status !== 'inactive' || reward.type !== 'points' || reward.branchId !== null) {
+        throw new AppError('The bound inactive Starter reward is unavailable.', 409, 'STARTER_DRAFT_PAIR_REQUIRED');
+      }
+      programmeId = (await this.programmes.saveConfig(businessId, userId, open.programmeId, config)).id;
+      rewardId = (await this.rewards.update(reward.id, businessId, { ...fields, status: 'inactive' }, userId)).id;
     } else {
+      // Close stale setups only under the business lock. Do not infer pairs
+      // from historical unbound programmes or similarly named rewards.
+      await this.db.update(loyaltyStarterDrafts).set({ completedAt: new Date() }).where(and(eq(loyaltyStarterDrafts.businessId, businessId), isNull(loyaltyStarterDrafts.completedAt)));
+      rewardId = (await this.rewards.create(businessId, fields, userId, { initialStatus: 'inactive' })).id;
       programmeId = (await this.programmes.createDraft(businessId, userId, { type: 'LP-03', config })).id;
-    }
-    const fields = { name: input.reward.name, description: input.reward.description, pointsCost: input.reward.pointsCost };
-    let rewardId: string;
-    if (resumeRewardId) {
-      rewardId = (await this.rewards.update(resumeRewardId, businessId, { ...fields, status: 'inactive' }, userId)).id;
-    } else {
-      const created = await this.rewards.create(businessId, fields, userId);
-      rewardId = (await this.rewards.update(created.id, businessId, { status: 'inactive' }, userId)).id;
     }
     let identity: StarterLoyaltyResult['identity'] = 'none';
     await this.rememberDraft(businessId, userId, programmeId, rewardId, input.step ?? 'earning', input.identity);
     if (input.identity) identity = await this.saveDesign(businessId, userId, programmeId, input.identity);
     if (!input.activate) return { programmeId, rewardId, status: 'draft', identity };
     await this.programmes.validate(businessId, userId, programmeId);
-    await this.programmes.activate(businessId, userId, programmeId);
+    await this.programmes.activate(businessId, userId, programmeId, { starterCostAcceptance: STARTER_COST_ACCEPTANCE_VERSION });
     await this.rewards.update(rewardId, businessId, { status: 'active' }, userId);
-    await this.db.update(loyaltyStarterDrafts).set({ completedAt: new Date(), updatedAt: new Date(), updatedBy: userId }).where(eq(loyaltyStarterDrafts.programId, programmeId));
+    await this.db.update(loyaltyStarterDrafts).set({ completedAt: new Date(), updatedAt: new Date(), updatedBy: userId }).where(and(eq(loyaltyStarterDrafts.programId, programmeId), eq(loyaltyStarterDrafts.businessId, businessId)));
     if (identity === 'saved') identity = await this.publishDesign(businessId, programmeId);
     return { programmeId, rewardId, status: 'active', identity };
   }
@@ -89,7 +103,7 @@ export class StarterLoyaltyService {
     if (!['draft', 'validated'].includes(programme.status)) return null;
     const cfg = (programme.config ?? {}) as { pointsPerCurrencyUnit?: string; pointsPerCheckin?: number };
     const [reward] = row.rewardId
-      ? await this.db.select().from(loyaltyRewards).where(and(eq(loyaltyRewards.id, row.rewardId), eq(loyaltyRewards.businessId, businessId))).limit(1)
+      ? await this.db.select().from(loyaltyRewards).where(and(eq(loyaltyRewards.id, row.rewardId), eq(loyaltyRewards.businessId, businessId), eq(loyaltyRewards.isDeleted, false))).limit(1)
       : [];
     return {
       programmeId: row.programId, rewardId: row.rewardId, step: row.step, identity: row.identity as Partial<StarterIdentity>,
