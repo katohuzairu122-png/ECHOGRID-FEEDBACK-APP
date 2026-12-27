@@ -5230,7 +5230,22 @@
       "noLoyalty": "दिखाने के लिए अभी कोई लॉयल्टी खाता नहीं है।",
       "points": "{count, plural, one {# व्यवसाय लॉयल्टी अंक} other {# व्यवसाय लॉयल्टी अंक}}",
       "visits": "{count, plural, one {# बार आए} other {# बार आए}}",
-      "sentimentSummary": "{total, plural, one {# वर्गीकृत प्रतिक्रिया} other {# वर्गीकृत प्रतिक्रियाएँ}} इस अवधि में: {positive, number} सकारात्मक, {neutral, number} तटस्थ, {negative, number} नकारात्मक।"
+      "sentimentSummary": "{total, plural, one {# वर्गीकृत प्रतिक्रिया} other {# वर्गीकृत प्रतिक्रियाएँ}} इस अवधि में: {positive, number} सकारात्मक, {neutral, number} तटस्थ, {negative, number} नकारात्मक।",
+      "unfinished": {
+        "title": "अधूरा काम",
+        "empty": "कुछ भी अधूरा नहीं है। आपके शुरू किए गए ड्राफ़्ट यहाँ दिखाई देंगे।",
+        "unavailable": "अधूरा काम लोड नहीं हो सका।",
+        "workflows": {
+          "survey": "सर्वेक्षण",
+          "loyalty_programme": "लॉयल्टी प्रोग्राम",
+          "communication_campaign": "संचार अभियान"
+        },
+        "draftCount": "ड्राफ़्ट: {count}",
+        "lastEdited": "अंतिम संपादन {date}",
+        "snooze": "बाद में याद दिलाएँ",
+        "dismiss": "हटाएँ",
+        "actionError": "अनुस्मारक अपडेट नहीं हो सका। फिर से कोशिश करें।"
+      }
     }
   },
   "notifications": {

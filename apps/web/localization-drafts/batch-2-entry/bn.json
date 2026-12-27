@@ -5230,7 +5230,22 @@
       "noLoyalty": "দেখানোর মতো কোনো লয়্যালটি অ্যাকাউন্ট এখনো নেই।",
       "points": "{count, plural, one {# ব্যবসায়িক লয়্যালটি পয়েন্ট} other {# ব্যবসায়িক লয়্যালটি পয়েন্ট}}",
       "visits": "{count, plural, one {# বার ভিজিট} other {# বার ভিজিট}}",
-      "sentimentSummary": "{total, plural, one {#টি শ্রেণিবদ্ধ মতামত} other {#টি শ্রেণিবদ্ধ মতামত}} এই সময়কালে: {positive, number} ইতিবাচক, {neutral, number} নিরপেক্ষ, {negative, number} নেতিবাচক।"
+      "sentimentSummary": "{total, plural, one {#টি শ্রেণিবদ্ধ মতামত} other {#টি শ্রেণিবদ্ধ মতামত}} এই সময়কালে: {positive, number} ইতিবাচক, {neutral, number} নিরপেক্ষ, {negative, number} নেতিবাচক।",
+      "unfinished": {
+        "title": "অসমাপ্ত কাজ",
+        "empty": "কিছুই অসমাপ্ত নেই। আপনার শুরু করা খসড়াগুলো এখানে দেখা যাবে।",
+        "unavailable": "অসমাপ্ত কাজ লোড করা যায়নি।",
+        "workflows": {
+          "survey": "সমীক্ষা",
+          "loyalty_programme": "লয়্যালটি প্রোগ্রাম",
+          "communication_campaign": "যোগাযোগ প্রচারণা"
+        },
+        "draftCount": "খসড়া: {count}",
+        "lastEdited": "সর্বশেষ সম্পাদনা {date}",
+        "snooze": "পরে মনে করিয়ে দিন",
+        "dismiss": "বাদ দিন",
+        "actionError": "অনুস্মারক হালনাগাদ করা যায়নি। আবার চেষ্টা করুন।"
+      }
     }
   },
   "notifications": {

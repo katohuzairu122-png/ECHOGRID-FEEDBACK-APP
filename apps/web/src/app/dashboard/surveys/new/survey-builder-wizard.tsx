@@ -11,12 +11,15 @@ import {
 import { SURVEY_TEMPLATES, applyTemplate } from '@/lib/survey-templates';
 import { FormatSurveyPreview } from '@/components/surveys/survey-preview';
 import type { SurveyFormatConfig, SurveyFormatId } from '@echo-grid-feedback/shared-types';
+import { useGuidedFlow, useLeaveGuard } from '@/components/guided-flow';
 import { FormatGallery } from './format-gallery';
 import { FormatEditor, seededFormatConfig } from './format-editor';
 
 const STEPS = ['format', 'identity', 'questions', 'audience', 'distribution', 'preview', 'publication'] as const;
 const LEGACY_STEPS = STEPS.filter((s) => s !== 'format');
 type Step = (typeof STEPS)[number];
+/** Read-only preview and the final gate never block Next (unchanged rule). */
+const LENIENT_STEPS: readonly string[] = ['preview', 'publication'];
 const field = 'min-h-11 w-full rounded-md border border-neutral-300 bg-transparent px-3 py-2 text-sm';
 
 export interface WizardInitial {
@@ -35,8 +38,6 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
   const tt = useTranslations('dashboard.surveys.templates');
   const router = useRouter();
   const [state, action, pending] = useActionState<SurveyActionState, FormData>(saveSurveyAction, {});
-  const [stepIndex, setStepIndex] = useState(0);
-  const [showErrors, setShowErrors] = useState(false);
   const [viewport, setViewport] = useState<'desktop' | 'mobile'>('desktop');
   const [draft, setDraft] = useState<BuilderDraft>(() => {
     const base = emptyDraft();
@@ -65,8 +66,12 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
   const formatMode = draft.mode === 'format';
   const steps = formatMode ? STEPS : LEGACY_STEPS;
   const tf = useTranslations('loyalty.surveyFormats');
-  const step: Step = steps[stepIndex]!;
   const issues = useMemo(() => validateDraft(draft), [draft]);
+  // GUIDED-UX-01C: sequencing, validation gating and the leave guard come from the shared guided-step engine; behaviour is unchanged.
+  const flow = useGuidedFlow({ steps, issueCount: (id) => issues.filter((i) => i.step === id).length, lenientSteps: LENIENT_STEPS });
+  const step = flow.stepId as Step;
+  const stepIndex = flow.index;
+  const showErrors = flow.showErrors;
   const stepIssues = issues.filter((i) => i.step === step);
   const set = <K extends keyof BuilderDraft>(key: K, value: BuilderDraft[K]) => setDraft((d) => ({ ...d, [key]: value }));
   const setQuestion = (index: number, patch: Partial<BuilderQuestion>) => setDraft((d) => ({ ...d, questions: d.questions.map((q, i) => (i === index ? { ...q, ...patch } : q)) }));
@@ -84,23 +89,14 @@ export function SurveyBuilderWizard({ branches, templateId, initial, canManage }
 
   // Nothing is saved until the last step, so leaving the page with typed content would silently lose it: ask the browser to confirm.
   const hasContent = draft.name.trim() !== '' || draft.title.trim() !== '' || draft.questions.some((q) => q.label.trim() !== '') || (formatMode && !!draft.formatConfig?.questions.some((q) => q.text.trim() !== ''));
-  useEffect(() => {
-    if (!hasContent || state.ok) return;
-    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); };
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [hasContent, state.ok]);
+  useLeaveGuard(hasContent && !state.ok);
 
   useEffect(() => {
     if (state.ok) { router.push('/dashboard/surveys/my'); router.refresh(); }
   }, [state.ok, router]);
 
-  const next = () => {
-    if (stepIssues.length > 0 && step !== 'preview' && step !== 'publication') { setShowErrors(true); return; }
-    setShowErrors(false);
-    setStepIndex((i) => Math.min(steps.length - 1, i + 1));
-  };
-  const back = () => { setShowErrors(false); setStepIndex((i) => Math.max(0, i - 1)); };
+  const next = () => { flow.next(); };
+  const back = flow.back;
   // HFR-12B: after a partial failure (survey saved, publication did not finish) a retry reuses the saved survey instead of creating a duplicate.
   const payload = JSON.stringify({ ...draft, ...(initial?.surveyId ?? state.savedSurveyId ? { surveyId: initial?.surveyId ?? state.savedSurveyId } : {}), questions: draft.questions.map(({ label, type, required, options }) => ({ label, type, required, options })) });
   const filled = draft.questions.filter((q) => q.label.trim());

@@ -5230,7 +5230,22 @@
       "noLoyalty": "Henüz gösterilecek sadakat hesabı yok.",
       "points": "{count, plural, one {# işletme sadakat puanı} other {# işletme sadakat puanı}}",
       "visits": "{count, plural, one {# ziyaret} other {# ziyaret}}",
-      "sentimentSummary": "{total, plural, one {# sınıflandırılmış geri bildirim} other {# sınıflandırılmış geri bildirim}} bu dönemde: {positive, number} olumlu, {neutral, number} nötr, {negative, number} olumsuz."
+      "sentimentSummary": "{total, plural, one {# sınıflandırılmış geri bildirim} other {# sınıflandırılmış geri bildirim}} bu dönemde: {positive, number} olumlu, {neutral, number} nötr, {negative, number} olumsuz.",
+      "unfinished": {
+        "title": "Tamamlanmamış işler",
+        "empty": "Tamamlanmamış bir şey yok. Başlattığınız taslaklar burada görünür.",
+        "unavailable": "Tamamlanmamış işler yüklenemedi.",
+        "workflows": {
+          "survey": "Anket",
+          "loyalty_programme": "Sadakat programı",
+          "communication_campaign": "İletişim kampanyası"
+        },
+        "draftCount": "Taslaklar: {count}",
+        "lastEdited": "Son düzenleme: {date}",
+        "snooze": "Daha sonra hatırlat",
+        "dismiss": "Kapat",
+        "actionError": "Hatırlatıcı güncellenemedi. Tekrar deneyin."
+      }
     }
   },
   "notifications": {

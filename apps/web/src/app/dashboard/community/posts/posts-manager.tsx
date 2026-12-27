@@ -19,6 +19,7 @@ import { FormatToolbar } from '@/components/rich-content/format-toolbar';
 import { BUSINESS_POST_CATEGORIES } from '@echo-grid-feedback/shared-types';
 import { CATEGORY_ICON } from '@/components/rich-content/category-icons';
 import { RichContent } from '@/components/rich-content/rich-content';
+import { GuidedProgress, useGuidedFlow } from '@/components/guided-flow';
 import { CommunityRulesChecklist } from './community-rules-checklist';
 
 const LOCALES = ['en', 'fr', 'es', 'ar'] as const;
@@ -55,6 +56,8 @@ export function EditWindowNote({ post }: { post: BusinessPost }) {
     : <p className="mt-2 text-xs text-neutral-700" data-testid="edit-window" data-open="false">{t('editClosedNote')}</p>;
 }
 
+const POST_STEPS = ['write', 'preview', 'send'] as const;
+
 export function PostComposer({ editing, onDone, defaultLocale, businessName, identity }: { editing: BusinessPost | null; onDone: (submitted?: boolean) => void; defaultLocale: string; businessName?: string; identity?: { logoUrl: string | null; verified: boolean } }) {
   const t = useTranslations('businessCommunity.posts');
   const tp = useTranslations('dashboard.communityPosts');
@@ -82,6 +85,11 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName, ide
   const [library, setLibrary] = useState<PostImageLibrary | null>(null);
   const [libraryLoading, setLibraryLoading] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
+  // GUIDED-UX-01F: write, preview, then save or submit. Every field stays mounted (hidden) so the one form still submits every value.
+  const tb = useTranslations('dashboard.surveys.builder');
+  const flow = useGuidedFlow({ steps: POST_STEPS, issueCount: (id) => (id === 'write' && !body.trim() ? 1 : 0) });
+  const show = (id: (typeof POST_STEPS)[number]) => flow.stepId === id;
+  const stepLabels = [te('createPost'), tp('previewTitle'), t('composer.saveAndSubmit')];
   async function openLibrary() {
     setLibraryOpen(true);
     setLibraryLoading(true);
@@ -117,7 +125,10 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName, ide
     <form action={action} className="space-y-3" aria-labelledby="post-composer-title" data-testid="post-composer">
       <h3 id="post-composer-title" className="text-sm font-semibold">{editing ? t('composer.editTitle') : te('createPost')}</h3>
       {businessName ? <PublisherIdentity kind="business" name={businessName} roleLabel={te('identityBusiness')} publishingAs={te('publishingAs')} business={{ logoUrl: identity?.logoUrl ?? null, verified: identity?.verified === true, logoAlt: te('logoAlt', { name: businessName }), verifiedLabel: te('verified'), verifiedHint: te('verifiedHint') }} /> : null}
+      <GuidedProgress steps={POST_STEPS.map((id, i) => ({ id, label: stepLabels[i] ?? id }))} currentId={flow.stepId} label={tb('stepsLabel')} statusText={`${flow.index + 1}/${flow.count}`} completed={flow.completed} />
       {savedHandle ? <input type="hidden" name="handle" value={savedHandle} /> : null}
+      <div hidden={!show('write')} className="space-y-3">
+      <p className="text-xs text-neutral-600">{te('businessRules')}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1">
           <Label htmlFor="post-category">{te('category')}</Label>
@@ -200,7 +211,9 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName, ide
         <p id="post-image-help" className="text-xs text-neutral-600">{t('composer.imageHelp')}</p>
         {imageError ? <p role="alert" className="text-sm text-danger">{t(`errors.${imageError}`)}</p> : null}
       </div>
-      <section aria-labelledby="post-preview-title" className="rounded-md border border-dashed border-neutral-300 p-3" data-testid="post-preview">
+      {flow.showErrors && show('write') ? <p role="alert" className="text-sm text-danger">{tp('previewEmpty')}</p> : null}
+      </div>
+      <section hidden={!show('preview')} aria-labelledby="post-preview-title" className="rounded-md border border-dashed border-neutral-300 p-3" data-testid="post-preview">
         <h4 id="post-preview-title" className="text-xs font-semibold uppercase tracking-wide text-neutral-600">{tp('previewTitle')}</h4>
         {body.trim() || imageId ? (
           <div className="mt-2 space-y-2">
@@ -215,15 +228,18 @@ export function PostComposer({ editing, onDone, defaultLocale, businessName, ide
         ) : <p className="mt-2 text-xs text-neutral-600">{tp('previewEmpty')}</p>}
         <p className="mt-2 text-xs text-neutral-600">{tp('previewNote')}</p>
       </section>
-      <p className="text-xs text-neutral-600">{te('businessRules')}</p>
+      <div hidden={!show('send')} className="space-y-3">
       <CommunityRulesChecklist title={title} body={body} linkUrl={link} contentLocale={locale} imageAssetId={imageId} maxChars={MAX} />
       {state.error ? <PostError error={state.error} /> : null}
       {state.saved ? <p role="status" className="text-sm text-neutral-700">{t('composer.savedNotSubmitted')}</p> : null}
       <p className="text-xs text-neutral-600">{t('composer.submitNote')}</p>
       <LegalContextLink target="communityStandards" />
+      </div>
       <div className="flex flex-wrap gap-2">
+        {!flow.isFirst ? <Button type="button" variant="outline" onClick={flow.back} data-testid="post-back">{tb('back')}</Button> : null}
+        {!flow.isLast ? <Button type="button" onClick={() => { flow.next(); }} data-testid="post-next">{tb('next')}</Button> : null}
         <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending || uploading} onClick={() => { intent.current = 'draft'; }}>{pending ? t('composer.saving') : t('composer.save')}</Button>
-        <Button type="submit" name="intent" value="submit" disabled={pending || uploading} data-testid="post-save-submit" onClick={() => { intent.current = 'submit'; }}>{t('composer.saveAndSubmit')}</Button>
+        {flow.isLast ? <Button type="submit" name="intent" value="submit" disabled={pending || uploading} data-testid="post-save-submit" onClick={() => { intent.current = 'submit'; }}>{t('composer.saveAndSubmit')}</Button> : null}
         <Button type="button" variant="outline" onClick={() => onDone()}>{t('composer.cancel')}</Button>
       </div>
     </form>

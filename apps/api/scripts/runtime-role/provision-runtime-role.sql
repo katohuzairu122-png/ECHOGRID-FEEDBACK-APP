@@ -184,6 +184,7 @@ DECLARE
     ['governance_operator_events', 'SELECT'],
     ['governance_operators', 'SELECT'],
     ['governance_overrides', 'INSERT, SELECT, UPDATE'],
+    ['guided_task_reminder_states', 'INSERT, SELECT, UPDATE'],
     ['heta_provenance_comparisons', 'INSERT, SELECT'],
     ['heta_reconciliation_work', 'INSERT, SELECT, UPDATE'],
     ['heta_record_revisions', 'INSERT, SELECT'],

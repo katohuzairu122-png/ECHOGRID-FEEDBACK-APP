@@ -1374,6 +1374,15 @@
       ],
       "reason": "TSH-08: two-person override machine; UPDATE is the guarded status; no DELETE/TRUNCATE"
     },
+    "guided_task_reminder_states": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "GUIDED-UX-01D phase 2 (0209): the staff member own in-app snooze or dismiss choice per workflow (workflow key and two timestamps, no draft content); service-layer upsert under business-wide staff authorization; removed only by the user or business cascade, so no DELETE"
+    },
     "heta_provenance_comparisons": {
       "class": "RUNTIME",
       "verbs": [
