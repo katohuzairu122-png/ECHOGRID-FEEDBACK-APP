@@ -58,4 +58,17 @@ describe.skipIf(!process.env.DATABASE_URL)('Unfinished tasks from existing draft
     const cols = (await admin.query("SELECT column_name FROM information_schema.columns WHERE table_name = 'guided_task_reminder_states' ORDER BY 1")).rows.map((r) => r.column_name);
     expect(cols).toEqual(['business_id', 'dismissed_at', 'snoozed_until', 'updated_at', 'user_id', 'workflow']);
   });
+
+  it('GUIDED-UX-01E: counts only the caller own feedback form draft, never a colleague draft, and only with feedback:manage', async () => {
+    await admin.query("INSERT INTO feedback_form_drafts (business_id, user_id, name, questions) VALUES ($1, $2, 'mine', '[]'::jsonb), ($1, $3, 'theirs', '[]'::jsonb)", [a, u1, u2]);
+    const withFeedback = new Set([...all, 'feedback:manage']);
+    expect((await svc.list(a, withFeedback, u1)).find((t) => t.workflow === 'feedback_form')?.count).toBe(1);
+    expect((await svc.list(a, withFeedback, u2)).find((t) => t.workflow === 'feedback_form')?.count).toBe(1);
+    expect((await svc.list(b, withFeedback, u1)).find((t) => t.workflow === 'feedback_form')).toBeUndefined();
+    expect((await svc.list(a, all, u1)).find((t) => t.workflow === 'feedback_form')).toBeUndefined();
+    expect((await svc.list(a, withFeedback)).find((t) => t.workflow === 'feedback_form')).toBeUndefined(); // no caller identity: nothing is counted
+    expect(await svc.setReminder(u1, a, withFeedback, 'feedback_form', 'snooze')).toBe(true);
+    expect((await svc.list(a, withFeedback, u1)).find((t) => t.workflow === 'feedback_form')).toBeUndefined();
+    expect((await svc.list(a, withFeedback, u2)).find((t) => t.workflow === 'feedback_form')?.count).toBe(1);
+  });
 });

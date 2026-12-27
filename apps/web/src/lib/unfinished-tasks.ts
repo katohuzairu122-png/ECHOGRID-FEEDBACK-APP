@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { apiFetch, ApiError } from './api-client';
 
 /** GUIDED-UX-01D: read-only counts of draft work that already exists server-side (no names, content or ids). */
-export type UnfinishedWorkflow = 'survey' | 'loyalty_programme' | 'communication_campaign';
+export type UnfinishedWorkflow = 'survey' | 'loyalty_programme' | 'communication_campaign' | 'feedback_form';
 export type UnfinishedTask = { workflow: UnfinishedWorkflow; count: number; lastEditedAt: string | null };
 export type UnfinishedTasksResult = { status: 'ready'; tasks: UnfinishedTask[] } | { status: 'forbidden' } | { status: 'unavailable' };
 
@@ -12,6 +12,7 @@ export const UNFINISHED_HREF: Record<UnfinishedWorkflow, string> = {
   survey: '/dashboard/surveys/my',
   loyalty_programme: '/dashboard/loyalty/programme',
   communication_campaign: '/dashboard/loyalty/communications',
+  feedback_form: '/dashboard/feedback/forms',
 };
 
 export async function loadUnfinishedTasks(businessId: string): Promise<UnfinishedTasksResult> {

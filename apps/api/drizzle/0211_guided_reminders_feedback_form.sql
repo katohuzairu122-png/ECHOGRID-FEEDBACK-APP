@@ -1,0 +1,2 @@
+ALTER TABLE "guided_task_reminder_states" DROP CONSTRAINT "guided_task_reminder_states_workflow_check";--> statement-breakpoint
+ALTER TABLE "guided_task_reminder_states" ADD CONSTRAINT "guided_task_reminder_states_workflow_check" CHECK ("guided_task_reminder_states"."workflow" in ('survey','loyalty_programme','communication_campaign','feedback_form'));
