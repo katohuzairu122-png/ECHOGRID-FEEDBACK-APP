@@ -60,3 +60,9 @@ UX-01E follow-up, draft expiry D5 (Owner direction 2026-12-27, "Keep going"; sta
 - A scheduled retention job that physically removes old feedback drafts would be a destructive operation and is NOT built; it stays an Owner decision.
 - Status: implemented and tested locally (unit tests, one new case; integration with all migrations applied); not CI verified, merged, deployed, activated or accepted.
 
+UX-01H second slice, other engines (Owner direction 2026-12-27, "Keep going"; evidence only, no product change):
+- The W4 guided-ux spec (Surveys feature menu, staff invitation, Arabic 320 px pass) was run on the local stack (freshly migrated, seeded database) in Firefox: PASSED (1 test, all steps).
+- WebKit (the GTK build in this container): NOT CONCLUSIVE. The run stalled at the sign-in navigation (`/login` never finished loading) before any guided surface was reached, so it says nothing about the guided UI. Likely a harness limit of this WebKit build with `http://localhost`; not investigated further. It needs a hosted or macOS WebKit run.
+- Note for local reruns: a fresh W4 database needs `db:seed` and `db:seed:plans` after migrating, otherwise owners have no permissions and the spec fails on a "forbidden" Surveys page (a setup gap, not a product defect).
+- Status: Firefox tested locally; WebKit not run to a result; hosted run and manual Arabic wording review still open.
+
