@@ -27,3 +27,5 @@ Purpose: classify the existing loyalty runtime into the Owner-approved eight fam
 | none | Coalition | none | BLOCKED: Owner (agreements, liability, settlement) | gate shown |
 
 Reward types (free item, discount, voucher), stamp progress and eligibility rules are not families.
+
+See `D12_MASTER_R01_TRANSITIONS_AND_FAMILIES.md` for the identity, persistence, transition, combination and gated-family records of the continuation.

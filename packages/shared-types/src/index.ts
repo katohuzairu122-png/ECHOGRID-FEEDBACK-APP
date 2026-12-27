@@ -69,3 +69,4 @@ export * from './platform-segments';
 export * from './platform-announcements';
 export * from './business-segments';
 export * from './customer-notification-categories';
+export * from './loyalty-transitions';

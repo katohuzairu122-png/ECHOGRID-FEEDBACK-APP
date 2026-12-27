@@ -70,6 +70,17 @@ test('Starter Loyalty: inactive draft, verbatim cost statement, explicit accepta
     await expect(page.getByTestId('starter-estimate-note')).toBeHidden();
     await page.getByLabel(st.rewardName).fill('Free coffee');
     await page.getByLabel(/Your estimated cost per reward/).fill('2');
+    await page.getByTestId('starter-next').click();
+  });
+
+  await test.step('identity: business-derived name, palette recolours the live card, logo upload is offered', async () => {
+    await expect(page.getByLabel(st.identity.name)).toHaveValue('Starter W4 Cafe Rewards');
+    const card = page.getByTestId('starter-identity-preview').getByTestId('branded-card');
+    await expect(card).toContainText(st.identity.card.poweredBy);
+    await page.getByTestId('starter-palette-navy').click();
+    await expect(card).toHaveCSS('background-color', 'rgb(30, 58, 95)');
+    await expect(page.getByTestId('starter-logo-input')).toBeVisible();
+    expect(await noOverflow(page)).toBe(true);
   });
 
   await test.step('an unfinished flow is saved as an INACTIVE draft; nothing is live', async () => {
@@ -78,6 +89,14 @@ test('Starter Loyalty: inactive draft, verbatim cost statement, explicit accepta
     expect(rows('loyalty_programs', "AND status = 'draft'")).toBe('1');
     expect(rows('loyalty_programs', "AND status = 'active'")).toBe('0');
     expect(rows('loyalty_rewards', "AND status = 'inactive' AND points_cost = 100")).toBe('1');
+    expect(sql(`SELECT step || ':' || (identity->>'backgroundColor') FROM loyalty_starter_drafts WHERE business_id = '${businessId}' AND completed_at IS NULL`)).toBe('identity:#1e3a5f');
+  });
+
+  await test.step('leaving and returning resumes at the exact stage with the saved identity, without a duplicate draft', async () => {
+    await page.goto('/dashboard/loyalty/starter');
+    await expect(page.getByLabel(st.identity.name)).toHaveValue('Starter W4 Cafe Rewards');
+    await expect(page.getByTestId('starter-identity-preview').getByTestId('branded-card')).toHaveCSS('background-color', 'rgb(30, 58, 95)');
+    expect(rows('loyalty_programs', "AND status = 'draft'")).toBe('1');
   });
 
   await test.step('costs are labelled as estimates, the approved wording is verbatim and activation needs the explicit acceptance', async () => {
