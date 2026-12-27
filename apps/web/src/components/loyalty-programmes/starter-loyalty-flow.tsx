@@ -58,7 +58,12 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep, 
   const uploadedId = upload.asset?.status === 'ready' ? upload.asset.id : '';
   if (uploadedId && uploadedId !== logoAssetId) setLogoAssetId(uploadedId);
   const [cost, setCost] = useState('');
-  const [accepted, setAccepted] = useState(false);
+  // Consent belongs to the exact reviewed configuration, never a previous
+  // edit or a later asynchronous logo upload.
+  const [acceptedFor, setAcceptedFor] = useState<string | null>(null);
+  const reviewed = JSON.stringify([rate, checkin, name, description, threshold, cost, programmeName, colours, logoAssetId]);
+  const accepted = acceptedFor === reviewed;
+  const setAccepted = (value: boolean) => setAcceptedFor(value ? reviewed : null);
 
   const config = { pointsPerCurrencyUnit: rate.trim(), pointsPerCheckin: Number(checkin) };
   const earningOk = /^\d+$/.test(checkin.trim()) && validateProgramConfig('LP-03', config, { currency }).ok;
@@ -74,12 +79,14 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep, 
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (pending || uploading || state.saved === 'active') return;
     const form = event.currentTarget;
     // Fields on a hidden step cannot be focused by the browser, so a problem sends the person back to the step that holds it.
     if (!earningOk) { flow.goTo('earning'); return; }
     if (!rewardOk) { flow.goTo('reward'); return; }
     if (!identityOk) { flow.goTo('identity'); return; }
     const data = new FormData(form, (event.nativeEvent as SubmitEvent).submitter);
+    if (data.get('intent') === 'activate' && (!flow.isLast || !accepted || hasActiveProgramme)) return;
     startTransition(() => action(data));
   };
   const programmeId = state.programmeId ?? resume?.programmeId ?? '';
@@ -243,10 +250,10 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep, 
       ) : null}
 
       <div className="flex flex-wrap gap-3">
-        {!flow.isFirst ? <Button type="button" variant="outline" onClick={flow.back} data-testid="starter-back">{tb('back')}</Button> : null}
+        {!flow.isFirst ? <Button type="button" variant="outline" onClick={() => { setAccepted(false); flow.back(); }} data-testid="starter-back">{tb('back')}</Button> : null}
         {!flow.isLast ? <Button type="button" onClick={() => { flow.next(); }} data-testid="starter-next">{tb('next')}</Button> : null}
-        <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending} data-testid="starter-save-draft">{tfam('customize.later')}</Button>
-        {flow.isLast && !hasActiveProgramme ? <Button type="submit" name="intent" value="activate" disabled={pending || !accepted} data-testid="starter-activate">{pending ? tp('actions.working') : tp('actions.activate')}</Button> : null}
+        <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending || uploading || state.saved === 'active'} data-testid="starter-save-draft">{tfam('customize.later')}</Button>
+        {flow.isLast && !hasActiveProgramme ? <Button type="submit" name="intent" value="activate" disabled={pending || uploading || !accepted || state.saved === 'active'} data-testid="starter-activate">{pending ? tp('actions.working') : tp('actions.activate')}</Button> : null}
       </div>
     </form>
   );
