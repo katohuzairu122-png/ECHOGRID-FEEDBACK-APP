@@ -3700,6 +3700,17 @@
           "member": "Kaadi ya memba",
           "poweredBy": "Kiweebwa Tentaship",
           "sample": "Ekyokulabirako: obubonero obulagiddwa bwa kyakulabirako."
+        },
+        "brand": {
+          "title": "Langi z'ekitongole",
+          "description": "Zitereekebwa omulundi gumu eri ekitongole kyo. Enteekateeka zitandikira ku langi zino era zisobola okuzikyusa.",
+          "primary": "Langi enkulu",
+          "secondary": "Langi eyokubiri (ennyiriri)",
+          "accent": "Langi ey'okulaga",
+          "use": "Kozesa langi z'ekitongole kyange",
+          "save": "Tereka langi z'ekitongole",
+          "saved": "Langi z'ekitongole zitereddwa.",
+          "error": "Langi tezisobodde kutereka. Kakasa nti ennyiriri esomeka bulungi ku langi enkulu."
         }
       }
     },

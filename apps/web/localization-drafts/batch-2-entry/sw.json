@@ -3700,6 +3700,17 @@
           "member": "Kadi ya mwanachama",
           "poweredBy": "Inaendeshwa na Tentaship",
           "sample": "Onyesho la mfano: pointi zinazoonyeshwa ni sampuli."
+        },
+        "brand": {
+          "title": "Rangi za chapa ya biashara",
+          "description": "Huhifadhiwa mara moja kwa biashara yako. Programu huanza na rangi hizi na zinaweza kuzibadilisha.",
+          "primary": "Rangi kuu",
+          "secondary": "Rangi ya pili (maandishi)",
+          "accent": "Rangi ya msisitizo",
+          "use": "Tumia rangi za biashara yangu",
+          "save": "Hifadhi rangi za biashara",
+          "saved": "Rangi za biashara zimehifadhiwa.",
+          "error": "Rangi hazikuweza kuhifadhiwa. Hakikisha maandishi yanasomeka vizuri juu ya rangi kuu."
         }
       }
     },

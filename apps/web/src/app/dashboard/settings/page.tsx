@@ -11,6 +11,7 @@ import { SettingsForm } from './settings-form';
 import { ChangePasswordForm } from './change-password-form';
 import { ProfileForm } from './profile-form';
 import { loadBusinessLinkStatus } from '@/lib/identity-link-status';
+import { BusinessColoursCard, type BusinessColours } from '@/components/loyalty-programmes/business-colours-card';
 import { LinkedAccountsCard } from '@/components/account/linked-accounts-card';
 
 /**
@@ -29,6 +30,7 @@ export default async function BusinessSettingsPage() {
     loadBusinessLinkStatus(),
   ]);
   if (!business) redirect('/dashboard');
+  const colours = await apiFetch<BusinessColours>('/business-appearance', { businessId: business.id }).catch(() => ({ primaryColor: null, secondaryColor: null, accentColor: null }));
   const categories = access.permissions.has('business:manage_settings')
     ? await apiFetch<BusinessCategoryDto[]>('/business-categories').catch(() => undefined)
     : undefined;
@@ -63,6 +65,7 @@ export default async function BusinessSettingsPage() {
           <SettingsForm business={business} currencies={getCurrencyOptions(await getLocale(), business.defaultCurrency)} {...(categories === undefined ? {} : { categories })} />
         </CardContent>
       </Card>
+      <BusinessColoursCard initial={colours} canEdit={access.known && access.permissions.has('business:manage_settings')} />
       </section>
 
       <section id="account-settings" aria-labelledby="account-settings-heading" className="flex scroll-mt-4 flex-col gap-3">

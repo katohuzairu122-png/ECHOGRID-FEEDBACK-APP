@@ -3700,6 +3700,17 @@
           "member": "Kartu anggota",
           "poweredBy": "Didukung oleh Tentaship",
           "sample": "Pratinjau contoh: poin yang ditampilkan hanya contoh."
+        },
+        "brand": {
+          "title": "Warna merek bisnis",
+          "description": "Disimpan sekali untuk bisnis Anda. Program dimulai dari warna ini dan dapat menimpanya.",
+          "primary": "Warna utama",
+          "secondary": "Warna sekunder (teks)",
+          "accent": "Warna aksen",
+          "use": "Gunakan warna bisnis saya",
+          "save": "Simpan warna bisnis",
+          "saved": "Warna bisnis disimpan.",
+          "error": "Warna tidak dapat disimpan. Pastikan teks mudah dibaca di atas warna utama."
         }
       }
     },

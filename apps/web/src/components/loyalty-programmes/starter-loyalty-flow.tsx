@@ -26,7 +26,7 @@ const initial: StarterFormState = {};
  * starting point. Drafts are saved INACTIVE. The approved cost statement is shown verbatim; activation needs the explicit acceptance and the Owner.
  * Estimates are the merchant's own arithmetic and are labelled as estimates, never as platform charges.
  */
-export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep, businessName, resume }: { currency: string; hasActiveProgramme: boolean; initialStep?: StepId; businessName: string; resume?: StarterResume | null }) {
+export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep, businessName, resume, brand }: { currency: string; hasActiveProgramme: boolean; initialStep?: StepId; businessName: string; resume?: StarterResume | null; brand?: { primaryColor: string | null; secondaryColor: string | null; accentColor: string | null } | null }) {
   const t = useTranslations('loyalty.starter');
   const tp = useTranslations('loyalty.programmes');
   const tf = useTranslations('loyalty.programmes.form');
@@ -41,10 +41,13 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep, 
   const [description, setDescription] = useState(resume?.reward?.description ?? '');
   const [threshold, setThreshold] = useState(String(resume?.reward?.pointsCost ?? STARTER_DEFAULTS.rewardThresholdPoints));
   const [programmeName, setProgrammeName] = useState(resume?.identity.programmeName ?? defaultProgrammeName(businessName, tg('defaultSuffix')));
+  // PROF-01 inheritance: a saved programme identity wins; otherwise the business-level colours (when all three are set); otherwise the standard palette.
+  const businessColours = brand?.primaryColor && brand.secondaryColor && brand.accentColor ? { backgroundColor: brand.primaryColor, textColor: brand.secondaryColor, accentColor: brand.accentColor } : null;
+  const base = businessColours ?? { backgroundColor: STARTER_PALETTES[0].backgroundColor, textColor: STARTER_PALETTES[0].textColor, accentColor: STARTER_PALETTES[0].accentColor };
   const [colours, setColours] = useState({
-    backgroundColor: resume?.identity.backgroundColor ?? STARTER_PALETTES[0].backgroundColor,
-    textColor: resume?.identity.textColor ?? STARTER_PALETTES[0].textColor,
-    accentColor: resume?.identity.accentColor ?? STARTER_PALETTES[0].accentColor,
+    backgroundColor: resume?.identity.backgroundColor ?? base.backgroundColor,
+    textColor: resume?.identity.textColor ?? base.textColor,
+    accentColor: resume?.identity.accentColor ?? base.accentColor,
   });
   const [logoAssetId, setLogoAssetId] = useState(resume?.identity.logoAssetId ?? '');
   const [upload, uploadAction, uploading] = useActionState<CardAssetState, FormData>(uploadCardAssetAction, {});
@@ -176,6 +179,7 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep, 
               );
             })}
           </div>
+          {businessColours ? <button type="button" onClick={() => setColours(businessColours)} className="self-start rounded-lg border px-3 py-2 text-sm font-medium" data-testid="starter-use-business-colours">{tg('brand.use')}</button> : null}
           <div className="grid gap-3 sm:grid-cols-3">
             {(['backgroundColor', 'textColor', 'accentColor'] as const).map((key) => (
               <div key={key} className="flex flex-col gap-1">

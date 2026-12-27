@@ -3398,6 +3398,17 @@
         "member": "Carte de membre",
         "poweredBy": "Propulsé par Tentaship",
         "sample": "Aperçu d'exemple : les points affichés sont un échantillon."
+      },
+      "brand": {
+        "title": "Couleurs de marque de l'entreprise",
+        "description": "Enregistrées une seule fois pour votre entreprise. Les programmes partent de ces couleurs et peuvent les remplacer.",
+        "primary": "Couleur principale",
+        "secondary": "Couleur secondaire (texte)",
+        "accent": "Couleur d'accent",
+        "use": "Utiliser les couleurs de mon entreprise",
+        "save": "Enregistrer les couleurs de l'entreprise",
+        "saved": "Couleurs de l'entreprise enregistrées.",
+        "error": "Impossible d'enregistrer les couleurs. Vérifiez que le texte reste lisible sur la couleur principale."
       }
     }
   },

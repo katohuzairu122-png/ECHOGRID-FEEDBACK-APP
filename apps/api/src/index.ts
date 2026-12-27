@@ -58,6 +58,7 @@ import { privacyCenterRoutes } from './privacy/privacy-center.routes';
 import { consentRoutes } from './consent/consent.routes';
 import { loyaltyRoutes } from './loyalty/loyalty.routes';
 import { cardDesignRoutes } from './loyalty/card-design/card-design.routes';
+import { cashbackRoutes, coalitionRoutes, familySettingsRoutes, membershipRoutes, referralRoutes, transitionRoutes } from './loyalty/families/families.routes';
 import { crmDirectoryRoutes } from './customer-relationships/crm-directory.routes';
 import { rfmRoutes } from './customer-intelligence/rfm.routes';
 import { promotionRoutes } from './loyalty/promotions/promotion.routes';
@@ -309,6 +310,13 @@ api.route('/loyalty/me', loyaltyCustomerRoutes);
 api.route('/loyalty', loyaltyRoutes);
 // CCP-04: card-design management (visual only). Generic 404 unless CARD_DESIGNS_ENABLED === 'true'; needs migration 0123.
 api.route('/loyalty-card-designs', cardDesignRoutes);
+// D12-MASTER-R02: restricted family runtimes and the executing transition service. Each path is a generic 404 unless its own control is exactly 'true'; needs migration 0213.
+api.route('/loyalty-families', familySettingsRoutes);
+api.route('/loyalty-transitions', transitionRoutes);
+api.route('/loyalty-referrals', referralRoutes);
+api.route('/loyalty-cashback', cashbackRoutes);
+api.route('/loyalty-memberships', membershipRoutes);
+api.route('/loyalty-coalitions', coalitionRoutes);
 // CCP-03: CRM customer directory (read model, no contact details). Generic 404 unless CRM_DIRECTORY_ENABLED === 'true'; no migration.
 api.route('/crm', crmDirectoryRoutes);
 // CONT-04: RFM configuration and segments. Generic 404 unless CUSTOMER_INTELLIGENCE_ENABLED === 'true'; needs migration 0125.

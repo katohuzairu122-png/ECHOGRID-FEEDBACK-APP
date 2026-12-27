@@ -63,10 +63,15 @@ export const updateCustomerProfileSchema = z
   .strict()
   .refine((v) => Object.keys(v).length > 0, 'Send at least one field.');
 
+const hexColour = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+
 export const updateBusinessAppearanceSchema = z
   .object({
     logoKey: z.enum(BUSINESS_LOGO_KEYS).nullable().optional(),
     brandColorKey: z.enum(BUSINESS_BRAND_COLOR_KEYS).nullable().optional(),
+    primaryColor: hexColour.nullable().optional(),
+    secondaryColor: hexColour.nullable().optional(),
+    accentColor: hexColour.nullable().optional(),
   })
   .strict()
   .refine((v) => Object.keys(v).length > 0, 'Send at least one field.');
@@ -90,6 +95,10 @@ export interface BusinessAppearanceDto {
   businessName: string;
   logoKey: BusinessLogoKey | null;
   brandColorKey: BusinessBrandColorKey | null;
+  /** D12-MASTER-R01: business-level colours (#rrggbb); null when not set. */
+  primaryColor: string | null;
+  secondaryColor: string | null;
+  accentColor: string | null;
 }
 
 /** The only customer fields a business may see of its own members. */

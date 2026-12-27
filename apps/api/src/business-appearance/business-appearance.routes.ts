@@ -6,6 +6,9 @@ import {
   type BusinessAppearanceDto,
   type BusinessLogoKey,
   type BusinessBrandColorKey,
+  colourContrast,
+  STARTER_MIN_TEXT_CONTRAST,
+  STARTER_MIN_ACCENT_CONTRAST,
 } from '@echo-grid-feedback/shared-types';
 import type { Bindings } from '../config/env';
 import { createDb } from '../db/client';
@@ -27,13 +30,16 @@ const colours = new Set<string>(BUSINESS_BRAND_COLOR_KEYS);
 export function toBusinessAppearanceDto(
   businessId: string,
   businessName: string,
-  row: { logoKey: string | null; brandColorKey: string | null } | undefined,
+  row: { logoKey: string | null; brandColorKey: string | null; primaryColor?: string | null; secondaryColor?: string | null; accentColor?: string | null } | undefined,
 ): BusinessAppearanceDto {
   return {
     businessId,
     businessName,
     logoKey: row?.logoKey && logos.has(row.logoKey) ? (row.logoKey as BusinessLogoKey) : null,
     brandColorKey: row?.brandColorKey && colours.has(row.brandColorKey) ? (row.brandColorKey as BusinessBrandColorKey) : null,
+    primaryColor: row?.primaryColor ?? null,
+    secondaryColor: row?.secondaryColor ?? null,
+    accentColor: row?.accentColor ?? null,
   };
 }
 
@@ -70,6 +76,15 @@ businessAppearanceRoutes.put(
       const repos = createRepositories(db);
       const business = await repos.businesses.findById(c.get('businessId'));
       if (!business) throw new AppError('Business not found.', 404, 'BUSINESS_NOT_FOUND');
+      // The three colours must stay readable together: checked on the RESULTING set (stored values plus this change), so a partial update cannot break it.
+      const current = await repos.businessAppearance.findByBusiness(business.id);
+      const merged = {
+        primary: input.primaryColor !== undefined ? input.primaryColor : (current?.primaryColor ?? null),
+        secondary: input.secondaryColor !== undefined ? input.secondaryColor : (current?.secondaryColor ?? null),
+        accent: input.accentColor !== undefined ? input.accentColor : (current?.accentColor ?? null),
+      };
+      if (merged.primary && merged.secondary && colourContrast(merged.secondary, merged.primary) < STARTER_MIN_TEXT_CONTRAST) throw new AppError('The text colour is not readable on the main colour.', 422, 'APPEARANCE_CONTRAST');
+      if (merged.primary && merged.accent && colourContrast(merged.accent, merged.primary) < STARTER_MIN_ACCENT_CONTRAST) throw new AppError('The accent colour is not visible on the main colour.', 422, 'APPEARANCE_CONTRAST');
       const row = await repos.businessAppearance.upsert(business.id, input, c.get('userId'));
       c.set('auditMetadata', {
         action: 'business.appearance_updated',

@@ -3700,6 +3700,17 @@
           "member": "Üye kartı",
           "poweredBy": "Tentaship tarafından desteklenir",
           "sample": "Örnek önizleme: gösterilen puanlar örnektir."
+        },
+        "brand": {
+          "title": "İşletme marka renkleri",
+          "description": "İşletmeniz için bir kez kaydedilir. Programlar bu renklerle başlar ve değiştirebilir.",
+          "primary": "Ana renk",
+          "secondary": "İkincil (metin) renk",
+          "accent": "Vurgu rengi",
+          "use": "İşletmemin renklerini kullan",
+          "save": "İşletme renklerini kaydet",
+          "saved": "İşletme renkleri kaydedildi.",
+          "error": "Renkler kaydedilemedi. Metnin ana renk üzerinde kolay okunduğundan emin olun."
         }
       }
     },
