@@ -55,3 +55,8 @@ UX-01E follow-up, feedback drafts in Unfinished work (Owner direction 2026-12-27
 - The row label reuses the existing "Feedback forms" string (no new copy, no locale release); a dedicated string can follow the next governed locale release.
 - Status: implemented and tested locally (real PostgreSQL integration with all migrations applied, runtime-role 16/16, panel unit tests, API suite, web suite); not CI verified, merged, deployed, activated or accepted.
 
+UX-01E follow-up, draft expiry D5 (Owner direction 2026-12-27, "Keep going"; stacked on the Unfinished work PR):
+- A reminder row now lapses 30 days after the last edit (`DRAFT_EXPIRY_DAYS`), whatever its snooze or dismissal state. Only the reminder closes: no draft is deleted or changed, and each stays reachable from its own feature page. An unknown edit time never expires. This is the API read path only: no migration, no scheduled job, no new copy.
+- A scheduled retention job that physically removes old feedback drafts would be a destructive operation and is NOT built; it stays an Owner decision.
+- Status: implemented and tested locally (unit tests, one new case; integration with all migrations applied); not CI verified, merged, deployed, activated or accepted.
+
