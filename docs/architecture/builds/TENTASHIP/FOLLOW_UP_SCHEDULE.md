@@ -3,6 +3,9 @@
 ## TENTASHIP-D12 — Starter draft/activation integrity hardening
 
 Owner continuation (2026-12-27): D12 current migration-0212 branch preserved; atomic pair writes with existing transaction lock, server-owned pairing, inactive insert, no direct first-activation bypass, stale consent invalidation, safe error-state IDs. No new migration or applied grant. Optional cost estimate is not persisted in 0212; re-enter on resume. Existing unbound legacy draft recovery needs reconciliation. Local generator/isolated source verification; hosted PostgreSQL/browser/typecheck pending. See `D12_MASTER_R01_TRANSITIONS_AND_FAMILIES.md`.
+## TENTASHIP-RELINK-PERF-05 — targeted readiness regression acceptance
+
+Owner continuation (2026-12-27): diagnose both non-ready PERF-04 samples and retest with route-specific content and exact authorized destinations; preserve rate limits and roles. Code implemented, local static/summarizer checks only; hosted acceptance pending. No runtime, migration, activation or deployment changed. Full customer/cashier and broader latency matrix remain open. See `RELINK_PERF_01_VERIFICATION_2026_12_26.md`.
 
 ## TENTASHIP-CI-FEDERATION-04 — self-hosted verification pilot
 
