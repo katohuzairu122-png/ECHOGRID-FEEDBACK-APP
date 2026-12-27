@@ -918,6 +918,29 @@ loyaltyRoutes.post('/programmes/:id/activate', requirePermission('rewards:manage
   });
 });
 
+// D12-MASTER-R02 (R03): executable programme transition. Owner-only inside the service (the permission here is only the route gate); no conversion of balances, ever.
+const transitionExecuteSchema = z.strictObject({
+  idempotencyKey: z.string().regex(/^[A-Za-z0-9._:-]{8,100}$/),
+  ownerAcknowledged: z.boolean(),
+  impactDigest: z.string().regex(/^[a-f0-9]{64}$/),
+});
+
+loyaltyRoutes.post('/programmes/:id/transition/preview', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  const id = programmeIdParam.parse(c.req.param('id'));
+  await parseJsonBody(c.req.raw, z.strictObject({}));
+  return withDb(c, async (db) => ok(c, await new LoyaltyProgramService(db).previewTransition(c.get('businessId'), c.get('userId'), id)));
+});
+
+loyaltyRoutes.post('/programmes/:id/transition', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  const id = programmeIdParam.parse(c.req.param('id'));
+  const body = await parseJsonBody(c.req.raw, transitionExecuteSchema);
+  return withDb(c, async (db) => {
+    const result = await new LoyaltyProgramService(db).executeTransition(c.get('businessId'), c.get('userId'), { targetProgramId: id, ...body });
+    c.set('auditMetadata', { action: 'loyalty.programme_transitioned', entityType: 'loyalty_program', entityId: id, details: { replayed: result.replayed, replaced: result.previous?.id ?? null } });
+    return ok(c, result);
+  });
+});
+
 loyaltyRoutes.post('/programmes/:id/deactivate', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
   const id = programmeIdParam.parse(c.req.param('id'));
   await parseJsonBody(c.req.raw, confirmSchema);
