@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { UnfinishedTasksService, isReminderVisible, type UnfinishedSource } from './unfinished-tasks.service';
+import { UnfinishedTasksService, isReminderVisible, DRAFT_EXPIRY_DAYS, type UnfinishedSource } from './unfinished-tasks.service';
 
 const db = {} as never;
 const source = (workflow: UnfinishedSource['workflow'], permissions: string[], count: number, last: string | null): UnfinishedSource => ({ workflow, permissions, count: async () => ({ count, lastEditedAt: last }) });
@@ -39,5 +39,12 @@ describe('isReminderVisible (GUIDED-UX-01D phase 2)', () => {
   it('a dismissal hides until the drafts are edited after it', () => {
     expect(isReminderVisible(task, { workflow: 'survey', snoozed_until: null, dismissed_at: '2026-12-21T00:00:00.000Z' }, now)).toBe(false);
     expect(isReminderVisible({ ...task, lastEditedAt: '2026-12-22T00:00:00.000Z' }, { workflow: 'survey', snoozed_until: null, dismissed_at: '2026-12-21T00:00:00.000Z' }, now)).toBe(true);
+  });
+  it('GUIDED-UX-01E D5: the reminder lapses 30 days after the last edit, with or without a stored state; an unknown edit time never expires', () => {
+    expect(DRAFT_EXPIRY_DAYS).toBe(30);
+    const old = { ...task, lastEditedAt: '2026-11-20T00:00:00.000Z' };
+    expect(isReminderVisible(old, undefined, now)).toBe(false);
+    expect(isReminderVisible({ ...task, lastEditedAt: '2026-11-27T00:00:00.000Z' }, undefined, now)).toBe(true);
+    expect(isReminderVisible({ ...task, lastEditedAt: null }, undefined, now)).toBe(true);
   });
 });

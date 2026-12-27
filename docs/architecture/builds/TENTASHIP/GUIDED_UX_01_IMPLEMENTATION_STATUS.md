@@ -49,3 +49,21 @@ UX-01H integrated acceptance (partial): the W4 browser spec now ends with an Ara
 UX-01F follow-up: the loyalty programme form validates in its submit handler (noValidate) and returns to the first step when a required field is empty, because the browser cannot focus a required field on a hidden step and would block the save silently. Test added. Status: implemented and tested locally; not CI verified, merged, deployed, activated or accepted.
 
 D12 Tentaship Starter Loyalty: `packages/shared-types/src/starter-loyalty.ts` (defaults, approved wording and version, estimate helper), `StarterLoyaltyService` and `POST /loyalty/starter` (rewards:manage, business-wide, row in the authorization matrix; activation needs the exact acceptance version, the Owner, and no other active programme; the reward becomes active only after the programme), web flow at `/dashboard/loyalty/starter` with an entry on the programme page. Reuses LP-03 and the reward service, so balances, history, tenant isolation, fraud and financial-liability controls are unchanged. Status: implemented and tested locally; not merged, deployed, activated or accepted.
+UX-01E follow-up, feedback drafts in Unfinished work (Owner direction 2026-12-27, "Next dev in line"; stacked on the feedback draft PR):
+- The Overview "Unfinished work" list gains a fourth source, `feedback_form`: the caller's OWN server draft of a new form (never a colleague's), shown only with `feedback:manage`, linking to `/dashboard/feedback/forms`. Snooze and dismiss work the same way as for the other sources.
+- Migration `0211_guided_reminders_feedback_form.sql` (drizzle-kit generated; FILE ONLY, NOT applied) widens the workflow CHECK on `guided_task_reminder_states` to include `feedback_form`. It depends on 0209 and 0210; apply all three, in order, with the runtime-role grants, before this code runs against that database.
+- Sources are now independent: a source that cannot be read (for example a table whose migration is still pending) leaves out its own row and no longer takes the whole list down.
+- The row label reuses the existing "Feedback forms" string (no new copy, no locale release); a dedicated string can follow the next governed locale release.
+- Status: implemented and tested locally (real PostgreSQL integration with all migrations applied, runtime-role 16/16, panel unit tests, API suite, web suite); not CI verified, merged, deployed, activated or accepted.
+
+UX-01E follow-up, draft expiry D5 (Owner direction 2026-12-27, "Keep going"; stacked on the Unfinished work PR):
+- A reminder row now lapses 30 days after the last edit (`DRAFT_EXPIRY_DAYS`), whatever its snooze or dismissal state. Only the reminder closes: no draft is deleted or changed, and each stays reachable from its own feature page. An unknown edit time never expires. This is the API read path only: no migration, no scheduled job, no new copy.
+- A scheduled retention job that physically removes old feedback drafts would be a destructive operation and is NOT built; it stays an Owner decision.
+- Status: implemented and tested locally (unit tests, one new case; integration with all migrations applied); not CI verified, merged, deployed, activated or accepted.
+
+UX-01H second slice, other engines (Owner direction 2026-12-27, "Keep going"; evidence only, no product change):
+- The W4 guided-ux spec (Surveys feature menu, staff invitation, Arabic 320 px pass) was run on the local stack (freshly migrated, seeded database) in Firefox: PASSED (1 test, all steps).
+- WebKit (the GTK build in this container): NOT CONCLUSIVE. The run stalled at the sign-in navigation (`/login` never finished loading) before any guided surface was reached, so it says nothing about the guided UI. Likely a harness limit of this WebKit build with `http://localhost`; not investigated further. It needs a hosted or macOS WebKit run.
+- Note for local reruns: a fresh W4 database needs `db:seed` and `db:seed:plans` after migrating, otherwise owners have no permissions and the spec fails on a "forbidden" Surveys page (a setup gap, not a product defect).
+- Status: Firefox tested locally; WebKit not run to a result; hosted run and manual Arabic wording review still open.
+
