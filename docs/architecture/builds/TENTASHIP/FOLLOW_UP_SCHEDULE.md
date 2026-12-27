@@ -1,5 +1,9 @@
 # Tentaship follow-up schedule and design register
 
+## TENTASHIP-RELINK-PERF-05 — targeted readiness regression acceptance
+
+Owner continuation (2026-12-27): diagnose both non-ready PERF-04 samples and retest with route-specific content and exact authorized destinations; preserve rate limits and roles. Code implemented, local static/summarizer checks only; hosted acceptance pending. No runtime, migration, activation or deployment changed. Full customer/cashier and broader latency matrix remain open. See `RELINK_PERF_01_VERIFICATION_2026_12_26.md`.
+
 ## TENTASHIP-CI-FEDERATION-04 — self-hosted verification pilot
 
 Owner direction (2026-12-21): prepare repository and runner configuration; select permanent host later. Manual main-only Linux x64 smoke workflow with repository-scoped read permission and isolated disposable PostgreSQL/browser checks. Host registration, live smoke acceptance and any required-check cutover remain pending. Existing GitHub-hosted workflows, CircleCI, migration/deployment gates, branch protections and shared infrastructure unchanged. [Setup and acceptance runbook](CI_FEDERATION_04_SELF_HOSTED_RUNNER.md).
