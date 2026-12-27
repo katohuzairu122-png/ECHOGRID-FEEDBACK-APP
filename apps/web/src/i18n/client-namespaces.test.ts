@@ -17,7 +17,8 @@ describe('PERF-01 trimmed client messages on the public entry pages', () => {
     for (const path of ['/dashboard', '/platform', '/loyalty/login', '/feedback/abc', '/legal', null, undefined, '']) {
       expect(clientNamespacesForPath(path)).toBeNull();
     }
-    for (const path of ['/', '/login', '/signup', '/forgot-password', '/reset-password']) {
+    expect(clientNamespacesForPath('/signup')).toEqual(['common', 'auth', 'landing', 'legal', 'dashboard']);
+    for (const path of ['/', '/login', '/forgot-password', '/reset-password']) {
       expect(clientNamespacesForPath(path)).toEqual(['common', 'auth', 'landing', 'legal']);
     }
   });
@@ -40,7 +41,8 @@ describe('PERF-01 trimmed client messages on the public entry pages', () => {
       const text = readFileSync(file, 'utf8');
       if (!/^['"]use client['"]/m.test(text)) continue;
       for (const m of text.matchAll(/useTranslations\(\s*['"]([A-Za-z]+)/g)) {
-        if (!kept.has(m[1] as string)) bad.push(`${file.replace(src, '')}: ${m[1]}`);
+        const allowed = file.includes('/app/signup/') ? new Set(clientNamespacesForPath('/signup')) : kept;
+        if (!allowed.has(m[1] as string)) bad.push(`${file.replace(src, '')}: ${m[1]}`);
       }
     }
     expect(bad).toEqual([]);

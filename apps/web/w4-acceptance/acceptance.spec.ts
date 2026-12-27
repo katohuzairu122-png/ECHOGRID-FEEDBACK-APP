@@ -85,6 +85,7 @@ for (const locale of ['en', 'ar'] as const) {
       await viewportEvidence(page, 'signup');
       await name.fill('Synthetic زيارة');
       await email.fill(`${slug}@example.test`);
+      await page.getByTestId('signup-next').click();
       await page.getByLabel(auth.passwordLabel, { exact: true }).fill('a-strong-test-password');
       await page.locator('#acceptTerms').check();
       await page.getByRole('button', { name: auth.submit, exact: true }).click();

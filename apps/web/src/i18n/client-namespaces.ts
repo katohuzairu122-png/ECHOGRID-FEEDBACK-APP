@@ -20,8 +20,12 @@ export const PATH_HEADER = 'x-ff-path';
 const ENTRY_NAMESPACES = ['common', 'auth', 'landing', 'legal'] as const;
 const ENTRY_PATHS: ReadonlySet<string> = new Set(['/', '/login', '/signup', '/forgot-password', '/reset-password']);
 
+// The sign-up form's step controls reuse the existing `dashboard.surveys.builder` Next / Back / Steps / Identity strings (no new copy, no locale release). Only /signup needs the extra namespace; move those four strings into `auth` at the next governed locale release and drop this.
+const SIGNUP_NAMESPACES = [...ENTRY_NAMESPACES, 'dashboard'] as const;
+
 export function clientNamespacesForPath(pathname: string | null | undefined): readonly string[] | null {
   if (!pathname) return null;
+  if (pathname === '/signup') return SIGNUP_NAMESPACES;
   return ENTRY_PATHS.has(pathname) ? ENTRY_NAMESPACES : null;
 }
 

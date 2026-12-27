@@ -37,6 +37,7 @@ test('landing sign in, registration, failed login, session login, logout and pro
   await expect(page.getByText('Business owner account')).toBeVisible();
   await page.getByLabel('Full name').fill('Login UI Test');
   await page.getByLabel('Email', { exact: true }).fill(email);
+  await page.getByTestId('signup-next').click();
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel(/I agree to the Terms of Service/).check();
   await page.getByRole('button', { name: 'Create account' }).click();

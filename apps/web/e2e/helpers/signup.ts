@@ -37,6 +37,7 @@ export async function signUpBusinessOwner(page: Page, owner: OwnerSignUp) {
     await page.goto('/signup?role=business');
     await page.getByLabel('Full name').fill(owner.fullName);
     await page.getByLabel('Email').fill(owner.email);
+    await page.getByTestId('signup-next').click();
     await page.getByLabel('Password', { exact: true }).fill(owner.password);
     await page.getByLabel(/I agree to the Terms of Service/).check();
     await page.getByRole('button', { name: 'Create account' }).click();
