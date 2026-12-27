@@ -5,6 +5,8 @@ import { buildDb } from '../../src/db/client';
 import { createRepositories } from '../../src/repositories';
 import { BusinessService } from '../../src/businesses/business.service';
 import { StarterLoyaltyService, type StarterLoyaltyInput } from '../../src/loyalty/programs/starter-loyalty.service';
+import { LoyaltyProgramService } from '../../src/loyalty/programs/program.service';
+import { LoyaltyRewardService } from '../../src/loyalty/loyalty-reward.service';
 import { appDbOf } from '../helpers/runtime-db';
 
 /** TENTASHIP-D12: Starter Loyalty through the real services on real PostgreSQL. */
@@ -66,9 +68,13 @@ describe.skipIf(!process.env.DATABASE_URL)('Tentaship Starter Loyalty (integrati
     expect(Number((await row(`select count(*)::int n from loyalty_programs where business_id=$1`, [businessId]))[0].n)).toBe(programmes);
   });
 
-  it('a non-Owner cannot activate: the programme and the reward stay as inactive drafts', async () => {
+  it('a non-Owner cannot activate: direct activation rolls back the pair', async () => {
+    const before = await row('select count(*)::int n from loyalty_programs where business_id=$1', [otherBusinessId]);
+    const beforeRewards = await row('select count(*)::int n from loyalty_rewards where business_id=$1', [otherBusinessId]);
     await expect(starter.save(otherBusinessId, intruderId, input({ activate: true, acceptCosts: STARTER_COST_ACCEPTANCE_VERSION }))).rejects.toBeTruthy();
     expect(Number((await row(`select count(*)::int n from loyalty_programs where business_id=$1 and status='active'`, [otherBusinessId]))[0].n)).toBe(0);
+    expect(await row('select count(*)::int n from loyalty_programs where business_id=$1', [otherBusinessId])).toEqual(before);
+    expect(await row('select count(*)::int n from loyalty_rewards where business_id=$1', [otherBusinessId])).toEqual(beforeRewards);
     expect((await row(`select status from loyalty_rewards where business_id=$1`, [otherBusinessId])).every((r) => r.status === 'inactive')).toBe(true);
   });
 
@@ -123,5 +129,49 @@ describe.skipIf(!process.env.DATABASE_URL)('Tentaship Starter Loyalty (integrati
 
   it('refuses an invalid identity (low contrast) without breaking the saved programme', async () => {
     await expect(starterWithDesigns.save(otherBusinessId, ownerId, { ...input(), identity: { ...identity, backgroundColor: '#ffffff', textColor: '#fefefe' } })).rejects.toMatchObject({ code: 'CARD_DESIGN_INVALID' });
+  });
+
+  it('refuses mismatched reward IDs even inside the same tenant and does not hide an existing live reward', async () => {
+    const draft = await starter.save(otherBusinessId, ownerId, input());
+    const existing = await new LoyaltyRewardService(createRepositories(appDbOf(buildDb(admin)))).create(otherBusinessId, { name: 'Existing live reward', pointsCost: 20 }, ownerId);
+    const before = await row('select current_version from loyalty_programs where id=$1', [draft.programmeId]);
+    await expect(starter.save(otherBusinessId, ownerId, { ...input(), programmeId: draft.programmeId, rewardId: existing.id })).rejects.toMatchObject({ code: 'STARTER_DRAFT_PAIR_REQUIRED' });
+    await expect(starter.save(otherBusinessId, ownerId, { ...input(), rewardId: existing.id })).rejects.toMatchObject({ code: 'STARTER_DRAFT_PAIR_REQUIRED' });
+    expect(await row('select current_version from loyalty_programs where id=$1', [draft.programmeId])).toEqual(before);
+    expect((await row('select name, status from loyalty_rewards where id=$1', [existing.id]))[0]).toMatchObject({ name: 'Existing live reward', status: 'active' });
+  });
+
+  it('rolls back a newly inserted inactive reward if programme validation fails', async () => {
+    const newBusiness = (await new BusinessService(appDbOf(buildDb(admin))).createBusiness({ name: `ST rollback ${run}` } as never, ownerId)).businessId;
+    await expect(starter.save(newBusiness, ownerId, input({ pointsPerCurrencyUnit: 'not-a-rate' }))).rejects.toBeTruthy();
+    expect(await row('select count(*)::int n from loyalty_rewards where business_id=$1', [newBusiness])).toEqual([{ n: 0 }]);
+    expect(await row('select count(*)::int n from loyalty_programs where business_id=$1', [newBusiness])).toEqual([{ n: 0 }]);
+  });
+
+  it('the general programme endpoint cannot first-activate an open Starter without its acceptance', async () => {
+    const draft = await starter.save(otherBusinessId, ownerId, input());
+    const programmes = new LoyaltyProgramService(appDbOf(buildDb(admin)));
+    await programmes.validate(otherBusinessId, ownerId, draft.programmeId);
+    await expect(programmes.activate(otherBusinessId, ownerId, draft.programmeId)).rejects.toMatchObject({ code: 'STARTER_COST_ACCEPTANCE_REQUIRED' });
+    expect((await row('select status from loyalty_rewards where id=$1', [draft.rewardId]))[0].status).toBe('inactive');
+  });
+
+  it('concurrent id-free draft saves resume one pair; concurrent Starter activations preserve the sole winner', async () => {
+    const raceBusiness = (await new BusinessService(appDbOf(buildDb(admin))).createBusiness({ name: `ST race ${run}` } as never, ownerId)).businessId;
+    const otherClient = new Client({ connectionString: process.env.DATABASE_URL });
+    await otherClient.connect();
+    try {
+      const second = new StarterLoyaltyService(appDbOf(buildDb(otherClient)), async () => 2);
+      const [one, two] = await Promise.all([starter.save(raceBusiness, ownerId, input()), second.save(raceBusiness, ownerId, input())]);
+      expect(two).toMatchObject({ programmeId: one.programmeId, rewardId: one.rewardId });
+      expect(await row('select count(*)::int n from loyalty_programs where business_id=$1', [raceBusiness])).toEqual([{ n: 1 }]);
+      expect(await row('select count(*)::int n from loyalty_rewards where business_id=$1', [raceBusiness])).toEqual([{ n: 1 }]);
+      const activating = { ...input({ activate: true, acceptCosts: STARTER_COST_ACCEPTANCE_VERSION }), programmeId: one.programmeId, rewardId: one.rewardId };
+      const results = await Promise.allSettled([starter.save(raceBusiness, ownerId, activating), second.save(raceBusiness, ownerId, activating)]);
+      expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+      expect(results.find((r) => r.status === 'rejected')).toMatchObject({ reason: { code: 'STARTER_PROGRAMME_ALREADY_ACTIVE' } });
+      expect(await row("select id from loyalty_programs where business_id=$1 and status='active'", [raceBusiness])).toEqual([{ id: one.programmeId }]);
+      expect(await row("select id from loyalty_rewards where business_id=$1 and status='active'", [raceBusiness])).toEqual([{ id: one.rewardId }]);
+    } finally { await otherClient.end(); }
   });
 });
