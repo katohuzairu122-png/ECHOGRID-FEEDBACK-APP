@@ -1034,3 +1034,5 @@ Owner directive 2026-12-27 ("I want them completed, no more features"): remainin
 Owner directive 2026-12-27 ("Loyalty guided conversion"): UX-01F loyalty programme form as three guided steps (configure, preview, activate) with the preview required before the activation step, plus a fix for typed settings being reset after Preview or Save draft. No new copy, no cost wording invented (D12 open). Status: implemented and tested locally; hosted CI pending; not merged, deployed, activated or accepted.
 
 Owner directive 2026-12-27 ("Build it"): UX-01E feedback form server draft (D11), migration 0210 as a file only. Status: implemented and tested locally; hosted CI pending; migration not applied; not merged, deployed, activated or accepted.
+
+Owner directive 2026-12-27 ("Next unfinished development"): UX-01H integrated acceptance, first slice: Arabic 320 px browser pass over the guided surfaces. Status: implemented and tested locally (Chromium); hosted CI pending; not merged, deployed, activated or accepted.
