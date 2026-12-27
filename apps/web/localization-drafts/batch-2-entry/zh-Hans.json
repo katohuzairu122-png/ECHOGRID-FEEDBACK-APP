@@ -3660,6 +3660,38 @@
         "body": "刚接触会员计划？每消费一个货币单位获得 1 积分，满 100 积分即可兑换奖励。启用前可修改每一项数值。",
         "cta": "开始引导式设置"
       }
+    },
+    "families": {
+      "title": "选择您的计划",
+      "recommended": "推荐默认",
+      "unavailable": "暂不可用",
+      "customize": {
+        "title": "要自定义您的计划吗？",
+        "intro": "现在设置积分规则和奖励，或保留可用的默认值并查看您的计划。",
+        "now": "立即自定义",
+        "preview": "继续预览",
+        "later": "保存并稍后继续"
+      },
+      "name": {
+        "frequency": "频次",
+        "points": "积分",
+        "tiered": "等级",
+        "cashback": "返现",
+        "subscription": "订阅",
+        "referral": "推荐",
+        "achievement": "成就",
+        "coalition": "联盟"
+      },
+      "example": {
+        "frequency": "买 5 杯咖啡，送 1 杯。",
+        "points": "消费 10，获得 10 积分；100 积分可解锁奖励。",
+        "tiered": "青铜、白银、黄金：消费越多，权益越好。",
+        "cashback": "消费 20，返还 1 作为店内抵用金。",
+        "subscription": "按月付费，享受会员权益。",
+        "referral": "邀请 2 位朋友，赢得优惠券。",
+        "achievement": "完成挑战，赢得奖励。",
+        "coalition": "在这里赚取，在合作商家兑换。"
+      }
     }
   },
   "messaging": {

@@ -3660,6 +3660,38 @@
         "body": "Sadakatte yeni misiniz? Para birimi başına 1 puan kazandırın, müşterileri 100 puanda ödüllendirin. Etkinleştirmeden önce her değeri değiştirebilirsiniz.",
         "cta": "Rehberli kurulumu başlat"
       }
+    },
+    "families": {
+      "title": "Programınızı seçin",
+      "recommended": "Önerilen seçenek",
+      "unavailable": "Henüz kullanılamıyor",
+      "customize": {
+        "title": "Programınız özelleştirilsin mi?",
+        "intro": "Kazanım kurallarını ve ödülleri şimdi belirleyin ya da mevcut varsayılanları koruyup programınızı gözden geçirin.",
+        "now": "Şimdi özelleştir",
+        "preview": "Önizlemeye devam et",
+        "later": "Kaydet ve sonra devam et"
+      },
+      "name": {
+        "frequency": "Sıklık",
+        "points": "Puan",
+        "tiered": "Kademeli",
+        "cashback": "Nakit iade",
+        "subscription": "Abonelik",
+        "referral": "Tavsiye",
+        "achievement": "Başarı",
+        "coalition": "Koalisyon"
+      },
+      "example": {
+        "frequency": "5 kahve alın, 1’i hediye.",
+        "points": "10 harcayın, 10 puan kazanın; 100 puan bir ödülün kilidini açar.",
+        "tiered": "Bronz, Gümüş, Altın: daha çok harcama, daha iyi avantajlar.",
+        "cashback": "20 harcayın, 1’ini mağaza kredisi olarak alın.",
+        "subscription": "Aylık ödeyin, üye avantajları kazanın.",
+        "referral": "2 arkadaşınızı davet edin, kupon kazanın.",
+        "achievement": "Bir görevi tamamlayın, ödül kazanın.",
+        "coalition": "Burada kazanın, ortak işletmede kullanın."
+      }
     }
   },
   "messaging": {

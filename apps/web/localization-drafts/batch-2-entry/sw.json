@@ -3660,6 +3660,38 @@
         "body": "Mgeni kwenye uaminifu? Toa pointi 1 kwa kila kipimo cha sarafu, kisha tuza wateja kwa pointi 100. Unaweza kubadilisha kila thamani kabla ya kuwasha.",
         "cta": "Anza usanidi unaoongozwa"
       }
+    },
+    "families": {
+      "title": "Chagua programu yako",
+      "recommended": "Chaguo linalopendekezwa",
+      "unavailable": "Bado haipatikani",
+      "customize": {
+        "title": "Ubinafsishe programu yako?",
+        "intro": "Weka sasa kanuni za kupata pointi na zawadi, au endelea na thamani chaguomsingi zilizopo na ukague programu yako.",
+        "now": "Binafsisha sasa",
+        "preview": "Endelea kwenye hakikisho",
+        "later": "Hifadhi na uendelee baadaye"
+      },
+      "name": {
+        "frequency": "Mara kwa mara",
+        "points": "Pointi",
+        "tiered": "Ngazi",
+        "cashback": "Marejesho ya pesa",
+        "subscription": "Usajili",
+        "referral": "Rufaa",
+        "achievement": "Mafanikio",
+        "coalition": "Muungano"
+      },
+      "example": {
+        "frequency": "Nunua kahawa 5, upate 1 bure.",
+        "points": "Tumia 10, pata pointi 10; pointi 100 hufungua zawadi.",
+        "tiered": "Shaba, Fedha, Dhahabu: matumizi zaidi, faida bora.",
+        "cashback": "Tumia 20, upate 1 kama mkopo wa duka.",
+        "subscription": "Lipa kila mwezi, pata faida za mwanachama.",
+        "referral": "Alika marafiki 2, upate kuponi.",
+        "achievement": "Kamilisha changamoto, upate zawadi.",
+        "coalition": "Pata hapa, komboa kwa biashara mshirika."
+      }
     }
   },
   "messaging": {

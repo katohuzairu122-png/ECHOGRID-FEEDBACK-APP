@@ -3660,6 +3660,38 @@
         "body": "Novo na fidelização? Acumule 1 ponto por unidade monetária e recompense os clientes aos 100 pontos. Pode alterar cada valor antes de ativar.",
         "cta": "Iniciar configuração guiada"
       }
+    },
+    "families": {
+      "title": "Escolha o seu programa",
+      "recommended": "Opção recomendada",
+      "unavailable": "Ainda não disponível",
+      "customize": {
+        "title": "Personalizar o seu programa?",
+        "intro": "Defina já as regras de acumulação e as recompensas, ou mantenha os valores disponíveis e reveja o seu programa.",
+        "now": "Personalizar agora",
+        "preview": "Continuar para a pré-visualização",
+        "later": "Guardar e continuar mais tarde"
+      },
+      "name": {
+        "frequency": "Frequência",
+        "points": "Pontos",
+        "tiered": "Níveis",
+        "cashback": "Reembolso",
+        "subscription": "Subscrição",
+        "referral": "Indicação",
+        "achievement": "Conquistas",
+        "coalition": "Coligação"
+      },
+      "example": {
+        "frequency": "Compre 5 cafés e receba 1 grátis.",
+        "points": "Gaste 10, ganhe 10 pontos; 100 pontos desbloqueiam uma recompensa.",
+        "tiered": "Bronze, Prata, Ouro: mais gasto, melhores benefícios.",
+        "cashback": "Gaste 20 e receba 1 em crédito na loja.",
+        "subscription": "Pague todos os meses e receba benefícios de membro.",
+        "referral": "Convide 2 amigos e ganhe um cupão.",
+        "achievement": "Complete um desafio e ganhe uma recompensa.",
+        "coalition": "Ganhe aqui e resgate num negócio parceiro."
+      }
     }
   },
   "messaging": {

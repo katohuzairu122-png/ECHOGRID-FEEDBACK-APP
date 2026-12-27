@@ -51,6 +51,7 @@ export * from './phone-numbers';
 export * from './loyalty-programs';
 export * from './loyalty-engines';
 export * from './starter-loyalty';
+export * from './loyalty-families';
 export * from './loyalty-programme-card';
 export * from './business-verification';
 export * from './card-starter-looks';

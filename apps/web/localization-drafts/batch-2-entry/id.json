@@ -3660,6 +3660,38 @@
         "body": "Baru di program loyalitas? Beri 1 poin per satuan mata uang, lalu beri hadiah pada 100 poin. Setiap nilai dapat Anda ubah sebelum mengaktifkan.",
         "cta": "Mulai penyiapan terpandu"
       }
+    },
+    "families": {
+      "title": "Pilih program Anda",
+      "recommended": "Pilihan yang disarankan",
+      "unavailable": "Belum tersedia",
+      "customize": {
+        "title": "Sesuaikan program Anda?",
+        "intro": "Tetapkan aturan perolehan dan hadiah sekarang, atau pertahankan nilai bawaan dan tinjau program Anda.",
+        "now": "Sesuaikan sekarang",
+        "preview": "Lanjut ke pratinjau",
+        "later": "Simpan dan lanjutkan nanti"
+      },
+      "name": {
+        "frequency": "Frekuensi",
+        "points": "Poin",
+        "tiered": "Bertingkat",
+        "cashback": "Uang kembali",
+        "subscription": "Langganan",
+        "referral": "Rujukan",
+        "achievement": "Pencapaian",
+        "coalition": "Koalisi"
+      },
+      "example": {
+        "frequency": "Beli 5 kopi, gratis 1.",
+        "points": "Belanja 10, dapat 10 poin; 100 poin membuka hadiah.",
+        "tiered": "Perunggu, Perak, Emas: belanja lebih banyak, manfaat lebih baik.",
+        "cashback": "Belanja 20, dapat 1 sebagai kredit toko.",
+        "subscription": "Bayar bulanan, dapat manfaat anggota.",
+        "referral": "Undang 2 teman, dapat kupon.",
+        "achievement": "Selesaikan tantangan, dapat hadiah.",
+        "coalition": "Dapatkan di sini, tukarkan di bisnis mitra."
+      }
     }
   },
   "messaging": {

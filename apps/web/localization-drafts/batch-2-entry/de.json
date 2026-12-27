@@ -3660,6 +3660,38 @@
         "body": "Neu bei Treueprogrammen? Sammeln Sie 1 Punkt pro Währungseinheit und belohnen Sie Kunden ab 100 Punkten. Jeden Wert können Sie vor der Aktivierung ändern.",
         "cta": "Geführte Einrichtung starten"
       }
+    },
+    "families": {
+      "title": "Wählen Sie Ihr Programm",
+      "recommended": "Empfohlene Standardauswahl",
+      "unavailable": "Noch nicht verfügbar",
+      "customize": {
+        "title": "Programm anpassen?",
+        "intro": "Legen Sie jetzt Ihre Sammelregeln und Prämien fest oder behalten Sie die Standardwerte und prüfen Sie Ihr Programm.",
+        "now": "Jetzt anpassen",
+        "preview": "Weiter zur Vorschau",
+        "later": "Speichern und später fortfahren"
+      },
+      "name": {
+        "frequency": "Häufigkeit",
+        "points": "Punkte",
+        "tiered": "Stufen",
+        "cashback": "Geld zurück",
+        "subscription": "Abonnement",
+        "referral": "Empfehlung",
+        "achievement": "Erfolge",
+        "coalition": "Allianz"
+      },
+      "example": {
+        "frequency": "Kaufen Sie 5 Kaffees, 1 gratis.",
+        "points": "10 ausgeben, 10 Punkte sammeln; 100 Punkte schalten eine Prämie frei.",
+        "tiered": "Bronze, Silber, Gold: mehr Umsatz, bessere Vorteile.",
+        "cashback": "20 ausgeben, 1 als Guthaben im Geschäft erhalten.",
+        "subscription": "Monatlich zahlen, Mitgliedervorteile erhalten.",
+        "referral": "2 Freunde einladen, einen Gutschein verdienen.",
+        "achievement": "Eine Herausforderung abschließen, eine Prämie verdienen.",
+        "coalition": "Hier sammeln, bei einem Partnerunternehmen einlösen."
+      }
     }
   },
   "messaging": {

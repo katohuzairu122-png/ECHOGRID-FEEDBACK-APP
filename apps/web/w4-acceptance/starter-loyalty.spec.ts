@@ -52,6 +52,14 @@ test('Starter Loyalty: inactive draft, verbatim cost statement, explicit accepta
   await expect(page.getByTestId('starter-entry')).toBeVisible();
   await page.getByTestId('starter-entry').getByRole('link', { name: st.entry.cta }).click();
   await expect(page).toHaveURL(/\/dashboard\/loyalty\/starter/);
+  // D12-MASTER-R01: eight illustrated families, Starter preselected; gated families cannot be selected; customize is a separate window.
+  await expect(page.getByRole('radio')).toHaveCount(8);
+  await expect(page.getByTestId('family-points')).toBeChecked();
+  await expect(page.getByTestId('family-cashback')).toBeDisabled();
+  expect(await noOverflow(page)).toBe(true);
+  await page.getByTestId('family-continue').click();
+  await expect(page.getByTestId('family-customize')).toBeVisible();
+  await page.getByTestId('family-customize-now').click();
 
   await test.step('approved defaults, editable; the reward step blocks an unnamed reward', async () => {
     await expect(page.getByLabel(/Points per .* spent/)).toHaveValue('1');

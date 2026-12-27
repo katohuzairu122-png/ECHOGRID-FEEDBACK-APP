@@ -3358,5 +3358,37 @@
       "body": "Nouveau dans la fidélité ? Gagnez 1 point par unité monétaire, puis récompensez les clients à 100 points. Chaque valeur peut être modifiée avant l’activation.",
       "cta": "Démarrer la configuration guidée"
     }
+  },
+  "families": {
+    "title": "Choisissez votre programme",
+    "recommended": "Option recommandée",
+    "unavailable": "Pas encore disponible",
+    "customize": {
+      "title": "Personnaliser votre programme ?",
+      "intro": "Définissez dès maintenant vos règles de gain et vos récompenses, ou gardez les valeurs disponibles et examinez votre programme.",
+      "now": "Personnaliser maintenant",
+      "preview": "Continuer vers l’aperçu",
+      "later": "Enregistrer et continuer plus tard"
+    },
+    "name": {
+      "frequency": "Fréquence",
+      "points": "Points",
+      "tiered": "Niveaux",
+      "cashback": "Cashback",
+      "subscription": "Abonnement",
+      "referral": "Parrainage",
+      "achievement": "Réussites",
+      "coalition": "Coalition"
+    },
+    "example": {
+      "frequency": "Achetez 5 cafés, 1 offert.",
+      "points": "Dépensez 10, gagnez 10 points ; 100 points débloquent une récompense.",
+      "tiered": "Bronze, Argent, Or : plus de dépenses, de meilleurs avantages.",
+      "cashback": "Dépensez 20, recevez 1 en crédit magasin.",
+      "subscription": "Payez chaque mois, profitez d’avantages membres.",
+      "referral": "Invitez 2 amis, gagnez un coupon.",
+      "achievement": "Relevez un défi, gagnez une récompense.",
+      "coalition": "Gagnez ici, utilisez chez un commerce partenaire."
+    }
   }
 }

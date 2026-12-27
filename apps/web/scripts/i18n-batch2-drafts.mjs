@@ -688,7 +688,7 @@ export function readEntryReview() {
     kioskTerminals: messages.loyalty.kioskTerminals, kioskOperational: messages.loyalty.kioskOperational,
     loyaltyAnalytics: messages.loyalty.loyaltyAnalytics, directory: messages.loyalty.directory,
     redemptionSchedule: messages.loyalty.redemptionSchedule,
-    guidance: messages.loyalty.guidance, surveyFormats: messages.loyalty.surveyFormats, starter: messages.loyalty.starter,
+    guidance: messages.loyalty.guidance, surveyFormats: messages.loyalty.surveyFormats, starter: messages.loyalty.starter, families: messages.loyalty.families,
     programmes: {
     title: messages.loyalty.programmes.title, subtitle: messages.loyalty.programmes.subtitle,
     setup: messages.loyalty.programmes.setup, none: messages.loyalty.programmes.none,

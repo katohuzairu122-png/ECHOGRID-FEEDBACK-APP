@@ -3358,5 +3358,37 @@
       "body": "New to loyalty? Earn 1 point per currency unit, then reward customers at 100 points. Every value is yours to change before you activate.",
       "cta": "Start guided setup"
     }
+  },
+  "families": {
+    "title": "Choose your programme",
+    "recommended": "Recommended default",
+    "unavailable": "Not available yet",
+    "customize": {
+      "title": "Customize your programme?",
+      "intro": "Set your earning rules and rewards now, or keep the available defaults and review your programme.",
+      "now": "Customize now",
+      "preview": "Continue to preview",
+      "later": "Save and continue later"
+    },
+    "name": {
+      "frequency": "Frequency",
+      "points": "Points",
+      "tiered": "Tiered",
+      "cashback": "Cashback",
+      "subscription": "Subscription",
+      "referral": "Referral",
+      "achievement": "Achievement",
+      "coalition": "Coalition"
+    },
+    "example": {
+      "frequency": "Buy 5 coffees, get 1 free.",
+      "points": "Spend 10, earn 10 points; 100 points unlock a reward.",
+      "tiered": "Bronze, Silver, Gold: more spending, better benefits.",
+      "cashback": "Spend 20, get 1 back as store credit.",
+      "subscription": "Pay monthly, get member benefits.",
+      "referral": "Invite 2 friends, earn a coupon.",
+      "achievement": "Complete a challenge, earn a reward.",
+      "coalition": "Earn here, redeem at a partner business."
+    }
   }
 }

@@ -18,7 +18,7 @@ const initial: StarterFormState = {};
  * starting point. Drafts are saved INACTIVE. The approved cost statement is shown verbatim; activation needs the explicit acceptance and the Owner.
  * Estimates are the merchant's own arithmetic and are labelled as estimates, never as platform charges.
  */
-export function StarterLoyaltyFlow({ currency, hasActiveProgramme }: { currency: string; hasActiveProgramme: boolean }) {
+export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep }: { currency: string; hasActiveProgramme: boolean; initialStep?: StepId }) {
   const t = useTranslations('loyalty.starter');
   const tp = useTranslations('loyalty.programmes');
   const tf = useTranslations('loyalty.programmes.form');
@@ -38,7 +38,7 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme }: { currency:
   const thresholdNumber = Number(threshold);
   const rewardOk = name.trim().length > 0 && /^\d+$/.test(threshold.trim()) && thresholdNumber > 0;
   const issues = (id: string) => (id === 'earning' && !earningOk ? 1 : id === 'reward' && !rewardOk ? 1 : 0);
-  const flow = useGuidedFlow({ steps: STEPS, issueCount: issues, lenientSteps: ['costs', 'preview', 'activate'] });
+  const flow = useGuidedFlow({ steps: STEPS, issueCount: issues, lenientSteps: ['costs', 'preview', 'activate'], ...(initialStep ? { initialStepId: initialStep } : {}) });
   const show = (id: StepId) => flow.stepId === id;
 
   const estimate = estimateStarterCosts({ pointsPerCurrencyUnit: rate, rewardThresholdPoints: thresholdNumber, rewardCost: cost.trim() === '' ? undefined : Number(cost) });

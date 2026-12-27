@@ -3660,6 +3660,38 @@
         "body": "Oli mupya mu bwesigwa? Wa akabonero 1 ku buli kimu eky’ensimbi, owe bakasitoma ekirabo ku bubonero 100. Osobola okukyusa buli muwendo nga tonnatandika.",
         "cta": "Tandika okuteekawo n’obulagirizi"
       }
+    },
+    "families": {
+      "title": "Londa enteekateeka yo",
+      "recommended": "Ekirondeddwa",
+      "unavailable": "Tekinnaba kubaawo",
+      "customize": {
+        "title": "Okukyusa enteekateeka yo?",
+        "intro": "Teekawo kati amateeka g’okufuna n’ebirabo, oba kuuma by’olina ogwe enteekateeka yo.",
+        "now": "Kyusa kati",
+        "preview": "Weyongereyo okulaba",
+        "later": "Tereka ofunzenga oluvannyuma"
+      },
+      "name": {
+        "frequency": "Emirundi",
+        "points": "Obubonero",
+        "tiered": "Emitendera",
+        "cashback": "Ssente okuddizibwa",
+        "subscription": "Okwewandiisa",
+        "referral": "Okuleeta abalala",
+        "achievement": "Ebituukiddwaako",
+        "coalition": "Omukago"
+      },
+      "example": {
+        "frequency": "Gula ebikopo bya kaawa 5, ofune 1 ku bwereere.",
+        "points": "Kozesa 10, ofune obubonero 10; obubonero 100 bukkula ekirabo.",
+        "tiered": "Bronze, Silver, Gold: ensaasaanya nnyingi, emigaso mirungi.",
+        "cashback": "Kozesa 20, oddizibwe 1 nga kiredit y’edduuka.",
+        "subscription": "Sasula buli mwezi, ofune emigaso gy’omuny’ekibiina.",
+        "referral": "Yita mikwano 2, ofune kapuni.",
+        "achievement": "Tuukiriza okusoomoozebwa, ofune ekirabo.",
+        "coalition": "Funira wano, kozesa ku bizinensi omukwano."
+      }
     }
   },
   "messaging": {

@@ -3660,6 +3660,38 @@
         "body": "Bago sa loyalty? Magbigay ng 1 puntos kada yunit ng pera at gantimpalaan ang mga customer sa 100 puntos. Mababago mo ang bawat halaga bago mag-activate.",
         "cta": "Simulan ang may-gabay na setup"
       }
+    },
+    "families": {
+      "title": "Piliin ang iyong programme",
+      "recommended": "Inirerekomendang default",
+      "unavailable": "Hindi pa available",
+      "customize": {
+        "title": "I-customize ang iyong programme?",
+        "intro": "Itakda ngayon ang mga patakaran sa pagkita ng puntos at mga gantimpala, o panatilihin ang mga available na default at suriin ang iyong programme.",
+        "now": "I-customize ngayon",
+        "preview": "Magpatuloy sa preview",
+        "later": "I-save at ipagpatuloy mamaya"
+      },
+      "name": {
+        "frequency": "Dalas",
+        "points": "Puntos",
+        "tiered": "May antas",
+        "cashback": "Balik-pera",
+        "subscription": "Suskrisyon",
+        "referral": "Rekomendasyon",
+        "achievement": "Tagumpay",
+        "coalition": "Koalisyon"
+      },
+      "example": {
+        "frequency": "Bumili ng 5 kape, libre ang 1.",
+        "points": "Gumastos ng 10, kumita ng 10 puntos; 100 puntos ang magbubukas ng gantimpala.",
+        "tiered": "Bronze, Silver, Gold: mas malaking gastos, mas magandang benepisyo.",
+        "cashback": "Gumastos ng 20, makabalik ng 1 bilang store credit.",
+        "subscription": "Magbayad buwan-buwan, makakuha ng benepisyo ng miyembro.",
+        "referral": "Mag-imbita ng 2 kaibigan, makakuha ng kupon.",
+        "achievement": "Tapusin ang hamon, makakuha ng gantimpala.",
+        "coalition": "Kumita rito, i-redeem sa katuwang na negosyo."
+      }
     }
   },
   "messaging": {
