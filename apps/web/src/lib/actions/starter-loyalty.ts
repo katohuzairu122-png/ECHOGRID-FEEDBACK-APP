@@ -18,7 +18,7 @@ export interface StarterFormState {
 
 interface StarterResult { programmeId: string; rewardId: string; status: 'draft' | 'active'; identity?: 'none' | 'selections_only' | 'saved' | 'published' }
 
-const uuid = (value: FormDataEntryValue | null): string | undefined => (typeof value === 'string' && /^[0-9a-f-]{36}$/i.test(value) ? value : undefined);
+const uuid = (value: FormDataEntryValue | null): string | undefined => (typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value) ? value : undefined);
 const decimal = (value: FormDataEntryValue | null): number | undefined => {
   const text = String(value ?? '').trim();
   return text === '' ? undefined : Number(text);
@@ -31,12 +31,14 @@ const decimal = (value: FormDataEntryValue | null): number | undefined => {
  * as an inactive draft and the returned ids make the next save an update, never a duplicate.
  */
 export async function starterLoyaltyAction(_prev: StarterFormState, formData: FormData): Promise<StarterFormState> {
+  const previous = _prev.programmeId && _prev.rewardId ? { programmeId: _prev.programmeId, rewardId: _prev.rewardId } : {};
+  const reject = (errorCode: NonNullable<StarterFormState['errorCode']>): StarterFormState => ({ ...previous, errorCode });
   const business = await getActiveBusiness();
-  if (!business) return { errorCode: 'NO_BUSINESS' };
+  if (!business) return reject('NO_BUSINESS');
   const intent = String(formData.get('intent') ?? '');
-  if (intent !== 'draft' && intent !== 'activate') return { errorCode: 'INVALID' };
+  if (intent !== 'draft' && intent !== 'activate') return reject('INVALID');
   const activating = intent === 'activate';
-  if (activating && formData.get('accept') !== 'yes') return { errorCode: 'ACCEPTANCE_REQUIRED' };
+  if (activating && formData.get('accept') !== 'yes') return reject('ACCEPTANCE_REQUIRED');
 
   const step = STARTER_STEPS.find((id) => id === String(formData.get('step') ?? ''));
   const identityInput = formData.get('programmeName') === null ? undefined : starterIdentitySchema.safeParse({
@@ -46,7 +48,7 @@ export async function starterLoyaltyAction(_prev: StarterFormState, formData: Fo
     accentColor: String(formData.get('accentColor') ?? ''),
     ...(uuid(formData.get('logoAssetId')) ? { logoAssetId: uuid(formData.get('logoAssetId')) } : {}),
   });
-  if (identityInput && !identityInput.success) return { errorCode: 'INVALID' };
+  if (identityInput && !identityInput.success) return reject('INVALID');
   const draft = starterSetupSchema.safeParse({
     ...(step ? { step } : {}),
     ...(identityInput?.success ? { identity: identityInput.data } : {}),
@@ -60,11 +62,15 @@ export async function starterLoyaltyAction(_prev: StarterFormState, formData: Fo
     ...(decimal(formData.get('estimatedRewardCost')) !== undefined ? { estimatedRewardCost: decimal(formData.get('estimatedRewardCost')) } : {}),
     activate: false,
   });
-  if (!draft.success) return { errorCode: 'INVALID' };
+  if (!draft.success) return reject('INVALID');
   const checked = validateProgramConfig('LP-03', { pointsPerCurrencyUnit: draft.data.pointsPerCurrencyUnit, pointsPerCheckin: draft.data.pointsPerCheckin }, { currency: business.defaultCurrency });
-  if (!checked.ok) return { errorCode: 'INVALID' };
+  if (!checked.ok) return reject('INVALID');
 
-  const ids = { programmeId: uuid(formData.get('programmeId')), rewardId: uuid(formData.get('rewardId')) };
+  const rawProgramme = formData.get('programmeId');
+  const rawReward = formData.get('rewardId');
+  const ids = { programmeId: uuid(rawProgramme), rewardId: uuid(rawReward) };
+  if ((rawProgramme && !ids.programmeId) || (rawReward && !ids.rewardId) || Boolean(ids.programmeId) !== Boolean(ids.rewardId)) return reject('INVALID');
+  if (previous.programmeId && (ids.programmeId !== previous.programmeId || ids.rewardId !== previous.rewardId)) return reject('INVALID');
   const send = (body: Record<string, unknown>) => apiFetch<StarterResult>('/loyalty/starter', { method: 'POST', businessId: business.id, body: JSON.stringify(body) });
   let saved: StarterResult | undefined;
   try {
@@ -75,7 +81,7 @@ export async function starterLoyaltyAction(_prev: StarterFormState, formData: Fo
     revalidatePath('/dashboard/loyalty');
     return { saved: 'active', programmeId: done.programmeId, rewardId: done.rewardId, ...(done.identity ? { identity: done.identity } : {}) };
   } catch (error) {
-    const keep = saved ? { programmeId: saved.programmeId, rewardId: saved.rewardId } : {};
+    const keep = saved ? { programmeId: saved.programmeId, rewardId: saved.rewardId } : ids.programmeId && ids.rewardId ? { programmeId: ids.programmeId, rewardId: ids.rewardId } : previous;
     if (error instanceof ApiError) {
       if (error.code === 'STARTER_COST_ACCEPTANCE_REQUIRED') return { errorCode: 'ACCEPTANCE_REQUIRED', ...keep };
       if (error.code === 'STARTER_PROGRAMME_ALREADY_ACTIVE') return { errorCode: 'ALREADY_ACTIVE', ...keep };
