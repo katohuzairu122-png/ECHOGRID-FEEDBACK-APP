@@ -25,6 +25,7 @@ it('shows a 60-minute lifetime and a non-enumerating resend confirmation', async
   renderWithIntl(<SignupPage />);
   await user.type(screen.getByLabelText('Full name'), 'Fixture Owner');
   await user.type(screen.getByLabelText('Email'), 'owner@example.test');
+  await user.click(screen.getByTestId('signup-next'));
   await user.type(screen.getByLabelText('Password'), 'test-password-long');
   await user.click(screen.getByRole('checkbox'));
   await user.click(screen.getByRole('button', { name: /sign up|create.*account/i }));
@@ -35,4 +36,43 @@ it('shows a 60-minute lifetime and a non-enumerating resend confirmation', async
   await user.click(screen.getByRole('button', { name: 'Send another verification link' }));
   expect(await screen.findByText('If this address has a pending account, a new link will be sent.')).toBeInTheDocument();
   expect(vi.mocked(requestEmailVerificationAction).mock.calls[0]?.[1].get('email')).toBe('owner@example.test');
+});
+
+
+it('GUIDED-UX-01: step one needs a valid name and email before Next; the terms checkbox keeps its wording and stays last, directly before the submit button', async () => {
+  const user = userEvent.setup();
+  renderWithIntl(<SignupPage />);
+  expect(screen.getByTestId('signup-next')).toBeVisible();
+  expect(screen.queryByRole('button', { name: /create account/i })).not.toBeInTheDocument();
+  await user.click(screen.getByTestId('signup-next'));
+  expect(screen.getByLabelText('Password')).not.toBeVisible();
+  await user.type(screen.getByLabelText('Full name'), 'Fixture Owner');
+  await user.type(screen.getByLabelText('Email'), 'not-an-email');
+  await user.click(screen.getByTestId('signup-next'));
+  expect(screen.getByLabelText('Password')).not.toBeVisible();
+  await user.clear(screen.getByLabelText('Email'));
+  await user.type(screen.getByLabelText('Email'), 'owner@example.test');
+  await user.click(screen.getByTestId('signup-next'));
+  expect(screen.getByLabelText('Password')).toBeVisible();
+  const terms = screen.getByRole('checkbox');
+  expect(terms).toBeRequired();
+  expect(screen.getByText(/I agree to the/)).toHaveTextContent('I agree to the Terms of Service and Privacy Policy.');
+  const submit = screen.getByRole('button', { name: /create account/i });
+  const order = [screen.getByLabelText('Password'), terms, submit];
+  for (let i = 0; i < order.length - 1; i += 1) expect(order[i]!.compareDocumentPosition(order[i + 1]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  await user.click(screen.getByTestId('signup-back'));
+  expect(screen.getByLabelText('Full name')).toBeVisible();
+  expect(screen.getByLabelText('Full name')).toHaveValue('Fixture Owner');
+});
+
+it('GUIDED-UX-01: submitting without ticking the terms never calls the action and is not silent', async () => {
+  const user = userEvent.setup();
+  vi.mocked(signupAction).mockClear();
+  renderWithIntl(<SignupPage />);
+  await user.type(screen.getByLabelText('Full name'), 'Fixture Owner');
+  await user.type(screen.getByLabelText('Email'), 'owner@example.test');
+  await user.click(screen.getByTestId('signup-next'));
+  await user.type(screen.getByLabelText('Password'), 'test-password-long');
+  await user.click(screen.getByRole('button', { name: /create account/i }));
+  expect(signupAction).not.toHaveBeenCalled();
 });
