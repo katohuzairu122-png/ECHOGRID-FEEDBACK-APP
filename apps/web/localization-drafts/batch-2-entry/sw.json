@@ -3639,7 +3639,8 @@
         "reward": "Zawadi",
         "costs": "Gharama",
         "preview": "Hakikisho",
-        "activate": "Washa"
+        "activate": "Washa",
+        "identity": "Utambulisho"
       },
       "rewardName": "Jina la zawadi",
       "rewardDescription": "Kile anachopata mteja (si lazima)",
@@ -3659,6 +3660,47 @@
       "entry": {
         "body": "Mgeni kwenye uaminifu? Toa pointi 1 kwa kila kipimo cha sarafu, kisha tuza wateja kwa pointi 100. Unaweza kubadilisha kila thamani kabla ya kuwasha.",
         "cta": "Anza usanidi unaoongozwa"
+      },
+      "identity": {
+        "title": "Badilisha utambulisho wa mpango wako wa uaminifu",
+        "business": "Jina la biashara",
+        "name": "Jina la mpango",
+        "defaultSuffix": "Zawadi",
+        "logo": "Nembo ya biashara",
+        "logoHint": "Si lazima. PNG, JPEG au WebP. Bila nembo, kadi huonyesha alama ya duka isiyoegemea upande.",
+        "logoReady": "Nembo imeongezwa.",
+        "logoUploading": "Inapakia…",
+        "logoRestore": "Ondoa nembo",
+        "logoErrors": {
+          "unavailable": "Upakiaji wa nembo haupatikani bado.",
+          "invalid": "Picha hii haiwezi kutumika. Chagua picha ya PNG, JPEG au WebP.",
+          "tooLarge": "Picha hii ni kubwa mno. Kikomo ni 1 MB."
+        },
+        "palette": "Rangi za biashara",
+        "colour": {
+          "brown": "Kahawia",
+          "navy": "Samawati iliyokolea",
+          "green": "Kijani",
+          "red": "Nyekundu",
+          "purple": "Zambarau",
+          "black": "Nyeusi",
+          "teal": "Kijani-samawati"
+        },
+        "custom": {
+          "backgroundColor": "Rangi kuu",
+          "textColor": "Rangi ya maandishi",
+          "accentColor": "Rangi ya msisitizo"
+        },
+        "contrast": "Rangi hizi ni ngumu kusomeka pamoja. Chagua rangi kuu iliyokolea zaidi au maandishi mepesi zaidi.",
+        "card": {
+          "eyebrow": "Uanachama wa uaminifu",
+          "balance": "Salio lako la pointi",
+          "points": "Pointi {count}",
+          "remaining": "Pointi {count} zaidi kufungua zawadi yako",
+          "member": "Kadi ya mwanachama",
+          "poweredBy": "Inaendeshwa na Tentaship",
+          "sample": "Onyesho la mfano: pointi zinazoonyeshwa ni sampuli."
+        }
       }
     },
     "families": {

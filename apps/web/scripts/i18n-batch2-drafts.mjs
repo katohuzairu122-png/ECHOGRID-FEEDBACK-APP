@@ -238,6 +238,8 @@ const structuredCopy = new Map([
   ['loyalty.starter.spendLine', ['amount']],
   ['loyalty.starter.costLine', ['cost', 'share']],
   ['loyalty.starter.previewReward', ['name', 'points']],
+  ['loyalty.starter.identity.card.points', ['count']],
+  ['loyalty.starter.identity.card.remaining', ['count']],
   ['loyalty.programmes.preview.points', 'countPlural'],
   ['loyalty.programmes.history.versions', 'retainedVersions'],
   ...['threshold', 'milestoneReward', 'windowDays'].map((key) => [`loyalty.programmes.form.${key}`, ['n']]),

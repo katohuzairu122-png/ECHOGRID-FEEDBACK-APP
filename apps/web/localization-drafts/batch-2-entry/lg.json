@@ -3639,7 +3639,8 @@
         "reward": "Ekirabo",
         "costs": "Ensimbi",
         "preview": "Okulaba nga tonnakola",
-        "activate": "Tandika"
+        "activate": "Tandika",
+        "identity": "Endagamuntu"
       },
       "rewardName": "Erinnya ly’ekirabo",
       "rewardDescription": "Kye afuna kasitoma (si kya mukisa)",
@@ -3659,6 +3660,47 @@
       "entry": {
         "body": "Oli mupya mu bwesigwa? Wa akabonero 1 ku buli kimu eky’ensimbi, owe bakasitoma ekirabo ku bubonero 100. Osobola okukyusa buli muwendo nga tonnatandika.",
         "cta": "Tandika okuteekawo n’obulagirizi"
+      },
+      "identity": {
+        "title": "Teekawo endagamuntu y'enteekateeka yo ey'obwesigwa",
+        "business": "Erinnya ly'ekitongole",
+        "name": "Erinnya ly'enteekateeka",
+        "defaultSuffix": "Ebirabo",
+        "logo": "Akabonero k'ekitongole",
+        "logoHint": "Si kya buwaze. PNG, JPEG oba WebP. Bw'otaba na kabonero, kaadi eraga akabonero k'edduuka akatalina ludda.",
+        "logoReady": "Akabonero kateekeddwawo.",
+        "logoUploading": "Kiriko kitikkibwa…",
+        "logoRestore": "Ggyawo akabonero",
+        "logoErrors": {
+          "unavailable": "Okuteekako akabonero tekunnaba kubaawo.",
+          "invalid": "Ekifaananyi kino tekisobola kukozesebwa. Londa ekifaananyi kya PNG, JPEG oba WebP.",
+          "tooLarge": "Ekifaananyi kino kinene nnyo. Ekkomo ye 1 MB."
+        },
+        "palette": "Langi z'ekitongole",
+        "colour": {
+          "brown": "Kitaka",
+          "navy": "Bbulu ogwa kiddugavu",
+          "green": "Kmajja",
+          "red": "Kimyufu",
+          "purple": "Kyenvu ekimyufu",
+          "black": "Kiddugavu",
+          "teal": "Bbulu ow'akamyufu"
+        },
+        "custom": {
+          "backgroundColor": "Langi enkulu",
+          "textColor": "Langi y'ebiwandiiko",
+          "accentColor": "Langi ey'okussaako essira"
+        },
+        "contrast": "Langi zino zizibu okusoma wamu. Londa langi enkulu enzirugavu oba y'ebiwandiiko ennyonjo.",
+        "card": {
+          "eyebrow": "Obwa memba obw'obwesigwa",
+          "balance": "Omuwendo gw'obubonero bwo",
+          "points": "Obubonero {count}",
+          "remaining": "Obubonero {count} obulala okuggulawo ekirabo kyo",
+          "member": "Kaadi ya memba",
+          "poweredBy": "Kiweebwa Tentaship",
+          "sample": "Ekyokulabirako: obubonero obulagiddwa bwa kyakulabirako."
+        }
       }
     },
     "families": {

@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { starterSetupSchema, STARTER_COST_ACCEPTANCE_VERSION, validateProgramConfig } from '@echo-grid-feedback/shared-types';
+import { starterSetupSchema, STARTER_STEPS, starterIdentitySchema, STARTER_COST_ACCEPTANCE_VERSION, validateProgramConfig } from '@echo-grid-feedback/shared-types';
 import { ApiError } from '@/lib/api-error';
 import { apiFetch } from '@/lib/api-client';
 import { getActiveBusiness } from '@/lib/business';
@@ -12,9 +12,11 @@ export interface StarterFormState {
   saved?: 'draft' | 'active';
   programmeId?: string;
   rewardId?: string;
+  /** What happened to the programme identity: remembered only (card designs off), saved as a card-design draft, or published with the activation. */
+  identity?: 'none' | 'selections_only' | 'saved' | 'published';
 }
 
-interface StarterResult { programmeId: string; rewardId: string; status: 'draft' | 'active' }
+interface StarterResult { programmeId: string; rewardId: string; status: 'draft' | 'active'; identity?: 'none' | 'selections_only' | 'saved' | 'published' }
 
 const uuid = (value: FormDataEntryValue | null): string | undefined => (typeof value === 'string' && /^[0-9a-f-]{36}$/i.test(value) ? value : undefined);
 const decimal = (value: FormDataEntryValue | null): number | undefined => {
@@ -36,7 +38,18 @@ export async function starterLoyaltyAction(_prev: StarterFormState, formData: Fo
   const activating = intent === 'activate';
   if (activating && formData.get('accept') !== 'yes') return { errorCode: 'ACCEPTANCE_REQUIRED' };
 
+  const step = STARTER_STEPS.find((id) => id === String(formData.get('step') ?? ''));
+  const identityInput = formData.get('programmeName') === null ? undefined : starterIdentitySchema.safeParse({
+    programmeName: String(formData.get('programmeName') ?? ''),
+    backgroundColor: String(formData.get('backgroundColor') ?? ''),
+    textColor: String(formData.get('textColor') ?? ''),
+    accentColor: String(formData.get('accentColor') ?? ''),
+    ...(uuid(formData.get('logoAssetId')) ? { logoAssetId: uuid(formData.get('logoAssetId')) } : {}),
+  });
+  if (identityInput && !identityInput.success) return { errorCode: 'INVALID' };
   const draft = starterSetupSchema.safeParse({
+    ...(step ? { step } : {}),
+    ...(identityInput?.success ? { identity: identityInput.data } : {}),
     pointsPerCurrencyUnit: String(formData.get('pointsPerCurrencyUnit') ?? ''),
     pointsPerCheckin: decimal(formData.get('pointsPerCheckin')) ?? 0,
     reward: {
@@ -56,18 +69,18 @@ export async function starterLoyaltyAction(_prev: StarterFormState, formData: Fo
   let saved: StarterResult | undefined;
   try {
     saved = await send({ ...draft.data, ...(ids.programmeId ? { programmeId: ids.programmeId } : {}), ...(ids.rewardId ? { rewardId: ids.rewardId } : {}) });
-    if (!activating) { revalidatePath('/dashboard/loyalty/programme'); return { saved: 'draft', programmeId: saved.programmeId, rewardId: saved.rewardId }; }
+    if (!activating) { revalidatePath('/dashboard/loyalty/programme'); return { saved: 'draft', programmeId: saved.programmeId, rewardId: saved.rewardId, ...(saved.identity ? { identity: saved.identity } : {}) }; }
     const done = await send({ ...draft.data, activate: true, acceptCosts: STARTER_COST_ACCEPTANCE_VERSION, programmeId: saved.programmeId, rewardId: saved.rewardId });
     revalidatePath('/dashboard/loyalty/programme');
     revalidatePath('/dashboard/loyalty');
-    return { saved: 'active', programmeId: done.programmeId, rewardId: done.rewardId };
+    return { saved: 'active', programmeId: done.programmeId, rewardId: done.rewardId, ...(done.identity ? { identity: done.identity } : {}) };
   } catch (error) {
     const keep = saved ? { programmeId: saved.programmeId, rewardId: saved.rewardId } : {};
     if (error instanceof ApiError) {
       if (error.code === 'STARTER_COST_ACCEPTANCE_REQUIRED') return { errorCode: 'ACCEPTANCE_REQUIRED', ...keep };
       if (error.code === 'STARTER_PROGRAMME_ALREADY_ACTIVE') return { errorCode: 'ALREADY_ACTIVE', ...keep };
       if (error.code === 'PROGRAM_OWNER_REQUIRED') return { errorCode: 'OWNER_REQUIRED', ...keep };
-      if (error.code === 'PROGRAM_CONFIG_INVALID') return { errorCode: 'INVALID', ...keep };
+      if (error.code === 'PROGRAM_CONFIG_INVALID' || error.code === 'CARD_DESIGN_INVALID') return { errorCode: 'INVALID', ...keep };
       if (error.status === 403 || error.status === 409) return { errorCode: 'NOT_ALLOWED', ...keep };
     }
     return { errorCode: 'FAILED', ...keep };

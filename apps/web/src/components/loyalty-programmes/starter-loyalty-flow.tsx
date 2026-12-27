@@ -3,14 +3,22 @@
 import { startTransition, useActionState, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
-import { estimateStarterCosts, STARTER_COST_ACCEPTANCE_WORDING, STARTER_DEFAULTS, validateProgramConfig } from '@echo-grid-feedback/shared-types';
+import { defaultProgrammeName, estimateStarterCosts, STARTER_COST_ACCEPTANCE_WORDING, STARTER_DEFAULTS, STARTER_PALETTES, starterIdentitySchema, validateProgramConfig, type StarterIdentity, type StarterStep } from '@echo-grid-feedback/shared-types';
 import { starterLoyaltyAction, type StarterFormState } from '@/lib/actions/starter-loyalty';
+import { uploadCardAssetAction, type CardAssetState } from '@/lib/actions/card-assets';
 import { earningPreview } from '@/lib/loyalty-programmes';
 import { Button, Input, Label } from '@/components/ui';
 import { GuidedProgress, useGuidedFlow } from '@/components/guided-flow';
+import { BrandedProgrammeCard } from './branded-programme-card';
 
-const STEPS = ['earning', 'reward', 'costs', 'preview', 'activate'] as const;
+const STEPS = ['earning', 'reward', 'identity', 'costs', 'preview', 'activate'] as const satisfies readonly StarterStep[];
 type StepId = (typeof STEPS)[number];
+
+/** An unfinished set-up read from the API (`GET /loyalty/starter/draft`), used to resume at the exact stage with every value kept. */
+export interface StarterResume {
+  programmeId: string; rewardId: string | null; step: StepId; identity: Partial<StarterIdentity>;
+  pointsPerCurrencyUnit: string; pointsPerCheckin: number; reward: { name: string; description: string; pointsCost: number } | null;
+}
 const initial: StarterFormState = {};
 
 /**
@@ -18,18 +26,37 @@ const initial: StarterFormState = {};
  * starting point. Drafts are saved INACTIVE. The approved cost statement is shown verbatim; activation needs the explicit acceptance and the Owner.
  * Estimates are the merchant's own arithmetic and are labelled as estimates, never as platform charges.
  */
-export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep }: { currency: string; hasActiveProgramme: boolean; initialStep?: StepId }) {
+export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep, businessName, resume }: { currency: string; hasActiveProgramme: boolean; initialStep?: StepId; businessName: string; resume?: StarterResume | null }) {
   const t = useTranslations('loyalty.starter');
   const tp = useTranslations('loyalty.programmes');
   const tf = useTranslations('loyalty.programmes.form');
   const tb = useTranslations('dashboard.surveys.builder');
   const format = useFormatter();
   const [state, action, pending] = useActionState(starterLoyaltyAction, initial);
-  const [rate, setRate] = useState<string>(STARTER_DEFAULTS.pointsPerCurrencyUnit);
-  const [checkin, setCheckin] = useState(String(STARTER_DEFAULTS.pointsPerCheckin));
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
-  const [threshold, setThreshold] = useState(String(STARTER_DEFAULTS.rewardThresholdPoints));
+  const tg = useTranslations('loyalty.starter.identity');
+  const tfam = useTranslations('loyalty.families');
+  const [rate, setRate] = useState<string>(resume?.pointsPerCurrencyUnit ?? STARTER_DEFAULTS.pointsPerCurrencyUnit);
+  const [checkin, setCheckin] = useState(String(resume?.pointsPerCheckin ?? STARTER_DEFAULTS.pointsPerCheckin));
+  const [name, setName] = useState(resume?.reward?.name ?? '');
+  const [description, setDescription] = useState(resume?.reward?.description ?? '');
+  const [threshold, setThreshold] = useState(String(resume?.reward?.pointsCost ?? STARTER_DEFAULTS.rewardThresholdPoints));
+  const [programmeName, setProgrammeName] = useState(resume?.identity.programmeName ?? defaultProgrammeName(businessName, tg('defaultSuffix')));
+  const [colours, setColours] = useState({
+    backgroundColor: resume?.identity.backgroundColor ?? STARTER_PALETTES[0].backgroundColor,
+    textColor: resume?.identity.textColor ?? STARTER_PALETTES[0].textColor,
+    accentColor: resume?.identity.accentColor ?? STARTER_PALETTES[0].accentColor,
+  });
+  const [logoAssetId, setLogoAssetId] = useState(resume?.identity.logoAssetId ?? '');
+  const [upload, uploadAction, uploading] = useActionState<CardAssetState, FormData>(uploadCardAssetAction, {});
+  const chooseLogo = (file: File | undefined) => {
+    if (!file) return;
+    const data = new FormData();
+    data.set('kind', 'card_logo');
+    data.set('file', file);
+    startTransition(() => uploadAction(data));
+  };
+  const uploadedId = upload.asset?.status === 'ready' ? upload.asset.id : '';
+  if (uploadedId && uploadedId !== logoAssetId) setLogoAssetId(uploadedId);
   const [cost, setCost] = useState('');
   const [accepted, setAccepted] = useState(false);
 
@@ -37,8 +64,9 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep }
   const earningOk = /^\d+$/.test(checkin.trim()) && validateProgramConfig('LP-03', config, { currency }).ok;
   const thresholdNumber = Number(threshold);
   const rewardOk = name.trim().length > 0 && /^\d+$/.test(threshold.trim()) && thresholdNumber > 0;
-  const issues = (id: string) => (id === 'earning' && !earningOk ? 1 : id === 'reward' && !rewardOk ? 1 : 0);
-  const flow = useGuidedFlow({ steps: STEPS, issueCount: issues, lenientSteps: ['costs', 'preview', 'activate'], ...(initialStep ? { initialStepId: initialStep } : {}) });
+  const identityOk = starterIdentitySchema.safeParse({ programmeName, ...colours, ...(logoAssetId ? { logoAssetId } : {}) }).success;
+  const issues = (id: string) => (id === 'earning' && !earningOk ? 1 : id === 'reward' && !rewardOk ? 1 : id === 'identity' && !identityOk ? 1 : 0);
+  const flow = useGuidedFlow({ steps: STEPS, issueCount: issues, lenientSteps: ['costs', 'preview', 'activate'], ...((resume?.step ?? initialStep) ? { initialStepId: (resume?.step ?? initialStep) as StepId } : {}) });
   const show = (id: StepId) => flow.stepId === id;
 
   const estimate = estimateStarterCosts({ pointsPerCurrencyUnit: rate, rewardThresholdPoints: thresholdNumber, rewardCost: cost.trim() === '' ? undefined : Number(cost) });
@@ -50,11 +78,15 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep }
     // Fields on a hidden step cannot be focused by the browser, so a problem sends the person back to the step that holds it.
     if (!earningOk) { flow.goTo('earning'); return; }
     if (!rewardOk) { flow.goTo('reward'); return; }
+    if (!identityOk) { flow.goTo('identity'); return; }
     const data = new FormData(form, (event.nativeEvent as SubmitEvent).submitter);
     startTransition(() => action(data));
   };
-  const programmeId = state.programmeId ?? '';
-  const rewardId = state.rewardId ?? '';
+  const programmeId = state.programmeId ?? resume?.programmeId ?? '';
+  const rewardId = state.rewardId ?? resume?.rewardId ?? '';
+  const sampleBalance = Math.round(thresholdNumber * 0.65) || 0;
+  const cardLabels = { eyebrow: tg('card.eyebrow'), balance: tg('card.balance'), points: tg('card.points', { count: sampleBalance }), remaining: tg('card.remaining', { count: Math.max(0, thresholdNumber - sampleBalance) }), member: tg('card.member'), poweredBy: tg('card.poweredBy'), sample: tg('card.sample') };
+  const card = <BrandedProgrammeCard businessName={businessName} programmeName={programmeName} {...colours} logoAssetId={logoAssetId || undefined} sampleBalance={sampleBalance} threshold={thresholdNumber} labels={cardLabels} />;
   const shareText = estimate.rewardCostPercentOfSpend === null ? null : format.number(estimate.rewardCostPercentOfSpend / 100, { style: 'percent', maximumFractionDigits: 1 });
 
   return (
@@ -64,6 +96,12 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep }
       </header>
       <input type="hidden" name="programmeId" value={programmeId} />
       <input type="hidden" name="rewardId" value={rewardId} />
+      <input type="hidden" name="step" value={flow.stepId} />
+      <input type="hidden" name="programmeName" value={programmeName} />
+      <input type="hidden" name="backgroundColor" value={colours.backgroundColor} />
+      <input type="hidden" name="textColor" value={colours.textColor} />
+      <input type="hidden" name="accentColor" value={colours.accentColor} />
+      <input type="hidden" name="logoAssetId" value={logoAssetId} />
       <GuidedProgress steps={STEPS.map((id) => ({ id, label: t(`steps.${id}`) }))} currentId={flow.stepId} label={tb('stepsLabel')} statusText={`${flow.index + 1}/${flow.count}`} completed={flow.completed} />
 
       <section hidden={!show('earning')} className="flex flex-col gap-4" aria-label={t('steps.earning')}>
@@ -104,6 +142,46 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep }
         {flow.showErrors && !rewardOk ? <p role="alert" className="text-sm text-danger">{tp('errors.INVALID')}</p> : null}
       </section>
 
+      <section hidden={!show('identity')} className="flex flex-col gap-4" aria-label={t('steps.identity')} data-testid="starter-identity">
+        <h3 className="text-sm font-semibold">{tg('title')}</h3>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="identityBusiness">{tg('business')}</Label>
+          <Input id="identityBusiness" value={businessName} readOnly aria-readonly />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="identityName">{tg('name')}</Label>
+          <Input id="identityName" maxLength={40} value={programmeName} onChange={(e) => setProgrammeName(e.target.value)} aria-invalid={flow.showErrors && !identityOk} />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="identityLogo">{tg('logo')}</Label>
+          <input id="identityLogo" type="file" accept="image/png,image/jpeg,image/webp" className="text-sm" disabled={uploading} onChange={(e) => chooseLogo(e.target.files?.[0])} data-testid="starter-logo-input" />
+          <p className="text-xs text-neutral-500">{upload.errorCode ? tg(`logoErrors.${upload.errorCode}`) : uploading ? tg('logoUploading') : logoAssetId ? tg('logoReady') : tg('logoHint')}</p>
+          {logoAssetId ? <button type="button" onClick={() => setLogoAssetId('')} className="self-start text-xs underline" data-testid="starter-logo-remove">{tg('logoRestore')}</button> : null}
+        </div>
+        <fieldset className="flex flex-col gap-2">
+          <legend className="text-sm font-medium">{tg('palette')}</legend>
+          <div role="radiogroup" aria-label={tg('palette')} className="flex flex-wrap gap-2">
+            {STARTER_PALETTES.map((p) => {
+              const selected = colours.backgroundColor === p.backgroundColor && colours.accentColor === p.accentColor;
+              return (
+                <button key={p.key} type="button" role="radio" aria-checked={selected} aria-label={tg(`colour.${p.key}`)} onClick={() => setColours({ backgroundColor: p.backgroundColor, textColor: p.textColor, accentColor: p.accentColor })} data-testid={`starter-palette-${p.key}`}
+                  style={{ backgroundColor: p.backgroundColor }} className={`size-11 rounded-full border-2 ${selected ? 'border-neutral-900 ring-2 ring-offset-2' : 'border-transparent'}`} />
+              );
+            })}
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {(['backgroundColor', 'textColor', 'accentColor'] as const).map((key) => (
+              <div key={key} className="flex flex-col gap-1">
+                <Label htmlFor={`custom-${key}`}>{tg(`custom.${key}`)}</Label>
+                <input id={`custom-${key}`} type="color" value={colours[key]} onChange={(e) => setColours((c) => ({ ...c, [key]: e.target.value }))} className="h-11 w-full rounded border" />
+              </div>
+            ))}
+          </div>
+          {!identityOk ? <p role="alert" className="text-sm text-danger" data-testid="starter-identity-error">{tg('contrast')}</p> : null}
+        </fieldset>
+        <div data-testid="starter-identity-preview">{card}</div>
+      </section>
+
       <section hidden={!show('costs')} aria-labelledby="starter-costs-title" className="flex flex-col gap-3 rounded-lg border bg-neutral-50 p-4">
         <h3 id="starter-costs-title" className="text-sm font-semibold">{t('costsTitle')}</h3>
         <p className="text-xs font-medium text-neutral-700" data-testid="starter-estimate-note">{t('estimateNote')}</p>
@@ -138,6 +216,7 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep }
         ) : null}
         <p className="mt-2 text-sm">{t('previewReward', { name: name.trim(), points: format.number(thresholdNumber) })}</p>
         <p className="mt-2 text-xs text-neutral-500">{tp('preview.note')}</p>
+        <div className="mt-3" data-testid="starter-final-preview">{card}</div>
       </section>
 
       <fieldset hidden={!show('activate')} className="flex flex-col gap-3 rounded-lg border p-4">
@@ -166,7 +245,7 @@ export function StarterLoyaltyFlow({ currency, hasActiveProgramme, initialStep }
       <div className="flex flex-wrap gap-3">
         {!flow.isFirst ? <Button type="button" variant="outline" onClick={flow.back} data-testid="starter-back">{tb('back')}</Button> : null}
         {!flow.isLast ? <Button type="button" onClick={() => { flow.next(); }} data-testid="starter-next">{tb('next')}</Button> : null}
-        <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending} data-testid="starter-save-draft">{tp('actions.saveDraft')}</Button>
+        <Button type="submit" name="intent" value="draft" variant="outline" disabled={pending} data-testid="starter-save-draft">{tfam('customize.later')}</Button>
         {flow.isLast && !hasActiveProgramme ? <Button type="submit" name="intent" value="activate" disabled={pending || !accepted} data-testid="starter-activate">{pending ? tp('actions.working') : tp('actions.activate')}</Button> : null}
       </div>
     </form>

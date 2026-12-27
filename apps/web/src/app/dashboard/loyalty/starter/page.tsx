@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { getActiveBusiness } from '@/lib/business';
 import { programmeGate } from '@/lib/workspace-guard';
 import { apiFetch } from '@/lib/api-client';
+import type { StarterResume } from '@/components/loyalty-programmes/starter-loyalty-flow';
 import type { ProgrammesOverviewDto } from '@/lib/loyalty-programmes';
 import { ProgrammeFamilyStart } from '@/components/loyalty-programmes/programme-family-start';
 
@@ -16,10 +17,12 @@ export default async function StarterLoyaltyPage() {
   if (!business) redirect('/dashboard');
   const blocked = await programmeGate();
   if (blocked) return blocked;
-  const [t, tp, overview] = await Promise.all([
+  const [t, tp, overview, resume] = await Promise.all([
     getTranslations('loyalty.starter'),
     getTranslations('loyalty.programmes'),
     apiFetch<ProgrammesOverviewDto>('/loyalty/programmes', { businessId: business.id }),
+    // An unfinished set-up resumes at its exact stage; a read problem simply starts a new set-up (nothing is lost, the draft stays saved).
+    apiFetch<StarterResume | null>('/loyalty/starter/draft', { businessId: business.id }).catch(() => null),
   ]);
   const hasActiveProgramme = overview.programmes.some((p) => p.status === 'active');
   return (
@@ -28,7 +31,7 @@ export default async function StarterLoyaltyPage() {
         <p data-business-eyebrow="" className="text-sm text-neutral-500">{business.name}</p>
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
       </header>
-      <ProgrammeFamilyStart currency={business.defaultCurrency} hasActiveProgramme={hasActiveProgramme} />
+      <ProgrammeFamilyStart currency={business.defaultCurrency} hasActiveProgramme={hasActiveProgramme} businessName={business.name} resume={resume} />
       <Link href="/dashboard/loyalty/programme" className="self-start text-sm font-medium underline">{tp('title')}</Link>
     </div>
   );

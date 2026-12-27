@@ -3337,7 +3337,8 @@
       "reward": "Recompensa",
       "costs": "Costes",
       "preview": "Vista previa",
-      "activate": "Activar"
+      "activate": "Activar",
+      "identity": "Identidad"
     },
     "rewardName": "Nombre de la recompensa",
     "rewardDescription": "Qué recibe el cliente (opcional)",
@@ -3357,6 +3358,47 @@
     "entry": {
       "body": "¿Nuevo en fidelización? Acumule 1 punto por unidad de moneda y premie a los clientes a los 100 puntos. Cada valor puede cambiarlo antes de activar.",
       "cta": "Iniciar configuración guiada"
+    },
+    "identity": {
+      "title": "Personaliza la identidad de tu programa de fidelidad",
+      "business": "Nombre del negocio",
+      "name": "Nombre del programa",
+      "defaultSuffix": "Recompensas",
+      "logo": "Logotipo del negocio",
+      "logoHint": "Opcional. PNG, JPEG o WebP. Sin logotipo, la tarjeta muestra un icono de tienda neutro.",
+      "logoReady": "Logotipo añadido.",
+      "logoUploading": "Subiendo…",
+      "logoRestore": "Quitar logotipo",
+      "logoErrors": {
+        "unavailable": "La subida de logotipos aún no está disponible.",
+        "invalid": "No se puede usar esta imagen. Elige una imagen PNG, JPEG o WebP.",
+        "tooLarge": "Esta imagen es demasiado grande. El límite es 1 MB."
+      },
+      "palette": "Colores del negocio",
+      "colour": {
+        "brown": "Marrón",
+        "navy": "Azul marino",
+        "green": "Verde",
+        "red": "Rojo",
+        "purple": "Morado",
+        "black": "Negro",
+        "teal": "Turquesa"
+      },
+      "custom": {
+        "backgroundColor": "Color principal",
+        "textColor": "Color del texto",
+        "accentColor": "Color de acento"
+      },
+      "contrast": "Estos colores son difíciles de leer juntos. Elige un color principal más oscuro o un texto más claro.",
+      "card": {
+        "eyebrow": "Membresía de fidelidad",
+        "balance": "Tu saldo de puntos",
+        "points": "{count} puntos",
+        "remaining": "{count} puntos más para desbloquear tu recompensa",
+        "member": "Tarjeta de socio",
+        "poweredBy": "Con tecnología de Tentaship",
+        "sample": "Vista previa de ejemplo: los puntos mostrados son una muestra."
+      }
     }
   },
   "families": {

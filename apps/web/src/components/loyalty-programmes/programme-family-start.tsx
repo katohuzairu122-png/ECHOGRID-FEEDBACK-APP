@@ -1,14 +1,19 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { LOYALTY_FAMILIES, familyAvailability, type FamilyEntry, type LoyaltyFamily } from '@echo-grid-feedback/shared-types';
 import { Button } from '@/components/ui';
 import { FamilyIllustration } from './family-illustration';
-import { StarterLoyaltyFlow } from './starter-loyalty-flow';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { StarterLoyaltyFlow, type StarterResume } from './starter-loyalty-flow';
 
 type Stage = 'choose' | 'customize' | 'flow';
+
+/** One window per decision: a centred dialog on desktop and a bottom sheet on phones (full width, anchored to the bottom, scrolls inside). */
+const SHEET = 'max-w-xl max-sm:top-auto max-sm:bottom-0 max-sm:left-0 max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none max-sm:rounded-t-2xl';
 
 function hrefOf(entry: FamilyEntry): string | null {
   return entry.kind === 'module' ? entry.href : entry.kind === 'programme' ? `/dashboard/loyalty/programme?type=${entry.type}` : null;
@@ -20,22 +25,32 @@ function hrefOf(entry: FamilyEntry): string | null {
  * shared registry, gated families are shown disabled with their reason and cannot be selected. Other available families open their existing
  * screens. Nothing is saved until the merchant reaches the flow's own draft/activation controls.
  */
-export function ProgrammeFamilyStart({ currency, hasActiveProgramme }: { currency: string; hasActiveProgramme: boolean }) {
+export function ProgrammeFamilyStart({ currency, hasActiveProgramme, businessName, resume }: { currency: string; hasActiveProgramme: boolean; businessName: string; resume?: StarterResume | null }) {
+  const router = useRouter();
   const t = useTranslations('loyalty.families');
   const ts = useTranslations('loyalty.starter');
   const tb = useTranslations('dashboard.surveys.builder');
   const group = useId();
-  const [stage, setStage] = useState<Stage>('choose');
+  const [stage, setStage] = useState<Stage>(resume ? 'flow' : 'choose');
   const [initialStep, setInitialStep] = useState<'earning' | 'reward'>('earning');
   const [chosen, setChosen] = useState<LoyaltyFamily>('points');
 
-  if (stage === 'flow') return <StarterLoyaltyFlow currency={currency} hasActiveProgramme={hasActiveProgramme} initialStep={initialStep} />;
+
+  const window = (children: ReactNode) => (
+    <Dialog open onOpenChange={(open) => { if (!open) router.push('/dashboard/loyalty/programme'); }}>
+      <DialogContent className={SHEET} data-testid="starter-window">
+        <DialogTitle className="sr-only">{ts('title')}</DialogTitle>
+        {children}
+      </DialogContent>
+    </Dialog>
+  );
+  if (stage === 'flow') return window(<StarterLoyaltyFlow currency={currency} hasActiveProgramme={hasActiveProgramme} initialStep={initialStep} businessName={businessName} resume={resume ?? null} />);
 
   const availability = familyAvailability(chosen);
   const entry = availability.available ? availability.entry : null;
 
   if (stage === 'customize') {
-    return (
+    return window(
       <section aria-labelledby="family-customize-title" className="flex flex-col gap-4 rounded-lg border p-4" data-testid="family-customize">
         <h2 id="family-customize-title" className="text-lg font-semibold">{t('customize.title')}</h2>
         <p className="font-medium text-emerald-800">{ts('title')}</p>
@@ -47,11 +62,11 @@ export function ProgrammeFamilyStart({ currency, hasActiveProgramme }: { currenc
           <Link href="/dashboard/loyalty/programme" className="inline-flex min-h-11 items-center justify-center rounded-lg border px-4 text-sm font-medium" data-testid="family-later">{t('customize.later')}</Link>
         </div>
         <button type="button" onClick={() => setStage('choose')} className="self-start text-sm text-neutral-600 underline" data-testid="family-back">{tb('back')}</button>
-      </section>
+      </section>,
     );
   }
 
-  return (
+  return window(
     <section aria-labelledby="family-choose-title" className="flex flex-col gap-4" data-testid="family-choose">
       <h2 id="family-choose-title" className="text-lg font-semibold">{t('title')}</h2>
       <div role="radiogroup" aria-labelledby="family-choose-title" className="grid gap-3 sm:grid-cols-2">
@@ -77,6 +92,6 @@ export function ProgrammeFamilyStart({ currency, hasActiveProgramme }: { currenc
       ) : (
         <Button type="button" onClick={() => setStage('customize')} data-testid="family-continue">{tb('next')}</Button>
       )}
-    </section>
+    </section>,
   );
 }

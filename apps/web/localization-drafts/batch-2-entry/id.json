@@ -3639,7 +3639,8 @@
         "reward": "Hadiah",
         "costs": "Biaya",
         "preview": "Pratinjau",
-        "activate": "Aktifkan"
+        "activate": "Aktifkan",
+        "identity": "Identitas"
       },
       "rewardName": "Nama hadiah",
       "rewardDescription": "Yang diterima pelanggan (opsional)",
@@ -3659,6 +3660,47 @@
       "entry": {
         "body": "Baru di program loyalitas? Beri 1 poin per satuan mata uang, lalu beri hadiah pada 100 poin. Setiap nilai dapat Anda ubah sebelum mengaktifkan.",
         "cta": "Mulai penyiapan terpandu"
+      },
+      "identity": {
+        "title": "Sesuaikan identitas loyalitas Anda",
+        "business": "Nama bisnis",
+        "name": "Nama program",
+        "defaultSuffix": "Hadiah",
+        "logo": "Logo bisnis",
+        "logoHint": "Opsional. PNG, JPEG, atau WebP. Tanpa logo, kartu menampilkan ikon toko netral.",
+        "logoReady": "Logo ditambahkan.",
+        "logoUploading": "Mengunggah…",
+        "logoRestore": "Hapus logo",
+        "logoErrors": {
+          "unavailable": "Unggah logo belum tersedia.",
+          "invalid": "Gambar ini tidak dapat digunakan. Pilih gambar PNG, JPEG, atau WebP.",
+          "tooLarge": "Gambar ini terlalu besar. Batasnya 1 MB."
+        },
+        "palette": "Warna bisnis",
+        "colour": {
+          "brown": "Cokelat",
+          "navy": "Biru tua",
+          "green": "Hijau",
+          "red": "Merah",
+          "purple": "Ungu",
+          "black": "Hitam",
+          "teal": "Hijau kebiruan"
+        },
+        "custom": {
+          "backgroundColor": "Warna utama",
+          "textColor": "Warna teks",
+          "accentColor": "Warna aksen"
+        },
+        "contrast": "Warna-warna ini sulit dibaca bersama. Pilih warna utama yang lebih gelap atau teks yang lebih terang.",
+        "card": {
+          "eyebrow": "Keanggotaan loyalitas",
+          "balance": "Saldo poin Anda",
+          "points": "{count} poin",
+          "remaining": "{count} poin lagi untuk membuka hadiah Anda",
+          "member": "Kartu anggota",
+          "poweredBy": "Didukung oleh Tentaship",
+          "sample": "Pratinjau contoh: poin yang ditampilkan hanya contoh."
+        }
       }
     },
     "families": {

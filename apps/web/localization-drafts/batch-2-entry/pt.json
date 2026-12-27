@@ -3639,7 +3639,8 @@
         "reward": "Recompensa",
         "costs": "Custos",
         "preview": "Pré-visualização",
-        "activate": "Ativar"
+        "activate": "Ativar",
+        "identity": "Identidade"
       },
       "rewardName": "Nome da recompensa",
       "rewardDescription": "O que o cliente recebe (opcional)",
@@ -3659,6 +3660,47 @@
       "entry": {
         "body": "Novo na fidelização? Acumule 1 ponto por unidade monetária e recompense os clientes aos 100 pontos. Pode alterar cada valor antes de ativar.",
         "cta": "Iniciar configuração guiada"
+      },
+      "identity": {
+        "title": "Personalize a identidade do seu programa de fidelidade",
+        "business": "Nome da empresa",
+        "name": "Nome do programa",
+        "defaultSuffix": "Recompensas",
+        "logo": "Logótipo da empresa",
+        "logoHint": "Opcional. PNG, JPEG ou WebP. Sem logótipo, o cartão mostra um ícone de loja neutro.",
+        "logoReady": "Logótipo adicionado.",
+        "logoUploading": "A enviar…",
+        "logoRestore": "Remover logótipo",
+        "logoErrors": {
+          "unavailable": "O envio de logótipo ainda não está disponível.",
+          "invalid": "Não é possível usar esta imagem. Escolha uma imagem PNG, JPEG ou WebP.",
+          "tooLarge": "Esta imagem é demasiado grande. O limite é 1 MB."
+        },
+        "palette": "Cores da empresa",
+        "colour": {
+          "brown": "Castanho",
+          "navy": "Azul-marinho",
+          "green": "Verde",
+          "red": "Vermelho",
+          "purple": "Roxo",
+          "black": "Preto",
+          "teal": "Azul-petróleo"
+        },
+        "custom": {
+          "backgroundColor": "Cor principal",
+          "textColor": "Cor do texto",
+          "accentColor": "Cor de destaque"
+        },
+        "contrast": "Estas cores são difíceis de ler em conjunto. Escolha uma cor principal mais escura ou um texto mais claro.",
+        "card": {
+          "eyebrow": "Adesão de fidelidade",
+          "balance": "O seu saldo de pontos",
+          "points": "{count} pontos",
+          "remaining": "Mais {count} pontos para desbloquear a recompensa",
+          "member": "Cartão de membro",
+          "poweredBy": "Com tecnologia Tentaship",
+          "sample": "Pré-visualização de exemplo: os pontos apresentados são uma amostra."
+        }
       }
     },
     "families": {

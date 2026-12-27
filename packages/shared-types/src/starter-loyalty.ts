@@ -25,6 +25,18 @@ const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
 export const STARTER_STEPS = ['earning', 'reward', 'identity', 'costs', 'preview', 'activate'] as const;
 export type StarterStep = (typeof STARTER_STEPS)[number];
 /** D12-MASTER-R01: the programme identity. Defaults come from the business; the card-design module re-validates (allowlist, contrast, owned asset). */
+function luminance(hex: string): number {
+  const channel = (i: number) => { const v = parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * channel(0) + 0.7152 * channel(1) + 0.0722 * channel(2);
+}
+/** WCAG contrast ratio between two #rrggbb colours (the same rule as the card-design module). */
+export function colourContrast(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
+  return (hi + 0.05) / (lo + 0.05);
+}
+export const STARTER_MIN_TEXT_CONTRAST = 4.5;
+export const STARTER_MIN_ACCENT_CONTRAST = 3;
+
 export const starterIdentitySchema = z.strictObject({
   programmeName: z.string().trim().min(1).max(40),
   backgroundColor: hex,
@@ -32,7 +44,7 @@ export const starterIdentitySchema = z.strictObject({
   accentColor: hex,
   /** A ready, business-owned card logo asset (the existing asset service); absent keeps the inherited business identity. */
   logoAssetId: z.uuid().optional(),
-});
+}).refine((v) => colourContrast(v.textColor, v.backgroundColor) >= STARTER_MIN_TEXT_CONTRAST && colourContrast(v.accentColor, v.backgroundColor) >= STARTER_MIN_ACCENT_CONTRAST, { message: 'contrast' });
 export type StarterIdentity = z.infer<typeof starterIdentitySchema>;
 
 /** The default customer-facing programme name from the business name, within the 40-character card-design limit. */
@@ -83,3 +95,15 @@ export function estimateStarterCosts(input: { pointsPerCurrencyUnit: string; rew
     rewardCostPercentOfSpend: spend !== null && cost !== null ? (cost / spend) * 100 : null,
   };
 }
+
+/** D12-MASTER-R01: the seven preset programme palettes (primary background, readable text, accent). Each is checked against the card-design contrast rules by a test. */
+export const STARTER_PALETTES = [
+  { key: 'brown', backgroundColor: '#7b4a2d', textColor: '#ffffff', accentColor: '#f3c98b' },
+  { key: 'navy', backgroundColor: '#1e3a5f', textColor: '#ffffff', accentColor: '#8ec5ff' },
+  { key: 'green', backgroundColor: '#1f6b45', textColor: '#ffffff', accentColor: '#a7e8c3' },
+  { key: 'red', backgroundColor: '#a61e2d', textColor: '#ffffff', accentColor: '#ffc9ce' },
+  { key: 'purple', backgroundColor: '#5b2a86', textColor: '#ffffff', accentColor: '#e1c6ff' },
+  { key: 'black', backgroundColor: '#111827', textColor: '#ffffff', accentColor: '#fbbf24' },
+  { key: 'teal', backgroundColor: '#0f6b6b', textColor: '#ffffff', accentColor: '#8fe3e3' },
+] as const;
+export type StarterPaletteKey = (typeof STARTER_PALETTES)[number]['key'];

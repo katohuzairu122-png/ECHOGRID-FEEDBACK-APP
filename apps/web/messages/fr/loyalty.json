@@ -3337,7 +3337,8 @@
       "reward": "Récompense",
       "costs": "Coûts",
       "preview": "Aperçu",
-      "activate": "Activer"
+      "activate": "Activer",
+      "identity": "Identité"
     },
     "rewardName": "Nom de la récompense",
     "rewardDescription": "Ce que reçoit le client (facultatif)",
@@ -3357,6 +3358,47 @@
     "entry": {
       "body": "Nouveau dans la fidélité ? Gagnez 1 point par unité monétaire, puis récompensez les clients à 100 points. Chaque valeur peut être modifiée avant l’activation.",
       "cta": "Démarrer la configuration guidée"
+    },
+    "identity": {
+      "title": "Personnalisez l'identité de votre programme de fidélité",
+      "business": "Nom de l'entreprise",
+      "name": "Nom du programme",
+      "defaultSuffix": "Récompenses",
+      "logo": "Logo de l'entreprise",
+      "logoHint": "Facultatif. PNG, JPEG ou WebP. Sans logo, la carte affiche une icône de boutique neutre.",
+      "logoReady": "Logo ajouté.",
+      "logoUploading": "Téléversement…",
+      "logoRestore": "Retirer le logo",
+      "logoErrors": {
+        "unavailable": "Le téléversement du logo n'est pas encore disponible.",
+        "invalid": "Cette image est inutilisable. Choisissez une image PNG, JPEG ou WebP.",
+        "tooLarge": "Cette image est trop volumineuse. La limite est de 1 Mo."
+      },
+      "palette": "Couleurs de l'entreprise",
+      "colour": {
+        "brown": "Marron",
+        "navy": "Bleu marine",
+        "green": "Vert",
+        "red": "Rouge",
+        "purple": "Violet",
+        "black": "Noir",
+        "teal": "Sarcelle"
+      },
+      "custom": {
+        "backgroundColor": "Couleur principale",
+        "textColor": "Couleur du texte",
+        "accentColor": "Couleur d'accent"
+      },
+      "contrast": "Ces couleurs sont difficiles à lire ensemble. Choisissez une couleur principale plus foncée ou un texte plus clair.",
+      "card": {
+        "eyebrow": "Adhésion fidélité",
+        "balance": "Votre solde de points",
+        "points": "{count} points",
+        "remaining": "Encore {count} points pour débloquer votre récompense",
+        "member": "Carte de membre",
+        "poweredBy": "Propulsé par Tentaship",
+        "sample": "Aperçu d'exemple : les points affichés sont un échantillon."
+      }
     }
   },
   "families": {
