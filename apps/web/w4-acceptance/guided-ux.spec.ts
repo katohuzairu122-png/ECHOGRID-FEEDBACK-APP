@@ -5,6 +5,8 @@ import { settleApiBudget } from './api-budget';
 import authEn from '../messages/en/auth.json';
 import dashboardEn from '../messages/en/dashboard.json';
 import loyaltyEn from '../messages/en/loyalty.json';
+import authAr from '../messages/ar/auth.json';
+import communityAr from '../messages/ar/businessCommunity.json';
 
 /**
  * GUIDED-UX-01B and 01G in a REAL browser against the W4 local stack (disposable database, synthetic owner): the feature-local menu icon
@@ -144,5 +146,38 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     await page.getByTestId('guided-confirm').click();
     await expect(page.getByRole('status').filter({ hasText: authEn.teamAccess.success.invited })).toBeVisible();
     expect(sql(`SELECT count(*) FROM team_invitations WHERE email = '${slug}-invitee@example.test'`)).toBe('1');
+  });
+  // GUIDED-UX-01H: the guided surfaces in Arabic (right-to-left) at the narrowest supported width.
+  await test.step('Arabic at 320 px: every guided surface is right-to-left with no overflow and no overlapping controls', async () => {
+    await context.addCookies([{ name: 'ff_locale', value: 'ar', url: origin }]);
+    await page.setViewportSize({ width: 320, height: 640 });
+    const offer = async () => { const o = page.getByTestId('guidance-offer'); if (await o.isVisible().catch(() => false)) await o.getByRole('button').last().click(); };
+    const rtlAndFits = async () => {
+      expect(await page.evaluate(() => document.documentElement.dir)).toBe('rtl');
+      expect(await noOverflow(page)).toBe(true);
+    };
+    await page.goto('/dashboard/overview'); await offer(); await rtlAndFits();
+    await page.goto('/dashboard/loyalty/programme?type=LP-03'); await offer(); await rtlAndFits();
+    await expect(page.getByTestId('programme-next')).toBeVisible();
+    await page.goto('/dashboard/loyalty/communications'); await offer(); await rtlAndFits();
+    // The communications API is closed by default (the page fails closed with an explicit notice): the composer is only exercised where it is open.
+    if (await page.getByTestId('campaign-composer').count()) await expect(page.getByTestId('campaign-next')).toBeVisible();
+    else { await expect(page.getByTestId('communications-unavailable')).toBeVisible(); test.info().annotations.push({ type: 'not-covered', description: 'campaign composer (communications API closed in W4)' }); }
+    await page.goto('/dashboard/community/posts'); await offer();
+    const newPost = page.getByRole('button', { name: communityAr.posts.composer.new });
+    if (await newPost.count()) {
+      await newPost.first().click();
+      await expect(page.getByTestId('post-composer')).toBeVisible();
+      await expect(page.getByTestId('post-next')).toBeVisible();
+    } else test.info().annotations.push({ type: 'not-covered', description: 'post composer (publishing closed in W4)' });
+    await rtlAndFits();
+    await page.goto('/dashboard/settings/team'); await offer();
+    await page.getByRole('button', { name: authAr.teamAccess.invite, exact: true }).click();
+    await expect(page.getByTestId('invite-dialog')).toBeVisible();
+    await rtlAndFits();
+    await page.goto('/dashboard/surveys/my'); await offer();
+    await page.getByTestId('feature-menu-button').click();
+    await expect(page.getByTestId('feature-menu')).toBeVisible();
+    await rtlAndFits();
   });
 });
