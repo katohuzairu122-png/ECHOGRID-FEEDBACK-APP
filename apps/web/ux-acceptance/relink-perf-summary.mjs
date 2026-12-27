@@ -15,7 +15,9 @@ const groups = new Map();
 for (const sample of samples) {
   if (sample.kind !== 'authenticated-route-readiness') throw new Error('Unexpected measurement type');
   if (!Number.isFinite(sample.durationMs) || sample.durationMs < 0) throw new Error('Invalid duration');
-  const key = [sample.role, sample.route, sample.viewport].join('|');
+  const phase = sample.phase ?? 'exploratory';
+  if (!['exploratory', 'targeted-document'].includes(phase)) throw new Error('Invalid measurement phase');
+  const key = [sample.role, sample.route, sample.viewport, phase].join('|');
   if (!groups.has(key)) groups.set(key, []);
   groups.get(key).push(sample);
 }
@@ -24,9 +26,9 @@ function percentile(sorted, percentage) {
 }
 const summary = [...groups].map(([key, rows]) => {
   const ms = rows.map((s) => s.durationMs).sort((a, b) => a - b);
-  const [role, route, width] = key.split('|');
+  const [role, route, width, phase] = key.split('|');
   return {
-    role, route, viewport: Number(width), samples: rows.length,
+    role, route, viewport: Number(width), phase, samples: rows.length,
     ready: rows.filter((r) => r.ready).length,
     redirects: rows.filter((r) => r.route !== r.finalRoute).length,
     statusErrors: rows.filter((r) => r.status !== null && r.status >= 400).length,
@@ -38,4 +40,4 @@ const summary = [...groups].map(([key, rows]) => {
 const result = { classification: 'disposable-local-exploratory-not-production-web-vitals', totalSamples: samples.length, summary };
 writeFileSync(join(out, 'relink-perf-04-summary.json'), JSON.stringify(result, null, 2) + '\n');
 console.log('[PERF-04] Recorded ' + samples.length + ' authenticated route measurements in ' + summary.length + ' groups.');
-for (const row of summary) console.log(`[PERF-04] ${row.role} ${row.route} ${row.viewport}px n=${row.samples} ready=${row.ready} p50=${row.p50Ms}ms p95=${row.p95Ms}ms`);
+for (const row of summary) console.log(`[PERF-04] ${row.role} ${row.route} ${row.viewport}px n=${row.samples} ready=${row.ready} p50=${row.p50Ms}ms p95=${row.p95Ms}ms phase=${row.phase}`);

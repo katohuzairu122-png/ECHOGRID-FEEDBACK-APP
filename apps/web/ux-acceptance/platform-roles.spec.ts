@@ -5,7 +5,7 @@ import path from 'node:path';
 import { collapseDevelopmentChrome } from './helpers';
 import { signInThroughForm, signUpBusinessOwner } from '../e2e/helpers/signup';
 import { measure, type PageMetrics } from './measure';
-import { beginRelinkProbe } from './relink-perf';
+import { beginRelinkProbe, verifyFocusedRelink } from './relink-perf';
 
 /**
  * GLOBAL-UX-02-OD-03 batch 3: authenticated Platform Console identities. Accounts are synthetic and created through the real
@@ -88,6 +88,16 @@ for (const role of ['admin', 'support', 'billing'] as const) {
           if (theme === 'light' && width === WIDTHS[0] && route === '/platform')
             await page.screenshot({ path: path.join(OUT, `platform-${role}-${width}.png`) });
         }
+      }
+    }
+    // PERF-05: the shared test address reached the real rate limiter in #1065.
+    // Separate the focused five-document retest from the preceding burst; never
+    // change the server limit or silently retry a failed measurement.
+    if (role === 'admin') {
+      await page.waitForTimeout(61_000);
+      await page.setViewportSize({ width: 1280, height: 900 });
+      for (let i = 0; i < 5; i++) {
+        await verifyFocusedRelink(page, { role: 'platform-admin', route: '/platform/customers', viewport: 1280 }, '/platform/customers', '#search');
       }
     }
     // Role-specific navigation: the staff directory is an administrator workspace.

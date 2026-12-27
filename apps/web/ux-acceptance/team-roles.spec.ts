@@ -6,7 +6,7 @@ import path from 'node:path';
 import { collapseDevelopmentChrome, gotoSettled, measureSettled } from './helpers';
 import { signInThroughForm, signUpBusinessOwner, skipProgrammeSetup } from '../e2e/helpers/signup';
 import { measure } from './measure';
-import { beginRelinkProbe } from './relink-perf';
+import { beginRelinkProbe, verifyFocusedRelink } from './relink-perf';
 
 /**
  * GLOBAL-UX-02-OD-03 batch 3: business team identities (manager and staff) through the product's own invitation flow. The
@@ -209,6 +209,17 @@ test('manager and staff: dashboard routes are clean and permission-filtered', as
           if (theme === 'light' && width === 390 && route === '/dashboard/overview')
             await p.screenshot({ path: path.join(OUT, `team-${label}-390.png`) });
         }
+      }
+    }
+    // PERF-05: Staff must NOT load team management. Confirm the authorized
+    // Serve Customers destination and actual counter screen five times, on a
+    // fresh rate-limit window. This is a permission test, not a waiver.
+    if (role === 'Staff') {
+      await drainApiWindow(p);
+      await p.setViewportSize({ width: 390, height: 900 });
+      for (let i = 0; i < 5; i++) {
+        await verifyFocusedRelink(p, { role: 'staff', route: '/dashboard/settings/team', viewport: 390 }, '/dashboard/loyalty/scan', '[data-guide="serve-menu"]');
+        await expect(p.locator('a[href="/dashboard/settings/team"]')).toHaveCount(0);
       }
     }
     navByRole[role] = links;
