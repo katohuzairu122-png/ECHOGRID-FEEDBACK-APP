@@ -2281,6 +2281,37 @@
           "NOT_ALLOWED": "Tosobola kuteekawo nteekateeka.",
           "FAILED": "Waliwo ekitagenze bulungi. Ddamu ogezeeko."
         }
+      },
+      "transition": {
+        "entry": "Kebera okukyusa",
+        "title": "Kyusa enteekateeka ekola",
+        "step": "Ekyokulabirako",
+        "current": "Enteekateeka ekola",
+        "proposed": "Enteekateeka empya",
+        "none": "Tewali",
+        "members": "Bammemba abalina obubonero",
+        "points": "Obubonero obusigadde",
+        "rewards": "Ebirabo ebifunibwa ebitannakozesebwa",
+        "redemptions": "Okukozesa okulindiridde okukakasibwa",
+        "liability": "Tewali kikyusibwa wadde okusangulibwawo. Buli bbalansi n'ekirabo ekifunibwa bisigala nga bwe biri, era bizinensi yo egenda mu maaso n'okuwa ensimbi z'ebirabo byonna ebifunibwa.",
+        "digest": "Ekifaananyi ky'akakwate",
+        "ack": "Ntegedde nti kino kikyusa enteekateeka ekola era nti bizinensi yange egenda mu maaso n'okuwa ensimbi za bbalansi n'ebirabo ebiriwo.",
+        "verifyHelp": "Teeka ekigambo ky'ekyama n'koodi y'ennamba 6 okuva mu app yo ey'okukakasa.",
+        "code": "Koodi y'okukakasa",
+        "setupHelp": "Kola ekisumuluzo, kigatte mu app ey'okukakasa, olwo oteeke koodi y'ennamba 6 gy'eraga.",
+        "setupStart": "Kola ekisumuluzo",
+        "setupActivate": "Kola kikole",
+        "confirmBody": "Okukyusa kutandika mangu era kuwandiikibwa mu byafaayo by'okukebera.",
+        "confirmCta": "Kyusa enteekateeka",
+        "done": "Enteekateeka ekyusiddwa. Bbalansi n'ebirabo bikuumiddwa.",
+        "unavailable": "Okukyusa enteekateeka tekunaba kubaawo.",
+        "errPassword": "Ekigambo ky'ekyama si kituufu.",
+        "errCode": "Koodi si ntuufu oba yakozesebwa dda.",
+        "errLocked": "Koodi nnyingi ezitali ntuufu. Ddamu oluvannyuma.",
+        "errChanged": "Bbalansi zikyuse kasookedde okebera kuno. Tandika buto.",
+        "errFailed": "Okukyusa tekuyinzise kuggwa. Tewali kikyusiddwa.",
+        "historyTitle": "Ebyafaayo by'okukyusa",
+        "historyEmpty": "Tewali kukyusa okukyali."
       }
     },
     "cardDesigner": {

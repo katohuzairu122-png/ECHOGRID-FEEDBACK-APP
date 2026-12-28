@@ -15,6 +15,8 @@ import { LoyaltySubnav } from '../loyalty-subnav';
 import { ProgrammeCards } from '@/components/loyalty-programmes/programme-cards';
 import { ProgrammeForm } from '@/components/loyalty-programmes/programme-form';
 import { ActiveProgrammePanel, OtherProgrammesPanel, ProgrammeHistoryPanel } from '@/components/loyalty-programmes/programme-panels';
+import { TransitionHistory } from '@/components/loyalty-programmes/transition-flow';
+import { loadTransitionState } from '@/lib/loyalty-transition-state';
 
 /**
  * Loyalty > Programme (LOYALTY-PROGRAMME-COMPLETION Groups 03 and 04). The same screen serves the registration step (`?setup=1`, with a
@@ -40,6 +42,7 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
   const formType: LoyaltyProgramType | undefined = editing?.type ?? (typeParam && isProgramAvailable(typeParam) ? typeParam : undefined);
   const history = active ? await apiFetch<ProgrammeHistoryDto>(`/loyalty/programmes/${active.id}/history`, { businessId: business.id }) : undefined;
   const isSetup = setup === '1';
+  const transitionState = isSetup ? { enabled: false as const } : await loadTransitionState(business.id);
   const scope: RedemptionScheduleScope = /^[0-9a-f-]{36}$/i.test(scheduleBranch ?? '') ? { branchId: scheduleBranch } : {};
   const redemptionSchedule = active && !isSetup
     ? await apiFetch<ProgrammeRedemptionScheduleView>(`/loyalty/programmes/${active.id}/redemption-schedule${scope.branchId ? `?branchId=${encodeURIComponent(scope.branchId)}` : ''}`, { businessId: business.id })
@@ -101,7 +104,11 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
         </section>
       ) : null}
 
-      <OtherProgrammesPanel programmes={overview.programmes} />
+      <OtherProgrammesPanel programmes={overview.programmes} {...(transitionState.enabled && active ? { transition: { mfa: transitionState.mfa, currentLabel: t(`types.${active.type}.name`) } } : {})} />
+      {transitionState.enabled ? <TransitionHistory rows={transitionState.history.map((h) => {
+        const programme = overview.programmes.find((p) => p.id === h.programmeId);
+        return { id: h.id, at: h.at, programmeLabel: programme ? t(`types.${programme.type}.name`) : '', impactDigest: h.impactDigest, outstandingPoints: h.outstandingPoints, availableEntitlements: h.availableEntitlements };
+      })} /> : null}
       {history ? <ProgrammeHistoryPanel history={history} /> : null}
 
       {isSetup ? (

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { programmeAction, type ProgrammeFormState } from '@/lib/actions/loyalty-programmes';
 import type { ProgrammeDto, ProgrammeHistoryDto } from '@/lib/loyalty-programmes';
 import { Badge, Button } from '@/components/ui';
+import { TransitionFlow, type TransitionMfaState } from './transition-flow';
 
 const initial: ProgrammeFormState = {};
 
@@ -61,7 +62,7 @@ export function ActiveProgrammePanel({ active }: { active: ProgrammeDto | undefi
 }
 
 /** Drafts, validated and paused programmes that can still be configured, activated (switching) or retired. */
-export function OtherProgrammesPanel({ programmes }: { programmes: ProgrammeDto[] }) {
+export function OtherProgrammesPanel({ programmes, transition }: { programmes: ProgrammeDto[]; transition?: { mfa: TransitionMfaState; currentLabel: string } }) {
   const t = useTranslations('loyalty.programmes');
   const shown = programmes.filter((p) => p.status !== 'active' && p.status !== 'retired');
   if (shown.length === 0) return null;
@@ -78,7 +79,8 @@ export function OtherProgrammesPanel({ programmes }: { programmes: ProgrammeDto[
             </div>
             <div className="mt-2 flex flex-wrap gap-3">
               {p.status !== 'inactive' ? <Link className="inline-flex min-h-10 items-center rounded-md border px-3 text-sm" href={`/dashboard/loyalty/programme?edit=${p.id}#configure`}>{t('active.edit')}</Link> : null}
-              {p.status === 'validated' || p.status === 'inactive' ? <ConfirmAction programmeId={p.id} intent="activate-existing" label={p.status === 'inactive' ? t('actions.resume') : t('actions.activate')} /> : null}
+              {(p.status === 'validated' || p.status === 'inactive') && transition ? <TransitionFlow programmeId={p.id} programmeLabel={t(`types.${p.type}.name`)} currentLabel={transition.currentLabel} mfa={transition.mfa} /> : null}
+              {(p.status === 'validated' || p.status === 'inactive') && !transition ? <ConfirmAction programmeId={p.id} intent="activate-existing" label={p.status === 'inactive' ? t('actions.resume') : t('actions.activate')} /> : null}
               <ConfirmAction programmeId={p.id} intent="retire" label={t('actions.retire')} />
             </div>
           </li>

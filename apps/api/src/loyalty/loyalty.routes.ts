@@ -918,7 +918,7 @@ loyaltyRoutes.post('/programmes/:id/activate', requirePermission('rewards:manage
   const id = programmeIdParam.parse(c.req.param('id'));
   await parseJsonBody(c.req.raw, confirmSchema);
   return withDb(c, async (db) => {
-    const result = await new LoyaltyProgramService(db).activate(c.get('businessId'), c.get('userId'), id);
+    const result = await new LoyaltyProgramService(db).activate(c.get('businessId'), c.get('userId'), id, { transitionsEnabled: isLoyaltyTransitionsEnabled(c.env) });
     c.set('auditMetadata', { action: 'loyalty.programme_activated', entityType: 'loyalty_program', entityId: id, details: { replaced: result.previous?.id ?? null } });
     return ok(c, result);
   });
@@ -942,6 +942,17 @@ const transitionGate = createMiddleware<Env>(async (c, next) => {
   await next();
 });
 const mfaService = (c: Context<Env>, db: Database) => new StaffMfaService(db, c.env.MFA_ENCRYPTION_KEY);
+
+/** State for the interface: whether the control is open, the caller's second-factor status and the transition audit history. Closed control answers `{ enabled: false }` and nothing else. */
+loyaltyRoutes.get('/transitions', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  c.header('Cache-Control', 'no-store');
+  if (!isLoyaltyTransitionsEnabled(c.env)) return ok(c, { enabled: false });
+  return withDb(c, async (db) => ok(c, {
+    enabled: true,
+    mfa: await mfaService(c, db).status(c.get('userId')),
+    history: await new LoyaltyProgramService(db).transitionHistory(c.get('businessId')),
+  }));
+});
 
 loyaltyRoutes.post('/programmes/:id/transition/mfa', transitionGate, adminReauthRateLimit(), requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
   if (c.get('impersonatedBy')) throw new AppError('Confirmation is not available in an impersonation session.', 403, 'MFA_REQUIRED');

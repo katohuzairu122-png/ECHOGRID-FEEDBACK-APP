@@ -193,6 +193,12 @@ describe.skipIf(!databaseUrl)('loyalty family and transition APIs (real HTTP, re
       expect((await http('POST', `/loyalty/programmes/${second}/transition/preview`, { ...as(ownerOther), body: {} })).status).toBe(403);
       expect((await http('POST', `/loyalty/programmes/${second}/transition/mfa`, { ...as(manager), body: { impactDigest: 'a'.repeat(64), password: PW, code: '123456' } })).status).toBe(403);
     });
+    it('while the runtime is open, the plain activation cannot replace the active programme (no second path around the second factor)', async () => {
+      const plain = await http('POST', `/loyalty/programmes/${second}/activate`, { ...as(owner), body: { confirm: true } });
+      expect(plain.status, JSON.stringify(plain)).toBe(409); expect(plain.error?.code).toBe('PROGRAM_TRANSITION_REQUIRED');
+      expect((await q(`SELECT status FROM loyalty_programs WHERE id=$1`, [second]))[0].status).toBe('validated');
+      expect((await q(`SELECT status FROM loyalty_programs WHERE id=$1`, [first]))[0].status).toBe('active');
+    });
     it('fails closed: with no encryption key nothing can be enrolled; with no enrolled factor no proof is issued', async () => {
       const noKey = await http('POST', '/staff-mfa/totp/enrol', { ...as(owner), body: { password: PW }, flags: { ...ON, MFA_ENCRYPTION_KEY: '' } });
       expect(noKey.status).toBe(503); expect(noKey.error?.code).toBe('MFA_UNAVAILABLE');

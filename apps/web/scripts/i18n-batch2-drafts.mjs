@@ -702,7 +702,7 @@ export function readEntryReview() {
     confirmLabel: messages.loyalty.programmes.confirmLabel, activation: messages.loyalty.programmes.activation,
     saved: messages.loyalty.programmes.saved, preview: messages.loyalty.programmes.preview,
     errors: messages.loyalty.programmes.errors, issues: messages.loyalty.programmes.issues, history: messages.loyalty.programmes.history,
-    form: messages.loyalty.programmes.form, templates: messages.loyalty.programmes.templates,
+    form: messages.loyalty.programmes.form, templates: messages.loyalty.programmes.templates, transition: messages.loyalty.programmes.transition,
   } }, b2b: {
     overview: messages.b2b.overview,
     dashboard: messages.b2b.dashboard,

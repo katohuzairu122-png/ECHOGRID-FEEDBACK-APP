@@ -2281,6 +2281,37 @@
           "NOT_ALLOWED": "Sie können kein Programm erstellen.",
           "FAILED": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
         }
+      },
+      "transition": {
+        "entry": "Austausch prüfen",
+        "title": "Aktives Programm ersetzen",
+        "step": "Schritt",
+        "current": "Aktives Programm",
+        "proposed": "Ersatzprogramm",
+        "none": "Keines",
+        "members": "Mitglieder mit Punkten",
+        "points": "Offene Punkte",
+        "rewards": "Verdiente, noch nicht eingelöste Prämien",
+        "redemptions": "Einlösungen, die auf Bestätigung warten",
+        "liability": "Nichts wird umgewandelt oder gelöscht. Jedes Guthaben und jede verdiente Prämie bleibt unverändert, und Ihr Unternehmen finanziert weiterhin alle bereits verdienten Prämien.",
+        "digest": "Auswirkungs-Digest",
+        "ack": "Ich verstehe, dass dies das aktive Programm ersetzt und mein Unternehmen bestehende Guthaben und Prämien weiter finanziert.",
+        "verifyHelp": "Geben Sie Ihr Passwort und den 6-stelligen Code Ihrer Authenticator-App ein.",
+        "code": "Authenticator-Code",
+        "setupHelp": "Erstellen Sie einen Schlüssel, fügen Sie ihn einer Authenticator-App hinzu und geben Sie den angezeigten 6-stelligen Code ein.",
+        "setupStart": "Schlüssel erstellen",
+        "setupActivate": "Aktivieren",
+        "confirmBody": "Der Austausch gilt sofort und wird im Prüfprotokoll festgehalten.",
+        "confirmCta": "Programm ersetzen",
+        "done": "Programm ersetzt. Guthaben und Prämien blieben erhalten.",
+        "unavailable": "Der Programmaustausch ist noch nicht verfügbar.",
+        "errPassword": "Das Passwort ist falsch.",
+        "errCode": "Der Code ist falsch oder wurde bereits verwendet.",
+        "errLocked": "Zu viele falsche Codes. Versuchen Sie es später erneut.",
+        "errChanged": "Die Guthaben haben sich seit dieser Prüfung geändert. Beginnen Sie neu.",
+        "errFailed": "Der Austausch konnte nicht abgeschlossen werden. Es wurde nichts geändert.",
+        "historyTitle": "Austauschverlauf",
+        "historyEmpty": "Noch keine Austausche."
       }
     },
     "cardDesigner": {

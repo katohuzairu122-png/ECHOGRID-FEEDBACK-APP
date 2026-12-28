@@ -2281,6 +2281,37 @@
           "NOT_ALLOWED": "您无法创建计划。",
           "FAILED": "出现了问题，请重试。"
         }
+      },
+      "transition": {
+        "entry": "查看替换",
+        "title": "替换当前计划",
+        "step": "步骤",
+        "current": "当前计划",
+        "proposed": "替换计划",
+        "none": "无",
+        "members": "持有积分的会员",
+        "points": "未结积分",
+        "rewards": "已获得但未兑换的奖励",
+        "redemptions": "待确认的兑换",
+        "liability": "不会转换或删除任何内容。每个余额和已获得的奖励保持原样，您的企业继续为所有已获得的奖励出资。",
+        "digest": "影响摘要",
+        "ack": "我了解这将替换当前计划，并且我的企业继续为现有余额和奖励出资。",
+        "verifyHelp": "输入您的密码和验证器应用中的 6 位验证码。",
+        "code": "验证器验证码",
+        "setupHelp": "创建密钥，添加到验证器应用，然后输入显示的 6 位验证码。",
+        "setupStart": "创建密钥",
+        "setupActivate": "启用",
+        "confirmBody": "替换立即生效，并记录在审计历史中。",
+        "confirmCta": "替换计划",
+        "done": "计划已替换。余额和奖励均已保留。",
+        "unavailable": "计划替换暂不可用。",
+        "errPassword": "密码不正确。",
+        "errCode": "验证码不正确或已被使用。",
+        "errLocked": "错误验证码过多，请稍后再试。",
+        "errChanged": "自本次查看后余额已变化，请重新开始。",
+        "errFailed": "无法完成替换，未做任何更改。",
+        "historyTitle": "替换历史",
+        "historyEmpty": "暂无替换记录。"
       }
     },
     "cardDesigner": {

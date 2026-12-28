@@ -206,8 +206,17 @@ export class LoyaltyProgramService {
    * Owner may do this. Balances, ledger rows, rewards, tiers and the previous programme's history are untouched; the previous programme's
    * progress is frozen, never converted. If anything fails the whole transaction rolls back and the previous programme stays active.
    */
-  async activate(businessId: string, actorUserId: string, programId: string, options: { starterCostAcceptance?: typeof STARTER_COST_ACCEPTANCE_VERSION } = {}): Promise<{ activated: ProgrammeView; previous: LoyaltyProgramRow | null }> {
-    return this.db.transaction((tx) => this.activateWithin(tx, businessId, actorUserId, programId, options, {}));
+  async activate(businessId: string, actorUserId: string, programId: string, options: { starterCostAcceptance?: typeof STARTER_COST_ACCEPTANCE_VERSION; transitionsEnabled?: boolean } = {}): Promise<{ activated: ProgrammeView; previous: LoyaltyProgramRow | null }> {
+    const { transitionsEnabled, ...rest } = options;
+    return this.db.transaction(async (tx) => {
+      if (transitionsEnabled) {
+        // D12-TRANSITION-FINAL-R02: once the transition runtime is open it is the ONLY way to replace the active programme (it carries the second factor); the plain activation may only start a programme when none is active.
+        await this.lockBusiness(tx, businessId);
+        const [current] = await tx.select({ id: loyaltyPrograms.id }).from(loyaltyPrograms).where(and(eq(loyaltyPrograms.businessId, businessId), eq(loyaltyPrograms.status, 'active'))).limit(1);
+        if (current && current.id !== programId) throw new AppError('Use the programme replacement flow to change the active programme.', 409, 'PROGRAM_TRANSITION_REQUIRED');
+      }
+      return this.activateWithin(tx, businessId, actorUserId, programId, rest, {});
+    });
   }
 
   /** The activation body, runnable inside a caller's transaction (the business lock is re-entrant within one transaction). `extraMetadata` is merged into the audit event. */
@@ -279,6 +288,19 @@ export class LoyaltyProgramService {
    * D12-MASTER-R02 (R03): Owner-only, read-only preview of replacing the active programme with `targetProgramId`: eligibility, what is preserved, and a digest that
    * binds the preview to the exact state shown. Nothing is changed and no conversion is ever proposed.
    */
+  /** Transition audit history: every executed transition (events carrying a transition key), newest first. Business-scoped; carries no secret and no member data. */
+  async transitionHistory(businessId: string, limit = 50): Promise<{ id: string; programmeId: string; at: string; actorUserId: string | null; version: number | null; impactDigest: string | null; outstandingPoints: number | null; availableEntitlements: number | null; unconfirmedRedemptions: number | null }[]> {
+    const rows = await this.db.select().from(loyaltyProgramEvents)
+      .where(and(eq(loyaltyProgramEvents.businessId, businessId), eq(loyaltyProgramEvents.eventType, 'switched_to'), sql`${loyaltyProgramEvents.metadata} ? 'transitionKey'`))
+      .orderBy(desc(loyaltyProgramEvents.createdAt)).limit(limit);
+    const num = (v: unknown) => (typeof v === 'number' ? v : null);
+    return rows.map((r) => ({
+      id: r.id, programmeId: r.programId, at: r.createdAt.toISOString(), actorUserId: r.actorUserId, version: r.version,
+      impactDigest: typeof r.metadata.impactDigest === 'string' ? r.metadata.impactDigest : null,
+      outstandingPoints: num(r.metadata.outstandingPoints), availableEntitlements: num(r.metadata.availableEntitlements), unconfirmedRedemptions: num(r.metadata.unconfirmedRedemptions),
+    }));
+  }
+
   /** Owner-only gate for the transition step-up, so a manager cannot even obtain a proof. Same policy as every transition operation. */
   async assertOwner(businessId: string, actorUserId: string): Promise<void> {
     await this.db.transaction(async (tx) => { await this.requireOwner(tx, actorUserId, businessId); });

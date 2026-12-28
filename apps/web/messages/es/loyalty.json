@@ -1979,6 +1979,37 @@
         "NOT_ALLOWED": "No puedes crear un programa.",
         "FAILED": "Algo salió mal. Inténtalo de nuevo."
       }
+    },
+    "transition": {
+      "entry": "Revisar sustitución",
+      "title": "Sustituir el programa activo",
+      "step": "Paso",
+      "current": "Programa activo",
+      "proposed": "Programa sustituto",
+      "none": "Ninguno",
+      "members": "Miembros con puntos",
+      "points": "Puntos pendientes",
+      "rewards": "Recompensas ganadas sin canjear",
+      "redemptions": "Canjes pendientes de confirmación",
+      "liability": "No se convierte ni se borra nada. Cada saldo y recompensa ganada permanece exactamente igual, y tu negocio sigue financiando todas las recompensas ya ganadas.",
+      "digest": "Resumen de impacto",
+      "ack": "Entiendo que esto sustituye el programa activo y que mi negocio sigue financiando los saldos y recompensas existentes.",
+      "verifyHelp": "Introduce tu contraseña y el código de 6 dígitos de tu aplicación de autenticación.",
+      "code": "Código de autenticación",
+      "setupHelp": "Crea una clave, añádela a una aplicación de autenticación e introduce el código de 6 dígitos que muestra.",
+      "setupStart": "Crear clave",
+      "setupActivate": "Activar",
+      "confirmBody": "La sustitución surte efecto de inmediato y queda registrada en el historial de auditoría.",
+      "confirmCta": "Sustituir programa",
+      "done": "Programa sustituido. Se conservaron los saldos y las recompensas.",
+      "unavailable": "La sustitución de programa aún no está disponible.",
+      "errPassword": "La contraseña es incorrecta.",
+      "errCode": "El código es incorrecto o ya se usó.",
+      "errLocked": "Demasiados códigos incorrectos. Inténtalo más tarde.",
+      "errChanged": "Los saldos cambiaron desde esta revisión. Empieza de nuevo.",
+      "errFailed": "No se pudo completar la sustitución. No se cambió nada.",
+      "historyTitle": "Historial de sustituciones",
+      "historyEmpty": "Aún no hay sustituciones."
     }
   },
   "purchases": {
