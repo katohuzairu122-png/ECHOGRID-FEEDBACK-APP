@@ -39,11 +39,11 @@ describe.skipIf(!process.env.DATABASE_URL)('D1/D3-DEV-14 signing boundaries (int
     ledger: (await root.query('select count(*)::int n from partner_credit_ledger')).rows[0].n,
   });
 
-  it('no table or column stores private signing material: DEV-14 added no table, and the only key-ish columns are non-secret labels', async () => {
+  it('no table or column stores private signing material: DEV-14 added no table, and the only key-ish columns are non-secret labels (and one sealed authenticator ciphertext)', async () => {
     const cols = (await root.query(`select table_name, column_name, data_type from information_schema.columns where table_schema='public' and (column_name ~* '(private|pkcs8|secret|signing_key|key_material|seed)')`)).rows;
     expect(cols.map(c => `${c.table_name}.${c.column_name}`).sort()).toEqual([
-      'partner_credit_settlement_authorizations.signing_key_id', 'stripe_provider_event_conflicts.signing_secret_label', 'stripe_provider_events.signing_secret_label', 'stripe_provider_malformed_receipts.signing_secret_label',
-    ]); // pre-existing identifiers/labels only (webhook secret LABELS, a public key id); nothing added by DEV-14
+      'partner_credit_settlement_authorizations.signing_key_id', 'staff_totp_factors.secret_ciphertext', 'stripe_provider_event_conflicts.signing_secret_label', 'stripe_provider_events.signing_secret_label', 'stripe_provider_malformed_receipts.signing_secret_label',
+    ]); // identifiers/labels only (webhook secret LABELS, a public key id), plus the staff authenticator's AES-GCM CIPHERTEXT (D12-TRANSITION-FINAL-R02: sealed under the MFA_ENCRYPTION_KEY secret, never a signing key); nothing added by DEV-14
     expect(cols.every(c => c.data_type === 'text')).toBe(true); // identifiers/labels only
     expect((await root.query(`select 1 from information_schema.tables where table_schema='public' and table_name ~* '(signing_key|key_directory|signing_workload|private_key)'`)).rowCount).toBe(0);
   });
