@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import app from '../../index';
 
-/** D12-MASTER-R02: every restricted-family and transition path is dark by default: a generic 404 BEFORE authentication, per its OWN control. */
+/** D12-MASTER-R02: every restricted-family path is dark by default: a generic 404 BEFORE authentication, per its OWN control. */
 const PATHS: { flag: string; method: string; path: string }[] = [
-  { flag: 'LOYALTY_TRANSITIONS_ENABLED', method: 'GET', path: '/api/v1/loyalty-transitions' },
-  { flag: 'LOYALTY_TRANSITIONS_ENABLED', method: 'POST', path: '/api/v1/loyalty-transitions/preview' },
-  { flag: 'LOYALTY_TRANSITIONS_ENABLED', method: 'POST', path: '/api/v1/loyalty-transitions/00000000-0000-4000-8000-000000000000/execute' },
   { flag: 'REFERRAL_LOYALTY_ENABLED', method: 'GET', path: '/api/v1/loyalty-referrals' },
   { flag: 'REFERRAL_LOYALTY_ENABLED', method: 'POST', path: '/api/v1/loyalty-referrals/attribute' },
   { flag: 'CASHBACK_LOYALTY_ENABLED', method: 'GET', path: '/api/v1/loyalty-cashback/liability' },
@@ -23,7 +20,7 @@ const RATE = { limit: async () => ({ success: true }) };
 const call = (method: string, path: string, env: Record<string, string>) =>
   app.fetch(new Request(`https://api.test${path}`, { method, headers: { 'content-type': 'application/json' }, ...(method === 'GET' ? {} : { body: '{}' }) }), { API_RATE_LIMITER: RATE, ...env } as never, { waitUntil() {}, passThroughOnException() {} } as never);
 
-describe('restricted family and transition controls', () => {
+describe('restricted family controls', () => {
   it.each(PATHS)('$method $path is a generic 404 with an empty environment', async ({ method, path }) => {
     expect((await call(method, path, {})).status).toBe(404);
   });

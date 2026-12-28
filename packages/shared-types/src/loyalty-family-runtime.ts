@@ -109,6 +109,3 @@ export function allocateLiability(totalMinor: number, shares: readonly { busines
   return floors.map(({ businessId, amountMinor }) => ({ businessId, amountMinor }));
 }
 
-// ---- Transition execution ------------------------------------------------
-export const TRANSITION_RUN_STATUSES = ['previewed', 'approved', 'executing', 'executed', 'failed'] as const;
-export type TransitionRunStatus = (typeof TRANSITION_RUN_STATUSES)[number];

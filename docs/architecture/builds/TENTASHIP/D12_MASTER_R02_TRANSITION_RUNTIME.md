@@ -27,3 +27,14 @@ No schema change and no migration: the runtime sits on the existing transactiona
 - Referral, Cashback, Subscription and Coalition: each needs its own migration, ledger, fraud or liability rules and Owner-approved caps or payment infrastructure. They stay gated architecture; nothing was enabled.
 - Business-level appearance beyond the preset logo and colour key (PROF-01 `business_appearance`) needs a new migration: not authorised in this slice.
 - Native translation review, legal review (D6, D13), hosted WebKit/macOS run, Owner conversion policy for any cross-family obligation.
+
+## D12-TRANSITION-RECONCILIATION-R01 (canonical architecture)
+
+- **One engine.** `LoyaltyProgramService.executeTransition` (routes `POST /loyalty/programmes/:id/transition/preview` and `/transition`). The parallel `/loyalty-transitions` service from PR 1078 is deleted; no second path can execute a transition. State machine: the existing programme lifecycle (validated -> active, previous active -> inactive, progress frozen), recorded as `switched_to` events with the transition key.
+- **Authorization.** Route gate `rewards:manage` + business-wide access, then Owner-only inside the service (also for the step-up proof). Cashier, customer, manager and other-tenant callers are refused (tests: `test/integration/loyalty-families-http.integration.test.ts`).
+- **Step-up.** `POST /loyalty/transition-reauth` (password, rate limited) returns a 5-minute proof bound to user and business with its own type; execution without it answers 403 `REAUTH_REQUIRED`. Honest scope: no staff TOTP/second factor exists in the platform, so this is a fresh-password step-up; a real MFA factor remains an Owner decision and a separate build.
+- **Idempotency and concurrency.** Per-business advisory lock, idempotency key stored in the event metadata, digest and acknowledgement verified under the lock; a concurrent duplicate replays.
+- **Liability reconciliation.** Totals (points, accounts, entitlement rows) are read before and after the activation inside the transaction; any unexplained difference throws `TRANSITION_LIABILITY_MISMATCH` and the whole transaction rolls back. The result carries the reconciliation figures.
+- **Recovery.** Atomic rollback on failure; a completed transition is reversed only by a new, previewed, acknowledged transition back (no data was converted, so nothing needs restoring).
+- **Control.** `LOYALTY_TRANSITIONS_ENABLED` (exact "true"), not declared in `wrangler.toml`.
+- **Migration.** `loyalty_transition_runs` (0213) is unnecessary. 0213 stays untouched because it is applied to staging; migration 0214 drops the table and is not applied.

@@ -33,34 +33,6 @@ export const loyaltyFamilySettings = pgTable(
   ],
 );
 
-export const loyaltyTransitionRuns = pgTable(
-  'loyalty_transition_runs',
-  {
-    id: uuid('id').primaryKey().defaultRandom(),
-    businessId: uuid('business_id').notNull().references(() => businesses.id, { onDelete: 'restrict' }),
-    fromProgramId: uuid('from_program_id'),
-    toProgramId: uuid('to_program_id').notNull(),
-    status: text('status').notNull().default('previewed'),
-    idempotencyKey: text('idempotency_key').notNull(),
-    impact: jsonb('impact').notNull(),
-    requestedBy: uuid('requested_by').notNull(),
-    approvedBy: uuid('approved_by'),
-    approvedAt: timestamp('approved_at', { withTimezone: true }),
-    executedAt: timestamp('executed_at', { withTimezone: true }),
-    failureCode: text('failure_code'),
-    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
-    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
-  },
-  (t) => [
-    foreignKey({ columns: [t.toProgramId, t.businessId], foreignColumns: [loyaltyPrograms.id, loyaltyPrograms.businessId], name: 'loyalty_transition_runs_to_programme_fk' }).onDelete('restrict'),
-    uniqueIndex('loyalty_transition_runs_idempotency_uq').on(t.businessId, t.idempotencyKey),
-    // One unfinished run per business: a second preview or approval cannot race the first.
-    uniqueIndex('loyalty_transition_runs_one_open_uq').on(t.businessId).where(sql`${t.status} IN ('previewed','approved','executing')`),
-    index('loyalty_transition_runs_business_idx').on(t.businessId, t.createdAt),
-    check('loyalty_transition_runs_status_check', sql`${t.status} IN ('previewed','approved','executing','executed','failed')`),
-  ],
-);
-
 export const loyaltyReferrals = pgTable(
   'loyalty_referrals',
   {

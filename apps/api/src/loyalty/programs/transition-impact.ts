@@ -49,3 +49,36 @@ export async function readTransitionImpact(
     },
   };
 }
+
+export interface LiabilityTotals { points: number; accounts: number; entitlementRows: number }
+
+/** The merchant's obligations that a transition must never change: total points, member accounts, and every entitlement row (any status). */
+export async function readLiabilityTotals(tx: Executor, businessId: string): Promise<LiabilityTotals> {
+  const r = await tx.execute(sql`
+    SELECT
+      (SELECT COALESCE(SUM(points), 0)::bigint FROM loyalty_accounts WHERE business_id = ${businessId}) AS points,
+      (SELECT COUNT(*)::int FROM loyalty_accounts WHERE business_id = ${businessId}) AS accounts,
+      (SELECT COUNT(*)::int FROM loyalty_program_entitlements WHERE business_id = ${businessId}) AS rows`);
+  const x = ((Array.isArray(r) ? r : ((r as { rows?: unknown[] }).rows ?? []))[0]) as { points: string | number; accounts: number; rows: number };
+  return { points: Number(x.points), accounts: Number(x.accounts), entitlementRows: Number(x.rows) };
+}
+
+/**
+ * Merchant liability reconciliation inside the transition transaction: after the activation the totals must equal the totals before it, except for ordinary customer
+ * activity that committed meanwhile (ledger rows stamped at or after this transaction's start explain a points change exactly). Anything else means the transition touched a
+ * balance or an entitlement, so the caller throws and the WHOLE transaction (activation included) rolls back.
+ */
+export async function reconcileLiabilities(tx: Executor, businessId: string, before: LiabilityTotals): Promise<{ before: LiabilityTotals; after: LiabilityTotals; concurrentPointsDelta: number }> {
+  const after = await readLiabilityTotals(tx, businessId);
+  const r = await tx.execute(sql`
+    SELECT COALESCE(SUM(t.points), 0)::bigint AS delta
+    FROM loyalty_transactions t JOIN loyalty_accounts a ON a.id = t.loyalty_account_id
+    WHERE a.business_id = ${businessId} AND t.created_at >= now()`);
+  const d = ((Array.isArray(r) ? r : ((r as { rows?: unknown[] }).rows ?? []))[0]) as { delta: string | number };
+  const concurrentPointsDelta = Number(d.delta);
+  if (after.points - before.points !== concurrentPointsDelta || after.entitlementRows < before.entitlementRows || after.accounts < before.accounts) {
+    throw new LiabilityMismatchError();
+  }
+  return { before, after, concurrentPointsDelta };
+}
+export class LiabilityMismatchError extends Error { constructor() { super('Liability reconciliation failed.'); } }

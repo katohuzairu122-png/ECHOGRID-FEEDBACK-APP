@@ -34,7 +34,7 @@ import {
 import { AppError } from '../../lib/errors';
 import { loadRewardsForValidation } from './progress.service';
 import { instantiateTemplate } from '../templates/programme-templates';
-import { readTransitionImpact } from './transition-impact';
+import { LiabilityMismatchError, readLiabilityTotals, readTransitionImpact, reconcileLiabilities } from './transition-impact';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
 type Executor = Database | Tx;
@@ -278,6 +278,11 @@ export class LoyaltyProgramService {
    * D12-MASTER-R02 (R03): Owner-only, read-only preview of replacing the active programme with `targetProgramId`: eligibility, what is preserved, and a digest that
    * binds the preview to the exact state shown. Nothing is changed and no conversion is ever proposed.
    */
+  /** Owner-only gate for the transition step-up, so a manager cannot even obtain a proof. Same policy as every transition operation. */
+  async assertOwner(businessId: string, actorUserId: string): Promise<void> {
+    await this.db.transaction(async (tx) => { await this.requireOwner(tx, actorUserId, businessId); });
+  }
+
   async previewTransition(businessId: string, actorUserId: string, targetProgramId: string): Promise<TransitionPreview> {
     return this.db.transaction(async (tx) => {
       await this.requireOwner(tx, actorUserId, businessId);
@@ -300,7 +305,7 @@ export class LoyaltyProgramService {
    * with the previewed digest, the transition assessment, then the ordinary activation (which freezes the old programme's progress, never converts it) with the transition key in the audit
    * event. Any failure rolls the whole transaction back and the previous programme stays active. A cross-family switch with outstanding obligations is refused: no conversion policy is authorised.
    */
-  async executeTransition(businessId: string, actorUserId: string, input: { targetProgramId: string; idempotencyKey: string; ownerAcknowledged: boolean; impactDigest: string }): Promise<{ replayed: boolean; activated: ProgrammeView; previous: LoyaltyProgramRow | null; preview: TransitionPreview | null }> {
+  async executeTransition(businessId: string, actorUserId: string, input: { targetProgramId: string; idempotencyKey: string; ownerAcknowledged: boolean; impactDigest: string }): Promise<{ replayed: boolean; activated: ProgrammeView; previous: LoyaltyProgramRow | null; preview: TransitionPreview | null; reconciliation: { pointsBefore: number; pointsAfter: number; concurrentPointsDelta: number; entitlementRows: number } | null }> {
     if (!TRANSITION_KEY_PATTERN.test(input.idempotencyKey)) throw new AppError('The idempotency key is not valid.', 422, 'TRANSITION_KEY_INVALID');
     return this.db.transaction(async (tx) => {
       await this.lockBusiness(tx, businessId);
@@ -313,7 +318,7 @@ export class LoyaltyProgramService {
       if (prior) {
         if (prior.programId !== input.targetProgramId) throw new AppError('That idempotency key was already used for a different transition.', 409, 'TRANSITION_KEY_REUSED');
         const programme = await this.lockProgram(tx, businessId, prior.programId);
-        return { replayed: true, activated: { ...programme, config: await this.currentConfig(tx, programme) }, previous: null, preview: null };
+        return { replayed: true, activated: { ...programme, config: await this.currentConfig(tx, programme) }, previous: null, preview: null, reconciliation: null };
       }
       if (input.ownerAcknowledged !== true) throw new AppError('The Owner must explicitly acknowledge the transition.', 422, 'OWNER_ACKNOWLEDGEMENT_REQUIRED');
       const read = await readTransitionImpact(tx, businessId, input.targetProgramId);
@@ -322,8 +327,14 @@ export class LoyaltyProgramService {
       if (preview.eligibility.length > 0) throw new AppError('This programme cannot take part in a transition.', 422, 'TRANSITION_NOT_ELIGIBLE', { reasons: preview.eligibility });
       if (preview.impactDigest !== input.impactDigest) throw new AppError('The programme or its balances changed since the preview. Review the new preview.', 409, 'TRANSITION_IMPACT_CHANGED');
       if (!preview.assessment.allowed) throw new AppError('This transition is blocked.', 422, 'TRANSITION_BLOCKED', { blockers: preview.assessment.blockers });
+      const liabilitiesBefore = await readLiabilityTotals(tx, businessId);
       const result = await this.activateWithin(tx, businessId, actorUserId, input.targetProgramId, {}, { transitionKey: input.idempotencyKey, impactDigest: preview.impactDigest, outstandingPoints: preview.impact.outstandingPoints, availableEntitlements: preview.impact.availableEntitlements, unconfirmedRedemptions: preview.impact.unconfirmedRedemptions });
-      return { replayed: false, ...result, preview };
+      let reconciled;
+      try { reconciled = await reconcileLiabilities(tx, businessId, liabilitiesBefore); } catch (error) {
+        if (error instanceof LiabilityMismatchError) throw new AppError('The transition changed a balance or an entitlement and was rolled back.', 500, 'TRANSITION_LIABILITY_MISMATCH');
+        throw error;
+      }
+      return { replayed: false, ...result, preview, reconciliation: { pointsBefore: reconciled.before.points, pointsAfter: reconciled.after.points, concurrentPointsDelta: reconciled.concurrentPointsDelta, entitlementRows: reconciled.after.entitlementRows } };
     });
   }
 

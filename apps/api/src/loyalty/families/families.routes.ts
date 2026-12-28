@@ -18,18 +18,17 @@ import { ReferralService } from './referral.service';
 import { CashbackService } from './cashback.service';
 import { MembershipService } from './membership.service';
 import { CoalitionService } from './coalition.service';
-import { LoyaltyTransitionService } from './transition.service';
 
 type Env = { Bindings: Bindings; Variables: AuthVariables & TenantVariables & AuditVariables };
 
 /**
- * D12-MASTER-R02: HTTP surface of the restricted family runtimes and the transition service. Every path is a generic 404 unless ITS OWN control is exactly "true"
+ * D12-MASTER-R02: HTTP surface of the restricted family runtimes (the programme transition runtime lives in the loyalty routes: `POST /loyalty/programmes/:id/transition`). Every path is a generic 404 unless ITS OWN control is exactly "true"
  * (checked before authentication; all five are disabled by default and independent of every other control). Staff with `rewards:manage` write, `loyalty:view`
  * reads, always business-wide; the Owner-only steps (activation, approval, execution, coalition governance) are re-checked against the database in the services.
  * No route moves money, pays out store credit, collects a payment or settles between businesses.
  */
 export const CONTROL_KEYS = {
-  transitions: 'LOYALTY_TRANSITIONS_ENABLED', referral: 'REFERRAL_LOYALTY_ENABLED', cashback: 'CASHBACK_LOYALTY_ENABLED', subscription: 'SUBSCRIPTION_LOYALTY_ENABLED', coalition: 'COALITION_LOYALTY_ENABLED',
+  referral: 'REFERRAL_LOYALTY_ENABLED', cashback: 'CASHBACK_LOYALTY_ENABLED', subscription: 'SUBSCRIPTION_LOYALTY_ENABLED', coalition: 'COALITION_LOYALTY_ENABLED',
 } as const;
 export const isFamilyControlEnabled = (env: Bindings, key: keyof typeof CONTROL_KEYS): boolean => (env as unknown as Record<string, string | undefined>)[CONTROL_KEYS[key]] === 'true';
 
@@ -69,21 +68,6 @@ familySettingsRoutes.post('/:family/activate', manage, async (c) => {
 });
 familySettingsRoutes.post('/:family/pause', manage, (c) =>
   withDb(c, async (db) => { const row = await new FamilySettingsService(db).pause(c.get('businessId'), c.get('userId'), familyOf(c)); audit(c, 'loyalty.family_paused', 'loyalty_family', row.id); return ok(c, row); }));
-
-// ---- transitions ----
-export const transitionRoutes = gated('transitions');
-transitionRoutes.get('/', view, (c) => withDb(c, async (db) => ok(c, await new LoyaltyTransitionService(db).history(c.get('businessId')))));
-transitionRoutes.post('/preview', manage, async (c) => {
-  const body = await parseJsonBody(c.req.raw, z.object({ toProgramId: z.uuid(), idempotencyKey: key }).strict());
-  return withDb(c, async (db) => { const run = await new LoyaltyTransitionService(db).preview(c.get('businessId'), c.get('userId'), body); audit(c, 'loyalty.transition_previewed', 'loyalty_transition', run.id); return ok(c, run, 201); });
-});
-for (const step of ['approve', 'execute', 'recover'] as const) {
-  transitionRoutes.post(`/:id/${step}`, manage, (c) => withDb(c, async (db) => {
-    const s = new LoyaltyTransitionService(db); const id = uuid(c, 'id');
-    const run = step === 'approve' ? await s.approve(c.get('businessId'), c.get('userId'), id) : step === 'execute' ? await s.execute(c.get('businessId'), c.get('userId'), id) : await s.recover(c.get('businessId'), c.get('userId'), id);
-    audit(c, `loyalty.transition_${step}`, 'loyalty_transition', run.id); return ok(c, run);
-  }));
-}
 
 // ---- referral ----
 export const referralRoutes = gated('referral');

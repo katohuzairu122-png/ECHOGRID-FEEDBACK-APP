@@ -8,7 +8,7 @@ import { AppError } from '../../lib/errors';
 export type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
 export type Executor = Database | Tx;
 
-/** Only the business Owner (system role, business-wide) may activate a family or approve a transition. Re-read from the database on every call. */
+/** Only the business Owner (system role, business-wide) may activate a family. Re-read from the database on every call. */
 export async function assertOwner(db: Executor, userId: string, businessId: string, code = 'FAMILY_OWNER_REQUIRED'): Promise<void> {
   const [grant] = await db.select({ id: userBusinessRoles.id }).from(userBusinessRoles)
     .innerJoin(roles, eq(roles.id, userBusinessRoles.roleId))
