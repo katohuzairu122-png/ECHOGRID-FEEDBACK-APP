@@ -387,6 +387,8 @@ routes = []
 
 [env.staging.vars]
 ENVIRONMENT = "staging"
+# D12-TRANSITION-FINAL-R02 (Owner instruction 2026-12-28): the programme-replacement runtime is open on STAGING ONLY, to try the flow end to end. It still needs the MFA_ENCRYPTION_KEY secret and an enrolled authenticator, and fails closed without them. Production and the default environment stay closed.
+LOYALTY_TRANSITIONS_ENABLED = "true"
 PLATFORM_IMPERSONATION_ENABLED = "true"
 ANTHROPIC_MODEL = "claude-sonnet-5"
 ANTHROPIC_DAILY_SPEND_LIMIT_USD = "1"
