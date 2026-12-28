@@ -11,6 +11,7 @@ const withControls = servers.map((s) => ('command' in s && String(s.command).inc
 export default defineConfig({
   ...w4,
   workers: 1,
+  testIgnore: [],
   use: { ...w4.use, baseURL: 'https://localhost:3443', ignoreHTTPSErrors: true, trace: 'off' },
   webServer: [...withControls, { command: 'node w4-acceptance/tls-front.mjs 3443 3000', url: 'https://localhost:3443/__tls-front/health', ignoreHTTPSErrors: true, reuseExistingServer: false, timeout: 30_000 }],
   projects: [
