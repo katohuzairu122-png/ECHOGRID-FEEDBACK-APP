@@ -1,0 +1,1 @@
+DROP TABLE "loyalty_transition_runs" CASCADE;

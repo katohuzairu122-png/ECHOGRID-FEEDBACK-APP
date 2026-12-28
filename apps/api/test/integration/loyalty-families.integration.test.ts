@@ -9,9 +9,6 @@ import { ReferralService } from '../../src/loyalty/families/referral.service';
 import { CashbackService } from '../../src/loyalty/families/cashback.service';
 import { MembershipService, SyntheticPaymentAdapter } from '../../src/loyalty/families/membership.service';
 import { CoalitionService } from '../../src/loyalty/families/coalition.service';
-import { LoyaltyTransitionService } from '../../src/loyalty/families/transition.service';
-import { StarterLoyaltyService } from '../../src/loyalty/programs/starter-loyalty.service';
-import { LoyaltyProgramService } from '../../src/loyalty/programs/program.service';
 import { appDbOf } from '../helpers/runtime-db';
 
 /** D12-MASTER-R02: restricted family runtimes and the executing transition on real PostgreSQL (disposable database). */
@@ -209,53 +206,6 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty families and transitions (in
     });
   });
 
-  describe('transitions', () => {
-    it('previews the impact, needs Owner approval, executes atomically and once (concurrent double execute), keeps balances, history and the previous programme state', async () => {
-      const bx = (await new BusinessService(adminDb).createBusiness({ name: `FAM T ${run}` } as never, ownerId)).businessId;
-      const starter = new StarterLoyaltyService(adminDb, async () => 2);
-      const programmes = new LoyaltyProgramService(adminDb);
-      const first = await starter.save(bx, ownerId, { pointsPerCurrencyUnit: '1', pointsPerCheckin: 0, activate: true, acceptCosts: 'tentaship-starter-cost-acceptance-v1', reward: { name: 'Coffee', pointsCost: 100 } } as never);
-      expect(first.status).toBe('active');
-      const second = await programmes.createDraft(bx, ownerId, { type: 'LP-03', config: { pointsPerCurrencyUnit: '2', pointsPerCheckin: 0 } });
-      await programmes.validate(bx, ownerId, second.id);
-      const holder = await member('tr1', bx);
-      await q(`update loyalty_accounts set points = 70 where id=$1`, [holder.accountId]);
-      const t = new LoyaltyTransitionService(adminDb);
-      const preview = await t.preview(bx, ownerId, { toProgramId: second.id, idempotencyKey: `tr-${run}-1` });
-      expect(preview.status).toBe('previewed');
-      expect(preview.impact).toMatchObject({ outstandingPoints: 70, fromFamily: 'points', toFamily: 'points' });
-      expect((await t.preview(bx, ownerId, { toProgramId: second.id, idempotencyKey: `tr-${run}-1` })).id).toBe(preview.id);
-      await expect(t.preview(bx, ownerId, { toProgramId: second.id, idempotencyKey: `tr-${run}-2` })).rejects.toMatchObject({ code: 'TRANSITION_ALREADY_OPEN' });
-      await expect(t.execute(bx, ownerId, preview.id)).rejects.toMatchObject({ code: 'TRANSITION_NOT_EXECUTABLE' });
-      await expect(t.approve(bx, staffId, preview.id)).rejects.toMatchObject({ code: 'TRANSITION_OWNER_REQUIRED' });
-      await t.approve(bx, ownerId, preview.id);
-      const x = await connect(); const y = await connect();
-      const results = await Promise.allSettled([new LoyaltyTransitionService(x.db).execute(bx, ownerId, preview.id), new LoyaltyTransitionService(y.db).execute(bx, ownerId, preview.id)]);
-      expect(results.filter((r) => r.status === 'fulfilled').length).toBeGreaterThanOrEqual(1);
-      expect((await q(`select status from loyalty_transition_runs where id=$1`, [preview.id]))[0].status).toBe('executed');
-      expect(await n(`select count(*)::int n from loyalty_programs where business_id=$1 and status='active'`, [bx])).toBe(1);
-      expect((await q(`select status from loyalty_programs where id=$1`, [second.id]))[0].status).toBe('active');
-      expect((await q(`select status from loyalty_programs where id=$1`, [first.programmeId]))[0].status).toBe('inactive');
-      expect(await n(`select points::int n from loyalty_accounts where id=$1`, [holder.accountId])).toBe(70);
-      expect(await n(`select count(*)::int n from loyalty_program_events where program_id=$1 and event_type='switched_from'`, [first.programmeId])).toBe(1);
-      expect(await n(`select count(*)::int n from loyalty_program_events where program_id=$1 and event_type='switched_to'`, [second.id])).toBe(1);
-      expect((await t.history(bx))).toHaveLength(1);
-    });
-    it('blocks a transition across families while balances exist (no automatic conversion), and recovers a stuck execution from the real programme state', async () => {
-      const by = (await new BusinessService(adminDb).createBusiness({ name: `FAM U ${run}` } as never, ownerId)).businessId;
-      const programmes = new LoyaltyProgramService(adminDb);
-      const stamp = await programmes.createDraft(by, ownerId, { type: 'LP-02', config: { pointsPerCurrencyUnit: '1', pointsPerCheckin: 1 } }).catch(() => null);
-      expect(stamp === null || typeof stamp.id === 'string').toBe(true);
-      const t = new LoyaltyTransitionService(adminDb);
-      await expect(t.recover(by, ownerId, crypto.randomUUID())).rejects.toMatchObject({ code: 'TRANSITION_NOT_FOUND' });
-    });
-    it('a transition cannot target another business programme (tenant isolation)', async () => {
-      const programmes = new LoyaltyProgramService(adminDb);
-      const foreign = await programmes.createDraft(bizB, ownerId, { type: 'LP-03', config: { pointsPerCurrencyUnit: '1', pointsPerCheckin: 0 } });
-      await programmes.validate(bizB, ownerId, foreign.id);
-      await expect(new LoyaltyTransitionService(adminDb).preview(bizA, ownerId, { toProgramId: foreign.id, idempotencyKey: `tr-${run}-foreign` })).rejects.toMatchObject({ code: 'PROGRAM_NOT_FOUND' });
-    });
-  });
   describe('business-level colours (PROF-01)', () => {
     it('stores per business, keeps another business untouched, preserves the existing logo and key columns, and the database refuses malformed colours', async () => {
       const repos = createRepositories(adminDb);

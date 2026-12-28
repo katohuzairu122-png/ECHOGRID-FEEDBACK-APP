@@ -1411,15 +1411,6 @@
       ],
       "reason": "D12-MASTER-R02 (0213): per-business restricted family configuration and status (default draft, activation Owner-only behind a default-disabled control); no delete"
     },
-    "loyalty_transition_runs": {
-      "class": "RUNTIME",
-      "verbs": [
-        "INSERT",
-        "SELECT",
-        "UPDATE"
-      ],
-      "reason": "D12-MASTER-R02 (0213): executing transition run state machine (previewed, approved, executing, executed, failed); history is kept, so no delete"
-    },
     "loyalty_referrals": {
       "class": "RUNTIME",
       "verbs": [
