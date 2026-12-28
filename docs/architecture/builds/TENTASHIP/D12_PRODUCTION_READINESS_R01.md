@@ -47,3 +47,14 @@ Recovery steps (Owner decision, never automatic): 1) stop writes (deploy a maint
 - Manager and Cashier role checks on staging, and non-zero balance preservation on staging, are still covered by local tests only (invitation email never delivered; a customer needs an SMS OTP).
 - The recovery has no web interface yet (API only; the email carries the one-time code as text).
 - The transition proof lifetime is 120 seconds (the directive said five minutes); change only on instruction.
+
+## 5. Production `MFA_ENCRYPTION_KEY` (Owner-registered, 2026-12-28)
+
+Owner report: a production-specific key, distinct from staging's, was generated and registered by the Owner on Worker `echo-grid-feedback-api` (top-level production, personal account `cf205213947e3617297373060fe4c15f`); the secret-bearing version is `779c32bc-061d-4c3d-8dae-8b4ea7d0e8e1`; registration succeeded. Claude did not create, see or handle the value. This is the Owner's report: the connector available to Claude could not read the Worker's secret list (permission refused), so the secret's presence is NOT independently verified here, and active runtime verification is PENDING.
+
+Does the future approved deployment preserve it? Reviewed, not executed:
+- `deploy-production.yml` runs `wrangler-action` with plain `command: deploy`. It has no `--keep-vars`, no secrets file, no `secret delete`/`secret bulk` step. `wrangler deploy` uploads code and the declared `[vars]`; it does not touch dashboard- or `secret put`-managed secrets.
+- `wrangler.toml` has no `MFA_ENCRYPTION_KEY` entry (not in `[vars]`, not in `[secrets] required`), so nothing in the repository can overwrite or clear it. It is deliberately optional: with it absent the runtime fails closed (503 `MFA_UNAVAILABLE`), so it must NOT be added to `required` without the Owner's decision (that would make a deploy refuse when it is missing).
+- Caveat: `wrangler secret put` publishes a new version immediately; the version `779c32bc` therefore carries the CURRENT production code plus the secret, and the next governed deploy builds on top of it. Do not roll back to a version created before the secret was set.
+
+Post-deploy runtime check (read-only, after the Owner's deploy): as an authenticated staff user, `GET /api/v1/staff-mfa/status` must return `available: true`; no enrolment or transition is needed for this check. The key stays unused for any customer or financial path while `LOYALTY_TRANSITIONS_ENABLED` is closed.
