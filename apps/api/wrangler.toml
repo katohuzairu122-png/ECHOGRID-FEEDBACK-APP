@@ -90,6 +90,9 @@ NETWORK_BUSINESS_DISTRIBUTION_ENABLED = "true"
 NETWORK_BUSINESS_PUBLISHING_ENABLED = "true"
 NETWORK_FEED_ENABLED = "true"
 NETWORK_OFFICIAL_DIRECT_PUBLISHING_ENABLED = "true"
+# D12-PRODUCTION-READINESS-R01: the programme-replacement runtime is explicitly CLOSED in production. Turning it on is a separate change that needs the Owner's explicit written
+# authorisation, the production MFA_ENCRYPTION_KEY secret and an enrolled Owner authenticator (docs/architecture/builds/TENTASHIP/D12_MFA_RECOVERY_AND_PRODUCTION_KEY_RUNBOOK.md).
+LOYALTY_TRANSITIONS_ENABLED = "false"
 TENTASHIP_BADGES_ENABLED = "false"
 TENTASHIP_DROPS_ENABLED = "false"
 TENTASHIP_SHUFFLE_ENABLED = "false"
