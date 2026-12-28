@@ -2792,6 +2792,15 @@
         "UPDATE"
       ],
       "reason": "D12-TRANSITION-FINAL-R02 (0215): one-time, digest-bound second-factor proofs; consumed by UPDATE, never deleted by the runtime"
+    },
+    "staff_mfa_recovery_requests": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "D12-PRODUCTION-READINESS-R01 (0216): authenticator recovery requests; the evidence is kept (resolved by UPDATE, never deleted by the runtime)"
     }
   }
 }

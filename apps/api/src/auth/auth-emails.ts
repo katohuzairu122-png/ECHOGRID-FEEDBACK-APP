@@ -130,3 +130,31 @@ export function renderEmailVerificationEmail(fullName: string, verificationLink:
     ),
   };
 }
+
+export type MfaRecoveryEmailKind = 'requested' | 'approved' | 'completed' | 'rejected' | 'cancelled';
+
+/**
+ * D12-PRODUCTION-READINESS-R01: security notices about authenticator recovery. Every state change is mailed to the account holder, so a takeover attempt is
+ * visible to the real owner during the cooling-off period. Only the `requested` mail carries the one-time token.
+ */
+export function renderMfaRecoveryEmail(fullName: string, kind: MfaRecoveryEmailKind, details: { token?: string; notBefore?: Date } = {}): RenderedEmail {
+  const name = escapeHtml(fullName);
+  const warn = `<p style="font-size:12px;color:#64748b;">If this was not you, sign in and cancel the request, then change your password immediately and contact your administrator.</p>`;
+  switch (kind) {
+    case 'requested':
+      return {
+        subject: 'Authenticator recovery requested on your Tentaship account',
+        html: wrap(`<p>Hi ${name},</p><p>Someone asked to reset the authenticator on your account. To continue, enter this one-time recovery code in the app (it is shown only here):</p>` +
+          `<p style="font-family:monospace;font-size:13px;word-break:break-all;background:#f1f5f9;padding:8px 10px;border-radius:6px;">${escapeHtml(details.token ?? '')}</p>` +
+          `<p>An independent administrator must also approve, and the reset cannot finish before ${escapeHtml(details.notBefore?.toUTCString() ?? 'the cooling-off period ends')}.</p>${warn}`),
+      };
+    case 'approved':
+      return { subject: 'Your authenticator recovery was approved', html: wrap(`<p>Hi ${name},</p><p>An independent administrator approved the reset of your authenticator. It can be completed once the cooling-off period ends.</p>${warn}`) };
+    case 'completed':
+      return { subject: 'Your Tentaship authenticator was reset', html: wrap(`<p>Hi ${name},</p><p>Your authenticator was reset and you were signed out on every device. Sign in and set up a new authenticator to continue.</p>${warn}`) };
+    case 'rejected':
+      return { subject: 'Your authenticator recovery was declined', html: wrap(`<p>Hi ${name},</p><p>Your authenticator recovery request was declined by an administrator.</p>${warn}`) };
+    case 'cancelled':
+      return { subject: 'Your authenticator recovery request was cancelled', html: wrap(`<p>Hi ${name},</p><p>The authenticator recovery request on your account was cancelled.</p>${warn}`) };
+  }
+}
