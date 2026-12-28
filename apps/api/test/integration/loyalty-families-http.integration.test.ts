@@ -14,8 +14,10 @@ import { loyaltyRoutes } from '../../src/loyalty/loyalty.routes';
 import { cashbackRoutes, coalitionRoutes, familySettingsRoutes, membershipRoutes, referralRoutes } from '../../src/loyalty/families/families.routes';
 import { signAccessToken, signCashierAccessToken } from '../../src/auth/jwt';
 import { signCustomerAccessToken } from '../../src/customer-auth/customer-jwt';
-import { signAdminReauthProof } from '../../src/cashier-accounts/credentials';
+import { staffMfaRoutes } from '../../src/staff-mfa/staff-mfa.routes';
+import { base32Decode, totpCode, totpStep } from '../../src/staff-mfa/totp';
 import { pbkdf2Hash, pbkdf2Verify } from '../../src/auth/password';
+import { StaffMfaService, TRANSITION_MFA_ACTION } from '../../src/staff-mfa/staff-mfa.service';
 import { StarterLoyaltyService } from '../../src/loyalty/programs/starter-loyalty.service';
 import { LoyaltyProgramService } from '../../src/loyalty/programs/program.service';
 import { BusinessService } from '../../src/businesses/business.service';
@@ -46,6 +48,7 @@ const ON = { REFERRAL_LOYALTY_ENABLED: 'true', CASHBACK_LOYALTY_ENABLED: 'true',
 const app = new Hono<{ Bindings: Bindings }>();
 app.use('/api/v1/*', auditTrail, cashierScopeGuard);
 app.route('/api/v1/loyalty', loyaltyRoutes);
+app.route('/api/v1/staff-mfa', staffMfaRoutes);
 app.route('/api/v1/loyalty-families', familySettingsRoutes);
 app.route('/api/v1/loyalty-referrals', referralRoutes);
 app.route('/api/v1/loyalty-cashback', cashbackRoutes);
@@ -64,7 +67,7 @@ async function http(method: string, path: string, call: Call = {}): Promise<{ st
   if (call.body !== undefined) headers.set('Content-Type', 'application/json');
   const env = {
     HYPERDRIVE: { connectionString: process.env.APP_RUNTIME_DATABASE_URL ?? databaseUrl }, JWT_ACCESS_SECRET: SECRET, JWT_REFRESH_SECRET: 'families-refresh', CUSTOMER_JWT_SECRET: CUSTOMER_SECRET,
-    PASSWORD_HASHER: hasherNamespace, AUTH_RATE_LIMITER: allow, API_RATE_LIMITER: allow, PUBLIC_RATE_LIMITER: allow, LOOKUP_RATE_LIMITER: allow, ENVIRONMENT: 'test', ...(call.flags ?? ON),
+    PASSWORD_HASHER: hasherNamespace, AUTH_RATE_LIMITER: allow, API_RATE_LIMITER: allow, PUBLIC_RATE_LIMITER: allow, LOOKUP_RATE_LIMITER: allow, ENVIRONMENT: 'test', MFA_ENCRYPTION_KEY: 'families-http-test-mfa-key-0001', ...(call.flags ?? ON),
   } as unknown as Bindings;
   const response = await app.request(`/api/v1${path}`, { method, headers, ...(call.body === undefined ? {} : { body: JSON.stringify(call.body) }) }, env, { waitUntil: (p: Promise<unknown>) => { pending.push(p); }, passThroughOnException: () => {}, props: {} });
   await Promise.all(pending);
@@ -161,9 +164,15 @@ describe.skipIf(!databaseUrl)('loyalty family and transition APIs (real HTTP, re
     });
   });
 
-  describe('programme transition: ONE runtime, gated, Owner-only, with a fresh-password step-up', () => {
-    let first: string; let second: string; let digest = '';
-    const proofOf = async (type: string, user = ownerA, biz = bizA) => (await signAdminReauthProof(user, biz, SECRET, type)).proof;
+  describe('programme transition: ONE runtime, gated, Owner-only, with a genuine TOTP second factor', () => {
+    let first: string; let second: string; let digest = ''; let totpSecret: Uint8Array;
+    const currentCode = async (offset = 0) => totpCode(totpSecret, totpStep(Date.now()) + offset);
+    /** The unit tests prove replay protection; here a fresh window is simulated between proofs, because a real window lasts 30 seconds. */
+    const newWindow = () => q(`UPDATE staff_totp_factors SET last_used_step = 0, failed_attempts = 0, locked_until = NULL WHERE user_id = $1`, [ownerA]);
+    const mint = async (forDigest: string, token = owner, code?: string) => {
+      await newWindow();
+      return http('POST', `/loyalty/programmes/${second}/transition/mfa`, { ...as(token), body: { impactDigest: forDigest, password: PW, code: code ?? (await currentCode()) } });
+    };
     beforeAll(async () => {
       const db = appDbOf(buildDb(client));
       const starter = new StarterLoyaltyService(db, async () => 2);
@@ -173,37 +182,77 @@ describe.skipIf(!databaseUrl)('loyalty family and transition APIs (real HTTP, re
       await programmes.validate(bizA, ownerA, second);
       await q(`UPDATE loyalty_accounts SET points = 70 WHERE id = $1`, [memberId]);
     });
-    it('is dark by default: preview, execute and re-authentication all answer 404', async () => {
+    it('is dark by default: preview, execute and the confirmation all answer 404', async () => {
       expect((await http('POST', `/loyalty/programmes/${second}/transition/preview`, { ...as(owner), body: {}, flags: {} })).status).toBe(404);
       expect((await http('POST', `/loyalty/programmes/${second}/transition`, { ...as(owner), body: {}, flags: {} })).status).toBe(404);
-      expect((await http('POST', '/loyalty/transition-reauth', { ...as(owner), body: { password: PW }, flags: {} })).status).toBe(404);
+      expect((await http('POST', `/loyalty/programmes/${second}/transition/mfa`, { ...as(owner), body: {}, flags: {} })).status).toBe(404);
     });
-    it('cashier and customer never reach it; a manager cannot preview or execute; another business Owner is refused', async () => {
+    it('cashier and customer never reach it; a manager cannot preview, confirm or execute; another business Owner is refused', async () => {
       for (const t of [cashier, customerTok]) expect([401, 403]).toContain((await http('POST', `/loyalty/programmes/${second}/transition/preview`, { ...as(t), body: {} })).status);
       expect((await http('POST', `/loyalty/programmes/${second}/transition/preview`, { ...as(manager), body: {} })).status).toBe(403);
       expect((await http('POST', `/loyalty/programmes/${second}/transition/preview`, { ...as(ownerOther), body: {} })).status).toBe(403);
-      expect((await http('POST', '/loyalty/transition-reauth', { ...as(manager), body: { password: PW } })).status).toBe(403);
+      expect((await http('POST', `/loyalty/programmes/${second}/transition/mfa`, { ...as(manager), body: { impactDigest: 'a'.repeat(64), password: PW, code: '123456' } })).status).toBe(403);
     });
-    it('execution needs the step-up: no proof, a wrong-type proof, another user\'s proof and a wrong password are all refused and change nothing', async () => {
+    it('fails closed: with no encryption key nothing can be enrolled; with no enrolled factor no proof is issued', async () => {
+      const noKey = await http('POST', '/staff-mfa/totp/enrol', { ...as(owner), body: { password: PW }, flags: { ...ON, MFA_ENCRYPTION_KEY: '' } });
+      expect(noKey.status).toBe(503); expect(noKey.error?.code).toBe('MFA_UNAVAILABLE');
       const pv = await http('POST', `/loyalty/programmes/${second}/transition/preview`, { ...as(owner), body: {} });
       expect(pv.status, JSON.stringify(pv)).toBe(200); digest = pv.data.impactDigest;
+      const unenrolled = await http('POST', `/loyalty/programmes/${second}/transition/mfa`, { ...as(owner), body: { impactDigest: digest, password: PW, code: '123456' } });
+      expect(unenrolled.status).toBe(403); expect(unenrolled.error?.code).toBe('MFA_NOT_ENROLLED');
+    });
+    it('enrolment needs the password, stores only a sealed secret, and activation needs a correct code', async () => {
+      expect((await http('POST', '/staff-mfa/totp/enrol', { ...as(owner), body: { password: 'wrong-password-1' } })).status).toBe(401);
+      expect((await http('POST', '/staff-mfa/totp/enrol', { ...as(manager), body: { password: 'wrong-password-1' } })).status).toBe(401);
+      const enrol = await http('POST', '/staff-mfa/totp/enrol', { ...as(owner), body: { password: PW } });
+      expect(enrol.status, JSON.stringify(enrol)).toBe(200);
+      expect(enrol.data.otpauthUri).toContain('otpauth://totp/');
+      totpSecret = base32Decode(enrol.data.secret as string);
+      const stored = (await q(`SELECT secret_ciphertext c FROM staff_totp_factors WHERE user_id=$1`, [ownerA]))[0].c as string;
+      expect(stored).not.toContain(enrol.data.secret);
+      expect((await http('POST', '/staff-mfa/totp/activate', { ...as(owner), body: { code: '000000' } })).status).toBe(401);
+      await q(`UPDATE staff_totp_factors SET failed_attempts = 0 WHERE user_id=$1`, [ownerA]);
+      expect((await http('POST', '/staff-mfa/totp/activate', { ...as(owner), body: { code: await currentCode() } })).status).toBe(200);
+      expect((await http('GET', '/staff-mfa/status', as(owner))).data).toMatchObject({ enrolled: true, available: true });
+      expect((await http('POST', '/staff-mfa/totp/enrol', { ...as(owner), body: { password: PW } })).status).toBe(409);
+      expect((await http('GET', '/staff-mfa/status', as(cashier))).status).toBe(403);
+    });
+    it('a proof needs the password AND the code; a wrong password, wrong code, replayed code and a locked factor are refused', async () => {
+      await newWindow();
+      expect((await http('POST', `/loyalty/programmes/${second}/transition/mfa`, { ...as(owner), body: { impactDigest: digest, password: 'wrong-password-1', code: await currentCode() } })).status).toBe(401);
+      expect((await http('POST', `/loyalty/programmes/${second}/transition/mfa`, { ...as(owner), body: { impactDigest: digest, password: PW, code: '000000' } })).error?.code).toBe('MFA_CODE_INVALID');
+      expect((await http('POST', `/loyalty/programmes/${second}/transition/mfa`, { ...as(owner), body: { impactDigest: digest, password: PW, code: 'abcdef' } })).status).toBe(400);
+      const good = await mint(digest); expect(good.status, JSON.stringify(good)).toBe(200);
+      const replay = await http('POST', `/loyalty/programmes/${second}/transition/mfa`, { ...as(owner), body: { impactDigest: digest, password: PW, code: await currentCode() } });
+      expect(replay.error?.code).toBe('MFA_CODE_INVALID');
+      await newWindow();
+      for (let i = 0; i < 5; i += 1) await http('POST', `/loyalty/programmes/${second}/transition/mfa`, { ...as(owner), body: { impactDigest: digest, password: PW, code: '111111' } });
+      const locked = await http('POST', `/loyalty/programmes/${second}/transition/mfa`, { ...as(owner), body: { impactDigest: digest, password: PW, code: await currentCode() } });
+      expect(locked.status).toBe(429); expect(locked.error?.code).toBe('MFA_LOCKED');
+      await newWindow();
+    });
+    it('execution is refused without a valid proof: none, garbage, bound to another digest, expired, another user\'s, and password alone; nothing changes', async () => {
       const body = { idempotencyKey: `tr-${run.slice(0, 8)}-1`, ownerAcknowledged: true, impactDigest: digest };
-      const exec = (headers?: Record<string, string>) => http('POST', `/loyalty/programmes/${second}/transition`, { ...as(owner), body, ...(headers ? { headers } : {}) });
-      const none = await exec(); expect(none.status).toBe(403); expect(none.error?.code).toBe('REAUTH_REQUIRED');
-      expect((await exec({ 'X-Reauth-Proof': await proofOf('business_closure_reauth') })).error?.code).toBe('REAUTH_REQUIRED');
-      expect((await exec({ 'X-Reauth-Proof': await proofOf('loyalty_transition_reauth', ownerB, bizB) })).error?.code).toBe('REAUTH_REQUIRED');
-      expect((await exec({ 'X-Reauth-Proof': 'garbage' })).error?.code).toBe('REAUTH_REQUIRED');
-      expect((await http('POST', '/loyalty/transition-reauth', { ...as(owner), body: { password: 'wrong-password-1' } })).status).toBe(401);
+      const exec = (proof?: string) => http('POST', `/loyalty/programmes/${second}/transition`, { ...as(owner), body, ...(proof ? { headers: { 'X-Mfa-Proof': proof } } : {}) });
+      const none = await exec(); expect(none.status).toBe(403); expect(none.error?.code).toBe('MFA_REQUIRED');
+      expect((await exec('garbage')).error?.code).toBe('MFA_REQUIRED');
+      expect((await exec(randomUUID())).error?.code).toBe('MFA_PROOF_INVALID');
+      const otherDigest = (await mint('b'.repeat(64))).data.proof as string;
+      expect((await exec(otherDigest)).error?.code).toBe('MFA_PROOF_INVALID');
+      const expired = (await mint(digest)).data.proof as string;
+      await q(`UPDATE staff_mfa_action_proofs SET expires_at = now() - interval '1 second' WHERE id = $1`, [expired]);
+      expect((await exec(expired)).error?.code).toBe('MFA_PROOF_INVALID');
+      await q(`UPDATE staff_mfa_action_proofs SET user_id = $1 WHERE id = $2`, [ownerB, (await mint(digest)).data.proof]);
       expect((await q(`SELECT status FROM loyalty_programs WHERE id=$1`, [second]))[0].status).toBe('validated');
     });
-    it('with the proof: acknowledgement and digest are still required; then it executes once, replays, preserves balances and reports reconciliation', async () => {
-      const re = await http('POST', '/loyalty/transition-reauth', { ...as(owner), body: { password: PW } });
-      expect(re.status, JSON.stringify(re)).toBe(200);
-      const headers = { 'X-Reauth-Proof': re.data.proof as string };
+    it('with a proof: acknowledgement and digest are still required (and a refusal does not spend it); then it executes once, replays, preserves balances and reports reconciliation', async () => {
+      const proof = (await mint(digest)).data.proof as string;
+      const headers = { 'X-Mfa-Proof': proof };
       const key = `tr-${run.slice(0, 8)}-2`;
       const call = (b: unknown) => http('POST', `/loyalty/programmes/${second}/transition`, { ...as(owner), body: b, headers });
       expect((await call({ idempotencyKey: key, ownerAcknowledged: false, impactDigest: digest })).error?.code).toBe('OWNER_ACKNOWLEDGEMENT_REQUIRED');
       expect((await call({ idempotencyKey: key, ownerAcknowledged: true, impactDigest: 'a'.repeat(64) })).error?.code).toBe('TRANSITION_IMPACT_CHANGED');
+      expect((await q(`SELECT consumed_at FROM staff_mfa_action_proofs WHERE id=$1`, [proof]))[0].consumed_at).toBeNull();
       const [a, b] = await Promise.all([call({ idempotencyKey: key, ownerAcknowledged: true, impactDigest: digest }), call({ idempotencyKey: key, ownerAcknowledged: true, impactDigest: digest })]);
       expect([a.status, b.status].sort()).toEqual([200, 200]);
       const executed = [a, b].find((r) => r.data.replayed === false);
@@ -212,13 +261,27 @@ describe.skipIf(!databaseUrl)('loyalty family and transition APIs (real HTTP, re
       expect((await q(`SELECT status FROM loyalty_programs WHERE id=$1`, [first]))[0].status).toBe('inactive');
       expect((await q(`SELECT points::int p FROM loyalty_accounts WHERE id=$1`, [memberId]))[0].p).toBe(70);
       expect(Number((await q(`SELECT count(*)::int n FROM loyalty_program_events WHERE business_id=$1 AND event_type='switched_to' AND metadata->>'transitionKey'=$2`, [bizA, key]))[0].n)).toBe(1);
+      expect((await q(`SELECT consumed_at FROM staff_mfa_action_proofs WHERE id=$1`, [proof]))[0].consumed_at).not.toBeNull();
       const reused = await http('POST', `/loyalty/programmes/${first}/transition`, { ...as(owner), body: { idempotencyKey: key, ownerAcknowledged: true, impactDigest: digest }, headers });
       expect(reused.error?.code).toBe('TRANSITION_KEY_REUSED');
     });
-    it('the audit trail records the transition with the step-up marker and no secret', async () => {
+    it('a proof is spent exactly once: a second consumption is refused, a rolled-back consumption leaves it unspent', async () => {
+      const db = appDbOf(buildDb(client));
+      const svc = new StaffMfaService(db, 'families-http-test-mfa-key-0001');
+      const fresh = (await mint(digest)).data.proof as string;
+      await expect(db.transaction(async (tx) => { await svc.consumeProof(tx, fresh, ownerA, bizA, TRANSITION_MFA_ACTION, digest); throw new Error('rollback'); })).rejects.toThrow('rollback');
+      expect((await q(`SELECT consumed_at FROM staff_mfa_action_proofs WHERE id=$1`, [fresh]))[0].consumed_at).toBeNull();
+      await db.transaction((tx) => svc.consumeProof(tx, fresh, ownerA, bizA, TRANSITION_MFA_ACTION, digest));
+      await expect(db.transaction((tx) => svc.consumeProof(tx, fresh, ownerA, bizA, TRANSITION_MFA_ACTION, digest))).rejects.toMatchObject({ code: 'MFA_PROOF_INVALID' });
+      const racing = (await mint(digest)).data.proof as string;
+      const results = await Promise.allSettled([1, 2, 3].map(() => db.transaction((tx) => svc.consumeProof(tx, racing, ownerA, bizA, TRANSITION_MFA_ACTION, digest))));
+      expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+    });
+    it('the audit trail records the transition with the second-factor marker and no secret', async () => {
       const rows = await q(`SELECT metadata::text d FROM audit_log WHERE business_id=$1 AND action='loyalty.programme_transitioned' ORDER BY created_at DESC LIMIT 1`, [bizA]);
-      expect(rows[0]?.d).toContain('password_reauth');
+      expect(rows[0]?.d).toContain('totp');
       expect(rows[0]?.d).not.toContain(PW);
+      expect(rows[0]?.d).not.toContain('X-Mfa-Proof');
     });
   });
   describe('merchant liability reconciliation', () => {

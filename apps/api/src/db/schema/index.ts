@@ -166,3 +166,4 @@ export * from './tcsa';
 export * from './identity-merge-cases';
 export * from './loyalty-starter-drafts';
 export * from './loyalty-family-runtime';
+export * from './staff-mfa';

@@ -297,6 +297,8 @@ DECLARE
     ['sponsor_application_events', 'SELECT'],
     ['sponsor_applications', 'SELECT'],
     ['staff_guidance_progress', 'INSERT, SELECT'],
+    ['staff_mfa_action_proofs', 'INSERT, SELECT, UPDATE'],
+    ['staff_totp_factors', 'INSERT, SELECT, UPDATE'],
     ['stripe_evidence_control_events', 'INSERT, SELECT'],
     ['stripe_evidence_keys', 'INSERT, SELECT'],
     ['stripe_provider_event_conflicts', 'INSERT, SELECT'],
