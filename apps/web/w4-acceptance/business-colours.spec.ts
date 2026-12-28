@@ -8,7 +8,7 @@ import loyaltyEn from '../messages/en/loyalty.json';
 import loyaltyAr from '../messages/ar/loyalty.json';
 
 /** D12-MASTER-R02A/G in a REAL browser (W4 local stack, disposable DB, synthetic owner): business colours save, inheritance into the Starter identity step, mobile widths, Arabic RTL. */
-const origin = 'http://localhost:3000';
+const origin = process.env.W4_ORIGIN ?? 'http://localhost:3000';
 const sql = (query: string) => execFileSync('psql', ['-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-h', '127.0.0.1', '-p', process.env.PGPORT ?? '5432', '-U', 'echogrid', '-d', 'echogrid_w4_test', '-c', query], { encoding: 'utf8', env: { ...process.env, PGPASSWORD: 'echogrid' } }).trim();
 const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 test.beforeEach(settleApiBudget);
@@ -54,7 +54,8 @@ for (const locale of ['en', 'ar'] as const) {
       if (locale === 'ar') expect(await page.evaluate(() => document.documentElement.dir)).toBe('rtl');
     }
     const othersBefore = sql(`SELECT coalesce(string_agg(business_id::text || primary_color, ',' ORDER BY business_id), '') FROM business_appearance WHERE business_id <> '${businessId}' AND primary_color IS NOT NULL`);
-    await page.getByTestId('business-colours').scrollIntoViewIfNeeded();
+    // WebKit re-renders the section once after hydration; retry until the element is stable and attached.
+    await expect(async () => { await page.getByTestId('business-colours').scrollIntoViewIfNeeded({ timeout: 3_000 }); }).toPass({ timeout: 20_000 });
     await setColour(page, 'brand-primaryColor', '#1f3a5f');
     await setColour(page, 'brand-secondaryColor', '#1f3a60');
     await expect(page.getByTestId('business-colours-contrast')).toBeVisible();

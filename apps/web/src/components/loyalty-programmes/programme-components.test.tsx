@@ -4,6 +4,8 @@ import userEvent from '@testing-library/user-event';
 import { renderWithIntl as render } from '@/test-utils';
 
 vi.mock('@/lib/actions/loyalty-programmes', () => ({ programmeAction: vi.fn() }));
+vi.mock('@/lib/actions/loyalty-transition', () => ({ previewTransitionAction: vi.fn(), enrolSecondFactorAction: vi.fn(), activateSecondFactorAction: vi.fn(), confirmSecondFactorAction: vi.fn(), executeTransitionAction: vi.fn() }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }) }));
 vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => <a href={href} {...rest}>{children}</a> }));
 
 import { programmeAction } from '@/lib/actions/loyalty-programmes';
