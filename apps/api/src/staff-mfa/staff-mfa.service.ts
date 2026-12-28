@@ -52,6 +52,14 @@ export class StaffMfaService {
     }));
   }
 
+  /** Verifies a current code for an ACTIVE factor without issuing a proof (used to authorise a recovery approval). Same replay protection and lockout as every other check. */
+  async verifyCode(userId: string, code: string): Promise<void> {
+    await this.guarded(userId, () => this.db.transaction(async (tx) => {
+      const factor = await this.lockFactor(tx, userId, 'active');
+      await this.checkCode(tx, factor, userId, code);
+    }));
+  }
+
   /** Verifies a code for the user and issues a one-time proof bound to (user, business, action, digest). */
   async issueProof(userId: string, businessId: string, action: string, digest: string, code: string): Promise<{ proofId: string; expiresAt: Date }> {
     return this.guarded(userId, () => this.db.transaction(async (tx) => {

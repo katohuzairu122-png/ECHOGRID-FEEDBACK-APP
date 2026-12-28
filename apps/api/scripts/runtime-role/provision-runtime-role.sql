@@ -298,6 +298,7 @@ DECLARE
     ['sponsor_applications', 'SELECT'],
     ['staff_guidance_progress', 'INSERT, SELECT'],
     ['staff_mfa_action_proofs', 'INSERT, SELECT, UPDATE'],
+    ['staff_mfa_recovery_requests', 'INSERT, SELECT, UPDATE'],
     ['staff_totp_factors', 'INSERT, SELECT, UPDATE'],
     ['stripe_evidence_control_events', 'INSERT, SELECT'],
     ['stripe_evidence_keys', 'INSERT, SELECT'],

@@ -44,3 +44,40 @@ export const staffMfaActionProofs = pgTable(
     check('staff_mfa_action_proofs_digest_check', sql`${t.digest} ~ '^[a-f0-9]{64}$'`),
   ],
 );
+
+/**
+ * D12-PRODUCTION-READINESS-R01 (migration 0216, file only). Recovery of a lost staff authenticator. A request needs FOUR independent proofs before the factor is
+ * reset: the account password (at request and again at completion), control of the verified mailbox, an approval by an independent recovery authority (another
+ * platform administrator who proves their own second factor, or the migrator break-glass runbook for a sole administrator) and a cooling-off period. One open
+ * request per user. The runtime never deletes a row; the operational record lives in `audit_log` (same transaction) and in these timestamps.
+ */
+export const staffMfaRecoveryRequests = pgTable(
+  'staff_mfa_recovery_requests',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'restrict' }),
+    status: text('status').notNull().default('pending_email'),
+    /** SHA-256 of the one-time mailbox token; the raw token exists only in the email. */
+    emailTokenHash: text('email_token_hash').notNull(),
+    emailVerifiedAt: timestamp('email_verified_at', { withTimezone: true }),
+    approverKind: text('approver_kind'),
+    approverUserId: uuid('approver_user_id').references(() => users.id, { onDelete: 'restrict' }),
+    approvalReference: text('approval_reference'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    /** The earliest moment completion is allowed (request time plus the cooling-off period). */
+    notBefore: timestamp('not_before', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('staff_mfa_recovery_one_open_uq').on(t.userId).where(sql`${t.status} IN ('pending_email','pending_approval','approved')`),
+    index('staff_mfa_recovery_status_idx').on(t.status, t.createdAt),
+    check('staff_mfa_recovery_status_check', sql`${t.status} IN ('pending_email','pending_approval','approved','completed','rejected','cancelled','expired')`),
+    check('staff_mfa_recovery_hash_check', sql`${t.emailTokenHash} ~ '^[a-f0-9]{64}$'`),
+    check('staff_mfa_recovery_approver_check', sql`(${t.approverKind} IS NULL AND ${t.approverUserId} IS NULL AND ${t.approvalReference} IS NULL AND ${t.approvedAt} IS NULL)
+      OR (${t.approverKind} = 'platform_admin' AND ${t.approverUserId} IS NOT NULL AND ${t.approverUserId} <> ${t.userId} AND char_length(${t.approvalReference}) BETWEEN 8 AND 200 AND ${t.approvedAt} IS NOT NULL)
+      OR (${t.approverKind} = 'migrator_runbook' AND ${t.approverUserId} IS NULL AND char_length(${t.approvalReference}) BETWEEN 8 AND 200 AND ${t.approvedAt} IS NOT NULL)`),
+    check('staff_mfa_recovery_approved_needs_email_check', sql`${t.status} NOT IN ('approved','completed') OR (${t.emailVerifiedAt} IS NOT NULL AND ${t.approvedAt} IS NOT NULL)`),
+  ],
+);
