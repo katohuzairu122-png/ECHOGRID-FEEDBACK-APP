@@ -48,6 +48,12 @@ import { syncRewardNotifications } from './reward-notifications.service';
 import { LoyaltyActionResolver } from './loyalty-action-resolver';
 import { LoyaltyProgramService, resolveActiveProgramme } from './programs/program.service';
 import { StarterLoyaltyService } from './programs/starter-loyalty.service';
+import { isLoyaltyTransitionsEnabled, TRANSITION_REAUTH_TYPE } from './programs/transition-flag';
+import { createDurableObjectPbkdf2Worker } from '../auth/pbkdf2-worker';
+import { ManagedCashierService } from '../cashier-accounts/managed-cashier.service';
+import { signAdminReauthProof, verifyAdminReauthProof } from '../cashier-accounts/credentials';
+import { adminReauthRateLimit } from '../middleware/rate-limit';
+import { createMiddleware } from 'hono/factory';
 import { isCardDesignsEnabled } from './card-design/card-design-flag';
 import { publishedCashierCardAsset, publishedFace, readyImageSlots } from './programs/programme-card.service';
 import { isCashierCardMediaSlot } from './programs/programme-media';
@@ -925,18 +931,46 @@ const transitionExecuteSchema = z.strictObject({
   impactDigest: z.string().regex(/^[a-f0-9]{64}$/),
 });
 
-loyaltyRoutes.post('/programmes/:id/transition/preview', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+/**
+ * D12-TRANSITION-RECONCILIATION-R01: ONE transition runtime. Dark (generic 404) unless `LOYALTY_TRANSITIONS_ENABLED` is exactly "true". Execution additionally needs a fresh
+ * step-up proof: the Owner re-enters their password (`POST /loyalty/transition-reauth`, rate limited) and the signed proof (5 minutes, bound to the user and business, its own
+ * type, refused in an impersonation session) is sent as `X-Reauth-Proof`. This is the platform's existing re-authentication step-up; there is no second-factor (TOTP) facility
+ * for staff accounts, so it is a fresh-password step-up, not a second factor.
+ */
+const transitionGate = createMiddleware<Env>(async (c, next) => {
+  if (!isLoyaltyTransitionsEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
+  await next();
+});
+const requireTransitionStepUp = createMiddleware<Env>(async (c, next) => {
+  const valid = !c.get('impersonatedBy')
+    && (await verifyAdminReauthProof(c.req.header('x-reauth-proof'), c.get('userId'), c.get('businessId'), c.env.JWT_ACCESS_SECRET, TRANSITION_REAUTH_TYPE));
+  if (!valid) throw new AppError('Re-enter your password to continue.', 403, 'REAUTH_REQUIRED');
+  await next();
+});
+
+loyaltyRoutes.post('/transition-reauth', transitionGate, adminReauthRateLimit(), requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  if (c.get('impersonatedBy')) throw new AppError('Re-authentication is not available in an impersonation session.', 403, 'REAUTH_REQUIRED');
+  const body = await parseJsonBody(c.req.raw, z.strictObject({ password: z.string().min(1).max(256) }));
+  await withDb(c, (db) => new LoyaltyProgramService(db).assertOwner(c.get('businessId'), c.get('userId')));
+  const good = await withDb(c, (db) => new ManagedCashierService(db, createDurableObjectPbkdf2Worker(c.env.PASSWORD_HASHER)).verifyAdministratorPassword(c.get('userId'), body.password));
+  if (!good) throw new AppError('The password is incorrect.', 401, 'INVALID_CREDENTIALS');
+  const { proof, expiresAt } = await signAdminReauthProof(c.get('userId'), c.get('businessId'), c.env.JWT_ACCESS_SECRET, TRANSITION_REAUTH_TYPE);
+  c.header('Cache-Control', 'no-store');
+  return ok(c, { proof, expiresAt });
+});
+
+loyaltyRoutes.post('/programmes/:id/transition/preview', transitionGate, requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
   const id = programmeIdParam.parse(c.req.param('id'));
   await parseJsonBody(c.req.raw, z.strictObject({}));
   return withDb(c, async (db) => ok(c, await new LoyaltyProgramService(db).previewTransition(c.get('businessId'), c.get('userId'), id)));
 });
 
-loyaltyRoutes.post('/programmes/:id/transition', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+loyaltyRoutes.post('/programmes/:id/transition', transitionGate, requirePermission('rewards:manage'), requireBusinessWideAccess, requireTransitionStepUp, async (c) => {
   const id = programmeIdParam.parse(c.req.param('id'));
   const body = await parseJsonBody(c.req.raw, transitionExecuteSchema);
   return withDb(c, async (db) => {
     const result = await new LoyaltyProgramService(db).executeTransition(c.get('businessId'), c.get('userId'), { targetProgramId: id, ...body });
-    c.set('auditMetadata', { action: 'loyalty.programme_transitioned', entityType: 'loyalty_program', entityId: id, details: { replayed: result.replayed, replaced: result.previous?.id ?? null } });
+    c.set('auditMetadata', { action: 'loyalty.programme_transitioned', entityType: 'loyalty_program', entityId: id, details: { replayed: result.replayed, replaced: result.previous?.id ?? null, stepUp: 'password_reauth', liabilityReconciled: result.reconciliation ? true : null } });
     return ok(c, result);
   });
 });

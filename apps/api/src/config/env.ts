@@ -367,6 +367,8 @@ export interface Bindings {
   /** CCP-04: loyalty card-design routes. Disabled unless exactly "true" (independent of every other control). Needs migration 0123. Not set in wrangler.toml. */
   CARD_DESIGNS_ENABLED?: string | undefined;
   /** D12-MASTER-R02: each restricted loyalty family runtime has its OWN control. Exact "true" enables; default disabled; none is set in wrangler.toml. Need migration 0213. */
+  /** D12-TRANSITION-RECONCILIATION-R01: gates the ONE canonical programme transition runtime (`/loyalty/programmes/:id/transition`). Exact "true" enables; default disabled. */
+  LOYALTY_TRANSITIONS_ENABLED?: string | undefined;
   REFERRAL_LOYALTY_ENABLED?: string | undefined;
   CASHBACK_LOYALTY_ENABLED?: string | undefined;
   SUBSCRIPTION_LOYALTY_ENABLED?: string | undefined;

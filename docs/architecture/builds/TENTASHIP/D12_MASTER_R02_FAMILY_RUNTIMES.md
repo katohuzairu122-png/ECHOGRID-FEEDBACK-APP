@@ -34,3 +34,7 @@ Applying migrations 0209-0213 to shared databases; enabling any control; a real 
 ## Evidence (local, this branch)
 
 API unit suite, integration `loyalty-families` (13) and regression `starter-loyalty` (14) on PostgreSQL 16 with migrations 0001-0213, web unit and i18n suites, W4 browser `business-colours` (EN and AR, 320/390/768) in Chromium and Firefox, `starter-loyalty` regression in both. WebKit was attempted and did not complete in this container (inconclusive, not a pass).
+
+## D12-TRANSITION-RECONCILIATION-R01 addendum
+
+The four family controls are no longer set in `apps/api/wrangler.toml`; each family stays dark until the Owner decides the open financial gates (cashback payout policy, coalition settlement and redemption rules, referral caps and legal wording, subscription payment provider). The approved funding wording is code-owned and checked by version; `apps/web/src/i18n/financial-wording-integrity.test.ts` proves no (approved or draft) message catalogue carries or can override it.
