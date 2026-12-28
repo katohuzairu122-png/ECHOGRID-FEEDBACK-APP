@@ -69,6 +69,14 @@ AUTOMATION_ENABLED = "true"
 B2B_RESEARCH_PUBLICATION_ENABLED = "true"
 BUSINESS_ASSETS_ENABLED = "true"
 CARD_DESIGNS_ENABLED = "true"
+# D12-MASTER-R02 (Owner instruction 2026-12-28, "switch on all family controls"): the five loyalty family and transition controls ON. Each family still needs its own
+# Owner activation per business (exact merchant-funding acceptance); no money moves (cashback is store credit, subscriptions use the synthetic adapter, coalition has no redemption or settlement path).
+# Requires migration 0213 (migrate-production). Rollback: set a line to "false" (or remove it) and redeploy.
+CASHBACK_LOYALTY_ENABLED = "true"
+COALITION_LOYALTY_ENABLED = "true"
+LOYALTY_TRANSITIONS_ENABLED = "true"
+REFERRAL_LOYALTY_ENABLED = "true"
+SUBSCRIPTION_LOYALTY_ENABLED = "true"
 COMMUNICATIONS_ENABLED = "true"
 COMMUNITY_MEMBERSHIP_CLEARANCE_ENABLED = "true"
 COMMUNITY_MEMBERSHIP_JOIN_ENABLED = "true"
