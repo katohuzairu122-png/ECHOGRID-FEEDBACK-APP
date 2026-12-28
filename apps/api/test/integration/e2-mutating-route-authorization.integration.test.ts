@@ -34,6 +34,8 @@ const VALIDATES_FIRST: Readonly<Record<string, string>> = {
   'POST /api/v1/customer-auth/otp/request': 'public', 'POST /api/v1/customer-auth/otp/verify': 'public',
   'POST /api/v1/qr/:token/feedback': 'public', 'POST /api/v1/qr/:token/follow-up-question': 'public', 'POST /api/v1/qr/:token/scan': 'public', 'POST /webhooks/stripe': 'signed provider payload',
   'PATCH /api/v1/auth/me': 'own account', 'POST /api/v1/auth/password/change': 'own account', 'POST /api/v1/identity-links': 'own account', 'POST /api/v1/identity-links/unlink': 'own account',
+  'POST /api/v1/staff-mfa/totp/enrol': 'own account: the caller enrols a second factor for THEMSELVES (the person is the verified session, never a body field); the body is a closed schema checked first, the password is re-verified, and nothing is read or written for any other user or tenant',
+  'POST /api/v1/staff-mfa/totp/activate': 'own account: confirms the caller\'s own pending authenticator with a code; the body is a closed schema checked first and nothing is read or written for any other user or tenant',
   'POST /api/v1/businesses': 'any signed-in user may create their own business',
   'POST /api/v1/team/invitations/accept': 'single-use invitation token',
   'POST /api/v1/platform/staff/invitations/accept': 'single-use staff invitation token bound to the invited verified email (PCC-OD04-D); any other caller gets the same generic 404 after validation, and nothing runs without a matching token',

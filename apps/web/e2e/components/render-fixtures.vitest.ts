@@ -5,6 +5,8 @@ vi.mock('../../src/lib/actions/card-designs', () => ({ cardDesignAction: async (
 vi.mock('../../src/lib/actions/card-assets', () => ({ uploadCardAssetAction: async () => ({}) }));
 vi.mock('../../src/lib/actions/loyalty-customer', () => ({ loadCardQrAction: async () => ({ status: 'ok', token: 'synthetic-fixture-token', expiresAt: new Date(Date.now() + 86400000).toISOString() }), refreshCustomerQrAction: async () => ({ token: 'synthetic-fixture-token', expiresAt: new Date(Date.now() + 86400000).toISOString() }), revokeCustomerQrAction: async () => ({}) }));
 vi.mock('../../src/lib/actions/loyalty-programmes', () => ({ programmeAction: async () => ({}) }));
+vi.mock('../../src/lib/actions/loyalty-transition', () => ({ previewTransitionAction: async () => ({}), enrolSecondFactorAction: async () => ({}), activateSecondFactorAction: async () => ({}), confirmSecondFactorAction: async () => ({}), executeTransitionAction: async () => ({}) }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => undefined, push: () => undefined }) }));
 vi.mock('next/link', () => ({ default: ({ href, children, ...rest }: { href: string; children: unknown }) => createElement('a', { href, ...rest }, children as never) }));
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

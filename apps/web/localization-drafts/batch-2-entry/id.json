@@ -2281,6 +2281,37 @@
           "NOT_ALLOWED": "Anda tidak dapat membuat program.",
           "FAILED": "Terjadi masalah. Coba lagi."
         }
+      },
+      "transition": {
+        "entry": "Tinjau penggantian",
+        "title": "Ganti program aktif",
+        "step": "Langkah",
+        "current": "Program aktif",
+        "proposed": "Program pengganti",
+        "none": "Tidak ada",
+        "members": "Anggota yang memiliki poin",
+        "points": "Poin tertunda",
+        "rewards": "Hadiah yang diperoleh dan belum ditukar",
+        "redemptions": "Penukaran menunggu konfirmasi",
+        "liability": "Tidak ada yang dikonversi atau dihapus. Setiap saldo dan hadiah yang diperoleh tetap sama, dan bisnis Anda terus mendanai semua hadiah yang sudah diperoleh.",
+        "digest": "Ringkasan dampak",
+        "ack": "Saya memahami bahwa ini menggantikan program aktif dan bisnis saya terus mendanai saldo dan hadiah yang ada.",
+        "verifyHelp": "Masukkan kata sandi dan kode 6 digit dari aplikasi autentikator Anda.",
+        "code": "Kode autentikator",
+        "setupHelp": "Buat kunci, tambahkan ke aplikasi autentikator, lalu masukkan kode 6 digit yang ditampilkan.",
+        "setupStart": "Buat kunci",
+        "setupActivate": "Aktifkan",
+        "confirmBody": "Penggantian berlaku segera dan dicatat dalam riwayat audit.",
+        "confirmCta": "Ganti program",
+        "done": "Program diganti. Saldo dan hadiah tetap terjaga.",
+        "unavailable": "Penggantian program belum tersedia.",
+        "errPassword": "Kata sandi salah.",
+        "errCode": "Kode salah atau sudah digunakan.",
+        "errLocked": "Terlalu banyak kode salah. Coba lagi nanti.",
+        "errChanged": "Saldo berubah sejak peninjauan ini. Mulai lagi.",
+        "errFailed": "Penggantian tidak dapat diselesaikan. Tidak ada yang diubah.",
+        "historyTitle": "Riwayat penggantian",
+        "historyEmpty": "Belum ada penggantian."
       }
     },
     "cardDesigner": {

@@ -14,6 +14,8 @@ const api = { ...baseApi, command: `${String(baseApi.command).replace('--var NET
 export default defineConfig({
   ...base,
   testDir: './w4-acceptance',
+  // D12-TRANSITION-FINAL-R02: the programme-transition flow needs HTTPS, the transition control and a second-factor key on the disposable API; it runs only under playwright.w4-https.config.ts.
+  testIgnore: ['**/transition.spec.ts', '**/tls-front.mjs'],
   timeout: 120_000,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: { ...base.use, trace: 'on', screenshot: 'only-on-failure' },

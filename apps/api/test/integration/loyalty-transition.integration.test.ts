@@ -7,6 +7,7 @@ import { LoyaltyAccountService } from '../../src/loyalty/loyalty-account.service
 import { LoyaltyProgramService } from '../../src/loyalty/programs/program.service';
 import { listAvailableEntitlements, redeemAccountEntitlement } from '../../src/loyalty/programs/entitlement.service';
 import { appDbOf } from '../helpers/runtime-db';
+import { StaffMfaService, TRANSITION_MFA_ACTION } from '../../src/staff-mfa/staff-mfa.service';
 
 /**
  * D12-MASTER-R02 (R03): the executable programme transition, proved against a disposable PostgreSQL database. It never converts balances: it replaces the one
@@ -39,9 +40,16 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty transition runtime (syntheti
   const activeId = async () => (await admin.query(`select id from loyalty_programs where business_id=$1 and status='active'`, [businessId])).rows[0]?.id as string | undefined;
   const points = async () => Number((await admin.query(`select coalesce(sum(points),0) as p from loyalty_accounts where business_id=$1`, [businessId])).rows[0].p);
   const eventsWithKey = async (key: string) => (await admin.query(`select event_type from loyalty_program_events where business_id=$1 and metadata->>'transitionKey'=$2`, [businessId, key])).rows.length;
+
+  /** Every execution needs a one-time second-factor proof bound to (user, business, action, digest); the real issuing path is covered in loyalty-families-http. Here a proof row is inserted directly. */
+  const exec = async (svc: LoyaltyProgramService, biz: string, user: string, input: { targetProgramId: string; idempotencyKey: string; ownerAcknowledged: boolean; impactDigest: string }) => {
+    const digest = /^[a-f0-9]{64}$/.test(input.impactDigest) ? input.impactDigest : 'f'.repeat(64);
+    const proof = (await admin.query(`insert into staff_mfa_action_proofs (user_id, business_id, action, digest, expires_at) values ($1,$2,$3,$4, now() + interval '2 minutes') returning id`, [user, biz, TRANSITION_MFA_ACTION, digest])).rows[0].id as string;
+    return svc.executeTransition(biz, user, input, { service: new StaffMfaService(appDbOf(buildDb(admin)), 'transition-test-mfa-key-0001'), proofId: proof });
+  };
   const transition = async (target: string, key: string, over: Partial<{ ownerAcknowledged: boolean; impactDigest: string }> = {}) => {
     const preview = await programmes.previewTransition(businessId, ownerId, target);
-    return programmes.executeTransition(businessId, ownerId, { targetProgramId: target, idempotencyKey: key, ownerAcknowledged: true, impactDigest: preview.impactDigest, ...over });
+    return exec(programmes, businessId, ownerId, { targetProgramId: target, idempotencyKey: key, ownerAcknowledged: true, impactDigest: preview.impactDigest, ...over });
   };
 
   beforeAll(async () => {
@@ -76,7 +84,7 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty transition runtime (syntheti
   it('authorization and tenant isolation: only the Owner previews or executes, and another business cannot see the programme', async () => {
     const target = await draftAndValidate('LP-01', stamps(4));
     await expect(programmes.previewTransition(businessId, managerId, target)).rejects.toMatchObject({ code: 'PROGRAM_OWNER_REQUIRED', status: 403 });
-    await expect(programmes.executeTransition(businessId, managerId, { targetProgramId: target, idempotencyKey: `${run}-mgr-0001`, ownerAcknowledged: true, impactDigest: 'a'.repeat(64) })).rejects.toMatchObject({ code: 'PROGRAM_OWNER_REQUIRED' });
+    await expect(exec(programmes, businessId, managerId, { targetProgramId: target, idempotencyKey: `${run}-mgr-0001`, ownerAcknowledged: true, impactDigest: 'a'.repeat(64) })).rejects.toMatchObject({ code: 'PROGRAM_OWNER_REQUIRED' });
     // The other business's Owner, using that business as their verified context, cannot reach a programme id that belongs to this one.
     await expect(programmes.previewTransition(otherBusinessId, otherOwnerId, target)).rejects.toMatchObject({ code: 'PROGRAM_NOT_FOUND', status: 404 });
     // And the other Owner is not an Owner of this business.
@@ -91,7 +99,7 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty transition runtime (syntheti
     expect(preview.impact).toMatchObject({ availableEntitlements: 1, currentType: 'LP-01', targetType: 'LP-03' });
     expect(preview.executable).toBe(false);
     expect(preview.assessment.blockers).toContain('CONVERSION_POLICY_NOT_AUTHORISED');
-    await expect(programmes.executeTransition(businessId, ownerId, { targetProgramId: points3, idempotencyKey: `${run}-cross-001`, ownerAcknowledged: true, impactDigest: preview.impactDigest })).rejects.toMatchObject({ code: 'TRANSITION_BLOCKED', status: 422 });
+    await expect(exec(programmes, businessId, ownerId, { targetProgramId: points3, idempotencyKey: `${run}-cross-001`, ownerAcknowledged: true, impactDigest: preview.impactDigest })).rejects.toMatchObject({ code: 'TRANSITION_BLOCKED', status: 422 });
     expect(await activeId()).toBe(before);
     expect(await eventsWithKey(`${run}-cross-001`)).toBe(0);
   });
@@ -102,12 +110,12 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty transition runtime (syntheti
     const preview = await programmes.previewTransition(businessId, ownerId, next);
     expect(preview).toMatchObject({ executable: true, acknowledgementRequired: true });
     const key = `${run}-same-0001`;
-    await expect(programmes.executeTransition(businessId, ownerId, { targetProgramId: next, idempotencyKey: key, ownerAcknowledged: false, impactDigest: preview.impactDigest })).rejects.toMatchObject({ code: 'OWNER_ACKNOWLEDGEMENT_REQUIRED' });
-    await expect(programmes.executeTransition(businessId, ownerId, { targetProgramId: next, idempotencyKey: 'short', ownerAcknowledged: true, impactDigest: preview.impactDigest })).rejects.toMatchObject({ code: 'TRANSITION_KEY_INVALID' });
-    await expect(programmes.executeTransition(businessId, ownerId, { targetProgramId: next, idempotencyKey: key, ownerAcknowledged: true, impactDigest: 'f'.repeat(64) })).rejects.toMatchObject({ code: 'TRANSITION_IMPACT_CHANGED', status: 409 });
+    await expect(exec(programmes, businessId, ownerId, { targetProgramId: next, idempotencyKey: key, ownerAcknowledged: false, impactDigest: preview.impactDigest })).rejects.toMatchObject({ code: 'OWNER_ACKNOWLEDGEMENT_REQUIRED' });
+    await expect(exec(programmes, businessId, ownerId, { targetProgramId: next, idempotencyKey: 'short', ownerAcknowledged: true, impactDigest: preview.impactDigest })).rejects.toMatchObject({ code: 'TRANSITION_KEY_INVALID' });
+    await expect(exec(programmes, businessId, ownerId, { targetProgramId: next, idempotencyKey: key, ownerAcknowledged: true, impactDigest: 'f'.repeat(64) })).rejects.toMatchObject({ code: 'TRANSITION_IMPACT_CHANGED', status: 409 });
     expect(await activeId()).toBe(before);
 
-    const done = await programmes.executeTransition(businessId, ownerId, { targetProgramId: next, idempotencyKey: key, ownerAcknowledged: true, impactDigest: preview.impactDigest });
+    const done = await exec(programmes, businessId, ownerId, { targetProgramId: next, idempotencyKey: key, ownerAcknowledged: true, impactDigest: preview.impactDigest });
     expect(done).toMatchObject({ replayed: false });
     expect(await activeId()).toBe(next);
     expect((await admin.query(`select status from loyalty_programs where id=$1`, [before])).rows[0].status).toBe('inactive');
@@ -119,12 +127,12 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty transition runtime (syntheti
     expect(events[0]).toMatchObject({ event_type: 'switched_to', metadata: { transitionKey: key, impactDigest: preview.impactDigest, availableEntitlements: 1 } });
 
     // Replaying the same request changes nothing and writes no second event.
-    const replay = await programmes.executeTransition(businessId, ownerId, { targetProgramId: next, idempotencyKey: key, ownerAcknowledged: true, impactDigest: preview.impactDigest });
+    const replay = await exec(programmes, businessId, ownerId, { targetProgramId: next, idempotencyKey: key, ownerAcknowledged: true, impactDigest: preview.impactDigest });
     expect(replay).toMatchObject({ replayed: true });
     expect(await eventsWithKey(key)).toBe(1);
     // The key cannot be reused for a different transition.
     const other = await draftAndValidate('LP-01', stamps(6));
-    await expect(programmes.executeTransition(businessId, ownerId, { targetProgramId: other, idempotencyKey: key, ownerAcknowledged: true, impactDigest: (await programmes.previewTransition(businessId, ownerId, other)).impactDigest })).rejects.toMatchObject({ code: 'TRANSITION_KEY_REUSED' });
+    await expect(exec(programmes, businessId, ownerId, { targetProgramId: other, idempotencyKey: key, ownerAcknowledged: true, impactDigest: (await programmes.previewTransition(businessId, ownerId, other)).impactDigest })).rejects.toMatchObject({ code: 'TRANSITION_KEY_REUSED' });
 
     await redeemAccountEntitlement(buildDb(admin), { businessId, accountId: member.accountId, entitlementId: waiting[0]!.id, redeemedBy: ownerId });
   });
@@ -153,7 +161,7 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty transition runtime (syntheti
     const target = await draftAndValidate('LP-03', { pointsPerCurrencyUnit: '2', pointsPerCheckin: 0 });
     const stale = await programmes.previewTransition(businessId, ownerId, target);
     await buy('points-2', 12);
-    await expect(programmes.executeTransition(businessId, ownerId, { targetProgramId: target, idempotencyKey: `${run}-stale-001`, ownerAcknowledged: true, impactDigest: stale.impactDigest })).rejects.toMatchObject({ code: 'TRANSITION_IMPACT_CHANGED' });
+    await expect(exec(programmes, businessId, ownerId, { targetProgramId: target, idempotencyKey: `${run}-stale-001`, ownerAcknowledged: true, impactDigest: stale.impactDigest })).rejects.toMatchObject({ code: 'TRANSITION_IMPACT_CHANGED' });
     expect(await eventsWithKey(`${run}-stale-001`)).toBe(0);
     await transition(target, `${run}-stale-002`); // a fresh preview works
     expect(await activeId()).toBe(target);
@@ -177,7 +185,7 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty transition runtime (syntheti
     await admin.query(`update loyalty_rewards set status='inactive' where id=$1`, [rewardB]); // breaks the target's reference after validation
     const key = `${run}-fail-0001`;
     const req = { targetProgramId: target, idempotencyKey: key, ownerAcknowledged: true, impactDigest: preview.impactDigest };
-    const failure = await programmes.executeTransition(biz, ownerId, req).then(() => null, (e: { code?: string; status?: number }) => e);
+    const failure = await exec(programmes, biz, ownerId, req).then(() => null, (e: { code?: string; status?: number }) => e);
     expect(failure).not.toBeNull();
     expect(failure).not.toMatchObject({ code: 'TRANSITION_BLOCKED' }); // it got as far as the activation
     const active = async () => (await admin.query(`select id from loyalty_programs where business_id=$1 and status='active'`, [biz])).rows.map((r) => r.id);
@@ -186,7 +194,7 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty transition runtime (syntheti
     expect((await admin.query(`select status from loyalty_programs where id=$1`, [target])).rows[0].status).toBe('validated');
     // Repair and retry with the same key: it was never consumed, and it now succeeds.
     await admin.query(`update loyalty_rewards set status='active' where id=$1`, [rewardB]);
-    const retry = await programmes.executeTransition(biz, ownerId, { ...req, impactDigest: (await programmes.previewTransition(biz, ownerId, target)).impactDigest });
+    const retry = await exec(programmes, biz, ownerId, { ...req, impactDigest: (await programmes.previewTransition(biz, ownerId, target)).impactDigest });
     expect(retry.replayed).toBe(false);
     expect(await active()).toEqual([target]);
   });
@@ -196,8 +204,8 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty transition runtime (syntheti
     const tgt = await draftAndValidate('LP-02', { pointsPerPurchase: 7, minimumPurchaseAmount: '1.00' });
     const digest = (await programmes.previewTransition(businessId, ownerId, tgt)).impactDigest;
     const attempts = await Promise.allSettled([
-      programmes.executeTransition(businessId, ownerId, { targetProgramId: tgt, idempotencyKey: `${run}-race-0001`, ownerAcknowledged: true, impactDigest: digest }),
-      programmes2.executeTransition(businessId, ownerId, { targetProgramId: tgt, idempotencyKey: `${run}-race-0002`, ownerAcknowledged: true, impactDigest: digest }),
+      exec(programmes, businessId, ownerId, { targetProgramId: tgt, idempotencyKey: `${run}-race-0001`, ownerAcknowledged: true, impactDigest: digest }),
+      exec(programmes2, businessId, ownerId, { targetProgramId: tgt, idempotencyKey: `${run}-race-0002`, ownerAcknowledged: true, impactDigest: digest }),
     ]);
     expect(attempts.filter((a) => a.status === 'fulfilled')).toHaveLength(1);
     expect((await admin.query(`select count(*)::int as n from loyalty_programs where business_id=$1 and status='active'`, [businessId])).rows[0].n).toBe(1);

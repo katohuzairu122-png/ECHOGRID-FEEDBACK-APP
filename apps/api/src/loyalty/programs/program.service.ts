@@ -34,6 +34,7 @@ import {
 import { AppError } from '../../lib/errors';
 import { loadRewardsForValidation } from './progress.service';
 import { instantiateTemplate } from '../templates/programme-templates';
+import { StaffMfaService, TRANSITION_MFA_ACTION } from '../../staff-mfa/staff-mfa.service';
 import { LiabilityMismatchError, readLiabilityTotals, readTransitionImpact, reconcileLiabilities } from './transition-impact';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
@@ -205,8 +206,17 @@ export class LoyaltyProgramService {
    * Owner may do this. Balances, ledger rows, rewards, tiers and the previous programme's history are untouched; the previous programme's
    * progress is frozen, never converted. If anything fails the whole transaction rolls back and the previous programme stays active.
    */
-  async activate(businessId: string, actorUserId: string, programId: string, options: { starterCostAcceptance?: typeof STARTER_COST_ACCEPTANCE_VERSION } = {}): Promise<{ activated: ProgrammeView; previous: LoyaltyProgramRow | null }> {
-    return this.db.transaction((tx) => this.activateWithin(tx, businessId, actorUserId, programId, options, {}));
+  async activate(businessId: string, actorUserId: string, programId: string, options: { starterCostAcceptance?: typeof STARTER_COST_ACCEPTANCE_VERSION; transitionsEnabled?: boolean } = {}): Promise<{ activated: ProgrammeView; previous: LoyaltyProgramRow | null }> {
+    const { transitionsEnabled, ...rest } = options;
+    return this.db.transaction(async (tx) => {
+      if (transitionsEnabled) {
+        // D12-TRANSITION-FINAL-R02: once the transition runtime is open it is the ONLY way to replace the active programme (it carries the second factor); the plain activation may only start a programme when none is active.
+        await this.lockBusiness(tx, businessId);
+        const [current] = await tx.select({ id: loyaltyPrograms.id }).from(loyaltyPrograms).where(and(eq(loyaltyPrograms.businessId, businessId), eq(loyaltyPrograms.status, 'active'))).limit(1);
+        if (current && current.id !== programId) throw new AppError('Use the programme replacement flow to change the active programme.', 409, 'PROGRAM_TRANSITION_REQUIRED');
+      }
+      return this.activateWithin(tx, businessId, actorUserId, programId, rest, {});
+    });
   }
 
   /** The activation body, runnable inside a caller's transaction (the business lock is re-entrant within one transaction). `extraMetadata` is merged into the audit event. */
@@ -278,6 +288,19 @@ export class LoyaltyProgramService {
    * D12-MASTER-R02 (R03): Owner-only, read-only preview of replacing the active programme with `targetProgramId`: eligibility, what is preserved, and a digest that
    * binds the preview to the exact state shown. Nothing is changed and no conversion is ever proposed.
    */
+  /** Transition audit history: every executed transition (events carrying a transition key), newest first. Business-scoped; carries no secret and no member data. */
+  async transitionHistory(businessId: string, limit = 50): Promise<{ id: string; programmeId: string; at: string; actorUserId: string | null; version: number | null; impactDigest: string | null; outstandingPoints: number | null; availableEntitlements: number | null; unconfirmedRedemptions: number | null }[]> {
+    const rows = await this.db.select().from(loyaltyProgramEvents)
+      .where(and(eq(loyaltyProgramEvents.businessId, businessId), eq(loyaltyProgramEvents.eventType, 'switched_to'), sql`${loyaltyProgramEvents.metadata} ? 'transitionKey'`))
+      .orderBy(desc(loyaltyProgramEvents.createdAt)).limit(limit);
+    const num = (v: unknown) => (typeof v === 'number' ? v : null);
+    return rows.map((r) => ({
+      id: r.id, programmeId: r.programId, at: r.createdAt.toISOString(), actorUserId: r.actorUserId, version: r.version,
+      impactDigest: typeof r.metadata.impactDigest === 'string' ? r.metadata.impactDigest : null,
+      outstandingPoints: num(r.metadata.outstandingPoints), availableEntitlements: num(r.metadata.availableEntitlements), unconfirmedRedemptions: num(r.metadata.unconfirmedRedemptions),
+    }));
+  }
+
   /** Owner-only gate for the transition step-up, so a manager cannot even obtain a proof. Same policy as every transition operation. */
   async assertOwner(businessId: string, actorUserId: string): Promise<void> {
     await this.db.transaction(async (tx) => { await this.requireOwner(tx, actorUserId, businessId); });
@@ -305,7 +328,7 @@ export class LoyaltyProgramService {
    * with the previewed digest, the transition assessment, then the ordinary activation (which freezes the old programme's progress, never converts it) with the transition key in the audit
    * event. Any failure rolls the whole transaction back and the previous programme stays active. A cross-family switch with outstanding obligations is refused: no conversion policy is authorised.
    */
-  async executeTransition(businessId: string, actorUserId: string, input: { targetProgramId: string; idempotencyKey: string; ownerAcknowledged: boolean; impactDigest: string }): Promise<{ replayed: boolean; activated: ProgrammeView; previous: LoyaltyProgramRow | null; preview: TransitionPreview | null; reconciliation: { pointsBefore: number; pointsAfter: number; concurrentPointsDelta: number; entitlementRows: number } | null }> {
+  async executeTransition(businessId: string, actorUserId: string, input: { targetProgramId: string; idempotencyKey: string; ownerAcknowledged: boolean; impactDigest: string }, mfa: { service: StaffMfaService; proofId: string | undefined }): Promise<{ replayed: boolean; activated: ProgrammeView; previous: LoyaltyProgramRow | null; preview: TransitionPreview | null; reconciliation: { pointsBefore: number; pointsAfter: number; concurrentPointsDelta: number; entitlementRows: number } | null }> {
     if (!TRANSITION_KEY_PATTERN.test(input.idempotencyKey)) throw new AppError('The idempotency key is not valid.', 422, 'TRANSITION_KEY_INVALID');
     return this.db.transaction(async (tx) => {
       await this.lockBusiness(tx, businessId);
@@ -327,6 +350,8 @@ export class LoyaltyProgramService {
       if (preview.eligibility.length > 0) throw new AppError('This programme cannot take part in a transition.', 422, 'TRANSITION_NOT_ELIGIBLE', { reasons: preview.eligibility });
       if (preview.impactDigest !== input.impactDigest) throw new AppError('The programme or its balances changed since the preview. Review the new preview.', 409, 'TRANSITION_IMPACT_CHANGED');
       if (!preview.assessment.allowed) throw new AppError('This transition is blocked.', 422, 'TRANSITION_BLOCKED', { blockers: preview.assessment.blockers });
+      // Second factor: the proof is bound to this user, business, action and the exact previewed digest, and is spent inside THIS transaction (a rollback leaves it unspent).
+      await mfa.service.consumeProof(tx, mfa.proofId, actorUserId, businessId, TRANSITION_MFA_ACTION, preview.impactDigest);
       const liabilitiesBefore = await readLiabilityTotals(tx, businessId);
       const result = await this.activateWithin(tx, businessId, actorUserId, input.targetProgramId, {}, { transitionKey: input.idempotencyKey, impactDigest: preview.impactDigest, outstandingPoints: preview.impact.outstandingPoints, availableEntitlements: preview.impact.availableEntitlements, unconfirmedRedemptions: preview.impact.unconfirmedRedemptions });
       let reconciled;

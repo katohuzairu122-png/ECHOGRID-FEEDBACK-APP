@@ -2281,6 +2281,37 @@
           "NOT_ALLOWED": "You cannot create a programme.",
           "FAILED": "Something went wrong. Try again."
         }
+      },
+      "transition": {
+        "entry": "Review replacement",
+        "title": "Replace the active programme",
+        "step": "Step",
+        "current": "Active programme",
+        "proposed": "Replacement programme",
+        "none": "None",
+        "members": "Members holding points",
+        "points": "Points outstanding",
+        "rewards": "Earned rewards not yet redeemed",
+        "redemptions": "Redemptions awaiting confirmation",
+        "liability": "Nothing is converted or erased. Every balance and earned reward stays exactly as it is, and your business keeps funding all rewards already earned.",
+        "digest": "Impact digest",
+        "ack": "I understand this replaces the active programme and that my business keeps funding existing balances and rewards.",
+        "verifyHelp": "Enter your password and the 6-digit code from your authenticator app.",
+        "code": "Authenticator code",
+        "setupHelp": "Create a key, add it to an authenticator app, then enter the 6-digit code it shows.",
+        "setupStart": "Create key",
+        "setupActivate": "Activate",
+        "confirmBody": "The replacement takes effect immediately and is recorded in the audit history.",
+        "confirmCta": "Replace programme",
+        "done": "Programme replaced. Balances and rewards were preserved.",
+        "unavailable": "Programme replacement is not available yet.",
+        "errPassword": "The password is incorrect.",
+        "errCode": "The code is incorrect or was already used.",
+        "errLocked": "Too many incorrect codes. Try again later.",
+        "errChanged": "Balances changed since this review. Start again.",
+        "errFailed": "The replacement could not be completed. Nothing was changed.",
+        "historyTitle": "Replacement history",
+        "historyEmpty": "No replacements yet."
       }
     },
     "cardDesigner": {

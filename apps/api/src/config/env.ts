@@ -369,6 +369,8 @@ export interface Bindings {
   /** D12-MASTER-R02: each restricted loyalty family runtime has its OWN control. Exact "true" enables; default disabled; none is set in wrangler.toml. Need migration 0213. */
   /** D12-TRANSITION-RECONCILIATION-R01: gates the ONE canonical programme transition runtime (`/loyalty/programmes/:id/transition`). Exact "true" enables; default disabled. */
   LOYALTY_TRANSITIONS_ENABLED?: string | undefined;
+  /** D12-TRANSITION-FINAL-R02: secret (>= 16 chars) that seals staff TOTP secrets at rest. Absent => the staff second factor is unavailable and every MFA-protected action fails closed. Set as a Worker secret, never in wrangler.toml. */
+  MFA_ENCRYPTION_KEY?: string | undefined;
   REFERRAL_LOYALTY_ENABLED?: string | undefined;
   CASHBACK_LOYALTY_ENABLED?: string | undefined;
   SUBSCRIPTION_LOYALTY_ENABLED?: string | undefined;

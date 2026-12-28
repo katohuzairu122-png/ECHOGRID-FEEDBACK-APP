@@ -38,3 +38,17 @@ No schema change and no migration: the runtime sits on the existing transactiona
 - **Recovery.** Atomic rollback on failure; a completed transition is reversed only by a new, previewed, acknowledged transition back (no data was converted, so nothing needs restoring).
 - **Control.** `LOYALTY_TRANSITIONS_ENABLED` (exact "true"), not declared in `wrangler.toml`.
 - **Migration.** `loyalty_transition_runs` (0213) is unnecessary. 0213 stays untouched because it is applied to staging; migration 0214 drops the table and is not applied.
+
+## D12-TRANSITION-FINAL-R02 (true second factor, interface, HTTPS acceptance)
+
+**Authentication audit.** Staff accounts had no second factor (identity-merge documents the gap). Customers have SMS/e-mail one-time codes, which are not a staff factor. The only step-up was the closure re-entry proof (password only), which the Owner ruled insufficient. A TOTP factor was therefore built on the established stack (WebCrypto, Drizzle, the staff session, `adminReauthRateLimit`, the audit trail): `apps/api/src/staff-mfa/*`, schema `staff-mfa.ts`, migration `0215_staff_mfa.sql` (tables `staff_totp_factors`, `staff_mfa_action_proofs`; **file only, not applied anywhere**).
+
+**Design.** RFC 6238 (SHA-1, 30 s, 6 digits, window +-1; RFC test vectors pass). The secret is shown once at enrolment and stored only as AES-GCM ciphertext bound to the user id under `MFA_ENCRYPTION_KEY` (a Worker secret, >= 16 characters; absent => 503 `MFA_UNAVAILABLE`, nothing works). Enrolment needs the password; activation needs a valid code. A code can be used once (`last_used_step`), 5 failures lock the factor for 15 minutes (written outside the failing transaction). `POST /loyalty/programmes/:id/transition/mfa` takes password + code + the previewed digest and returns a proof id valid 2 minutes, bound to (user, business, action `loyalty.programme_transition`, digest). `POST .../transition` needs it as `X-Mfa-Proof`; it is consumed with one atomic UPDATE inside the transition's transaction (a rollback leaves it unspent; a concurrent duplicate is a replay). Not available in impersonation sessions.
+
+**Closing the bypass.** While `LOYALTY_TRANSITIONS_ENABLED` is open, `POST /loyalty/programmes/:id/activate` answers 409 `PROGRAM_TRANSITION_REQUIRED` if it would replace an active programme. With the control closed (the production default) behaviour is unchanged.
+
+**Interface (Phase B).** `apps/web/src/components/loyalty-programmes/transition-flow.tsx`, reached from "Other programmes" on `/dashboard/loyalty/programme` (only when the control is open and a programme is active): one window per decision (dialog on desktop, bottom sheet on phones): review (current and replacement programme, members, points, earned rewards, awaiting redemptions, liability statement, digest), acknowledgement, authenticator set-up (when not enrolled), password + code, final confirmation, completion; plus the transition audit history (`GET /loyalty/transitions`). Server actions only forward; the API decides.
+
+**Locale release.** 29 new keys under `loyalty.programmes.transition` (en, ar, es, fr shipped copy; 12 offline drafts, unreviewed, unactivated); counts 4396 keys / 52752 strings.
+
+**Still open (Owner).** Apply 0215 (staging, then production); provision the `MFA_ENCRYPTION_KEY` secret per environment; decide whether to enrol every Owner before enabling; deploy; enable `LOYALTY_TRANSITIONS_ENABLED` (prohibited until the Owner instructs). Recovery of a lost authenticator is not built (an operator procedure is needed before activation).

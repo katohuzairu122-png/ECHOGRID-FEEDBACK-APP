@@ -2281,6 +2281,37 @@
           "NOT_ALLOWED": "Program oluşturamazsınız.",
           "FAILED": "Bir sorun oluştu. Tekrar deneyin."
         }
+      },
+      "transition": {
+        "entry": "Değişimi incele",
+        "title": "Etkin programı değiştir",
+        "step": "Adım",
+        "current": "Etkin program",
+        "proposed": "Yeni program",
+        "none": "Yok",
+        "members": "Puanı olan üyeler",
+        "points": "Bekleyen puanlar",
+        "rewards": "Kazanılmış ancak kullanılmamış ödüller",
+        "redemptions": "Onay bekleyen kullanımlar",
+        "liability": "Hiçbir şey dönüştürülmez veya silinmez. Her bakiye ve kazanılmış ödül olduğu gibi kalır; işletmeniz kazanılmış tüm ödülleri finanse etmeyi sürdürür.",
+        "digest": "Etki özeti",
+        "ack": "Bunun etkin programı değiştirdiğini ve işletmemin mevcut bakiyeleri ve ödülleri finanse etmeyi sürdürdüğünü anlıyorum.",
+        "verifyHelp": "Parolanızı ve kimlik doğrulayıcı uygulamanızdaki 6 haneli kodu girin.",
+        "code": "Doğrulayıcı kodu",
+        "setupHelp": "Bir anahtar oluşturun, kimlik doğrulayıcı uygulamaya ekleyin, sonra gösterilen 6 haneli kodu girin.",
+        "setupStart": "Anahtar oluştur",
+        "setupActivate": "Etkinleştir",
+        "confirmBody": "Değişim hemen geçerli olur ve denetim geçmişine kaydedilir.",
+        "confirmCta": "Programı değiştir",
+        "done": "Program değiştirildi. Bakiyeler ve ödüller korundu.",
+        "unavailable": "Program değişimi henüz kullanılamıyor.",
+        "errPassword": "Parola yanlış.",
+        "errCode": "Kod yanlış veya daha önce kullanılmış.",
+        "errLocked": "Çok fazla yanlış kod. Daha sonra tekrar deneyin.",
+        "errChanged": "Bu incelemeden sonra bakiyeler değişti. Baştan başlayın.",
+        "errFailed": "Değişim tamamlanamadı. Hiçbir şey değişmedi.",
+        "historyTitle": "Değişim geçmişi",
+        "historyEmpty": "Henüz değişim yok."
       }
     },
     "cardDesigner": {

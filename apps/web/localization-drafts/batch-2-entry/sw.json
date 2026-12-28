@@ -2281,6 +2281,37 @@
           "NOT_ALLOWED": "Huwezi kuunda mpango.",
           "FAILED": "Kuna tatizo. Jaribu tena."
         }
+      },
+      "transition": {
+        "entry": "Kagua ubadilishaji",
+        "title": "Badilisha programu inayotumika",
+        "step": "Hatua",
+        "current": "Programu inayotumika",
+        "proposed": "Programu mbadala",
+        "none": "Hakuna",
+        "members": "Wanachama wenye pointi",
+        "points": "Pointi zilizobaki",
+        "rewards": "Zawadi zilizopatikana ambazo hazijatumika",
+        "redemptions": "Madai yanayosubiri uthibitisho",
+        "liability": "Hakuna kinachobadilishwa wala kufutwa. Kila salio na zawadi iliyopatikana hubaki kama ilivyo, na biashara yako inaendelea kufadhili zawadi zote zilizopatikana.",
+        "digest": "Muhtasari wa athari",
+        "ack": "Ninaelewa kuwa hii inabadilisha programu inayotumika na kwamba biashara yangu inaendelea kufadhili salio na zawadi zilizopo.",
+        "verifyHelp": "Weka nenosiri lako na msimbo wa tarakimu 6 kutoka kwenye programu yako ya uthibitishaji.",
+        "code": "Msimbo wa uthibitishaji",
+        "setupHelp": "Tengeneza ufunguo, uongeze kwenye programu ya uthibitishaji, kisha weka msimbo wa tarakimu 6 unaoonyeshwa.",
+        "setupStart": "Tengeneza ufunguo",
+        "setupActivate": "Washa",
+        "confirmBody": "Ubadilishaji unaanza mara moja na unarekodiwa katika historia ya ukaguzi.",
+        "confirmCta": "Badilisha programu",
+        "done": "Programu imebadilishwa. Salio na zawadi zimehifadhiwa.",
+        "unavailable": "Ubadilishaji wa programu bado haupatikani.",
+        "errPassword": "Nenosiri si sahihi.",
+        "errCode": "Msimbo si sahihi au umeshatumika.",
+        "errLocked": "Misimbo mingi isiyo sahihi. Jaribu tena baadaye.",
+        "errChanged": "Salio zimebadilika tangu ukaguzi huu. Anza upya.",
+        "errFailed": "Ubadilishaji haukukamilika. Hakuna kilichobadilishwa.",
+        "historyTitle": "Historia ya ubadilishaji",
+        "historyEmpty": "Hakuna ubadilishaji bado."
       }
     },
     "cardDesigner": {

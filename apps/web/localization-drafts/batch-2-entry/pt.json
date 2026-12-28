@@ -2281,6 +2281,37 @@
           "NOT_ALLOWED": "Você não pode criar um programa.",
           "FAILED": "Algo deu errado. Tente novamente."
         }
+      },
+      "transition": {
+        "entry": "Rever substituição",
+        "title": "Substituir o programa ativo",
+        "step": "Passo",
+        "current": "Programa ativo",
+        "proposed": "Programa substituto",
+        "none": "Nenhum",
+        "members": "Membros com pontos",
+        "points": "Pontos pendentes",
+        "rewards": "Recompensas ganhas ainda não resgatadas",
+        "redemptions": "Resgates a aguardar confirmação",
+        "liability": "Nada é convertido nem apagado. Cada saldo e recompensa ganha mantém-se exatamente igual, e o seu negócio continua a financiar todas as recompensas já ganhas.",
+        "digest": "Resumo de impacto",
+        "ack": "Compreendo que isto substitui o programa ativo e que o meu negócio continua a financiar os saldos e recompensas existentes.",
+        "verifyHelp": "Introduza a sua palavra-passe e o código de 6 dígitos da sua aplicação de autenticação.",
+        "code": "Código de autenticação",
+        "setupHelp": "Crie uma chave, adicione-a a uma aplicação de autenticação e introduza o código de 6 dígitos apresentado.",
+        "setupStart": "Criar chave",
+        "setupActivate": "Ativar",
+        "confirmBody": "A substituição produz efeito de imediato e fica registada no histórico de auditoria.",
+        "confirmCta": "Substituir programa",
+        "done": "Programa substituído. Os saldos e as recompensas foram preservados.",
+        "unavailable": "A substituição de programa ainda não está disponível.",
+        "errPassword": "A palavra-passe está incorreta.",
+        "errCode": "O código está incorreto ou já foi utilizado.",
+        "errLocked": "Demasiados códigos incorretos. Tente mais tarde.",
+        "errChanged": "Os saldos mudaram desde esta revisão. Recomece.",
+        "errFailed": "Não foi possível concluir a substituição. Nada foi alterado.",
+        "historyTitle": "Histórico de substituições",
+        "historyEmpty": "Ainda sem substituições."
       }
     },
     "cardDesigner": {

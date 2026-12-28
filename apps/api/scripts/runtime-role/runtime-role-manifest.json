@@ -2774,6 +2774,24 @@
         "updated_at"
       ],
       "reason": "TCSA-09E the customer's own opt-in discovery preferences (default off); deleted with the customer account by cascade"
+    },
+    "staff_totp_factors": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "D12-TRANSITION-FINAL-R02 (0215): sealed staff TOTP secret and replay/lockout counters; never deleted by the runtime"
+    },
+    "staff_mfa_action_proofs": {
+      "class": "RUNTIME",
+      "verbs": [
+        "INSERT",
+        "SELECT",
+        "UPDATE"
+      ],
+      "reason": "D12-TRANSITION-FINAL-R02 (0215): one-time, digest-bound second-factor proofs; consumed by UPDATE, never deleted by the runtime"
     }
   }
 }

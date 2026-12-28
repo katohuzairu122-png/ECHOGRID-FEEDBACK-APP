@@ -773,6 +773,8 @@ describe('no customer-directory or enumeration route exists', () => {
         // NGMP-06 (Owner-authorized consolidated directive): customers who identified at a kiosk in the last 15 minutes, for the Serve Customers workspace. A bounded, recency-limited
         // list (never a directory): `loyalty:serve`, flag-gated, branch-scoped by the signed session, name, tier, points and reward count only, no contact detail. Not a search.
         '/kiosk-checkins',
+        // D12-TRANSITION-FINAL-R02: the Owner interface's transition state (control open or closed, own second-factor status, transition audit history). rewards:manage plus business-wide; counts and ids only.
+        '/transitions',
         // LOYALTY-PROGRAMME-COMPLETION: the business's OWN programme configuration (no customer data). Reviewed: loyalty:view plus business-wide access.
         '/programmes',
         '/programmes/:id',

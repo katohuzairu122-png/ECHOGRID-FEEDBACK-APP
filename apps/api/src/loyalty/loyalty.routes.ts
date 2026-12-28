@@ -48,10 +48,10 @@ import { syncRewardNotifications } from './reward-notifications.service';
 import { LoyaltyActionResolver } from './loyalty-action-resolver';
 import { LoyaltyProgramService, resolveActiveProgramme } from './programs/program.service';
 import { StarterLoyaltyService } from './programs/starter-loyalty.service';
-import { isLoyaltyTransitionsEnabled, TRANSITION_REAUTH_TYPE } from './programs/transition-flag';
+import { isLoyaltyTransitionsEnabled } from './programs/transition-flag';
+import { StaffMfaService, TRANSITION_MFA_ACTION } from '../staff-mfa/staff-mfa.service';
 import { createDurableObjectPbkdf2Worker } from '../auth/pbkdf2-worker';
 import { ManagedCashierService } from '../cashier-accounts/managed-cashier.service';
-import { signAdminReauthProof, verifyAdminReauthProof } from '../cashier-accounts/credentials';
 import { adminReauthRateLimit } from '../middleware/rate-limit';
 import { createMiddleware } from 'hono/factory';
 import { isCardDesignsEnabled } from './card-design/card-design-flag';
@@ -918,7 +918,7 @@ loyaltyRoutes.post('/programmes/:id/activate', requirePermission('rewards:manage
   const id = programmeIdParam.parse(c.req.param('id'));
   await parseJsonBody(c.req.raw, confirmSchema);
   return withDb(c, async (db) => {
-    const result = await new LoyaltyProgramService(db).activate(c.get('businessId'), c.get('userId'), id);
+    const result = await new LoyaltyProgramService(db).activate(c.get('businessId'), c.get('userId'), id, { transitionsEnabled: isLoyaltyTransitionsEnabled(c.env) });
     c.set('auditMetadata', { action: 'loyalty.programme_activated', entityType: 'loyalty_program', entityId: id, details: { replaced: result.previous?.id ?? null } });
     return ok(c, result);
   });
@@ -932,31 +932,40 @@ const transitionExecuteSchema = z.strictObject({
 });
 
 /**
- * D12-TRANSITION-RECONCILIATION-R01: ONE transition runtime. Dark (generic 404) unless `LOYALTY_TRANSITIONS_ENABLED` is exactly "true". Execution additionally needs a fresh
- * step-up proof: the Owner re-enters their password (`POST /loyalty/transition-reauth`, rate limited) and the signed proof (5 minutes, bound to the user and business, its own
- * type, refused in an impersonation session) is sent as `X-Reauth-Proof`. This is the platform's existing re-authentication step-up; there is no second-factor (TOTP) facility
- * for staff accounts, so it is a fresh-password step-up, not a second factor.
+ * D12-TRANSITION-FINAL-R02: ONE transition runtime. Dark (generic 404) unless `LOYALTY_TRANSITIONS_ENABLED` is exactly "true". Execution needs a genuine second factor:
+ * the Owner confirms with their password AND a current authenticator (TOTP) code for the exact previewed digest (`POST .../transition/mfa`), which yields a one-time proof
+ * (2 minutes) bound to user, business, action and digest, sent as `X-Mfa-Proof` and spent inside the transition's own transaction. With no encryption key or no enrolled
+ * factor the action fails closed.
  */
 const transitionGate = createMiddleware<Env>(async (c, next) => {
   if (!isLoyaltyTransitionsEnabled(c.env)) throw new AppError('Not found.', 404, 'NOT_FOUND');
   await next();
 });
-const requireTransitionStepUp = createMiddleware<Env>(async (c, next) => {
-  const valid = !c.get('impersonatedBy')
-    && (await verifyAdminReauthProof(c.req.header('x-reauth-proof'), c.get('userId'), c.get('businessId'), c.env.JWT_ACCESS_SECRET, TRANSITION_REAUTH_TYPE));
-  if (!valid) throw new AppError('Re-enter your password to continue.', 403, 'REAUTH_REQUIRED');
-  await next();
+const mfaService = (c: Context<Env>, db: Database) => new StaffMfaService(db, c.env.MFA_ENCRYPTION_KEY);
+
+/** State for the interface: whether the control is open, the caller's second-factor status and the transition audit history. Closed control answers `{ enabled: false }` and nothing else. */
+loyaltyRoutes.get('/transitions', requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  c.header('Cache-Control', 'no-store');
+  if (!isLoyaltyTransitionsEnabled(c.env)) return ok(c, { enabled: false });
+  return withDb(c, async (db) => ok(c, {
+    enabled: true,
+    mfa: await mfaService(c, db).status(c.get('userId')),
+    history: await new LoyaltyProgramService(db).transitionHistory(c.get('businessId')),
+  }));
 });
 
-loyaltyRoutes.post('/transition-reauth', transitionGate, adminReauthRateLimit(), requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
-  if (c.get('impersonatedBy')) throw new AppError('Re-authentication is not available in an impersonation session.', 403, 'REAUTH_REQUIRED');
-  const body = await parseJsonBody(c.req.raw, z.strictObject({ password: z.string().min(1).max(256) }));
-  await withDb(c, (db) => new LoyaltyProgramService(db).assertOwner(c.get('businessId'), c.get('userId')));
-  const good = await withDb(c, (db) => new ManagedCashierService(db, createDurableObjectPbkdf2Worker(c.env.PASSWORD_HASHER)).verifyAdministratorPassword(c.get('userId'), body.password));
-  if (!good) throw new AppError('The password is incorrect.', 401, 'INVALID_CREDENTIALS');
-  const { proof, expiresAt } = await signAdminReauthProof(c.get('userId'), c.get('businessId'), c.env.JWT_ACCESS_SECRET, TRANSITION_REAUTH_TYPE);
-  c.header('Cache-Control', 'no-store');
-  return ok(c, { proof, expiresAt });
+loyaltyRoutes.post('/programmes/:id/transition/mfa', transitionGate, adminReauthRateLimit(), requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
+  if (c.get('impersonatedBy')) throw new AppError('Confirmation is not available in an impersonation session.', 403, 'MFA_REQUIRED');
+  programmeIdParam.parse(c.req.param('id'));
+  const body = await parseJsonBody(c.req.raw, z.strictObject({ impactDigest: z.string().regex(/^[a-f0-9]{64}$/), password: z.string().min(1).max(256), code: z.string().regex(/^\d{6}$/) }));
+  return withDb(c, async (db) => {
+    await new LoyaltyProgramService(db).assertOwner(c.get('businessId'), c.get('userId'));
+    const good = await new ManagedCashierService(db, createDurableObjectPbkdf2Worker(c.env.PASSWORD_HASHER)).verifyAdministratorPassword(c.get('userId'), body.password);
+    if (!good) throw new AppError('The password is incorrect.', 401, 'INVALID_CREDENTIALS');
+    const issued = await mfaService(c, db).issueProof(c.get('userId'), c.get('businessId'), TRANSITION_MFA_ACTION, body.impactDigest, body.code);
+    c.header('Cache-Control', 'no-store');
+    return ok(c, { proof: issued.proofId, expiresAt: issued.expiresAt });
+  });
 });
 
 loyaltyRoutes.post('/programmes/:id/transition/preview', transitionGate, requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
@@ -965,12 +974,13 @@ loyaltyRoutes.post('/programmes/:id/transition/preview', transitionGate, require
   return withDb(c, async (db) => ok(c, await new LoyaltyProgramService(db).previewTransition(c.get('businessId'), c.get('userId'), id)));
 });
 
-loyaltyRoutes.post('/programmes/:id/transition', transitionGate, requirePermission('rewards:manage'), requireBusinessWideAccess, requireTransitionStepUp, async (c) => {
+loyaltyRoutes.post('/programmes/:id/transition', transitionGate, requirePermission('rewards:manage'), requireBusinessWideAccess, async (c) => {
   const id = programmeIdParam.parse(c.req.param('id'));
   const body = await parseJsonBody(c.req.raw, transitionExecuteSchema);
+  if (c.get('impersonatedBy')) throw new AppError('Transitions are not available in an impersonation session.', 403, 'MFA_REQUIRED');
   return withDb(c, async (db) => {
-    const result = await new LoyaltyProgramService(db).executeTransition(c.get('businessId'), c.get('userId'), { targetProgramId: id, ...body });
-    c.set('auditMetadata', { action: 'loyalty.programme_transitioned', entityType: 'loyalty_program', entityId: id, details: { replayed: result.replayed, replaced: result.previous?.id ?? null, stepUp: 'password_reauth', liabilityReconciled: result.reconciliation ? true : null } });
+    const result = await new LoyaltyProgramService(db).executeTransition(c.get('businessId'), c.get('userId'), { targetProgramId: id, ...body }, { service: mfaService(c, db), proofId: c.req.header('x-mfa-proof') });
+    c.set('auditMetadata', { action: 'loyalty.programme_transitioned', entityType: 'loyalty_program', entityId: id, details: { replayed: result.replayed, replaced: result.previous?.id ?? null, secondFactor: 'totp', liabilityReconciled: result.reconciliation ? true : null } });
     return ok(c, result);
   });
 });

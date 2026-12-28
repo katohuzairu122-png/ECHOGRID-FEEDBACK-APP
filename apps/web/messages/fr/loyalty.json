@@ -1979,6 +1979,37 @@
         "NOT_ALLOWED": "Vous ne pouvez pas créer de programme.",
         "FAILED": "Une erreur s'est produite. Réessayez."
       }
+    },
+    "transition": {
+      "entry": "Examiner le remplacement",
+      "title": "Remplacer le programme actif",
+      "step": "Étape",
+      "current": "Programme actif",
+      "proposed": "Programme de remplacement",
+      "none": "Aucun",
+      "members": "Membres détenant des points",
+      "points": "Points en circulation",
+      "rewards": "Récompenses gagnées non utilisées",
+      "redemptions": "Utilisations en attente de confirmation",
+      "liability": "Rien n'est converti ni effacé. Chaque solde et chaque récompense gagnée restent exactement tels quels, et votre entreprise continue de financer toutes les récompenses déjà gagnées.",
+      "digest": "Empreinte d'impact",
+      "ack": "Je comprends que cela remplace le programme actif et que mon entreprise continue de financer les soldes et récompenses existants.",
+      "verifyHelp": "Saisissez votre mot de passe et le code à 6 chiffres de votre application d'authentification.",
+      "code": "Code d'authentification",
+      "setupHelp": "Créez une clé, ajoutez-la à une application d'authentification, puis saisissez le code à 6 chiffres affiché.",
+      "setupStart": "Créer une clé",
+      "setupActivate": "Activer",
+      "confirmBody": "Le remplacement prend effet immédiatement et est consigné dans l'historique d'audit.",
+      "confirmCta": "Remplacer le programme",
+      "done": "Programme remplacé. Les soldes et les récompenses ont été conservés.",
+      "unavailable": "Le remplacement de programme n'est pas encore disponible.",
+      "errPassword": "Le mot de passe est incorrect.",
+      "errCode": "Le code est incorrect ou a déjà été utilisé.",
+      "errLocked": "Trop de codes incorrects. Réessayez plus tard.",
+      "errChanged": "Les soldes ont changé depuis cet examen. Recommencez.",
+      "errFailed": "Le remplacement n'a pas pu être effectué. Rien n'a été modifié.",
+      "historyTitle": "Historique des remplacements",
+      "historyEmpty": "Aucun remplacement pour le moment."
     }
   },
   "purchases": {

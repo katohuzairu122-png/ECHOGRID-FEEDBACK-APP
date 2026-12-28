@@ -2281,6 +2281,37 @@
           "NOT_ALLOWED": "Hindi ka maaaring gumawa ng programa.",
           "FAILED": "Nagkaroon ng problema. Subukan ulit."
         }
+      },
+      "transition": {
+        "entry": "Suriin ang pagpapalit",
+        "title": "Palitan ang aktibong programa",
+        "step": "Hakbang",
+        "current": "Aktibong programa",
+        "proposed": "Papalit na programa",
+        "none": "Wala",
+        "members": "Mga miyembrong may points",
+        "points": "Natitirang points",
+        "rewards": "Mga nakamit na reward na hindi pa nagagamit",
+        "redemptions": "Mga redemption na naghihintay ng kumpirmasyon",
+        "liability": "Walang kino-convert o binubura. Nananatili ang bawat balanse at nakamit na reward, at patuloy na pinopondohan ng iyong negosyo ang lahat ng nakamit na reward.",
+        "digest": "Buod ng epekto",
+        "ack": "Nauunawaan kong papalitan nito ang aktibong programa at patuloy na pinopondohan ng aking negosyo ang kasalukuyang balanse at mga reward.",
+        "verifyHelp": "Ilagay ang iyong password at ang 6-digit na code mula sa iyong authenticator app.",
+        "code": "Code ng authenticator",
+        "setupHelp": "Gumawa ng key, idagdag ito sa authenticator app, saka ilagay ang 6-digit na code na ipapakita nito.",
+        "setupStart": "Gumawa ng key",
+        "setupActivate": "I-activate",
+        "confirmBody": "Agad na may bisa ang pagpapalit at nakatala ito sa audit history.",
+        "confirmCta": "Palitan ang programa",
+        "done": "Napalitan ang programa. Napanatili ang mga balanse at reward.",
+        "unavailable": "Hindi pa available ang pagpapalit ng programa.",
+        "errPassword": "Mali ang password.",
+        "errCode": "Mali ang code o nagamit na ito.",
+        "errLocked": "Masyadong maraming maling code. Subukan ulit mamaya.",
+        "errChanged": "Nagbago ang mga balanse mula sa pagsusuring ito. Magsimula ulit.",
+        "errFailed": "Hindi makumpleto ang pagpapalit. Walang binago.",
+        "historyTitle": "Kasaysayan ng pagpapalit",
+        "historyEmpty": "Wala pang pagpapalit."
       }
     },
     "cardDesigner": {
