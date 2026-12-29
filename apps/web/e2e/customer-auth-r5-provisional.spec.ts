@@ -508,7 +508,8 @@ test('F/G — QR destination survives sign-in and an external destination is san
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(currentPassword);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page).toHaveURL(/\/loyalty\/dashboard\/qr(?:\?|$)/);
+  // CX-LOYALTY-UNIFIED-01: the legacy QR destination now redirects to the unified My Loyalty page.
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
 
   await page.goto('/loyalty/login/email?next=https%3A%2F%2Fevil.example%2Fsteal');
   await expect(page.locator('input[name="next"]')).toHaveValue('/loyalty/dashboard/loyalties');

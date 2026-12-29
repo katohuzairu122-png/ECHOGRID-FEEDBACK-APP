@@ -28,7 +28,7 @@ const ROUTES = [
   'messages',
   'notifications',
   'profile',
-  'qr',
+  // CX-LOYALTY-UNIFIED-01: /qr is a redirect to loyalties (asserted below); loyalties is the unified My Loyalty page.
   'loyalties',
   'surveys',
   'settlements',
@@ -66,6 +66,8 @@ test('customer workspace: all routes, ten widths, light/dark, RTL, 200% text', a
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
   await pauseCustomerGuide(page);
+  await page.goto('/loyalty/dashboard/qr');
+  await expect(page).toHaveURL(/\/loyalty\/dashboard\/loyalties(?:\?|$)/);
 
   const failures: string[] = [];
   const hydration: string[] = [];
