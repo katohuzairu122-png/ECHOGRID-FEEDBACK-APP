@@ -27,3 +27,13 @@ One new string (`customer.qrPage.requirements`) in 16 locale catalogues; the gov
 
 ## Evidence
 Screenshots: `cx-loyalty-unified-screenshots/` (before: My customer QR, My loyalties; after: mobile EN/AR, desktop, Firefox, WebKit).
+
+## R03 — Owner visual acceptance refinements (same page, no redesign)
+- "Continue getting started" only while the customer has no membership (`CustomerActivation complete`, `ActivationDialog showResume`); the guide still opens from Help or `?guide=activation`.
+- QR display requirements moved into a contextual "?" help button on the QR card (validity, renewal, staff-assisted token, "a scan alone awards nothing").
+- Consent prompt unchanged: the opt-in prompt already appears only while the customer has never answered and has no category enabled.
+- Wallet cards: the business header shows the business only; the card face carries the real programme name (never "Your rewards programme"); no "Start collecting stamps" pill; progress shown once (on the face), the duplicate progress bar removed; the points balance shows only for points-led programmes or a non-zero balance; the coupon count only when above zero; locked offers that merely repeat a non-points programme reward are hidden; the shared-balance note appears only with more than one points offer; the empty "no offers" paragraph is removed when a card is shown.
+- Recent activity: no auto-refresh paragraph, one sentence (the empty state), outline refresh button.
+- Business card "Show QR" now reads "Show my QR" (it opens the customer identity QR, not a business QR); settlements and account stay in the existing More panel; "Join a business" starts collapsed (the onboarding window already holds the scanner for new customers).
+- Backend, balances and reward calculations untouched. The 12 draft locales keep earlier translations for `cardQr.show` (follow-up).
+- Screenshots: r02-* (before R03) and r03-* (after), Chromium, Firefox, WebKit, English, Arabic RTL, mobile and desktop, plus a customer with no membership (r03-none) and the opened help panel.

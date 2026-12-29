@@ -1407,7 +1407,7 @@
         "verifyPhoneLink": "Verify my phone"
       },
       "cardQr": {
-        "show": "Show QR",
+        "show": "Show my QR",
         "title": "Your customer QR",
         "description": "Show this code to the cashier so the business can find your account.",
         "note": "This QR only identifies you. A scan alone is not proof of purchase and never issues points, stamps or rewards; the business must record the activity.",

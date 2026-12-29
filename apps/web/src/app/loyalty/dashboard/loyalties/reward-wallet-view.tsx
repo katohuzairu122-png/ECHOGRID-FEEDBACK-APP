@@ -45,31 +45,6 @@ export function walletMatches(entry: RewardWalletBusiness, tab: Tab) {
   }
 }
 
-type ProgressRow = { current: string; target: string; remaining: string; fraction: number };
-function remaining(current: string, target: string, currency: string | null): string {
-  if (currency === null) return String(Math.max(0, Number(target) - Number(current)));
-  // Spending thresholds are exact decimal values in the programme's own currency.
-  const delta = parseMoney(target, currency) - parseMoney(current, currency);
-  return formatMoney(delta > 0n ? delta : 0n, currency);
-}
-
-function progressRows(v: ProgrammeCardView, currency: string): ProgressRow[] {
-  const row = (current: string | number, target: string | number, fraction: number, spend = false): ProgressRow => ({
-    current: String(current), target: String(target), fraction,
-    remaining: remaining(String(current), String(target), spend ? currency : null),
-  });
-  switch (v.kind) {
-    case 'stamps': return [row(v.stamps, v.threshold, v.fraction)];
-    case 'streak': return [row(v.streak, v.required, v.fraction)];
-    case 'milestones': {
-      const next = v.ladder.find((m) => !m.achieved) ?? v.ladder.at(-1);
-      return next ? [row(v.current, next.threshold, v.fraction, v.metric === 'spend')] : [];
-    }
-    case 'missions': return v.missions.map((m) => row(m.current, m.target, m.fraction, m.objective === 'spend'));
-    default: return [];
-  }
-}
-
 function Places({ places }: { places: RewardWalletPlaces }) {
   const t = useTranslations('loyalty.customer.rewardWallet');
   if (places.scope === 'unavailable') return <p className="text-sm text-neutral-600">{t('locationUnavailable')}</p>;
@@ -161,8 +136,9 @@ function BusinessWalletCard({ entry, tab }: { entry: RewardWalletBusiness; tab: 
   const logo = publicMediaUrl(entry.logoAssetId);
   const type = entry.programme?.programme?.type;
   const v = entry.programme?.programme?.view;
-  const offers = tab === 'ready' ? entry.offers.filter((r) => r.state === 'ready')
-    : tab === 'progress' ? entry.offers.filter((r) => r.state === 'locked' && r.pointsCost !== null) : tab === 'all' ? entry.offers : [];
+  const offerVisibleIn = (offer: RewardWalletOffer) => !(v && v.kind !== 'points' && offer.state === 'locked' && offer.pointsCost === null);
+  const offers = (tab === 'ready' ? entry.offers.filter((r) => r.state === 'ready')
+    : tab === 'progress' ? entry.offers.filter((r) => r.state === 'locked' && r.pointsCost !== null) : tab === 'all' ? entry.offers : []).filter(offerVisibleIn);
   const records = tab === 'ready' ? entry.records.filter((r) => r.canVisit)
     : tab === 'coupons' ? entry.records.filter((r) => r.source !== 'points')
     : tab === 'history' ? entry.records.filter(history) : tab === 'all' ? entry.records : [];
@@ -171,6 +147,10 @@ function BusinessWalletCard({ entry, tab }: { entry: RewardWalletBusiness; tab: 
   const count = entry.records.filter((r) => r.source !== 'points' && r.canVisit).length;
   const detailHref = `/loyalty/dashboard/${encodeURIComponent(entry.businessId)}`;
   const showProgress = (tab === 'all' || tab === 'progress') && entry.businessAvailable;
+  // CX-LOYALTY-UNIFIED-R03: the card face names the programme; the header then shows the business only, and progress is shown once (on the face).
+  const programmeName = entry.programme?.design?.programmeName ?? (type ? t(`programmeTypes.${type}`) : t('businessRewards'));
+  const faceShown = showProgress && Boolean(entry.programme) && Boolean(v);
+  const pointsLed = !v || v.kind === 'points' || entry.points > 0;
   return (
     <Card>
       <CardHeader>
@@ -180,17 +160,18 @@ function BusinessWalletCard({ entry, tab }: { entry: RewardWalletBusiness; tab: 
           </span>
           <div className="min-w-0">
             <CardTitle className="break-words"><bdi>{name}</bdi></CardTitle>
-            <p className="text-sm text-neutral-600"><bdi>{entry.programme?.design?.programmeName ?? (type ? t(`programmeTypes.${type}`) : t('businessRewards'))}</bdi></p>
-            {entry.programme?.design?.programmeName && type ? <p className="text-xs text-neutral-600">{t(`programmeTypes.${type}`)}</p> : null}
+            {faceShown ? null : <p className="text-sm text-neutral-600"><bdi>{programmeName}</bdi></p>}
           </div>
           {!entry.canRedeem ? <Badge variant="accent">{t(entry.businessAvailable ? 'membershipUnavailable' : 'businessUnavailable')}</Badge> : null}
         </div>
       </CardHeader>
       <CardContent className="min-w-0 space-y-4">
-        <div className="flex flex-wrap justify-between gap-2 text-sm">
-          <p>{t('pointsBalance', { count: entry.points })}</p>
-          <p>{t(entry.moreHistory ? 'couponCountShown' : 'couponCount', { count })}</p>
-        </div>
+        {pointsLed || count > 0 ? (
+          <div className="flex flex-wrap justify-between gap-2 text-sm">
+            {pointsLed ? <p>{t('pointsBalance', { count: entry.points })}</p> : null}
+            {count > 0 ? <p>{t(entry.moreHistory ? 'couponCountShown' : 'couponCount', { count })}</p> : null}
+          </div>
+        ) : null}
         {entry.redemptionAvailability ? <RedemptionScheduleNotice availability={entry.redemptionAvailability} /> : null}
         {showProgress && entry.programme ? (
           <>
@@ -201,10 +182,7 @@ function BusinessWalletCard({ entry, tab }: { entry: RewardWalletBusiness; tab: 
                   .map((r) => ({ ...r, status: 'active' }))}
                 rewardWaiting={false} redeemedBefore={false} walletAvailability={entry.offers.some((r) => r.state === 'ready')}
               />
-            ) : v ? <CustomerProgrammeCard card={entry.programme} businessId={entry.businessId} wallet hideQr={!entry.canRedeem} /> : null}
-            {v ? progressRows(v, entry.programme.currency).map((row, i) => (
-              <Progress key={i} value={row.fraction * 100} label={t('progressCount', { current: row.current, target: row.target, remaining: row.remaining })} />
-            )) : null}
+            ) : v ? <CustomerProgrammeCard card={entry.programme} businessId={entry.businessId} wallet hideQr={!entry.canRedeem} programmeName={programmeName} /> : null}
           </>
         ) : null}
         {showProgress && nextPoints ? <p className="break-words text-sm">{t('nextReward', { reward: nextPoints.name })}</p> : null}
@@ -240,7 +218,7 @@ function BusinessWalletCard({ entry, tab }: { entry: RewardWalletBusiness; tab: 
         {offers.length ? (
           <section className="space-y-2">
             <h3 className="font-semibold">{t('offers')}</h3>
-            <p className="text-xs text-neutral-600">{t('sharedBalance')}</p>
+            {offers.filter((o) => o.pointsCost !== null).length > 1 ? <p className="text-xs text-neutral-600">{t('sharedBalance')}</p> : null}
             <ul className="grid gap-2 md:grid-cols-2">{offers.map((offer) => <WalletOffer key={offer.id} offer={offer} businessId={entry.businessId} points={entry.points} />)}</ul>
           </section>
         ) : null}
@@ -250,7 +228,7 @@ function BusinessWalletCard({ entry, tab }: { entry: RewardWalletBusiness; tab: 
             <ul className="grid gap-2 md:grid-cols-2">{records.map((record, i) => <WalletRecord key={i} record={record} />)}</ul>
           </section>
         ) : null}
-        {tab === 'all' && !offers.length && !records.length ? <p className="text-sm text-neutral-600">{t('noRewards')}</p> : null}
+        {tab === 'all' && !faceShown && !offers.length && !records.length ? <p className="text-sm text-neutral-600">{t('noRewards')}</p> : null}
         {entry.moreHistory && (tab === 'history' || tab === 'all' || tab === 'coupons') ? <p className="text-xs text-neutral-600">{t('recentOnly')}</p> : null}
         {entry.businessAvailable ? <Link href={detailHref} prefetch={false} className="block text-sm font-medium text-brand-700 underline">{t('businessDetails')}</Link> : null}
       </CardContent>

@@ -1,6 +1,6 @@
 'use client';
 import QRCode from 'react-qr-code';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui';
 import {
@@ -25,6 +25,8 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel, captio
   const inFlight = useRef(false);
   const enlarged = useRef<HTMLDialogElement>(null);
   const [big, setBig] = useState(false);
+  const [help, setHelp] = useState(false);
+  const helpId = useId();
   const common = useTranslations('common.workspace');
 
   const run = useCallback(
@@ -74,6 +76,28 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel, captio
   }, [qr.expiresAt, run]);
 
   const expired = isQrExpired(qr.expiresAt, now);
+  const requirementsBody = (
+    <>
+              <p className="flex flex-wrap gap-x-1">
+                <span>{t('validUntil')}</span>
+                <time dateTime={qr.expiresAt}>
+                  {/* SSR and browser ICU coverage can differ (for example Luganda). Reuse the server's initial label; only a later client rotation
+                      needs to format a new expiry on the device. */}
+                  {qr.expiresAt === expiresAt && initialExpiryLabel !== undefined
+                    ? initialExpiryLabel
+                    : format.dateTime(new Date(qr.expiresAt), { dateStyle: 'medium', timeStyle: 'short' })}
+                </time>
+                <span>({t('autoRenew')})</span>
+              </p>
+              {note ? <p>{note}</p> : null}
+              <details>
+                <summary className="cursor-pointer">{t('manualEntry')}</summary>
+                <p className="mt-1 break-all text-xs" dir="ltr">
+                  {qr.token}
+                </p>
+              </details>
+            </>
+  );
   return (
     <div className="w-full space-y-4" aria-busy={busy}>
       {expired ? (
@@ -94,11 +118,12 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel, captio
                 <h2 className="text-base font-semibold">{t('title')}</h2>
                 {caption ? <p className="text-sm opacity-80">{caption}</p> : null}
               </div>
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 shrink-0 text-emerald-400" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5 7.5-9.5V6L12 3Z" /><path d="m8.8 12 2.4 2.4 4.2-4.6" />
-              </svg>
+              {/* CX-LOYALTY-UNIFIED-R03: the display requirements are contextual help, opened from the card header. */}
+              <button type="button" onClick={() => setHelp((v) => !v)} aria-expanded={help} aria-controls={helpId} aria-label={t('requirements')} data-testid="qr-help"
+                className="grid size-9 shrink-0 place-items-center rounded-full border border-current/30 text-sm font-semibold">?</button>
             </div>
           ) : null}
+          {heading && help ? <div id={helpId} role="note" className="space-y-2 rounded-lg border border-current/20 p-3 text-sm" data-testid="qr-requirements">{requirementsBody}</div> : null}
           <div data-keep-light="" className="mx-auto w-fit max-w-full rounded-2xl bg-white p-3 sm:p-4">
             <QRCode value={qr.token} size={220} title={t('qrTitle')} />
           </div>
@@ -120,30 +145,12 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel, captio
               </>
             ) : null}
           </dialog>
-          {/* CX-LOYALTY-UNIFIED-02: validity, renewal, the staff-assisted code and the privacy note are required information, kept in ONE expandable panel. */}
-          <details className="rounded-full border border-current/30 px-4 py-3 open:rounded-2xl" data-testid="qr-requirements">
-            <summary className="cursor-pointer text-center font-medium">{t('requirements')}</summary>
-            <div className="mt-3 space-y-3 text-sm">
-              <p className="flex flex-wrap gap-x-1">
-                <span>{t('validUntil')}</span>
-                <time dateTime={qr.expiresAt}>
-                  {/* SSR and browser ICU coverage can differ (for example Luganda). Reuse the server's initial label; only a later client rotation
-                      needs to format a new expiry on the device. */}
-                  {qr.expiresAt === expiresAt && initialExpiryLabel !== undefined
-                    ? initialExpiryLabel
-                    : format.dateTime(new Date(qr.expiresAt), { dateStyle: 'medium', timeStyle: 'short' })}
-                </time>
-                <span>({t('autoRenew')})</span>
-              </p>
-              {note ? <p>{note}</p> : null}
-              <details>
-                <summary className="cursor-pointer">{t('manualEntry')}</summary>
-                <p className="mt-1 break-all text-xs" dir="ltr">
-                  {qr.token}
-                </p>
-              </details>
-            </div>
-          </details>
+          {heading ? null : (
+            <details className="rounded-full border border-current/30 px-4 py-3 open:rounded-2xl" data-testid="qr-requirements">
+              <summary className="cursor-pointer text-center font-medium">{t('requirements')}</summary>
+              <div className="mt-3 space-y-3 text-sm">{requirementsBody}</div>
+            </details>
+          )}
         </>
       )}
       {error ? <p role="alert">{error}</p> : null}

@@ -19,8 +19,8 @@ describe('RecentActivityPanel', () => {
     mocks.read.mockResolvedValue(empty);
     render(<RecentActivityPanel />);
     await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(1));
-    expect(await screen.findByText('No recorded activity yet.')).toBeInTheDocument();
-    expect(screen.getByText(/automatically for two minutes/i)).toBeInTheDocument();
+    expect(await screen.findByText(/recorded points, stamps and redemptions appear here/i)).toBeInTheDocument();
+    expect(screen.queryByText(/automatically for two minutes/i)).not.toBeInTheDocument(); // no repeated explanation
   });
 
   it('announces an authorized purchase and benefits returned by the activity service', async () => {

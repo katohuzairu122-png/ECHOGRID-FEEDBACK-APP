@@ -1480,7 +1480,7 @@
       "saveCodesTitle": "Enregistrez vos codes"
     },
     "cardQr": {
-      "show": "Afficher le QR",
+      "show": "Afficher mon QR",
       "title": "Votre QR client",
       "description": "Montrez ce code au caissier pour que l'établissement retrouve votre compte.",
       "note": "Ce QR sert uniquement à vous identifier. Un scan seul ne prouve pas un achat et n'attribue jamais de points, de tampons ni de récompenses ; l'établissement doit enregistrer l'activité.",

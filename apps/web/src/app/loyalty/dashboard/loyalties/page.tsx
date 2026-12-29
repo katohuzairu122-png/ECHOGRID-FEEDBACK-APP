@@ -59,7 +59,7 @@ export default async function CustomerLoyaltiesPage({
     return (
       <div className="flex min-w-0 flex-col gap-6">
         {scope && offset === 0 && <ActivationStatus scope={scope} complete={member} />}
-        {scope && offset === 0 && <CustomerActivation scope={scope} automatic={!member} joinToken={joinToken} />}
+        {scope && offset === 0 && <CustomerActivation scope={scope} automatic={!member} joinToken={joinToken} complete={member} />}
         {/* The visible page title is the workspace header; this is the one page heading for assistive technology. */}
         <h1 className="sr-only">{brand('brand')}</h1>
         <section aria-label={t('title')} className="rounded-2xl border border-current/20 bg-current/5 p-4" data-testid="my-qr">
@@ -78,7 +78,7 @@ export default async function CustomerLoyaltiesPage({
         <Suspense fallback={<QrHomeCounters counts={null} />}>
           <QrHomeCountersStream />
         </Suspense>
-        <JoinBusinessPanel openByDefault={!member} />
+        <JoinBusinessPanel openByDefault={false} />
         <NotificationOptInPrompt />
         <div data-guide="loyalty-wallet"><RewardWalletView wallet={wallet} tab={tab} offset={offset} /></div>
         <DeferredRecentActivity />

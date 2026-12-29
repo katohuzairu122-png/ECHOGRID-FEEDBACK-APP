@@ -15,10 +15,12 @@ export interface ActivationStepLabel { id: string; label: string; done: boolean 
  * It opens by itself only when `automatic` (new or partially configured account) and the person has not paused it, and reopens from the
  * resume button, from Help & Tutorials or with `?guide=activation`.
  */
-export function ActivationDialog({ scope, step, total, title, intro, steps, children, automatic = true, testId = 'ugs-activation-dialog', pauseLabel, forceOpen = false }: {
+export function ActivationDialog({ scope, step, total, title, intro, steps, children, automatic = true, testId = 'ugs-activation-dialog', pauseLabel, forceOpen = false, showResume = true }: {
   scope: string; step: number; total: number; title: string; intro?: string | undefined; steps?: ActivationStepLabel[] | undefined; children: ReactNode; automatic?: boolean; testId?: string; pauseLabel?: string;
   /** Opens on arrival, for example from a business's join link, whatever the paused state. */
   forceOpen?: boolean;
+  /** False once there is nothing left to continue: the "Continue getting started" button is then hidden (the guide still opens from Help or ?guide=activation). */
+  showResume?: boolean;
 }) {
   const t = useTranslations('loyalty.guidance');
   const guidance = useGuidance();
@@ -52,7 +54,7 @@ export function ActivationDialog({ scope, step, total, title, intro, steps, chil
 
   return (
     <>
-      <Button type="button" variant="outline" data-guide="guidance-resume" onClick={() => change(true)}>{t('resume')}</Button>
+      {showResume ? <Button type="button" variant="outline" data-guide="guidance-resume" onClick={() => change(true)}>{t('resume')}</Button> : null}
       <Dialog open={open} onOpenChange={change}>
         <DialogContent data-testid={testId} className="max-w-[min(36rem,calc(100vw-1.5rem))] space-y-4 p-4 sm:p-6">
           <DialogTitle>{title}</DialogTitle>

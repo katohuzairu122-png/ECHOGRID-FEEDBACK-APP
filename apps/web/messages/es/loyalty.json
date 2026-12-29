@@ -1480,7 +1480,7 @@
       "saveCodesTitle": "Guarda tus códigos"
     },
     "cardQr": {
-      "show": "Mostrar QR",
+      "show": "Mostrar mi QR",
       "title": "Tu QR de cliente",
       "description": "Muestra este código al cajero para que el negocio encuentre tu cuenta.",
       "note": "Este QR solo te identifica. Un escaneo por sí solo no prueba una compra ni otorga puntos, sellos o recompensas; el negocio debe registrar la actividad.",
