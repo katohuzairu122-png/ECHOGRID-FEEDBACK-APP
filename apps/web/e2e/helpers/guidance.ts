@@ -24,7 +24,11 @@ export async function openLoyalty(page: Page) {
  * pauses the guide there and returns to the dashboard.
  */
 export async function pauseActivationGuideFromHome(page: Page) {
-  await openLoyalty(page);
+  // The guide's state is read from the API, which is optional on the page: under the real rate limit it can be absent for one render, so the visit is repeated.
+  await expect(async () => {
+    await openLoyalty(page);
+    await expect(page.getByTestId('ugs-activation-dialog')).toBeVisible({ timeout: 10_000 });
+  }).toPass({ timeout: 120_000, intervals: [1_000, 10_000, 20_000] });
   await pauseActivationGuide(page);
   await page.goto('/dashboard/overview');
   await expect(page).toHaveURL('/dashboard/overview');
