@@ -1,5 +1,9 @@
 # Tentaship follow-up schedule and design register
 
+## TENTASHIP-CX-LOYALTY-UNIFIED-01/02 — one My Loyalty page and wording reduction
+
+Owner directive 2026-12-29 (CX-LOYALTY-UNIFIED-01, correction -02: the first illustration is the approved design): merge "My customer QR" and "My loyalties" into one My Loyalty page, one bottom-bar item, legacy /qr redirects with the query string, customer identity QR first, then counters, Join a business, cards and rewards, recent activity and a More panel; audit and shorten customer wording while keeping privacy, consent and redemption information. Status: implemented, tested (web unit tests, type check, lint, local browser acceptance in Chromium, Firefox and WebKit, English and Arabic RTL, mobile and desktop). Not CI verified, merged, deployed, activated or accepted. Details: `CX_LOYALTY_UNIFIED_01.md`.
+
 ## TENTASHIP-D12-MASTER-R02 — executable programme transition runtime
 
 Owner directive 2026-12-27 (D12-MASTER-R02-FINAL, consolidated recovery and completion). Recovered: main `6516922`, PRs #1074-#1076 merged, CI green, no unmerged D12 work, migrations 0209-0212 reconciled against a fresh PostgreSQL 16. Implemented and tested locally (PostgreSQL 16, 7 integration tests plus unit tests, mutation-checked): the Owner-only transition preview and execute runtime on the existing activation, with impact digest, idempotency key, audit event metadata and whole-transaction rollback; cross-family switches with obligations stay refused. No migration, no deployment, no activation. Not done: web preview screen, Referral, Cashback, Subscription and Coalition runtimes, business-level appearance migration. See `D12_MASTER_R02_TRANSITION_RUNTIME.md`.

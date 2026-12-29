@@ -783,7 +783,7 @@
         "membershipUnavailable": "Zawadi haziwezi kupokelewa kwa uanachama huu"
       },
       "qrPage": {
-        "title": "QR yangu ya mteja",
+        "title": "QR yangu ya Tentaship",
         "loading": "Inapakia QR yako ya mteja…",
         "instructions": "Mwonyeshe mhudumu wa malipo msimbo wako wa QR ili upate manufaa ya uaminifu.",
         "scanningNote": "QR hii inatambulisha akaunti yako ya mteja. Kuichanganua pekee hakutoi pointi wala zawadi; biashara lazima irekodi shughuli inayostahiki.",
@@ -807,7 +807,8 @@
         "memberships": "Uanachama",
         "rewards": "Zawadi",
         "coupons": "Kuponi",
-        "countUnavailable": "Haipatikani"
+        "countUnavailable": "Haipatikani",
+        "requirements": "Mahitaji ya kuonyesha QR"
       },
       "qrActivity": {
         "title": "Shughuli za hivi karibuni za uaminifu",

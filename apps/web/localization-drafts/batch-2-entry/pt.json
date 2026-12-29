@@ -783,7 +783,7 @@
         "membershipUnavailable": "O resgate não está disponível para esta participação"
       },
       "qrPage": {
-        "title": "Meu QR de cliente",
+        "title": "Meu QR Tentaship",
         "loading": "Carregando seu QR de cliente…",
         "instructions": "Mostre seu código QR ao operador de caixa para receber seus benefícios de fidelidade.",
         "scanningNote": "Este QR identifica sua conta de cliente. A leitura por si só não concede pontos nem recompensas. O negócio precisa registrar uma atividade elegível.",
@@ -807,7 +807,8 @@
         "memberships": "Adesões",
         "rewards": "Recompensas",
         "coupons": "Cupões",
-        "countUnavailable": "Indisponível"
+        "countUnavailable": "Indisponível",
+        "requirements": "Requisitos de exibição do QR"
       },
       "qrActivity": {
         "title": "Atividade recente de fidelidade",

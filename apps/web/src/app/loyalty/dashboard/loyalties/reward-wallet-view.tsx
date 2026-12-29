@@ -11,7 +11,6 @@ import { PointsProgrammeCard } from '@/components/loyalty-programme-card/points-
 import { CardQrAction } from '@/components/loyalty-card/card-qr-action';
 import { HoursList } from '@/components/public-profile/hours-list';
 import { publicMediaUrl } from '@/lib/public-media';
-import { ScanBusinessCard } from '../scan-business-card';
 
 const PAGE = '/loyalty/dashboard/loyalties';
 const PAGE_SIZE = 12;
@@ -265,15 +264,8 @@ export function RewardWalletView({ wallet, tab, offset }: { wallet: CustomerRewa
   const shown = wallet.businesses.filter((entry) => walletMatches(entry, tab));
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
-        <p className="text-sm text-neutral-600">{t('intro')}</p>
-      </header>
-      <ScanBusinessCard />
-      <nav aria-label={legacy('actionsLabel')} className="flex flex-wrap gap-4">
-        <a href="/loyalty/dashboard/qr" className="text-brand-700 underline">{legacy('showQr')}</a>
-        <a href="/loyalty/dashboard/settlements" className="text-brand-700 underline">{legacy('settlements')}</a>
-      </nav>
+      {/* CX-LOYALTY-UNIFIED-01: the page heading, the customer QR and "Join a business" are composed above this section by the My Loyalty page. */}
+      <h2 className="text-xl font-semibold">{t('title')}</h2>
       <nav aria-label={t('filtersLabel')} className="flex flex-wrap gap-2">
         {TABS.map((value) => (
           // A full page load preserves the scanner document's existing camera permission policy.

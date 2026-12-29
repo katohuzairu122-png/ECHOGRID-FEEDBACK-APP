@@ -66,18 +66,19 @@ describe('authenticated workspace layout boundaries', () => {
       '/loyalty/dashboard/loyalties',
       '/loyalty/dashboard/community',
       '/loyalty/dashboard/surveys',
-      '/loyalty/dashboard/qr',
       '/loyalty/dashboard/settlements',
       '/support',
     ]) {
       expect(sidebar.querySelector('a[href="' + href + '"]'), href).toBeInTheDocument();
     }
+    // CX-LOYALTY-UNIFIED-01: the separate My customer QR destination is gone; /qr only redirects.
+    expect(sidebar.querySelector('a[href="/loyalty/dashboard/qr"]')).not.toBeInTheDocument();
     expect(sidebar.querySelector('button[type="submit"]')).toBeInTheDocument(); // logout stays available
     expect(sidebar.querySelector('[data-testid="language-selector"]')).toBeInTheDocument(); // shared language selector
     // Surveys is a destination now that a functioning Surveys interface exists (H2).
     expect(sidebar.querySelector('a[href="/loyalty/dashboard/surveys"]')).toBeInTheDocument();
   });
-  it('puts Messages (then reward alerts) between Community and profile on desktop, and pins Messages and QR on mobile', async () => {
+  it('puts Messages (then reward alerts) between Community and profile on desktop, and pins My Loyalty, Community, Messages and Account on mobile', async () => {
     identity.customer = true;
     identity.path = '/loyalty/dashboard/example-business/messages';
     const { container } = renderWithIntl(await CustomerLayout({ children: null }));
@@ -88,14 +89,14 @@ describe('authenticated workspace layout boundaries', () => {
     const paths = (root: Element) => [...root.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     const prefix = '/loyalty/dashboard';
     expect(paths(sidebar)).toEqual([
-      // GCLAP-01: My QR first, then loyalty, discovery and community; account, tools and Help after.
-      ...['qr', 'loyalties', 'discover', 'community', 'messages', 'notifications', 'account', 'profile', 'settings', 'surveys', 'settlements', 'help']
+      // CX-LOYALTY-UNIFIED-01: My Loyalty (QR and cards) first, then discovery and community; account, tools and Help after.
+      ...['loyalties', 'discover', 'community', 'messages', 'notifications', 'account', 'profile', 'settings', 'surveys', 'settlements', 'help']
         .map((part) => `${prefix}/${part}`),
       '/support',
       '/legal',
     ]);
-    // GCLAP-01 on mobile: My QR first, then My loyalties, Community and Messages.
-    expect(paths(mobile)).toEqual(['qr', 'loyalties', 'community', 'messages'].map((part) => `${prefix}/${part}`));
+    // CX-LOYALTY-UNIFIED-01 on mobile: four tabs, My Loyalty first; the fourth, Account, opens the permission-filtered menu.
+    expect(paths(mobile)).toEqual(['loyalties', 'community', 'messages'].map((part) => `${prefix}/${part}`));
     for (const nav of [sidebar, mobile]) {
       expect(nav.querySelector('a[aria-current="page"]')).toHaveAttribute('href', `${prefix}/messages`);
     }
