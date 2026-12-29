@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { openLoyalty } from './helpers/guidance';
 import { signInThroughForm, signUpBusinessOwner } from './helpers/signup';
 
 /**
@@ -18,8 +19,7 @@ async function newOwner(page: Page, label: string) {
   await page.getByLabel('Business name').fill(`UGS-02 ${label} ${unique}`);
   await page.getByRole('button', { name: 'Create business' }).click();
   await expect(page).toHaveURL('/dashboard/overview');
-  await page.goto('/dashboard/loyalty'); // tapping Loyalty lands on the programme, where the guide opens
-  await expect(page).toHaveURL(/\/dashboard\/loyalty\/programme/);
+  await openLoyalty(page); // tapping Loyalty lands on the programme, where the guide opens
   return email;
 }
 
@@ -157,8 +157,7 @@ test('guidance progress follows the account: a guide paused in one browser stays
   await signInThroughForm(second, email, PASSWORD);
   // An owner's sign-in lands on the dashboard by itself; wait for that, then tap Loyalty (the programme page) rather than racing two navigations.
   await second.waitForURL('**/dashboard/overview', { timeout: 30_000 });
-  await second.goto('/dashboard/loyalty');
-  await expect(second).toHaveURL(/\/dashboard\/loyalty\/programme/);
+  await openLoyalty(second);
   await expect(second.getByRole('button', { name: 'Continue getting started', exact: true })).toBeVisible({ timeout: 30_000 });
   await expect(second.getByTestId('ugs-activation-dialog')).toBeHidden();
   // Resuming in the second browser still works, and starts where the account left off.
