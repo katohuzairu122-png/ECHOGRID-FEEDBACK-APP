@@ -23,6 +23,9 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
       // actually looks for -- the two above are too small to qualify.
       { src: '/pwa-icon-192', sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: '/pwa-icon-512', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      // The same opaque navy artwork, declared maskable so Android crops it to its icon shape instead of adding its own backing colour.
+      { src: '/pwa-icon-192', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+      { src: '/pwa-icon-512', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
   };
 }

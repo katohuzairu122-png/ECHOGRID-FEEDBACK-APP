@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: '#10b981', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#031824', width: 'device-width', initialScale: 1 };
 
 /**
  * CASHIER-PWA-01 C4. Every cashier route sits under this layout, which is the one availability gate: in production
