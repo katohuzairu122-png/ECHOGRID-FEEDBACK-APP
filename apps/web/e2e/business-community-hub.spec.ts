@@ -1,4 +1,4 @@
-import { pauseActivationGuide, pauseActivationGuideFromHome } from './helpers/guidance';
+import { openLoyalty, pauseActivationGuide, pauseActivationGuideFromHome } from './helpers/guidance';
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { collapseDevelopmentBadge } from './helpers/development-chrome';
 import { signUpBusinessOwner, skipProgrammeSetup } from './helpers/signup';
@@ -144,6 +144,7 @@ test('an owner lands in Loyalty and can open the Community hub; it is honest whi
   await page.reload();
   await expect(page).toHaveURL('/dashboard/overview');
   await expect(page.getByTestId('ugs-activation-dialog')).toBeHidden();
+  await openLoyalty(page); // the paused guide is resumed from the programme page, where it lives
   await page.getByRole('button', { name: 'Continue getting started', exact: true }).click();
   await pauseActivationGuide(page);
   expect(errors).toEqual([]);
