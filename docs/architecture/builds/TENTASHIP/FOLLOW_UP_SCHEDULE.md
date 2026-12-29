@@ -1,5 +1,9 @@
 # Tentaship follow-up schedule and design register
 
+## TENTASHIP-COUNTRY-OPS-01 — Country Operations Management
+
+Owner direction 2026-12-29: begin international operations using one central INFINICUS LLC and separately governed Tentaship country markets. Initial design registered and source inventory verified on main `edc54e1e319299d45ea9d1a28939f6fe1e8ceee7`. Reuse existing Platform Control Console, country selectors, business locale/currency/timezone, public profile location, platform owner/grant model and audit. Proposed independent capability controls, country policy versions, evidence and review, market assignment, shadow verification, and staged owner approval. Free onboarding first is not regulatory clearance. Preserve existing participant identities, merchant obligations, Community Points separation, all financial/security gates and product separation. Runtime, tests, migrations, CI verification, merge, deployment, activation and acceptance not claimed. Next: R02 route/data provenance audit. See [Country Operations Management foundation](COUNTRY_OPS_01_COUNTRY_OPERATIONS_MANAGEMENT.md).
+
 ## TENTASHIP-D12-MASTER-R02 — executable programme transition runtime
 
 Owner directive 2026-12-27 (D12-MASTER-R02-FINAL, consolidated recovery and completion). Recovered: main `6516922`, PRs #1074-#1076 merged, CI green, no unmerged D12 work, migrations 0209-0212 reconciled against a fresh PostgreSQL 16. Implemented and tested locally (PostgreSQL 16, 7 integration tests plus unit tests, mutation-checked): the Owner-only transition preview and execute runtime on the existing activation, with impact digest, idempotency key, audit event metadata and whole-transaction rollback; cross-family switches with obligations stay refused. No migration, no deployment, no activation. Not done: web preview screen, Referral, Cashback, Subscription and Coalition runtimes, business-level appearance migration. See `D12_MASTER_R02_TRANSITION_RUNTIME.md`.
