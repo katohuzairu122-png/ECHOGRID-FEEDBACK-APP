@@ -18,7 +18,7 @@ async function createOwner(page: Page, label: string) {
   await page.getByLabel('Business name').fill(`Hub ${unique}`);
   await page.getByRole('button', { name: 'Create business' }).click();
   await skipProgrammeSetup(page);
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
   await collapseDevelopmentBadge(page); // the development-only issue badge must not cover fixed workspace controls
   return { email, businessName: `Hub ${unique}` };
 }
@@ -82,7 +82,7 @@ test('an owner lands in Loyalty and can open the Community hub; it is honest whi
   const { businessName } = shared!;
   await page.goto('/dashboard'); // the stable entry resolves to the owner's home
   await collapseDevelopmentBadge(page);
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
   await pauseActivationGuide(page);
   await sidebar(page).getByRole('link', { name: 'Community', exact: true }).click();
   await expect(page).toHaveURL('/dashboard/community');
@@ -140,9 +140,9 @@ test('an owner lands in Loyalty and can open the Community hub; it is honest whi
   await page.reload();
   await expect(page).toHaveURL('/dashboard/overview');
   await page.goto('/dashboard');
-  await expect(page).toHaveURL('/dashboard/loyalty'); // the entry resolves to the home, once
+  await expect(page).toHaveURL('/dashboard/overview'); // the entry resolves to the home, once
   await page.reload();
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
   await expect(page.getByTestId('ugs-activation-dialog')).toBeHidden();
   await page.getByRole('button', { name: 'Continue getting started', exact: true }).click();
   await pauseActivationGuide(page);
@@ -153,7 +153,7 @@ test('mobile: Business Overview, Loyalty and Menu; Serve customers and Messages 
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/dashboard');
   await collapseDevelopmentBadge(page);
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
   await pauseActivationGuide(page);
   const bottom = bottomBar(page);
   await expect(bottom.getByRole('link')).toHaveCount(2);
@@ -219,13 +219,13 @@ test('sign-in keeps secure return URLs and never leaves the site; the default ho
   await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page).toHaveURL(url => url.pathname === '/');
   await signIn('//evil.example/phish'); // an open-redirect attempt falls back to the normal home
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
   await pauseActivationGuide(page);
   expect(new URL(page.url()).origin).toBe('http://localhost:3000');
   await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page).toHaveURL(url => url.pathname === '/');
   await signIn('/dashboard'); // the ordinary destination
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
 });
 
 test('My Posts: with publishing open the composer is offered; an unpublished business can save a draft but is told what is missing before it can submit', async ({ page }, testInfo) => {

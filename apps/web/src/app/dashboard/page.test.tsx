@@ -24,11 +24,11 @@ const destination = async () => {
 beforeEach(() => { vi.clearAllMocks(); m.business.mockResolvedValue({ id: 'biz-1', name: 'Hub' }); });
 
 describe('/dashboard: the role-aware business entry (BCOMM-01)', () => {
-  it('owner and manager land on Loyalty when permitted', async () => {
+  it('owner and manager land on the Business Overview (the dashboard), not on a Loyalty list', async () => {
     as(true, 'business:view', 'business:manage_settings', 'analytics:view', 'loyalty:serve', 'loyalty:accounts:view'); // owner
-    expect(await destination()).toBe('/dashboard/loyalty');
+    expect(await destination()).toBe('/dashboard/overview');
     as(true, 'business:view', 'feedback:manage', 'analytics:view', 'loyalty:accounts:view'); // manager
-    expect(await destination()).toBe('/dashboard/loyalty');
+    expect(await destination()).toBe('/dashboard/overview');
   });
 
   it('the cashier still lands on Serve customers, never on Community', async () => {

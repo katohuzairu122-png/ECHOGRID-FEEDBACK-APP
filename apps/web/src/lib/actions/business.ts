@@ -49,9 +49,9 @@ export async function createBusinessAction(
   // output, which doesn't yet reflect the business just created -- redirect
   // would land on a stale dashboard missing the new business entirely.
   revalidatePath('/dashboard');
-  // LOYALTY-PROGRAMME-COMPLETION: registration continues into the loyalty programme step (with a "Configure later" exit); the business
-  // already earns nothing until a programme is active, so skipping it never applies an earning policy silently.
-  redirect('/dashboard/loyalty');
+  // The first screen after registration is the dashboard. The loyalty programme set-up is offered when the owner taps Loyalty (and as an unfinished
+  // task on the overview); the business earns nothing until a programme is active, so skipping it never applies an earning policy silently.
+  redirect('/dashboard');
 }
 
 // ---- Settings (i18n & Multi-Currency Block 3) ------------------------------

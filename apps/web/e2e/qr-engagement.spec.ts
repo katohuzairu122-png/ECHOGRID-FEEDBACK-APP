@@ -26,7 +26,7 @@ test('QR code scan to feedback inbox, end to end', async ({ page }) => {
   await skipProgrammeSetup(page);
 
   // UGS-01: new owners start in Loyalty; Business Overview retains its direct route.
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
   await page.goto('/dashboard/overview');
   await page.getByTestId('shortcut-grid').getByRole('link', { name: 'Branches' }).click();
   await page.getByRole('button', { name: 'Create branch' }).click();

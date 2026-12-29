@@ -11,7 +11,7 @@ export function loyaltySubnavEntries(access: MyAccess): { href: string; key: Sub
   const configure = canConfigureProgramme(access);
   const reverse = canReversePurchase(access);
   return [
-    { href: '/dashboard/loyalty', key: 'accounts' },
+    { href: '/dashboard/loyalty/accounts', key: 'accounts' },
     ...(configure ? [{ href: '/dashboard/loyalty/customers', key: 'customers' as const }, { href: '/dashboard/loyalty/segments', key: 'segments' as const }] : []),
     ...(configure
       ? ([

@@ -24,7 +24,7 @@ test('the owner reviews the blocked state, confirms, files, sees it pending, wit
   await page.getByLabel('Business name').fill(BUSINESS);
   await page.getByRole('button', { name: 'Create business' }).click();
   await skipProgrammeSetup(page);
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
   await collapseDevelopmentBadge(page);
 
   // The Settings page offers the entry to the owner only.

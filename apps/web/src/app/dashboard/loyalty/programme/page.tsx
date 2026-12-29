@@ -17,6 +17,7 @@ import { ProgrammeForm } from '@/components/loyalty-programmes/programme-form';
 import { ActiveProgrammePanel, OtherProgrammesPanel, ProgrammeHistoryPanel } from '@/components/loyalty-programmes/programme-panels';
 import { TransitionHistory } from '@/components/loyalty-programmes/transition-flow';
 import { loadTransitionState } from '@/lib/loyalty-transition-state';
+import { loadBusinessActivationGuide } from '../business-activation-guide';
 
 /**
  * Loyalty > Programme (LOYALTY-PROGRAMME-COMPLETION Groups 03 and 04). The same screen serves the registration step (`?setup=1`, with a
@@ -64,6 +65,7 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
       </header>
 
       {isSetup ? null : <LoyaltySubnav />}
+      {isSetup ? null : await loadBusinessActivationGuide(business)}
 
       <ActiveProgrammePanel active={active} />
       {active && redemptionSchedule && scheduleAccess?.permissions.has('rewards:manage') ? <RedemptionScheduleForm programmeId={active.id} initial={redemptionSchedule} initialScope={scope}

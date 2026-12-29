@@ -77,10 +77,14 @@ function userExists(email: string): boolean {
 }
 
 /**
- * A newly created business opens the actual loyalty activation guide.
+ * A newly created business gets the actual loyalty activation guide on the programme page (reached by tapping Loyalty).
  * Tests of other features pause it through its own Close action.
  */
 export async function skipProgrammeSetup(page: Page) {
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  // Registration now ends on the dashboard; the guide opens when the owner taps Loyalty, which lands on the programme.
+  await expect(page).toHaveURL('/dashboard/overview');
+  await page.goto('/dashboard/loyalty');
+  await expect(page).toHaveURL(/\/dashboard\/loyalty\/programme/);
   await pauseActivationGuide(page);
+  await page.goto('/dashboard/overview');
 }

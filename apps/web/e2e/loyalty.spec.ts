@@ -30,7 +30,7 @@ test('staff sets up a loyalty tier, reward, and earning rates, end to end', asyn
   await skipProgrammeSetup(page);
 
   await page.getByRole('link', { name: 'Loyalty', exact: true }).click();
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/loyalty/programme');
 
   // --- Tiers ---
   await page.getByRole('link', { name: 'Tiers' }).click();

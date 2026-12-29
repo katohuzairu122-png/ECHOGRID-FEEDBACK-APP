@@ -79,11 +79,10 @@ export function canViewCommunityHub(access: MyAccess): boolean {
 }
 
 
-/** UGS-01D: choose a usable home from effective permissions; never infer privileges. */
+/**
+ * The business home. Counter staff go to Serve customers; every management user starts on the Business Overview (the dashboard), including right after
+ * registration and sign-in. Loyalty, Community and the rest are one tap away from there. Never infers privileges: each page still checks its own.
+ */
 export function businessLanding(access: MyAccess): string {
-  const kind = classifyWorkspace(access);
-  if (kind === 'cashier') return '/dashboard/loyalty/scan';
-  if (access.known && access.permissions.has('loyalty:accounts:view')) return '/dashboard/loyalty';
-  if (canViewCommunityHub(access)) return '/dashboard/community';
-  return '/dashboard/overview';
+  return classifyWorkspace(access) === 'cashier' ? '/dashboard/loyalty/scan' : '/dashboard/overview';
 }
