@@ -1,4 +1,4 @@
-import { pauseActivationGuide } from './helpers/guidance';
+import { pauseActivationGuide, pauseActivationGuideFromHome } from './helpers/guidance';
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { collapseDevelopmentBadge } from './helpers/development-chrome';
 import { signUpBusinessOwner, skipProgrammeSetup } from './helpers/signup';
@@ -83,7 +83,7 @@ test('an owner lands in Loyalty and can open the Community hub; it is honest whi
   await page.goto('/dashboard'); // the stable entry resolves to the owner's home
   await collapseDevelopmentBadge(page);
   await expect(page).toHaveURL('/dashboard/overview');
-  await pauseActivationGuide(page);
+  await pauseActivationGuideFromHome(page);
   await sidebar(page).getByRole('link', { name: 'Community', exact: true }).click();
   await expect(page).toHaveURL('/dashboard/community');
   await expect(page.getByRole('heading', { name: 'Community', exact: true, level: 1 })).toBeVisible();
@@ -154,11 +154,12 @@ test('mobile: Business Overview, Loyalty and Menu; Serve customers and Messages 
   await page.goto('/dashboard');
   await collapseDevelopmentBadge(page);
   await expect(page).toHaveURL('/dashboard/overview');
-  await pauseActivationGuide(page);
+  await pauseActivationGuideFromHome(page);
   const bottom = bottomBar(page);
   await expect(bottom.getByRole('link')).toHaveCount(2);
   await expect(bottom.getByRole('link', { name: 'Dashboard', exact: true })).toBeVisible();
-  await expect(bottom.getByRole('link', { name: 'Loyalty', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(bottom.getByRole('link', { name: 'Dashboard', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(bottom.getByRole('link', { name: 'Loyalty', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('loyalty-home-mobile.png'), fullPage: true });
   const sheet = page.getByRole('dialog', { name: 'Menu' });
@@ -220,7 +221,7 @@ test('sign-in keeps secure return URLs and never leaves the site; the default ho
   await expect(page).toHaveURL(url => url.pathname === '/');
   await signIn('//evil.example/phish'); // an open-redirect attempt falls back to the normal home
   await expect(page).toHaveURL('/dashboard/overview');
-  await pauseActivationGuide(page);
+  await pauseActivationGuideFromHome(page);
   expect(new URL(page.url()).origin).toBe('http://localhost:3000');
   await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page).toHaveURL(url => url.pathname === '/');

@@ -8,6 +8,18 @@ export async function pauseActivationGuide(page: Page) {
   await expect(dialog).toBeHidden();
 }
 
+/**
+ * The business guide opens where the programme is set up. After landing on the dashboard the owner taps Loyalty (the programme page),
+ * pauses the guide there and returns to the dashboard.
+ */
+export async function pauseActivationGuideFromHome(page: Page) {
+  await page.goto('/dashboard/loyalty');
+  await expect(page).toHaveURL(/\/dashboard\/loyalty\/programme/);
+  await pauseActivationGuide(page);
+  await page.goto('/dashboard/overview');
+  await expect(page).toHaveURL('/dashboard/overview');
+}
+
 /** Real user action: a new customer chooses "Browse first" in the getting-started guide on My loyalties. */
 export async function pauseCustomerGuide(page: Page) {
   const dialog = page.getByTestId('ugs-customer-activation-dialog');
