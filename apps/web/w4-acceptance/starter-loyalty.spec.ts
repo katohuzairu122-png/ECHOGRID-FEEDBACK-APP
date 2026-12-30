@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { pauseGuideIfOffered } from './guide';
 import { randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import { STARTER_COST_ACCEPTANCE_WORDING } from '@echo-grid-feedback/shared-types';
@@ -47,6 +48,7 @@ test('Starter Loyalty: inactive draft, verbatim cost statement, explicit accepta
   const rows = (table: string, where = '') => sql(`SELECT count(*) FROM ${table} WHERE business_id = '${businessId}' ${where}`);
 
   await page.goto('/dashboard/loyalty/programme');
+  await pauseGuideIfOffered(page);
   const offer = page.getByTestId('guidance-offer');
   if (await offer.isVisible()) await offer.getByRole('button', { name: 'Not now' }).click();
   await expect(page.getByTestId('starter-entry')).toBeVisible();
@@ -94,6 +96,7 @@ test('Starter Loyalty: inactive draft, verbatim cost statement, explicit accepta
 
   await test.step('leaving and returning resumes at the exact stage with the saved identity, without a duplicate draft', async () => {
     await page.goto('/dashboard/loyalty/starter');
+    await pauseGuideIfOffered(page);
     await expect(page.getByLabel(st.identity.name)).toHaveValue('Starter W4 Cafe Rewards');
     await expect(page.getByTestId('starter-identity-preview').getByTestId('branded-card')).toHaveCSS('background-color', 'rgb(30, 58, 95)');
     expect(rows('loyalty_programs', "AND status = 'draft'")).toBe('1');

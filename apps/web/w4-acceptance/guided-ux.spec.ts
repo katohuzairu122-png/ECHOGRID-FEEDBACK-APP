@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import { settleApiBudget } from './api-budget';
+import { pauseGuideIfOffered } from './guide';
 import authEn from '../messages/en/auth.json';
 import dashboardEn from '../messages/en/dashboard.json';
 import loyaltyEn from '../messages/en/loyalty.json';
@@ -18,14 +19,6 @@ const sql = (query: string) => execFileSync('psql', ['-X', '-qAt', '-v', 'ON_ERR
 }).trim();
 const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 const nav = dashboardEn.surveys.nav;
-/** Real user action: if the automatically offered business guide appears over the page, pause it ("Finish later"); the page's own controls are then reachable. */
-async function pauseGuideIfOffered(page: Page) {
-  const dialog = page.getByTestId('ugs-activation-dialog');
-  if (await dialog.waitFor({ state: 'visible', timeout: 8_000 }).then(() => true, () => false)) {
-    await dialog.getByRole('button', { name: 'Finish later', exact: true }).click();
-    await expect(dialog).toBeHidden();
-  }
-}
 
 test.use({ hasTouch: true });
 test.beforeEach(settleApiBudget);
@@ -91,6 +84,7 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
   await test.step('TPAS: the branded short Loyalty overview fills the viewport; legal footer precedes fixed mobile navigation', async () => {
     await page.setViewportSize({ width: 390, height: 1200 });
     await page.goto('/dashboard/loyalty/overview');
+    await pauseGuideIfOffered(page);
     await expect(page.getByTestId('workspace-brand')).toBeVisible();
     await expect(page.getByTestId('workspace-brand')).toContainText('Tentaship');
     await expect(page.getByTestId('loyalty-overview')).toBeVisible();

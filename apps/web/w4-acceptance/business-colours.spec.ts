@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { pauseGuideIfOffered } from './guide';
 import { randomUUID } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import { settleApiBudget } from './api-budget';
@@ -71,6 +72,7 @@ for (const locale of ['en', 'ar'] as const) {
 
     // Inheritance: the Starter identity step starts from the business colours.
     await page.goto('/dashboard/loyalty/starter');
+    await pauseGuideIfOffered(page);
     await page.getByTestId('family-continue').click();
     await page.getByTestId('family-customize-now').click();
     await page.getByTestId('starter-next').click();
