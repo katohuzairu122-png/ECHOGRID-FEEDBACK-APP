@@ -958,6 +958,13 @@
   flex-wrap: wrap;
   gap: 20px;
 }
+/* The footer follows the Day/Night choice: dark "Tenta" on the light footer, white on the navy one. */
+:global(html[data-theme='dark']) .footerLogo > span > span:first-child {
+  color: #ffffff;
+}
+:global(html[data-theme='dark']) .footerLogo > span > span:last-child {
+  color: #25e9b0;
+}
 .footerBrand p {
   font-size: 9px;
   margin-top: 6px;

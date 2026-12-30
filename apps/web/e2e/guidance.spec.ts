@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { openLoyalty } from './helpers/guidance';
 import { signUpBusinessOwner } from './helpers/signup';
 
 /**
@@ -12,7 +13,8 @@ async function newOwner(page: Page, label: string) {
   await expect(page).toHaveURL('/dashboard');
   await page.getByLabel('Business name').fill(`Guidance ${label} ${unique}`);
   await page.getByRole('button', { name: 'Create business' }).click();
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
+  await openLoyalty(page); // tapping Loyalty lands on the programme, where the guide opens
 }
 
 test('a new owner gets the five-step activation guide in one dialog; it pauses, stays paused and resumes', async ({ page }) => {

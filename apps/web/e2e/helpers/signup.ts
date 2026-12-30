@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { expect, type Page } from '@playwright/test';
-import { pauseActivationGuide } from './guidance';
+import { pauseActivationGuideFromHome } from './guidance';
 
 /**
  * Business-owner sign-up through the real form. The API limits authentication requests per minute per source address, and the whole browser
@@ -77,10 +77,11 @@ function userExists(email: string): boolean {
 }
 
 /**
- * A newly created business opens the actual loyalty activation guide.
+ * A newly created business gets the actual loyalty activation guide on the programme page (reached by tapping Loyalty).
  * Tests of other features pause it through its own Close action.
  */
 export async function skipProgrammeSetup(page: Page) {
-  await expect(page).toHaveURL('/dashboard/loyalty');
-  await pauseActivationGuide(page);
+  // Registration now ends on the dashboard; the guide opens when the owner taps Loyalty, which lands on the programme.
+  await expect(page).toHaveURL('/dashboard/overview');
+  await pauseActivationGuideFromHome(page);
 }

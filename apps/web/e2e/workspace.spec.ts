@@ -11,7 +11,7 @@ test('Business Overview uses empty API data honestly and keeps navigation respon
   await page.getByRole('button', { name: 'Create business' }).click();
   await skipProgrammeSetup(page);
   // UGS-01: new owners start in Loyalty; Business Overview retains its direct route.
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
   await page.goto('/dashboard/overview');
   await expect(page.getByRole('heading', { name: 'Business Overview', exact: true })).toBeVisible();
   await expect(page.getByText('No feedback to display yet.', { exact: true })).toBeVisible();

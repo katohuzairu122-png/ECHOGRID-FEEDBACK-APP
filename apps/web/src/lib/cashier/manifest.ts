@@ -14,11 +14,13 @@ export function cashierManifest(): MetadataRoute.Manifest {
     scope: '/cashier/',
     display: 'standalone',
     orientation: 'any',
-    theme_color: '#10b981',
-    background_color: '#ffffff',
+    theme_color: '#031824', // approved navy, matching the install icon
+    background_color: '#031824',
     icons: [
       { src: '/pwa-icon-192', sizes: '192x192', type: 'image/png', purpose: 'any' },
       { src: '/pwa-icon-512', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/pwa-icon-192', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+      { src: '/pwa-icon-512', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
   };
 }
