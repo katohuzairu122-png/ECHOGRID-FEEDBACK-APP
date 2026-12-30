@@ -16,6 +16,8 @@ export interface WorkspaceNavItem {
   icon: LandingIconName;
   /** Shows an unread-count badge on this item, fed by the shared poller in lib/unread-store. */
   badgeSource?: UnreadSource;
+  /** Secondary destination belongs in the workspace menu, not the overview shortcut grid. */
+  menuOnly?: boolean;
   /** An additional route owned by this item, for older deep-link URLs outside its subtree. */
   activePathPattern?: string;
   /**
@@ -212,7 +214,7 @@ export function WorkspaceNavigation({
           {content}
         </a>
       ) : (
-        <Link key={item.href} href={item.href} aria-current={current} {...(onNavigate ? { onClick: onNavigate } : {})}>
+        <Link key={item.href} href={item.href} aria-current={current} {...(item.menuOnly ? { prefetch: false } : {})} {...(onNavigate ? { onClick: onNavigate } : {})}>
           {content}
         </Link>
       );

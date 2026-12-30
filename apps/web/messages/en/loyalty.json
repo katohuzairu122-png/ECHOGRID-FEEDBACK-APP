@@ -2,6 +2,12 @@
   "staff": {
     "title": "Loyalty",
     "subnav": {
+      "sectionOverview": "Overview",
+      "sectionProgrammes": "Programmes",
+      "sectionMembers": "Members",
+      "sectionCardsRewards": "Cards & Rewards",
+      "sectionActivity": "Activity",
+      "sectionActions": "Within section",
       "accounts": "Accounts",
       "tiers": "Tiers",
       "rewards": "Rewards",

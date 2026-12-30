@@ -31,30 +31,33 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
   if (blocked) return blocked;
 
   const { type: typeParam, edit, setup, scheduleBranch } = await searchParams;
-  const [overview, rewards, templates] = await Promise.all([
+  const [overview, rewards, templates, t, starterT] = await Promise.all([
     apiFetch<ProgrammesOverviewDto>('/loyalty/programmes', { businessId: business.id }),
     apiFetch<LoyaltyRewardDto[]>('/loyalty/rewards', { businessId: business.id }),
     apiFetch<ProgrammeTemplateDto[]>('/loyalty/programme-templates', { businessId: business.id }),
+    getTranslations('loyalty.programmes'), getTranslations('loyalty.starter'),
   ]);
-  const t = await getTranslations('loyalty.programmes');
-  const starterT = await getTranslations('loyalty.starter');
   const active = overview.programmes.find((p) => p.status === 'active');
   const editing = edit ? overview.programmes.find((p) => p.id === edit && p.status !== 'retired' && p.status !== 'inactive') : undefined;
   const formType: LoyaltyProgramType | undefined = editing?.type ?? (typeParam && isProgramAvailable(typeParam) ? typeParam : undefined);
-  const history = active ? await apiFetch<ProgrammeHistoryDto>(`/loyalty/programmes/${active.id}/history`, { businessId: business.id }) : undefined;
   const isSetup = setup === '1';
-  const transitionState = isSetup ? { enabled: false as const } : await loadTransitionState(business.id);
   const scope: RedemptionScheduleScope = /^[0-9a-f-]{36}$/i.test(scheduleBranch ?? '') ? { branchId: scheduleBranch } : {};
-  const redemptionSchedule = active && !isSetup
-    ? await apiFetch<ProgrammeRedemptionScheduleView>(`/loyalty/programmes/${active.id}/redemption-schedule${scope.branchId ? `?branchId=${encodeURIComponent(scope.branchId)}` : ''}`, { businessId: business.id })
-        .catch((error) => {
-          if (error instanceof ApiError && [403, 404].includes(error.status)) return undefined;
-          throw error;
-        })
-    : undefined;
-  const scheduleAccess = redemptionSchedule ? await getMyAccess() : undefined;
-  const redemptionLocale = redemptionSchedule ? await getTranslations('loyalty.redemptionSchedule') : undefined;
-  const redemptionBranches = redemptionSchedule ? await apiFetch<BranchDto[]>('/branches', { businessId: business.id }).catch(() => []) : [];
+  // Each read depends on the selected programme, not the other reads. No write or transition authorization changes.
+  const [history, transitionState, redemptionSchedule, activationGuide] = await Promise.all([
+    active ? apiFetch<ProgrammeHistoryDto>(`/loyalty/programmes/${active.id}/history`, { businessId: business.id }) : undefined,
+    isSetup ? { enabled: false as const } : loadTransitionState(business.id),
+    active && !isSetup
+      ? apiFetch<ProgrammeRedemptionScheduleView>(`/loyalty/programmes/${active.id}/redemption-schedule${scope.branchId ? `?branchId=${encodeURIComponent(scope.branchId)}` : ''}`, { businessId: business.id })
+          .catch((error) => {
+            if (error instanceof ApiError && [403, 404].includes(error.status)) return undefined;
+            throw error;
+          })
+      : undefined,
+    isSetup ? null : loadBusinessActivationGuide(business),
+  ]);
+  const [scheduleAccess, redemptionLocale, redemptionBranches] = redemptionSchedule
+    ? await Promise.all([getMyAccess(), getTranslations('loyalty.redemptionSchedule'), apiFetch<BranchDto[]>('/branches', { businessId: business.id }).catch(() => [])])
+    : [undefined, undefined, [] as BranchDto[]] as const;
 
   return (
     <div className="flex flex-col gap-6">
@@ -65,7 +68,7 @@ export default async function LoyaltyProgrammePage({ searchParams }: { searchPar
       </header>
 
       {isSetup ? null : <LoyaltySubnav />}
-      {isSetup ? null : await loadBusinessActivationGuide(business)}
+      {activationGuide}
 
       <ActiveProgrammePanel active={active} />
       {active && redemptionSchedule && scheduleAccess?.permissions.has('rewards:manage') ? <RedemptionScheduleForm programmeId={active.id} initial={redemptionSchedule} initialScope={scope}

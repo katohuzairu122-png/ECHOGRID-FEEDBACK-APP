@@ -1795,6 +1795,12 @@
       },
       "title": "Loyalitas",
       "subnav": {
+        "sectionOverview": "Ringkasan",
+        "sectionProgrammes": "Program",
+        "sectionMembers": "Anggota",
+        "sectionCardsRewards": "Kartu dan hadiah",
+        "sectionActivity": "Aktivitas",
+        "sectionActions": "Di bagian ini",
         "accounts": "Akun",
         "tiers": "Tingkatan",
         "rewards": "Hadiah",

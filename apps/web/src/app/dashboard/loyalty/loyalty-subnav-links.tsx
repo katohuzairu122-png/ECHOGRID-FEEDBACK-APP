@@ -2,26 +2,35 @@
 
 import { usePathname } from 'next/navigation';
 import { ResponsiveNav } from '@/components/ds/responsive-nav';
-import { isCameraPath } from '@/lib/camera-routes';
+import { crossesCameraBoundary, isCameraPath } from '@/lib/camera-routes';
+import { activeLoyaltyHref } from './loyalty-navigation';
 
-interface LoyaltyNavItem { href: string; label: string }
+interface LoyaltyNavItem {
+  href: string;
+  label: string;
+  matchHrefs?: readonly string[];
+  children?: readonly { href: string; label: string }[];
+}
 
-/**
- * The Loyalty workspace sections, rendered by the shared ResponsiveNav (GLOBAL-UX-02): a dropdown on a phone, wrapping pills from 640 px, so a long
- * translated label or a long list can never overflow or hide a section behind a sideways scroll. The current page is the longest matching route.
- * A camera page (the customer-QR scanner) must be entered with a full page load: its Permissions-Policy is fixed when the document loads
- * (see lib/camera-routes.ts), so a client-side transition would leave the camera denied.
+/** Five primary links; nested navigation is scoped to the active section.
+ * Camera policy is document-scoped, so entering OR leaving a camera page uses a full load.
  */
-export function LoyaltySubnavLinks({ items, label }: { items: LoyaltyNavItem[]; label: string }) {
+export function LoyaltySubnavLinks({ items, label, detailLabel }: { items: LoyaltyNavItem[]; label: string; detailLabel?: string }) {
   const pathname = usePathname();
-  const activeHref = items
-    .filter((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))
-    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const activeHref = activeLoyaltyHref(pathname, items);
+  const children = items.find((item) => item.href === activeHref)?.children ?? [];
+  const childHref = activeLoyaltyHref(pathname, children);
+  const hard = (href: string) => isCameraPath(href) || crossesCameraBoundary(pathname, href);
   return (
-    <ResponsiveNav
-      label={label}
-      variant="pills"
-      items={items.map((item) => ({ ...item, current: item.href === activeHref, hard: isCameraPath(item.href) }))}
-    />
+    <div className="flex flex-col gap-2" data-testid="loyalty-sections">
+      <ResponsiveNav
+        label={label}
+        variant="pills"
+        items={items.map(({ href, label }) => ({ href, label, current: href === activeHref, hard: hard(href) }))}
+      />
+      {children.length > 1 && detailLabel ? (
+        <ResponsiveNav label={detailLabel} items={children.map(({ href, label }) => ({ href, label, current: href === childHref, hard: hard(href) }))} />
+      ) : null}
+    </div>
   );
 }

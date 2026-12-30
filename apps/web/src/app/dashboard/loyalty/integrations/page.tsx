@@ -7,7 +7,6 @@ import { ApiError } from '@/lib/api-error';
 import { RestrictedPanel } from '@/components/workspace/restricted-panel';
 import { IntegrationControls } from '@/components/integrations/integration-controls';
 import type { IntegrationDto, IntegrationEventDto } from '@/lib/integrations';
-import { LoyaltySubnav } from '../loyalty-subnav';
 
 /**
  * CCP-FINAL-05: Loyalty > Integrations. Catalogue, connection state, credential REFERENCE NAMES (never secrets), synthetic connection testing, health, failure history and
@@ -28,7 +27,7 @@ export default async function LoyaltyIntegrationsPage() {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </header>
-      <LoyaltySubnav />
+
       {body}
     </div>
   );

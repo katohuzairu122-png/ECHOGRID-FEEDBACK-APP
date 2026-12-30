@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { Logo } from '@/components/brand';
+import styles from './workspace.module.css';
 
 /** Visually hidden, still in the document and the accessibility tree. */
 const DUPLICATE_HEADING_CSS = '#workspace-content h1:first-of-type{position:absolute!important;width:1px;height:1px;margin:-1px!important;padding:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}';
@@ -22,7 +24,7 @@ export function titleForPath(pathname: string, items: ContextTitleItem[], fallba
  * permission-filtered navigation registry), never the business or organisation. When the page body's first heading says the same thing, the body
  * heading stays in the document for assistive technology and the outline but is not shown a second time (one visible title).
  */
-export function ContextTitle({ items, fallback }: { items: ContextTitleItem[]; fallback: string }) {
+export function ContextTitle({ items, fallback, mobileBrand = false }: { items: ContextTitleItem[]; fallback: string; mobileBrand?: boolean }) {
   const pathname = usePathname();
   const title = titleForPath(pathname, items, fallback);
   useEffect(() => {
@@ -43,5 +45,13 @@ export function ContextTitle({ items, fallback }: { items: ContextTitleItem[]; f
     observer.observe(main, { childList: true, subtree: true, characterData: true });
     return () => { observer.disconnect(); style.remove(); };
   }, [pathname, title]);
-  return <p data-testid="context-title" data-guide="page-title" className="min-w-0 flex-1 truncate text-base font-semibold" title={title}>{title}</p>;
+  const titleText = <p data-testid="context-title" data-guide="page-title" className="min-w-0 flex-1 truncate text-base font-semibold" title={title}>{title}</p>;
+  if (!mobileBrand) return titleText;
+  // The compact identity occupies the existing title column, not an extra toolbar row.
+  return (
+    <div className="min-w-0 flex-1">
+      <div className={styles.mobileBrandIdentity} data-testid="workspace-brand"><Logo variant="mono" iconSize={14} /></div>
+      {titleText}
+    </div>
+  );
 }

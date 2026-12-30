@@ -2,6 +2,12 @@
   "staff": {
     "title": "Fidélité",
     "subnav": {
+      "sectionOverview": "Vue d’ensemble",
+      "sectionProgrammes": "Programmes",
+      "sectionMembers": "Membres",
+      "sectionCardsRewards": "Cartes et récompenses",
+      "sectionActivity": "Activité",
+      "sectionActions": "Dans cette rubrique",
       "accounts": "Comptes",
       "tiers": "Niveaux",
       "rewards": "Récompenses",

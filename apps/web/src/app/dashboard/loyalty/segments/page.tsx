@@ -9,7 +9,6 @@ import { RestrictedPanel } from '@/components/workspace/restricted-panel';
 import { RfmConfigForm } from '@/components/rfm/rfm-config-form';
 import { RfmLifecycle } from '@/components/rfm/rfm-lifecycle';
 import { isSegment, sortedSegments, type RfmConfigRowDto, type RfmSegmentsDto } from '@/lib/rfm';
-import { LoyaltySubnav } from '../loyalty-subnav';
 
 /**
  * CONT-11: Loyalty > Segments. Customer segmentation (RFM) from CONFIRMED purchases only; a QR scan is never a purchase. Segmentation exists only under the
@@ -32,7 +31,7 @@ export default async function LoyaltySegmentsPage({ searchParams }: { searchPara
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </header>
-      <LoyaltySubnav />
+
       {body}
     </div>
   );

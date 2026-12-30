@@ -9,7 +9,6 @@ import { CampaignComposer } from '@/components/communications/campaign-composer'
 import { CampaignControls } from '@/components/communications/campaign-controls';
 import { PolicyForm } from '@/components/communications/policy-form';
 import type { CampaignDto, DeliveryStatsDto, PolicyDto } from '@/lib/communications';
-import { LoyaltySubnav } from '../loyalty-subnav';
 
 /**
  * CCP-FINAL-03: Loyalty > Communications. Drafts, audience, preview, recipient estimate, scheduling, cancellation, delivery history and failure reasons.
@@ -32,7 +31,7 @@ export default async function LoyaltyCommunicationsPage() {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </header>
-      <LoyaltySubnav />
+
       {body}
     </div>
   );

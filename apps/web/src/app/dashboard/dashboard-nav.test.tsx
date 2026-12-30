@@ -2,7 +2,8 @@ import { screen } from '@testing-library/react';
 import { renderWithIntl as render } from '@/test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { DashboardNav } from './dashboard-nav';
+import { DashboardNav, authorizedBusinessItems } from './dashboard-nav';
+import { RELOCATED_LOYALTY_HREFS } from './loyalty/loyalty-navigation';
 import type * as Permissions from '@/lib/permissions';
 import { getMyAccess } from '@/lib/permissions';
 
@@ -71,6 +72,7 @@ const ADMIN = [
   '/dashboard/billing',
   '/dashboard/loyalty/tiers',
   '/dashboard/loyalty/rewards',
+  ...RELOCATED_LOYALTY_HREFS,
 ];
 
 describe('DashboardNav presentation', () => {
@@ -244,5 +246,27 @@ describe('one counter tab (Serve customers and the Cashier app are not two tabs)
       expect(container.querySelector('a[href="/dashboard/cashier"]')).not.toBeInTheDocument();
       unmount();
     }
+  });
+});
+
+describe('TPAS-07 relocated business-menu features', () => {
+  it('exposes secondary routes only to the previous authorized programme manager and not as home shortcuts', async () => {
+    vi.mocked(getMyAccess).mockResolvedValue(owner);
+    const registry = await authorizedBusinessItems();
+    for (const href of RELOCATED_LOYALTY_HREFS) {
+      expect(registry.items.filter((item) => item.href === href)).toHaveLength(1);
+      expect(registry.items.find((item) => item.href === href)?.menuOnly).toBe(true);
+    }
+    const generalAnalytics = registry.items.find((item) => item.href === '/dashboard/analytics');
+    const loyaltyAnalytics = registry.items.find((item) => item.href === '/dashboard/loyalty/analytics');
+    expect(generalAnalytics?.label).toBe('nav.analytics');
+    expect(loyaltyAnalytics?.label).toBe('nav.loyalty · title');
+    expect(loyaltyAnalytics?.label).not.toBe(generalAnalytics?.label);
+    const { container, unmount } = render(await DashboardNav({ prepared: registry }));
+    for (const href of RELOCATED_LOYALTY_HREFS) expect(container.querySelector('aside nav a[href="' + href + '"]')).toBeInTheDocument();
+    unmount();
+    vi.mocked(getMyAccess).mockResolvedValue({ known: true, permissions: new Set(['loyalty:accounts:view']) });
+    const restricted = await authorizedBusinessItems();
+    for (const href of RELOCATED_LOYALTY_HREFS) expect(restricted.items.some((item) => item.href === href)).toBe(false);
   });
 });

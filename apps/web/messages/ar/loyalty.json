@@ -2,6 +2,12 @@
   "staff": {
     "title": "الولاء",
     "subnav": {
+      "sectionOverview": "نظرة عامة",
+      "sectionProgrammes": "البرامج",
+      "sectionMembers": "الأعضاء",
+      "sectionCardsRewards": "البطاقات والمكافآت",
+      "sectionActivity": "النشاط",
+      "sectionActions": "داخل القسم",
       "accounts": "الحسابات",
       "tiers": "المستويات",
       "rewards": "المكافآت",

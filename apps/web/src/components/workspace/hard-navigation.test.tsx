@@ -7,8 +7,8 @@ import { render } from '@testing-library/react';
  */
 vi.mock('next/navigation', () => ({ usePathname: () => '/dashboard' }));
 vi.mock('next/link', () => ({
-  default: ({ children, ...props }: { children: React.ReactNode }) => (
-    <a data-client-nav="true" {...props}>
+  default: ({ children, prefetch, ...props }: { children: React.ReactNode; prefetch?: boolean }) => (
+    <a data-client-nav="true" data-prefetch={prefetch === undefined ? undefined : String(prefetch)} {...props}>
       {children}
     </a>
   ),
@@ -35,6 +35,19 @@ describe('workspace navigation entries that need a fresh document', () => {
     expect(scan).not.toBeNull();
     expect(scan.getAttribute('data-client-nav')).toBeNull();
     expect(home.getAttribute('data-client-nav')).toBe('true');
+  });
+
+  it('does not eagerly prefetch newly relocated secondary destinations, while preserving client navigation', () => {
+    const { container } = render(<WorkspaceNavigation {...props} items={[
+      { href: '/dashboard/loyalty', label: 'Loyalty', icon: 'star' },
+      { href: '/dashboard/loyalty/analytics', label: 'Loyalty analytics', icon: 'chart', menuOnly: true },
+    ]} />);
+    const primary = container.querySelector('aside nav a[href="/dashboard/loyalty"]');
+    const secondary = container.querySelector('aside nav a[href="/dashboard/loyalty/analytics"]');
+    expect(primary).toHaveAttribute('data-client-nav', 'true');
+    expect(primary).not.toHaveAttribute('data-prefetch');
+    expect(secondary).toHaveAttribute('data-client-nav', 'true');
+    expect(secondary).toHaveAttribute('data-prefetch', 'false');
   });
 
   it('enters the cashier home (the camera page) with a full page load from both brand links', () => {

@@ -24,3 +24,15 @@ describe('LoyaltySubnavLinks', () => {
     expect(row.getByRole('link', { name: 'Accounts' })).not.toHaveAttribute('aria-current');
   });
 });
+
+it('marks the parent Cards & Rewards section and renders only its subroutes', () => {
+  const { container } = render(<LoyaltySubnavLinks label="Loyalty sections" detailLabel="Within section" items={[
+    { href: '/dashboard/loyalty/programme', label: 'Programmes', matchHrefs: ['/dashboard/loyalty/programme', '/dashboard/loyalty/tiers'], children: [{ href: '/dashboard/loyalty/programme', label: 'Programme' }, { href: '/dashboard/loyalty/tiers', label: 'Tiers' }] },
+    { href: '/dashboard/loyalty/card', label: 'Cards & Rewards', matchHrefs: ['/dashboard/loyalty/card', '/dashboard/loyalty/rewards'], children: [{ href: '/dashboard/loyalty/card', label: 'Card' }, { href: '/dashboard/loyalty/rewards', label: 'Rewards' }] },
+  ]} />);
+  const rows = container.querySelectorAll('ul.hidden');
+  expect(rows).toHaveLength(2);
+  expect(within(rows[0] as HTMLElement).getByRole('link', { name: 'Cards & Rewards' })).toHaveAttribute('aria-current', 'page');
+  expect(within(rows[1] as HTMLElement).getByRole('link', { name: 'Rewards' })).toHaveAttribute('aria-current', 'page');
+  expect(within(rows[1] as HTMLElement).queryByRole('link', { name: 'Tiers' })).not.toBeInTheDocument();
+});

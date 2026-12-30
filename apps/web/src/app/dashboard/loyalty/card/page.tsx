@@ -17,29 +17,34 @@ export default async function LoyaltyCardPage() {
   const blocked = await programmeGate();
   if (blocked) return blocked;
 
-  const t = await getTranslations('loyalty.cardDesigner');
-  const overview = await apiFetch<ProgrammesOverviewDto>('/loyalty/programmes', { businessId: business.id });
-  const programme = overview.programmes.find((p) => p.status !== 'retired' && p.status !== 'inactive');
-
-  let designs: CardDesignDto[] | null = null;
-  let starters: StarterOption[] = [];
-  if (programme) {
-    try {
-      designs = await apiFetch<CardDesignDto[]>(`/loyalty-card-designs/programmes/${programme.id}`, { businessId: business.id });
-      const found = await apiFetch<{ starters: { id: string; style: string; design: Partial<CardDesignValues> }[] }>(`/loyalty-card-designs/starters?type=${programme.type}`, { businessId: business.id });
-      starters = found.starters;
-    } catch (error) {
-      if (!(error instanceof ApiError && error.status === 404)) throw error;
-    }
-  }
-
-  // The business's ready images, for the designer's pickers. Image upload is its own feature switch: a refusal here just means the images section is unavailable.
-  let assets: CardAssetDto[] | null = null;
-  try {
-    assets = (await apiFetch<CardAssetDto[]>('/business-assets', { businessId: business.id })).filter((a) => a.status === 'ready');
-  } catch (error) {
-    if (!(error instanceof ApiError && [403, 404, 503].includes(error.status))) throw error;
-  }
+  // The programme-dependent card reads and the independent image-picker read can overlap.
+  // The original design-first 404 behavior still applies and never starts a starter read for a disabled designer.
+  const programmeRead = apiFetch<ProgrammesOverviewDto>('/loyalty/programmes', { businessId: business.id })
+    .then(async (overview) => {
+      const programme = overview.programmes.find((p) => p.status !== 'retired' && p.status !== 'inactive');
+      let designs: CardDesignDto[] | null = null;
+      let starters: StarterOption[] = [];
+      if (programme) {
+        try {
+          designs = await apiFetch<CardDesignDto[]>(`/loyalty-card-designs/programmes/${programme.id}`, { businessId: business.id });
+          const found = await apiFetch<{ starters: { id: string; style: string; design: Partial<CardDesignValues> }[] }>(`/loyalty-card-designs/starters?type=${programme.type}`, { businessId: business.id });
+          starters = found.starters;
+        } catch (error) {
+          if (!(error instanceof ApiError && error.status === 404)) throw error;
+        }
+      }
+      return { programme, designs, starters };
+    });
+  const [t, { programme, designs, starters }, assets] = await Promise.all([
+    getTranslations('loyalty.cardDesigner'),
+    programmeRead,
+    apiFetch<CardAssetDto[]>('/business-assets', { businessId: business.id })
+      .then((rows) => rows.filter((asset) => asset.status === 'ready'))
+      .catch((error: unknown) => {
+        if (error instanceof ApiError && [403, 404, 503].includes(error.status)) return null;
+        throw error;
+      }),
+  ]);
 
   const { draft, published } = currentDesign(designs ?? []);
   const base = valuesFromDesign((draft ?? published)?.design);
