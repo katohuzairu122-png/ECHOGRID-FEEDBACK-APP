@@ -18,6 +18,14 @@ const sql = (query: string) => execFileSync('psql', ['-X', '-qAt', '-v', 'ON_ERR
 }).trim();
 const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 const nav = dashboardEn.surveys.nav;
+/** Real user action: if the automatically offered business guide appears over the page, pause it ("Finish later"); the page's own controls are then reachable. */
+async function pauseGuideIfOffered(page: Page) {
+  const dialog = page.getByTestId('ugs-activation-dialog');
+  if (await dialog.waitFor({ state: 'visible', timeout: 8_000 }).then(() => true, () => false)) {
+    await dialog.getByRole('button', { name: 'Finish later', exact: true }).click();
+    await expect(dialog).toBeHidden();
+  }
+}
 
 test.use({ hasTouch: true });
 test.beforeEach(settleApiBudget);
@@ -62,6 +70,7 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
 
   await test.step('Loyalty and Community get their own feature menu with the sections those features already show', async () => {
     await page.goto('/dashboard/loyalty/programme');
+    await pauseGuideIfOffered(page);
     await page.getByTestId('feature-menu-button').click();
     const loyaltyMenu = page.getByTestId('feature-menu');
     await expect(loyaltyMenu.getByRole('link', { name: loyaltyEn.staff.subnav.sectionProgrammes, exact: true })).toHaveAttribute('aria-current', 'page');
