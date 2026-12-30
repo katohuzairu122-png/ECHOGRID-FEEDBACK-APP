@@ -782,6 +782,8 @@ describe('no customer-directory or enumeration route exists', () => {
         '/programmes/:id/history',
         // LOYALTY-REDEEM-SCHEDULE-01: configuration for one owned programme, not a customer lookup; business-wide loyalty:view.
         '/programmes/:id/redemption-schedule',
+        // TPAS-F R03: the business's OWN loyalty overview counts (active members and cards, rewards issued, handovers, last five event kinds with times). Reviewed: loyalty:accounts:view plus business-wide access (never a cashier), always the caller's business, read-only, counts only (no names, balances, amounts or codes), Cache-Control private, no-store.
+        '/overview-summary',
         // CCP-03 (CONT-02, Owner ruling CCP-D01): the static programme-template catalogue (suggested values only; no customer data). Reviewed: loyalty:view plus business-wide access.
         '/programme-templates',
         // LPC-10: the Owner's purchase history for reversals. Reviewed: loyalty:adjust plus business-wide access (never a cashier), always scoped to the

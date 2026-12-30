@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const m = vi.hoisted(() => ({ business: vi.fn(), gate: vi.fn(), access: vi.fn(), configure: vi.fn(), api: vi.fn() }));
+vi.mock('server-only', () => ({}));
 vi.mock('@/lib/api-client', () => ({ apiFetch: m.api }));
 vi.mock('next/navigation', () => ({ redirect: (to: string): never => { throw new Error(`REDIRECT:${to}`); } }));
 vi.mock('@/lib/business', () => ({ getActiveBusiness: m.business }));
