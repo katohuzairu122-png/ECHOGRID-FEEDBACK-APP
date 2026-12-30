@@ -1,9 +1,8 @@
 import { createMiddleware } from 'hono/factory';
 import type { Bindings } from '../config/env';
 import type { AuthVariables } from './authenticate';
-import { createDb } from '../db/client';
+import { acquireReadDb } from './request-db';
 import { createRepositories } from '../repositories';
-import { AuthorizationService } from '../rbac/authorization.service';
 import { assertBusinessIsUsable } from '../rbac/business-access';
 import { AppError } from '../lib/errors';
 
@@ -69,12 +68,14 @@ export const resolveTenantContext = createMiddleware<{
     throw new AppError('Invalid X-Branch-Id header.', 400, 'INVALID_BRANCH_CONTEXT');
   }
 
-  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  const { db, release } = await acquireReadDb(c);
   try {
     const repos = createRepositories(db);
-    const authz = new AuthorizationService(repos);
 
-    const membership = await authz.getMembership(c.get('userId'), businessId);
+    // TPAS-B: membership, business status, branch scope and effective permissions are read in ONE round trip (they are independent reads),
+    // then decided below in exactly the original order, so every refusal happens at the same step with the same error.
+    const access = await repos.tenantAccess.resolve(c.get('userId'), businessId, branchId);
+    const membership = access.membership;
     if (membership.length === 0) {
       throw new AppError('You do not have access to this business.', 403, 'NOT_A_MEMBER');
     }
@@ -83,13 +84,9 @@ export const resolveTenantContext = createMiddleware<{
     // authenticated user could tell "this business exists and is suspended"
     // apart from "no such business" for an id they have no relationship
     // with. By running second, this only ever answers a confirmed member.
-    //
-    // Costs one primary-key lookup per tenant request. Accepted: it is the
-    // only place a suspended or soft-deleted business can be stopped on the
-    // staff surface, and the alternative -- caching status in KV or folding
-    // it into the membership query -- trades a clear boundary for a stale
-    // one. See rbac/business-access.ts for what the statuses mean.
-    assertBusinessIsUsable(await repos.businesses.findById(businessId));
+    // The status of a business the caller is not a member of is read together with the membership but never acted on or reported.
+    // See rbac/business-access.ts for what the statuses mean.
+    assertBusinessIsUsable(access.businessStatus === undefined ? undefined : { status: access.businessStatus });
 
     const businessWideAccess = membership.some((grant) => grant.branchId === null);
     if (!businessWideAccess) {
@@ -110,22 +107,16 @@ export const resolveTenantContext = createMiddleware<{
 
     // Even a business-wide role must not supply a branch belonging to a
     // different tenant. Validate every supplied selector before trusting it.
-    if (branchId && !(await repos.branches.findById(branchId, businessId))) {
+    if (branchId && !access.branchFound) {
       throw new AppError('You do not have access to this branch.', 403, 'BRANCH_ACCESS_DENIED');
     }
-
-    const effectivePermissions = await authz.getEffectivePermissions(
-      c.get('userId'),
-      businessId,
-      branchId,
-    );
 
     c.set('businessId', businessId);
     if (branchId) c.set('branchId', branchId);
     c.set('businessWideAccess', businessWideAccess);
-    c.set('permissions', effectivePermissions);
+    c.set('permissions', access.permissionKeys);
   } finally {
-    c.executionCtx.waitUntil(close());
+    release();
   }
 
   await next();

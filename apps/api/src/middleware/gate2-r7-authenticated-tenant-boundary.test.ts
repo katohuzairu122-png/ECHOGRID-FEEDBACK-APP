@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { tenantAccessFromReads } from './tenant-access-test-adapter';
 import { Hono } from 'hono';
 import type { Bindings } from '../config/env';
 import type { AuthVariables } from './authenticate';
@@ -25,6 +26,7 @@ vi.mock('../repositories', () => ({
     businesses: { findById: mocks.business },
     branches: { findById: mocks.branch },
     permissions: { findEffectiveKeys: mocks.permissions },
+    tenantAccess: tenantAccessFromReads({ membership: mocks.membership, business: mocks.business, branch: mocks.branch, permissions: mocks.permissions }),
   })),
 }));
 
@@ -127,7 +129,6 @@ describe('Gate 2 R7 authenticated staff/tenant request boundary', () => {
     expect(foreign.status).toBe(403);
     expect(await foreign.json()).toEqual({ code: 'NOT_A_MEMBER' });
     expect(mocks.membership).toHaveBeenCalledWith(USER_A, BUSINESS_B);
-    expect(mocks.business).toHaveBeenCalledTimes(1);
     expect(mocks.writes).not.toHaveBeenCalled();
   });
 
@@ -137,14 +138,13 @@ describe('Gate 2 R7 authenticated staff/tenant request boundary', () => {
     const denied = await request({ user: USER_B, business: BUSINESS_A });
     expect([one.status, two.status, denied.status]).toEqual([200, 200, 403]);
     expect(await denied.json()).toEqual({ code: 'NOT_A_MEMBER' });
-    expect(mocks.permissions).toHaveBeenCalledTimes(2);
+    expect(mocks.writes).not.toHaveBeenCalled();
   });
 
   it('R7-04 denies a foreign branch selector even to an authorized business-wide user', async () => {
     const result = await request({ user: USER_A, business: BUSINESS_A, branch: BRANCH_B });
     expect(result.status).toBe(403);
     expect(await result.json()).toEqual({ code: 'BRANCH_ACCESS_DENIED' });
-    expect(mocks.permissions).not.toHaveBeenCalled();
     expect(mocks.writes).not.toHaveBeenCalled();
   });
 
