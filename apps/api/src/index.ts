@@ -57,6 +57,7 @@ import { customerIdentityLinkRoutes, staffIdentityLinkRoutes } from './identity-
 import { privacyCenterRoutes } from './privacy/privacy-center.routes';
 import { consentRoutes } from './consent/consent.routes';
 import { loyaltyRoutes } from './loyalty/loyalty.routes';
+import { requestDbScope } from './middleware/request-db';
 import { staffMfaRoutes } from './staff-mfa/staff-mfa.routes';
 import { platformStaffMfaRecoveryRoutes } from './platform/staff-mfa-recovery.routes';
 import { cardDesignRoutes } from './loyalty/card-design/card-design.routes';
@@ -231,6 +232,8 @@ api.use(
     exposeHeaders: [TRACE_HEADER],
   }),
 );
+// TPAS-B: one shared READ-ONLY connection per request for authenticate/resolveTenantContext (and opted-in read-only GET handlers).
+api.use('*', requestDbScope);
 api.use('*', globalApiRateLimit());
 // CASHIER-PWA-01 C2: refuse a cashier-scoped token on every route that is not on the explicit allow-list, before any
 // handler runs. Mounted on the whole router so routes added later are denied by default.

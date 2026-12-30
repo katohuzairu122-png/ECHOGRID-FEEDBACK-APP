@@ -9,6 +9,7 @@ import { UserBusinessRoleRepository } from './user-business-role.repository';
 import { RefreshTokenRepository } from './refresh-token.repository';
 import { PasswordResetTokenRepository } from './password-reset-token.repository';
 import { EmailVerificationTokenRepository } from './email-verification-token.repository';
+import { TenantAccessRepository } from './tenant-access.repository';
 import { PermissionRepository } from './permission.repository';
 import { AuditLogRepository } from './audit-log.repository';
 import { CustomerDeletionRequestRepository } from './customer-deletion-request.repository';
@@ -132,6 +133,7 @@ export function createRepositories(db: Db) {
     passwordResetTokens: new PasswordResetTokenRepository(db),
     emailVerificationTokens: new EmailVerificationTokenRepository(db),
     permissions: new PermissionRepository(db),
+    tenantAccess: new TenantAccessRepository(db),
     auditLog: new AuditLogRepository(db),
     customerDeletionRequests: new CustomerDeletionRequestRepository(db),
     qrCodes: new QrCodeRepository(db),

@@ -24,6 +24,7 @@ import {
   STARTER_COST_ACCEPTANCE_VERSION,
 } from '@echo-grid-feedback/shared-types';
 import type { Bindings } from '../config/env';
+import { acquireReadDb } from '../middleware/request-db';
 import { createDb, type Database } from '../db/client';
 import type { LoyaltyPurchaseChannel } from '../db/schema/loyalty-purchase-events';
 import type { CashierSessionBinding } from '../cashier-sessions/session-binding';
@@ -87,6 +88,20 @@ type Env = {
 export const loyaltyRoutes = new Hono<Env>();
 
 loyaltyRoutes.use('*', authenticate, resolveTenantContext);
+
+/**
+ * TPAS-B: for READ-ONLY GET handlers only. Reuses the request's shared read connection (the one authenticate and resolveTenantContext already
+ * opened) instead of opening another, which saves a connection handshake per request. Never use it for a write or a transaction: those keep
+ * `withDb`, which gives them a connection of their own so a transaction cannot interleave with another query.
+ */
+async function withReadDb<T>(c: Context<Env>, fn: (db: Database) => Promise<T>): Promise<T> {
+  const { db, release } = await acquireReadDb(c);
+  try {
+    return await fn(db);
+  } finally {
+    release();
+  }
+}
 
 async function withDb<T>(c: Context<Env>, fn: (db: Database) => Promise<T>): Promise<T> {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
@@ -185,7 +200,7 @@ loyaltyRoutes.get('/accounts', requirePermission('loyalty:accounts:view'), requi
   const url = new URL(c.req.url);
   const limit = Number(url.searchParams.get('limit')) || undefined;
   const offset = Number(url.searchParams.get('offset')) || undefined;
-  return withDb(c, async (db) => {
+  return withReadDb(c, async (db) => {
     const items = await new LoyaltyAccountService(db).listForBusiness(c.get('businessId'), { limit, offset });
     return ok(c, items);
   });
@@ -784,7 +799,7 @@ const previewProgrammeSchema = z.strictObject({
 const confirmSchema = z.strictObject({ confirm: z.literal(true) });
 
 loyaltyRoutes.get('/programmes', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
-  return withDb(c, async (db) => {
+  return withReadDb(c, async (db) => {
     const service = new LoyaltyProgramService(db);
     const [programmes, setupState] = await Promise.all([service.list(c.get('businessId')), service.setupState(c.get('businessId'))]);
     return ok(c, { registry: service.registry(), setupState, programmes });
@@ -1049,7 +1064,7 @@ loyaltyRoutes.delete('/tiers/:id', requirePermission('rewards:manage'), requireB
 // ---- Rewards (Block 4) -----------------------------------------------------
 
 loyaltyRoutes.get('/rewards', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
-  return withDb(c, async (db) => {
+  return withReadDb(c, async (db) => {
     const rewards = await new LoyaltyRewardService(createRepositories(db)).list(c.get('businessId'), {
       includeInactive: true,
     });

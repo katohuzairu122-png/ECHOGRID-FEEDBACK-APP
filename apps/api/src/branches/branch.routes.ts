@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import type { Bindings } from '../config/env';
+import { acquireReadDb } from '../middleware/request-db';
 import { createDb } from '../db/client';
 import { createRepositories } from '../repositories';
 import { deleteBranchEndingSessions } from './branch-deletion';
@@ -41,13 +42,14 @@ branchRoutes.get('/', requireBusinessWideAccess, requirePermission('branches:vie
   const limit = Number(url.searchParams.get('limit')) || undefined;
   const offset = Number(url.searchParams.get('offset')) || undefined;
 
-  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  // TPAS-B: read-only list, so it reuses the request's shared read connection.
+  const { db, release } = await acquireReadDb(c);
   try {
     const service = new BranchService(createRepositories(db));
     const branches = await service.listBranches(c.get('businessId'), { limit, offset });
     return ok(c, branches);
   } finally {
-    c.executionCtx.waitUntil(close());
+    release();
   }
 });
 
