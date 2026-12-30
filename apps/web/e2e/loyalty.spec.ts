@@ -64,14 +64,19 @@ test('staff sets up a loyalty tier, reward, and earning rates, end to end', asyn
   // subnav's "Settings" (/dashboard/loyalty/settings) under a bare
   // getByRole('link', { name: 'Settings' }).
   await page.getByTestId('loyalty-sections').getByRole('link', { name: 'Programmes', exact: true }).click();
-  await page.getByRole('main').getByRole('link', { name: 'Settings', exact: true }).click();
-  await page.getByLabel('Points per check-in').fill('15');
+  await expect(page).toHaveURL('/dashboard/loyalty/programme');
+  await page.getByTestId('loyalty-sections').getByRole('link', { name: 'Settings', exact: true }).click();
+  await expect(page).toHaveURL('/dashboard/loyalty/settings');
+  // The programme template editor has similarly named fields. Wait for the specific settings form after navigation.
+  const rate = page.locator('#pointsPerCheckin');
+  await expect(rate).toBeVisible();
+  await rate.fill('15');
   await page.getByRole('button', { name: 'Save settings' }).click();
   await expect(page.getByText('Settings saved.')).toBeVisible();
 
   // Reloading proves the value actually persisted server-side, not just in
   // local form state.
   await page.reload();
-  await expect(page.getByLabel('Points per check-in')).toHaveValue('15');
+  await expect(rate).toHaveValue('15');
 });
 

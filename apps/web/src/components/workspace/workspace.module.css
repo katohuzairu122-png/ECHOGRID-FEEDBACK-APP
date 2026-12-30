@@ -159,9 +159,16 @@
 @media (max-width: 1023px) {
   .mobileBrandIdentity {
     display: flex;
-    flex: 1 0 100%;
     align-items: center;
     min-width: 0;
+    overflow: hidden;
+  }
+  .mobileBrandIdentity > span {
+    gap: 4px;
+  }
+  .mobileBrandIdentity :global(.text-xl) {
+    font-size: 12px;
+    line-height: 16px;
   }
 }
 .context h1,

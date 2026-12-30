@@ -1795,6 +1795,12 @@
       },
       "title": "Loyalty ng customer",
       "subnav": {
+        "sectionOverview": "Pangkalahatang-ideya",
+        "sectionProgrammes": "Mga programa",
+        "sectionMembers": "Mga miyembro",
+        "sectionCardsRewards": "Mga kard at gantimpala",
+        "sectionActivity": "Aktibidad",
+        "sectionActions": "Sa seksyong ito",
         "accounts": "Mga account",
         "tiers": "Mga antas",
         "rewards": "Mga gantimpala",

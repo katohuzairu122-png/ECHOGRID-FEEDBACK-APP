@@ -106,8 +106,11 @@ test('business owner routes: measurements and screenshots', async ({ page }) => 
             m.visibleH1.filter((h) => h.toLowerCase() === m.headerTitle.toLowerCase()),
             `${route} page title shown once`,
           ).toEqual([]);
-          if (width < 1024)
+          if (width < 1024) {
             expect(m.headerHeight, `${route} ${width} header height`).toBeLessThanOrEqual(64);
+            await expect(page.getByTestId('workspace-brand')).toBeVisible();
+            await expect(page.getByTestId('workspace-brand')).toContainText('Tentaship');
+          }
         }
         if (width === 390 || width === 1280)
           await page.screenshot({

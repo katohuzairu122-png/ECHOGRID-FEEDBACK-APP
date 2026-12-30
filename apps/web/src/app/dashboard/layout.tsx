@@ -76,7 +76,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
       density="compact"
       wrapToolbar
       themeInMenu
-      brandIdentity
       navigation={
         <DashboardNav
           platformConsole={platformConsole}
@@ -89,7 +88,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       skipLabel={t('skip')}
       context={
         <>
-          <ContextTitle items={registry.map(({ href, label }) => ({ href, label }))} fallback={t('business')} />
+          <ContextTitle mobileBrand items={registry.map(({ href, label }) => ({ href, label }))} fallback={t('business')} />
           <FeatureMenu authorizedHrefs={registry.map((item) => item.href)} menus={featureMenus} />
           {business && !impersonating && kind === 'management' && access.permissions.has('notifications:view') && access.permissions.has('loyalty:accounts:view') && (
             <OperationalInboxBadge key={business.id} scope="business" businessId={business.id} compact />

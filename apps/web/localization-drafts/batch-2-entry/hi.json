@@ -1795,6 +1795,12 @@
       },
       "title": "लॉयल्टी",
       "subnav": {
+        "sectionOverview": "अवलोकन",
+        "sectionProgrammes": "कार्यक्रम",
+        "sectionMembers": "सदस्य",
+        "sectionCardsRewards": "कार्ड और पुरस्कार",
+        "sectionActivity": "गतिविधि",
+        "sectionActions": "इस अनुभाग में",
         "accounts": "खाते",
         "tiers": "स्तर",
         "rewards": "पुरस्कार",

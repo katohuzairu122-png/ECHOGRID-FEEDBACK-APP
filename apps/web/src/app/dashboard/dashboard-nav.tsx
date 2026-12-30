@@ -47,7 +47,7 @@ export async function authorizedBusinessItems(platformConsole = false) {
   const support: WorkspaceNavItem = { href: '/support', label: t('nav.support'), icon: 'chat' };
   // TPAS-07: promote the same previously permitted secondary routes to business workspaces, not the shortcut grid.
   const secondary: WorkspaceNavItem[] = relocatedLoyaltyEntries(loyaltySubnavEntries(access)).map(({ href, key }) => ({
-    href, label: key === 'analytics' ? analytics('title') : tl(key), icon: key === 'segments' ? 'users' : key === 'analytics' ? 'chart' : key === 'communications' || key === 'automation' ? 'chat' : 'settings',
+    href, label: key === 'analytics' ? `${t('nav.loyalty')} · ${analytics('title')}` : tl(key), icon: key === 'segments' ? 'users' : key === 'analytics' ? 'chart' : key === 'communications' || key === 'automation' ? 'chat' : 'settings',
     menuOnly: true,
   }));
 

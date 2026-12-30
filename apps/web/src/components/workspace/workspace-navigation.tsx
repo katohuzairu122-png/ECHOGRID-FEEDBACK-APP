@@ -214,7 +214,7 @@ export function WorkspaceNavigation({
           {content}
         </a>
       ) : (
-        <Link key={item.href} href={item.href} aria-current={current} {...(onNavigate ? { onClick: onNavigate } : {})}>
+        <Link key={item.href} href={item.href} aria-current={current} {...(item.menuOnly ? { prefetch: false } : {})} {...(onNavigate ? { onClick: onNavigate } : {})}>
           {content}
         </Link>
       );

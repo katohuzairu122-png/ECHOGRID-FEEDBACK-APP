@@ -257,6 +257,11 @@ describe('TPAS-07 relocated business-menu features', () => {
       expect(registry.items.filter((item) => item.href === href)).toHaveLength(1);
       expect(registry.items.find((item) => item.href === href)?.menuOnly).toBe(true);
     }
+    const generalAnalytics = registry.items.find((item) => item.href === '/dashboard/analytics');
+    const loyaltyAnalytics = registry.items.find((item) => item.href === '/dashboard/loyalty/analytics');
+    expect(generalAnalytics?.label).toBe('nav.analytics');
+    expect(loyaltyAnalytics?.label).toBe('nav.loyalty · title');
+    expect(loyaltyAnalytics?.label).not.toBe(generalAnalytics?.label);
     const { container, unmount } = render(await DashboardNav({ prepared: registry }));
     for (const href of RELOCATED_LOYALTY_HREFS) expect(container.querySelector('aside nav a[href="' + href + '"]')).toBeInTheDocument();
     unmount();
