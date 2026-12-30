@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { canConfigureProgramme, canReversePurchase, classifyWorkspace, getMyAccess, type MyAccess } from '@/lib/permissions';
+import { isImpersonating } from '@/lib/session';
 import { LoyaltySubnavLinks } from './loyalty-subnav-links';
 
 import { groupLoyaltyNavigation, type LoyaltyEntry } from './loyalty-navigation';
@@ -42,13 +43,13 @@ export function loyaltySections(access: MyAccess) {
 /** Five primary sections, with only the active section's child links shown. */
 export async function LoyaltySubnav() {
   const t = await getTranslations('loyalty.staff.subnav');
-  const access = await getMyAccess();
+  const [access, impersonating] = await Promise.all([getMyAccess(), isImpersonating()]);
   // Counter staff work from Serve customers; the administrative sub-navigation is not shown to them.
   if (classifyWorkspace(access) !== 'management') return null;
   const items = loyaltySections(access).map(({ href, key, entries, matchHrefs }) => ({
     href, label: t(key), matchHrefs, children: entries.map((entry) => ({ href: entry.href, label: t(entry.key) })),
   }));
   return (
-    <LoyaltySubnavLinks label={t('navigationLabel')} detailLabel={t('sectionActions')} items={items} />
+    <LoyaltySubnavLinks label={t('navigationLabel')} detailLabel={t('sectionActions')} items={items} headerMenu={!impersonating && access.permissions.has('loyalty:accounts:view')} />
   );
 }

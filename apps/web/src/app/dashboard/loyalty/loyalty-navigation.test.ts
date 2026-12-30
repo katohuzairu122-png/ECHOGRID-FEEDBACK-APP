@@ -12,6 +12,8 @@ describe('TPAS-07 grouped Loyalty navigation', () => {
   });
   it('keeps child and legacy route matches inside the active group, excludes relocated paths', () => {
     const groups = groupLoyaltyNavigation(all, true);
+    expect(activeLoyaltyHref('/dashboard/loyalty', groups)).toBe('/dashboard/loyalty');
+    expect(activeLoyaltyHref('/dashboard/loyalty/overview', groups)).toBe('/dashboard/loyalty');
     expect(activeLoyaltyHref('/dashboard/loyalty/rewards/r-1', groups)).toBe('/dashboard/loyalty/card');
     expect(activeLoyaltyHref('/dashboard/loyalty/starter', groups)).toBe('/dashboard/loyalty/programme');
     expect(activeLoyaltyHref('/dashboard/settlements', groups)).toBe('/dashboard/loyalty/purchases');
@@ -22,7 +24,7 @@ describe('TPAS-07 grouped Loyalty navigation', () => {
   it('does not grant unseen children or create empty destinations for restricted or unconfirmed access', () => {
     expect(groupLoyaltyNavigation([], false)).toEqual([]);
     const groups = groupLoyaltyNavigation(all.filter((entry) => entry.key === 'accounts'), true);
-    expect(groups.map((group) => group.href)).toEqual(['/dashboard/loyalty/overview', '/dashboard/loyalty/accounts']);
+    expect(groups.map((group) => group.href)).toEqual(['/dashboard/loyalty', '/dashboard/loyalty/accounts']);
     expect(groups.flatMap((group) => group.entries).map((entry) => entry.key)).toEqual(['accounts']);
   });
 });

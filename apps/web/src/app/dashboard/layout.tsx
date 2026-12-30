@@ -67,7 +67,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       ] },
     );
   }
-  const roots = [home, COMMUNITY_HOME, '/dashboard/loyalty', '/dashboard/messages'];
+  const roots = [home, COMMUNITY_HOME, '/dashboard/loyalty', '/dashboard/loyalty/overview', '/dashboard/messages'];
   // UGS-01A: guidance context (opaque scope, eligible tutorials). Optional: a failure never makes the workspace unavailable.
   const guidance = await guidancePromise;
 

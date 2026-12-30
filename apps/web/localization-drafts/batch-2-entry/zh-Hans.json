@@ -1622,6 +1622,19 @@
       }
     },
     "staff": {
+      "overview": {
+        "activeProgramme": "有效计划",
+        "activeMembers": "活跃会员",
+        "activeCards": "有效会员卡",
+        "rewardsIssued": "已发放奖励",
+        "redemptions": "奖励兑换",
+        "manageProgramme": "管理计划",
+        "unavailable": "不可用",
+        "performance": "忠诚度表现",
+        "countsNote": "会员卡代表有效的忠诚度账户。奖励和已确认兑换为仍保留账户中的记录总数。",
+        "recentActivity": "近期活动",
+        "checkin": "到访已记录"
+      },
       "serve": {
         "title": "服务顾客",
         "subtitle": "扫描顾客的二维码，然后选择要执行的操作。仅扫描不会发放积分，也不会核销奖励。",

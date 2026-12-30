@@ -1622,6 +1622,19 @@
       }
     },
     "staff": {
+      "overview": {
+        "activeProgramme": "Programa ativo",
+        "activeMembers": "Membros ativos",
+        "activeCards": "Cartões de fidelidade ativos",
+        "rewardsIssued": "Recompensas emitidas",
+        "redemptions": "Resgates",
+        "manageProgramme": "Gerir programa",
+        "unavailable": "Indisponível",
+        "performance": "Desempenho da fidelidade",
+        "countsNote": "Os cartões representam contas de fidelidade ativas. Recompensas e resgates confirmados são totais registados nas contas mantidas.",
+        "recentActivity": "Atividade recente",
+        "checkin": "Visita registada"
+      },
       "serve": {
         "title": "Atender clientes",
         "subtitle": "Escaneie o código QR do cliente e escolha o que fazer. Escanear por si só não concede pontos nem resgata recompensas.",

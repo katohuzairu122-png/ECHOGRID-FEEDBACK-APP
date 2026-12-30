@@ -1,5 +1,18 @@
 {
   "staff": {
+    "overview": {
+      "activeProgramme": "Programa activo",
+      "activeMembers": "Miembros activos",
+      "activeCards": "Tarjetas de fidelización activas",
+      "rewardsIssued": "Recompensas emitidas",
+      "redemptions": "Canjes",
+      "manageProgramme": "Gestionar programa",
+      "unavailable": "No disponible",
+      "performance": "Rendimiento de fidelización",
+      "countsNote": "Las tarjetas representan cuentas de fidelización activas. Totales registrados de recompensas y canjes confirmados en cuentas conservadas.",
+      "recentActivity": "Actividad reciente",
+      "checkin": "Visita registrada"
+    },
     "title": "Fidelización",
     "subnav": {
       "sectionOverview": "Resumen",

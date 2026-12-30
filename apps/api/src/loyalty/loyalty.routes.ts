@@ -38,6 +38,7 @@ import { parseJsonBody } from '../lib/validate';
 import { ok } from '../lib/response';
 import { runInBackground } from '../lib/background-db';
 import { LoyaltyAccountService } from './loyalty-account.service';
+import { readLoyaltyOverview } from './loyalty-overview.service';
 import { listTemplates } from './templates/programme-templates';
 import { LoyaltyTierService } from './loyalty-tier.service';
 import { LoyaltyRewardService } from './loyalty-reward.service';
@@ -195,6 +196,12 @@ async function readCashierCardMedia(c: Context<Env>, slot: string, customerQrTok
 // Customer acceptance of an invitation (customer-memberships/join-assisted) is unchanged.
 
 // ---- Accounts & points engine (Block 3) ---------------------------------
+
+// TPAS-R03: same business-wide account/reward read authority as accounts/:id/rewards; no new permissions or writes.
+loyaltyRoutes.get('/overview-summary', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
+  c.header('Cache-Control', 'private, no-store');
+  return withReadDb(c, async (db) => ok(c, await readLoyaltyOverview(db, c.get('businessId'))));
+});
 
 loyaltyRoutes.get('/accounts', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
   const url = new URL(c.req.url);

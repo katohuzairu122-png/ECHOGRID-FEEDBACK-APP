@@ -6,7 +6,7 @@ export interface MetricItemData {
   key: string;
   label: string;
   figure: Figure;
-  href: string;
+  href?: string;
 }
 
 /**
@@ -20,12 +20,16 @@ export function MetricPanel({
   stateLabels,
   note,
   id,
+  prefetch,
+  columns,
 }: {
   title: string;
   items: MetricItemData[];
   stateLabels: StateLabels;
   note?: ReactNode;
   id: string;
+  prefetch?: boolean;
+  columns?: 4;
 }) {
   return (
     <section
@@ -36,21 +40,20 @@ export function MetricPanel({
       <h2 id={id} className="mb-2 text-[length:var(--ds-h2)] font-semibold">
         {title}
       </h2>
-      <ul className="grid grid-cols-2 gap-x-[var(--ds-gap)] gap-y-1 sm:grid-cols-3 xl:grid-cols-6">
+      <ul className={`grid grid-cols-2 gap-x-[var(--ds-gap)] gap-y-1 ${columns === 4 ? "sm:grid-cols-4" : "sm:grid-cols-3 xl:grid-cols-6"}`}>
         {items.map((item) => (
           <li key={item.key} className="min-w-0">
-            <Link
-              href={item.href}
-              data-testid={`stat-${item.key}`}
-              className="flex min-h-[var(--ds-control)] flex-col justify-between rounded-md px-1 py-1 hover:bg-current/5 focus-visible:outline-[length:2px] focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600"
-            >
-              <span className="text-[length:var(--ds-text-secondary)] leading-tight opacity-80">
-                {item.label}
-              </span>
-              <span className="text-xl font-semibold leading-tight">
-                <FigureText figure={item.figure} labels={stateLabels} />
-              </span>
-            </Link>
+            {(() => {
+              const content = <>
+                <span className="text-[length:var(--ds-text-secondary)] leading-tight opacity-80">{item.label}</span>
+                <span className="text-xl font-semibold leading-tight"><FigureText figure={item.figure} labels={stateLabels} /></span>
+              </>;
+              const base = 'flex min-h-[var(--ds-control)] flex-col justify-between rounded-md px-1 py-1';
+              return item.href ? (
+                <Link href={item.href} {...(prefetch === undefined ? {} : { prefetch })} data-testid={`stat-${item.key}`}
+                  className={`${base} hover:bg-current/5 focus-visible:outline-[length:2px] focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600`}>{content}</Link>
+              ) : <div className={base} data-testid={`stat-${item.key}`}>{content}</div>;
+            })()}
           </li>
         ))}
       </ul>

@@ -19,7 +19,7 @@ async function newOwner(page: Page, label: string) {
   await page.getByLabel('Business name').fill(`UGS-02 ${label} ${unique}`);
   await page.getByRole('button', { name: 'Create business' }).click();
   await expect(page).toHaveURL('/dashboard/overview');
-  await openLoyalty(page); // tapping Loyalty lands on the programme, where the guide opens
+  await openLoyalty(page); // tapping Loyalty opens the dashboard, where the guide opens
   return email;
 }
 
@@ -155,7 +155,7 @@ test('guidance progress follows the account: a guide paused in one browser stays
   const other = await browser.newContext();
   const second = await other.newPage();
   await signInThroughForm(second, email, PASSWORD);
-  // An owner's sign-in lands on the dashboard by itself; wait for that, then tap Loyalty (the programme page) rather than racing two navigations.
+  // An owner's sign-in lands on the dashboard by itself; wait for that, then tap Loyalty (the overview) rather than racing two navigations.
   await second.waitForURL('**/dashboard/overview', { timeout: 30_000 });
   await openLoyalty(second);
   await expect(second.getByRole('button', { name: 'Continue getting started', exact: true })).toBeVisible({ timeout: 30_000 });

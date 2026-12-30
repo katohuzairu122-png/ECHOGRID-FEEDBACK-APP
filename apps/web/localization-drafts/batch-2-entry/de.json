@@ -1622,6 +1622,19 @@
       }
     },
     "staff": {
+      "overview": {
+        "activeProgramme": "Aktives Programm",
+        "activeMembers": "Aktive Mitglieder",
+        "activeCards": "Aktive Treuekarten",
+        "rewardsIssued": "Ausgegebene Prämien",
+        "redemptions": "Einlösungen",
+        "manageProgramme": "Programm verwalten",
+        "unavailable": "Nicht verfügbar",
+        "performance": "Treueprogramm-Leistung",
+        "countsNote": "Karten stehen für aktive Treuekonten. Prämien und bestätigte Einlösungen sind erfasste Gesamtzahlen der erhaltenen Konten.",
+        "recentActivity": "Letzte Aktivitäten",
+        "checkin": "Besuch erfasst"
+      },
       "serve": {
         "title": "Kunden bedienen",
         "subtitle": "Scanne den QR-Code des Kunden und wähle dann eine Aktion. Durch das Scannen allein werden weder Punkte vergeben noch Prämien eingelöst.",

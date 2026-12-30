@@ -1,5 +1,18 @@
 {
   "staff": {
+    "overview": {
+      "activeProgramme": "Programme actif",
+      "activeMembers": "Membres actifs",
+      "activeCards": "Cartes de fidélité actives",
+      "rewardsIssued": "Récompenses émises",
+      "redemptions": "Utilisations",
+      "manageProgramme": "Gérer le programme",
+      "unavailable": "Indisponible",
+      "performance": "Performance de fidélité",
+      "countsNote": "Les cartes représentent les comptes de fidélité actifs. Totaux enregistrés des récompenses et des utilisations confirmées sur les comptes conservés.",
+      "recentActivity": "Activité récente",
+      "checkin": "Visite enregistrée"
+    },
     "title": "Fidélité",
     "subnav": {
       "sectionOverview": "Vue d’ensemble",

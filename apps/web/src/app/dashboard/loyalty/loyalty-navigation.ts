@@ -8,7 +8,8 @@ export interface LoyaltyEntry { href: string; key: SubnavKey }
 export type LoyaltySectionKey = 'sectionOverview' | 'sectionProgrammes' | 'sectionMembers' | 'sectionCardsRewards' | 'sectionActivity';
 export interface LoyaltySection { key: LoyaltySectionKey; href: string; entries: LoyaltyEntry[]; matchHrefs: string[] }
 
-export const LOYALTY_OVERVIEW = '/dashboard/loyalty/overview';
+export const LOYALTY_OVERVIEW = '/dashboard/loyalty';
+export const LOYALTY_OVERVIEW_LEGACY = '/dashboard/loyalty/overview';
 
 /** Keep legacy URLs; surface secondary features from the business navigation rather than inside Loyalty. */
 export const RELOCATED_LOYALTY_KEYS: readonly SubnavKey[] = ['segments', 'communications', 'automation', 'integrations', 'kiosks', 'analytics'];
@@ -31,7 +32,7 @@ export function relocatedLoyaltyEntries(entries: readonly LoyaltyEntry[]): Loyal
  */
 export function groupLoyaltyNavigation(entries: readonly LoyaltyEntry[], includeOverview: boolean): LoyaltySection[] {
   const overview: LoyaltySection[] = includeOverview
-    ? [{ key: 'sectionOverview', href: LOYALTY_OVERVIEW, entries: [], matchHrefs: [LOYALTY_OVERVIEW] }]
+    ? [{ key: 'sectionOverview', href: LOYALTY_OVERVIEW, entries: [], matchHrefs: [LOYALTY_OVERVIEW, LOYALTY_OVERVIEW_LEGACY] }]
     : [];
   return [
     ...overview,
@@ -48,7 +49,7 @@ export function groupLoyaltyNavigation(entries: readonly LoyaltyEntry[], include
 }
 
 export function matchesLoyaltyRoute(pathname: string, href: string): boolean {
-  return pathname === href || pathname.startsWith(href + '/');
+  return pathname === href || (href !== LOYALTY_OVERVIEW && pathname.startsWith(href + '/'));
 }
 
 /** Pick the longest authorized prefix, including child routes; never mark two groups active. */

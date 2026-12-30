@@ -88,3 +88,20 @@ describe('TPAS-07 relocated routes and active nested section', () => {
     }
   });
 });
+
+it('provides the desktop-visible Loyalty overview menu with distinct page URLs and the direct root selected', () => {
+  path = '/dashboard/loyalty';
+  const entries = [
+    { href: '/dashboard/loyalty', label: 'Overview', matchHrefs: ['/dashboard/loyalty', '/dashboard/loyalty/overview'] },
+    { href: '/dashboard/loyalty/programme', label: 'Programmes' },
+    { href: '/dashboard/loyalty/accounts', label: 'Members' },
+    { href: '/dashboard/loyalty/card', label: 'Cards & Rewards' },
+    { href: '/dashboard/loyalty/purchases', label: 'Activity' },
+  ];
+  render(<NextIntlClientProvider locale="en" messages={messages}><FeatureMenu authorizedHrefs={['/dashboard/loyalty']} menus={[{ id: 'loyalty', root: '/dashboard/loyalty', label: 'Loyalty sections', entries }]} /></NextIntlClientProvider>);
+  const button = screen.getByTestId('feature-menu-button');
+  expect(button).not.toHaveClass('lg:hidden');
+  fireEvent.click(button);
+  expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(entries.map((entry) => entry.href));
+  expect(screen.getByRole('link', { name: 'Overview' })).toHaveAttribute('aria-current', 'page');
+});

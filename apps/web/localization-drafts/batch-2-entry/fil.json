@@ -1622,6 +1622,19 @@
       }
     },
     "staff": {
+      "overview": {
+        "activeProgramme": "Aktibong programa",
+        "activeMembers": "Mga aktibong miyembro",
+        "activeCards": "Mga aktibong loyalty card",
+        "rewardsIssued": "Mga gantimpalang ibinigay",
+        "redemptions": "Mga pagtubos",
+        "manageProgramme": "Pamahalaan ang programa",
+        "unavailable": "Hindi available",
+        "performance": "Pagganap ng loyalty",
+        "countsNote": "Ang mga card ay mga aktibong loyalty account. Naitalang kabuuan ng mga gantimpala at kumpirmadong pagtubos sa mga nanatiling account.",
+        "recentActivity": "Kamakailang aktibidad",
+        "checkin": "Naitala ang pagbisita"
+      },
       "serve": {
         "title": "Asikasuhin ang mga customer",
         "subtitle": "I-scan ang QR code ng customer, saka pumili ng gagawin. Hindi awtomatikong nagbibigay ng puntos o nagre-redeem ng reward ang pag-scan lang.",

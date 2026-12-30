@@ -1622,6 +1622,19 @@
       }
     },
     "staff": {
+      "overview": {
+        "activeProgramme": "Etkin program",
+        "activeMembers": "Etkin üyeler",
+        "activeCards": "Etkin sadakat kartları",
+        "rewardsIssued": "Verilen ödüller",
+        "redemptions": "Ödül kullanımları",
+        "manageProgramme": "Programı yönet",
+        "unavailable": "Kullanılamıyor",
+        "performance": "Sadakat performansı",
+        "countsNote": "Kartlar etkin sadakat hesaplarını temsil eder. Ödüller ve doğrulanmış kullanımlar, saklanan hesaplardaki kayıtlı toplamlardır.",
+        "recentActivity": "Son etkinlik",
+        "checkin": "Ziyaret kaydedildi"
+      },
       "serve": {
         "title": "Müşterilere hizmet ver",
         "subtitle": "Müşterinin QR kodunu tarayın, ardından bir işlem seçin. Yalnızca tarama yapmak puan vermez veya ödül kullandırmaz.",

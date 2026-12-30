@@ -1,45 +1,46 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const m = vi.hoisted(() => ({ business: vi.fn(), gate: vi.fn(), access: vi.fn(), configure: vi.fn(), api: vi.fn() }));
+vi.mock('server-only', () => ({}));
 vi.mock('@/lib/api-client', () => ({ apiFetch: m.api }));
 vi.mock('next/navigation', () => ({ redirect: (to: string): never => { throw new Error(`REDIRECT:${to}`); } }));
 vi.mock('@/lib/business', () => ({ getActiveBusiness: m.business }));
 vi.mock('@/lib/workspace-guard', () => ({ managementGate: m.gate }));
-vi.mock('@/lib/permissions', () => ({ getMyAccess: m.access, canConfigureProgramme: m.configure }));
+vi.mock('@/lib/permissions', () => ({ getMyAccess: m.access, canConfigureProgramme: m.configure, canReversePurchase: () => false, classifyWorkspace: () => 'management' }));
+vi.mock('@/lib/session', () => ({ isImpersonating: async () => false }));
+vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) => key, getFormatter: async () => ({}) }));
+vi.mock('./business-activation-guide', () => ({ loadBusinessActivationGuide: async () => null }));
 
 import LoyaltyEntryPage from './page';
+import LoyaltyOverviewPage from './overview/page';
 
-const target = async () => LoyaltyEntryPage().then(() => null, (e: Error) => e.message);
-
-describe('Loyalty entry: set-up lands on the programme, a finished set-up on the Card tab', () => {
+describe('Loyalty entry: direct dashboard, no programme-data redirect', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    m.business.mockResolvedValue({ id: 'b1' }); m.gate.mockResolvedValue(null); m.access.mockResolvedValue({}); m.configure.mockReturnValue(true);
-    m.api.mockResolvedValue({ programmes: [] });
+    m.business.mockResolvedValue({ id: 'b1' });
+    m.gate.mockResolvedValue(null);
+    m.access.mockResolvedValue({ known: true, permissions: new Set(['loyalty:accounts:view']) });
+    m.configure.mockReturnValue(true);
   });
-
-  it('lands on the programme page to select and configure one while no programme is active', async () => {
-    expect(await target()).toBe('REDIRECT:/dashboard/loyalty/programme');
-    m.api.mockResolvedValue({ programmes: [{ status: 'draft' }, { status: 'retired' }] });
-    expect(await target()).toBe('REDIRECT:/dashboard/loyalty/programme');
-  });
-  it('lands on the Card tab once a programme is active', async () => {
-    m.api.mockResolvedValue({ programmes: [{ status: 'draft' }, { status: 'active' }] });
-    expect(await target()).toBe('REDIRECT:/dashboard/loyalty/card');
-  });
-  it('falls back to the programme page when the programme state cannot be read', async () => {
-    m.api.mockRejectedValue(new Error('unavailable'));
-    expect(await target()).toBe('REDIRECT:/dashboard/loyalty/programme');
-  });
-  it('shows the customer accounts to staff who may not configure programmes', async () => {
-    m.configure.mockReturnValue(false);
-    expect(await target()).toBe('REDIRECT:/dashboard/loyalty/accounts');
+  it('renders the same authorized overview at both addresses, without awaiting optional reads', async () => {
+    expect(LoyaltyEntryPage).toBe(LoyaltyOverviewPage);
+    const page = await LoyaltyEntryPage();
+    expect(page).toMatchObject({ props: { 'data-testid': 'loyalty-overview' } });
     expect(m.api).not.toHaveBeenCalled();
   });
-  it('keeps onboarding with no business, and returns the gate result unchanged', async () => {
+  it('allows an accounts-only manager to see the overview without reading programmes', async () => {
+    m.configure.mockReturnValue(false);
+    expect(await LoyaltyEntryPage()).toMatchObject({ props: { 'data-testid': 'loyalty-overview' } });
+    expect(m.api).not.toHaveBeenCalled();
+  });
+  it('keeps onboarding and the existing management gate; refuses an account without the needed permission', async () => {
     m.business.mockResolvedValue(null);
-    expect(await target()).toBe('REDIRECT:/dashboard');
+    await expect(LoyaltyEntryPage()).rejects.toThrow('REDIRECT:/dashboard');
     m.business.mockResolvedValue({ id: 'b1' }); m.gate.mockResolvedValue('blocked');
     expect(await LoyaltyEntryPage()).toBe('blocked');
+    m.gate.mockResolvedValue(null);
+    m.access.mockResolvedValue({ known: true, permissions: new Set() });
+    expect(await LoyaltyEntryPage()).toMatchObject({ props: { variant: 'forbidden' } });
+    expect(m.api).not.toHaveBeenCalled();
   });
 });

@@ -1622,6 +1622,19 @@
       }
     },
     "staff": {
+      "overview": {
+        "activeProgramme": "Program aktif",
+        "activeMembers": "Anggota aktif",
+        "activeCards": "Kartu loyalitas aktif",
+        "rewardsIssued": "Hadiah diterbitkan",
+        "redemptions": "Penukaran",
+        "manageProgramme": "Kelola program",
+        "unavailable": "Tidak tersedia",
+        "performance": "Kinerja loyalitas",
+        "countsNote": "Kartu mewakili akun loyalitas aktif. Hadiah dan penukaran terkonfirmasi adalah total yang tercatat pada akun yang masih disimpan.",
+        "recentActivity": "Aktivitas terbaru",
+        "checkin": "Kunjungan tercatat"
+      },
       "serve": {
         "title": "Layani pelanggan",
         "subtitle": "Pindai kode QR pelanggan, lalu pilih tindakan. Pemindaian saja tidak memberikan poin atau menukarkan hadiah.",

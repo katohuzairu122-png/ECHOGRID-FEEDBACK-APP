@@ -41,6 +41,8 @@ export function FeatureMenu({ authorizedHrefs, menus = [] }: { authorizedHrefs: 
     }
   }
   const current = active?.href;
+  // Overview has no in-body primary tabs at any width; its feature menu is therefore also available on desktop.
+  const loyaltyOverview = server?.id === 'loyalty' && (pathname === root || pathname === root + '/overview');
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <button
@@ -50,7 +52,7 @@ export function FeatureMenu({ authorizedHrefs, menus = [] }: { authorizedHrefs: 
         aria-haspopup="dialog"
         aria-expanded={open}
         data-testid="feature-menu-button"
-        className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 lg:hidden"
+        className={`inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-current/20 hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 ${loyaltyOverview ? "" : "lg:hidden"}`}
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
       </button>
@@ -67,6 +69,7 @@ export function FeatureMenu({ authorizedHrefs, menus = [] }: { authorizedHrefs: 
                 <li key={e.href}>
                   <NavigationLink
                     href={e.href}
+                    onClick={() => setOpen(false)}
                     aria-current={current === e.href ? 'page' : undefined}
                     className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-neutral-100 aria-[current=page]:bg-neutral-100 focus-visible:outline-2"
                   >

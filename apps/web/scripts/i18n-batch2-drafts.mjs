@@ -670,7 +670,7 @@ export function readEntryReview() {
     },
     qrPage: messages.loyalty.customer.qrPage, accountHub: messages.loyalty.customer.accountHub, notificationCategories: messages.loyalty.customer.notificationCategories, discovery: messages.loyalty.customer.discovery, qrActivity: messages.loyalty.customer.qrActivity,
   }, richEditor: messages.loyalty.richEditor, staff: {
-    title: messages.loyalty.staff.title, subnav: messages.loyalty.staff.subnav,
+    title: messages.loyalty.staff.title, subnav: messages.loyalty.staff.subnav, overview: messages.loyalty.staff.overview,
     accounts: messages.loyalty.staff.accounts,
     accountDialog: messages.loyalty.staff.accountDialog, settings: messages.loyalty.staff.settings,
     tiers: messages.loyalty.staff.tiers, tierForm: messages.loyalty.staff.tierForm,
