@@ -20,6 +20,7 @@ export function WorkspaceShell({
   home,
   wrapToolbar,
   themeInMenu,
+  brandIdentity,
 }: {
   navigation: ReactNode;
   context?: ReactNode;
@@ -37,6 +38,8 @@ export function WorkspaceShell({
   wrapToolbar?: boolean;
   /** The theme toggle is not shown in the toolbar: the caller places it in the toolbar's overflow menu (OD-02 A). */
   themeInMenu?: boolean;
+  /** TPAS-06: owner-approved visible wordmark in compact business navigation on phones. The sidebar already carries it on desktop. */
+  brandIdentity?: boolean;
 }) {
   // GCLAP-01: the legal label and company name are one slim line at the end of the page in normal flow (the full legal links open from it).
   const resolvedFooter = footer ?? <CompactLegalFooter />;
@@ -48,8 +51,11 @@ export function WorkspaceShell({
       {navigation}
       <div className={styles.body}>
         <header className={styles.context}>
+          {density === 'compact' && brandIdentity && (
+            <div className={styles.mobileBrandIdentity} data-testid="workspace-brand"><Logo variant="mono" iconSize={20} /></div>
+          )}
           {density === 'compact' && back && <BackButton home={back.home} label={back.label} compact {...(back.roots ? { roots: back.roots } : {})} />}
-          {density === 'compact' && home && (
+          {density === 'compact' && home && !brandIdentity && (
             <Link href={home.href} aria-label={home.label} className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 lg:hidden">
               <Logo variant="icon" iconSize={28} />
             </Link>

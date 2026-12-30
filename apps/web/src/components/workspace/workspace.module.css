@@ -153,6 +153,17 @@
   background: color-mix(in srgb, var(--ws-canvas) 88%, transparent);
   backdrop-filter: blur(10px);
 }
+.mobileBrandIdentity {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .mobileBrandIdentity {
+    display: flex;
+    flex: 1 0 100%;
+    align-items: center;
+    min-width: 0;
+  }
+}
 .context h1,
 .context p {
   overflow-wrap: anywhere;

@@ -68,3 +68,23 @@ describe('FeatureMenu with server-built menus (Loyalty, Community)', () => {
   });
 });
 
+
+describe('TPAS-07 relocated routes and active nested section', () => {
+  const menus = [{ id: 'loyalty', root: '/dashboard/loyalty', label: 'Loyalty sections', excludedHrefs: ['/dashboard/loyalty/communications', '/dashboard/loyalty/scan'],
+    entries: [{ href: '/dashboard/loyalty/card', label: 'Cards & Rewards', matchHrefs: ['/dashboard/loyalty/card', '/dashboard/loyalty/rewards'] }] }];
+  const viewGroups = () => render(<NextIntlClientProvider locale="en" messages={messages}><FeatureMenu authorizedHrefs={['/dashboard/loyalty']} menus={menus} /></NextIntlClientProvider>);
+  it('marks the Cards & Rewards group on nested reward pages', () => {
+    path = '/dashboard/loyalty/rewards/r-1';
+    viewGroups();
+    fireEvent.click(screen.getByTestId('feature-menu-button'));
+    expect(screen.getByRole('link', { name: 'Cards & Rewards' })).toHaveAttribute('aria-current', 'page');
+  });
+  it('does not show Loyalty sections on relocated communication or the camera workspace', () => {
+    for (const href of menus[0]!.excludedHrefs) {
+      path = href;
+      const { container, unmount } = viewGroups();
+      expect(container.querySelector('[data-testid="feature-menu-button"]')).toBeNull();
+      unmount();
+    }
+  });
+});

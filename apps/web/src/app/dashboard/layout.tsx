@@ -15,7 +15,8 @@ import { OperationalInboxBadge } from '@/components/workspace/operational-inbox-
 import { GuidanceProvider } from '@/components/guidance/guidance-provider';
 import { GuidanceLauncher } from '@/components/guidance/guidance-launcher';
 import { businessGuidance } from '@/lib/guidance/server';
-import { loyaltySubnavEntries } from './loyalty/loyalty-subnav';
+import { loyaltySections } from './loyalty/loyalty-subnav';
+import { RELOCATED_LOYALTY_HREFS } from './loyalty/loyalty-navigation';
 
 /**
  * Defense-in-depth: middleware.ts already redirects unauthenticated
@@ -35,9 +36,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
     redirect('/login');
   }
 
-  const impersonating = await isImpersonating();
-  const t = await getTranslations('common.workspace');
-  const [businesses, business, user, access] = await Promise.all([
+  const [impersonating, t, businesses, business, user, access] = await Promise.all([
+    isImpersonating(), getTranslations('common.workspace'),
     getBusinesses().catch(() => []),
     getActiveBusinessQuiet(),
     getCurrentUser().catch(() => null),
@@ -48,13 +48,19 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const platformConsole = Boolean(user?.platformRole);
   const home = businessLanding(access);
 
-  const { items: registry } = await authorizedBusinessItems(platformConsole);
+  const prepared = await authorizedBusinessItems(platformConsole);
+  const registry = prepared.items;
+  const guidancePromise = businessGuidance({
+    userId: user?.id, businessId: business?.id, access, authorizedHrefs: registry.map((item) => item.href), impersonating,
+  }).catch(() => null);
   // GUIDED-UX-01B: Loyalty and Community feature menus reuse the sections those features already show (same permission filter and labels).
   const featureMenus: ServerFeatureMenu[] = [];
   if (kind === 'management' && !impersonating) {
     const [tl, tc] = await Promise.all([getTranslations('loyalty.staff.subnav'), getTranslations('businessCommunity.tabs')]);
     featureMenus.push(
-      { id: 'loyalty', root: '/dashboard/loyalty', label: tl('navigationLabel'), entries: loyaltySubnavEntries(access).map(({ href, key }) => ({ href, label: tl(key) })) },
+      { id: 'loyalty', root: '/dashboard/loyalty', label: tl('navigationLabel'),
+        excludedHrefs: [...RELOCATED_LOYALTY_HREFS, '/dashboard/loyalty/scan'],
+        entries: loyaltySections(access).map(({ href, key, matchHrefs }) => ({ href, label: tl(key), matchHrefs })) },
       { id: 'community', root: COMMUNITY_HOME, label: tc('label'), entries: [
         { href: '/dashboard/community', label: tc('home') }, { href: '/dashboard/community/participation', label: tc('participation') },
         { href: '/dashboard/community/posts', label: tc('posts') }, { href: '/dashboard/community/insights', label: tc('insights') }, { href: '/dashboard/community/notices', label: tc('notices') },
@@ -63,18 +69,18 @@ export default async function DashboardLayout({ children }: { children: React.Re
   }
   const roots = [home, COMMUNITY_HOME, '/dashboard/loyalty', '/dashboard/messages'];
   // UGS-01A: guidance context (opaque scope, eligible tutorials). Optional: a failure never makes the workspace unavailable.
-  const guidance = await businessGuidance({
-    userId: user?.id, businessId: business?.id, access, authorizedHrefs: registry.map((item) => item.href), impersonating,
-  }).catch(() => null);
+  const guidance = await guidancePromise;
 
   const shell = (
     <WorkspaceShell
       density="compact"
       wrapToolbar
       themeInMenu
+      brandIdentity
       navigation={
         <DashboardNav
           platformConsole={platformConsole}
+          prepared={prepared}
           {...(business ? { businessName: business.name, activeBusinessId: business.id } : {})}
           businesses={businesses}
         />

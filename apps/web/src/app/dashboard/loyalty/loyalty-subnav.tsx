@@ -2,12 +2,11 @@ import { getTranslations } from 'next-intl/server';
 import { canConfigureProgramme, canReversePurchase, classifyWorkspace, getMyAccess, type MyAccess } from '@/lib/permissions';
 import { LoyaltySubnavLinks } from './loyalty-subnav-links';
 
-type SubnavKey = 'accounts' | 'customers' | 'segments' | 'programme' | 'card' | 'automation' | 'kiosks' | 'integrations' | 'communications'
-  | 'analytics' | 'tiers' | 'rewards' | 'purchases' | 'redeem' | 'customerQr' | 'settlements' | 'settings';
+import { groupLoyaltyNavigation, type LoyaltyEntry } from './loyalty-navigation';
 
 /** The Loyalty sections the effective permissions allow (presentation only; each page and the API check again). Also feeds tutorial eligibility. */
-export function loyaltySubnavEntries(access: MyAccess): { href: string; key: SubnavKey }[] {
-  if (classifyWorkspace(access) === 'cashier') return [];
+export function loyaltySubnavEntries(access: MyAccess): LoyaltyEntry[] {
+  if (classifyWorkspace(access) !== 'management') return [];
   const configure = canConfigureProgramme(access);
   const reverse = canReversePurchase(access);
   return [
@@ -35,14 +34,21 @@ export function loyaltySubnavEntries(access: MyAccess): { href: string; key: Sub
   ];
 }
 
-/** Shared staff navigation across account, tier, campaign, QR and settings screens. */
+/** Stable route inventory above still feeds guidance and relocated destinations. */
+export function loyaltySections(access: MyAccess) {
+  return groupLoyaltyNavigation(loyaltySubnavEntries(access), classifyWorkspace(access) === 'management' && access.permissions.has('loyalty:accounts:view'));
+}
+
+/** Five primary sections, with only the active section's child links shown. */
 export async function LoyaltySubnav() {
   const t = await getTranslations('loyalty.staff.subnav');
   const access = await getMyAccess();
   // Counter staff work from Serve customers; the administrative sub-navigation is not shown to them.
-  if (classifyWorkspace(access) === 'cashier') return null;
-  const items = loyaltySubnavEntries(access).map(({ href, key }) => ({ href, label: t(key) }));
+  if (classifyWorkspace(access) !== 'management') return null;
+  const items = loyaltySections(access).map(({ href, key, entries, matchHrefs }) => ({
+    href, label: t(key), matchHrefs, children: entries.map((entry) => ({ href: entry.href, label: t(entry.key) })),
+  }));
   return (
-    <LoyaltySubnavLinks label={t('navigationLabel')} items={items} />
+    <LoyaltySubnavLinks label={t('navigationLabel')} detailLabel={t('sectionActions')} items={items} />
   );
 }

@@ -48,7 +48,7 @@ export default async function BusinessOverviewPage({
     getTranslations('branches'),
     getTranslations('dashboard.publicProfile'),
   ]);
-  const shortcuts = navigation.items.filter((i) => i.href !== '/dashboard/overview' && i.href !== '/support' && i.href !== '/legal' && i.href !== '/dashboard/profile');
+  const shortcuts = navigation.items.filter((i) => !i.menuOnly && i.href !== '/dashboard/overview' && i.href !== '/support' && i.href !== '/legal' && i.href !== '/dashboard/profile');
   const totals = data.trend.status === 'ready' ? trendTotals(data.trend.data) : null;
   const unavailable = (status: string) => t(status === 'forbidden' ? 'forbidden' : 'unavailable');
   const count = (value: number) => format.number(value);

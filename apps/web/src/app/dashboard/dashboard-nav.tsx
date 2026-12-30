@@ -16,6 +16,8 @@ import { getBusinessLogoUrl } from '@/lib/business-logo';
 import { businessLanding, canViewCommunityHub, classifyWorkspace, getMyAccess } from '@/lib/permissions';
 import { CASHIER_HOME, COMMUNITY_HOME, OVERVIEW_HOME } from '@/lib/workspace-guard';
 import { HELP_ROUTES } from '@/lib/guidance/routes';
+import { loyaltySubnavEntries } from './loyalty/loyalty-subnav';
+import { relocatedLoyaltyEntries } from './loyalty/loyalty-navigation';
 
 /** Permission each management destination needs to appear. Presentation only: the API enforces each one. */
 const REQUIRED: Record<string, string | undefined> = {
@@ -37,12 +39,17 @@ const REQUIRED: Record<string, string | undefined> = {
 
 /** The destinations the current account may use (OD-02 C): the SAME authorized list drives the navigation and the overview shortcuts. Presentation only: the API enforces each one. */
 export async function authorizedBusinessItems(platformConsole = false) {
-  const t = await getTranslations('dashboard');
-  const access = await getMyAccess();
+  const [t, access, legal, guide, tl, analytics] = await Promise.all([
+    getTranslations('dashboard'), getMyAccess(), getTranslations('legal.footer'),
+    getTranslations('loyalty.guidance'), getTranslations('loyalty.staff.subnav'), getTranslations('loyalty.loyaltyAnalytics'),
+  ]);
   const kind = classifyWorkspace(access);
-  const legal = await getTranslations('legal.footer');
   const support: WorkspaceNavItem = { href: '/support', label: t('nav.support'), icon: 'chat' };
-  const guide = await getTranslations('loyalty.guidance');
+  // TPAS-07: promote the same previously permitted secondary routes to business workspaces, not the shortcut grid.
+  const secondary: WorkspaceNavItem[] = relocatedLoyaltyEntries(loyaltySubnavEntries(access)).map(({ href, key }) => ({
+    href, label: key === 'analytics' ? analytics('title') : tl(key), icon: key === 'segments' ? 'users' : key === 'analytics' ? 'chart' : key === 'communications' || key === 'automation' ? 'chat' : 'settings',
+    menuOnly: true,
+  }));
 
   // UGS-01D: loyalty first, in the Owner's order: Loyalty, Serve customers, Community, Business Network, Messages, Feedback and Surveys,
   // Analytics, Business Management, Settings and Billing. Every existing destination keeps its route; only the order and grouping change.
@@ -77,6 +84,7 @@ export async function authorizedBusinessItems(platformConsole = false) {
       : []),
     support,
     { href: '/legal', label: legal('center'), icon: 'shield' },
+    ...secondary,
   ];
 
   // One counter entry: "Serve customers". The Cashier app page (open/install the cashier app, sign-in sessions, activity, cashier accounts) is reached
@@ -99,17 +107,20 @@ export async function authorizedBusinessItems(platformConsole = false) {
   return { items, kind, access };
 }
 
-export async function DashboardNav({ platformConsole = false, businessName, businesses = [], activeBusinessId }: { platformConsole?: boolean; businessName?: string; businesses?: BusinessDto[]; activeBusinessId?: string } = {}) {
-  const logoUrl = activeBusinessId && businessName ? await getBusinessLogoUrl(activeBusinessId) : null;
-  const t = await getTranslations('dashboard');
-  const guide = await getTranslations('loyalty.guidance.nav');
-  const { items, kind, access } = await authorizedBusinessItems(platformConsole);
+export async function DashboardNav({ platformConsole = false, businessName, businesses = [], activeBusinessId, prepared }: { platformConsole?: boolean; businessName?: string; businesses?: BusinessDto[]; activeBusinessId?: string; prepared?: Awaited<ReturnType<typeof authorizedBusinessItems>> } = {}) {
+  const [logoUrl, t, guide, tl, { items, kind, access }] = await Promise.all([
+    activeBusinessId && businessName ? getBusinessLogoUrl(activeBusinessId) : null,
+    getTranslations('dashboard'), getTranslations('loyalty.guidance.nav'), getTranslations('loyalty.staff.subnav'),
+    prepared ?? authorizedBusinessItems(platformConsole),
+  ]);
   const groups: WorkspaceNavGroup[] = [
     { id: 'operations', label: t('overview.loyalty'), hrefs: ['/dashboard/loyalty', '/dashboard/loyalty/scan'] },
     { id: 'community', label: t('nav.community'), hrefs: [COMMUNITY_HOME, '/dashboard/network', '/dashboard/messages', '/dashboard/notifications'] },
-    { id: 'insights', label: guide('insights'), hrefs: ['/dashboard/feedback', '/dashboard/surveys', '/dashboard/analytics'] },
+    { id: 'communication', label: tl('communications'), hrefs: ['/dashboard/loyalty/communications', '/dashboard/loyalty/automation'] },
+    { id: 'customers', label: tl('customers'), hrefs: ['/dashboard/loyalty/segments'] },
+    { id: 'insights', label: guide('insights'), hrefs: ['/dashboard/feedback', '/dashboard/surveys', '/dashboard/analytics', '/dashboard/loyalty/analytics'] },
     { id: 'business', label: guide('businessManagement'), hrefs: [OVERVIEW_HOME, '/dashboard/profile', '/dashboard/branches', '/dashboard/settlements', '/dashboard/settings/team'] },
-    { id: 'settings', label: guide('settingsBilling'), hrefs: ['/dashboard/settings', '/dashboard/billing', HELP_ROUTES.business, '/platform', '/support', '/legal'] },
+    { id: 'settings', label: guide('settingsBilling'), hrefs: ['/dashboard/settings', '/dashboard/loyalty/integrations', '/dashboard/loyalty/kiosks', '/dashboard/billing', HELP_ROUTES.business, '/platform', '/support', '/legal'] },
   ];
 
   return (

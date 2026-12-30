@@ -8,7 +8,6 @@ import { RestrictedPanel } from '@/components/workspace/restricted-panel';
 import { KioskRegisterForm } from '@/components/kiosk/kiosk-register-form';
 import { KioskRevoke } from '@/components/kiosk/kiosk-revoke';
 import type { KioskTerminalDto } from '@/lib/kiosk-terminals';
-import { LoyaltySubnav } from '../loyalty-subnav';
 
 interface BranchDto { id: string; name: string }
 
@@ -31,7 +30,7 @@ export default async function LoyaltyKiosksPage() {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </header>
-      <LoyaltySubnav />
+
       {body}
     </div>
   );

@@ -5,7 +5,6 @@ import { programmeGate } from '@/lib/workspace-guard';
 import { apiFetch } from '@/lib/api-client';
 import { ApiError } from '@/lib/api-error';
 import type { RunDto, WorkflowDto } from '@/lib/automation';
-import { LoyaltySubnav } from '../loyalty-subnav';
 import { WorkflowBuilder } from '@/components/automation/workflow-builder';
 import { AutomationControls } from '@/components/automation/automation-controls';
 
@@ -35,7 +34,7 @@ export default async function LoyaltyAutomationPage() {
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </header>
-      <LoyaltySubnav />
+
       {workflows === null ? (
         <p role="status" className="rounded-md border p-4 text-sm">{t('unavailable')}</p>
       ) : (

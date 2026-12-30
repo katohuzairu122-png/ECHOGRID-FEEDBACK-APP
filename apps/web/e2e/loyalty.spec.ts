@@ -41,8 +41,10 @@ test('staff sets up a loyalty tier, reward, and earning rates, end to end', asyn
   await expect(page.getByText('Gold').first()).toBeVisible();
   await expect(page.getByText('200+ pts')).toBeVisible();
 
-  // --- Rewards ---
-  await page.getByRole('link', { name: 'Rewards' }).click();
+  // --- Rewards (inside Cards & Rewards) ---
+  await page.getByTestId('loyalty-sections').getByRole('link', { name: 'Cards & Rewards', exact: true }).click();
+  await expect(page).toHaveURL('/dashboard/loyalty/card');
+  await page.getByTestId('loyalty-sections').getByRole('link', { name: 'Rewards', exact: true }).click();
   await page.getByRole('button', { name: 'New reward' }).click();
   await page.getByLabel('Name').fill('Free coffee');
   await page.getByLabel('Points cost').fill('100');
@@ -61,7 +63,8 @@ test('staff sets up a loyalty tier, reward, and earning rates, end to end', asyn
   // (business-wide /dashboard/settings), ambiguous with the loyalty
   // subnav's "Settings" (/dashboard/loyalty/settings) under a bare
   // getByRole('link', { name: 'Settings' }).
-  await page.getByRole('main').getByRole('link', { name: 'Settings' }).click();
+  await page.getByTestId('loyalty-sections').getByRole('link', { name: 'Programmes', exact: true }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Settings', exact: true }).click();
   await page.getByLabel('Points per check-in').fill('15');
   await page.getByRole('button', { name: 'Save settings' }).click();
   await expect(page.getByText('Settings saved.')).toBeVisible();

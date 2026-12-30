@@ -6,7 +6,6 @@ import { apiFetch } from '@/lib/api-client';
 import { ApiError } from '@/lib/api-error';
 import { RestrictedPanel } from '@/components/workspace/restricted-panel';
 import { resolvePeriod, type AnalyticsBreakdown, type AnalyticsEstimate, type LoyaltyAnalyticsDto } from '@/lib/loyalty-analytics';
-import { LoyaltySubnav } from '../loyalty-subnav';
 
 /**
  * CONT-18: Loyalty > Analytics. Three clearly separate groups: VERIFIED (confirmed purchases only), ESTIMATE (projections, each with its assumption) and
@@ -30,7 +29,7 @@ export default async function LoyaltyAnalyticsPage({ searchParams }: { searchPar
         <h1 className="text-2xl font-semibold text-neutral-900">{t('title')}</h1>
         <p className="text-sm text-neutral-600">{t('subtitle')}</p>
       </header>
-      <LoyaltySubnav />
+
       {body}
     </div>
   );

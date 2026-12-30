@@ -2,6 +2,12 @@
   "staff": {
     "title": "Fidelización",
     "subnav": {
+      "sectionOverview": "Resumen",
+      "sectionProgrammes": "Programas",
+      "sectionMembers": "Miembros",
+      "sectionCardsRewards": "Tarjetas y recompensas",
+      "sectionActivity": "Actividad",
+      "sectionActions": "En esta sección",
       "accounts": "Cuentas",
       "tiers": "Niveles",
       "rewards": "Recompensas",
