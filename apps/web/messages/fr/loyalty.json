@@ -343,7 +343,7 @@
   },
   "customer": {
     "qrPage": {
-      "title": "Mon code QR client",
+      "title": "Mon QR Tentaship",
       "loading": "Chargement de votre code QR client…",
       "instructions": "Présentez votre code QR au personnel en caisse pour recevoir vos avantages de fidélité.",
       "scanningNote": "Ce code QR identifie votre compte client. Un scan seul n'accorde ni points ni récompenses ; le commerce doit enregistrer une opération admissible.",
@@ -361,19 +361,20 @@
       "renewError": "Impossible de renouveler votre code QR. Vérifiez votre connexion et réessayez.",
       "welcomeTitle": "Bienvenue sur Tentaship",
       "welcomeTagline": "Un compte. Toutes vos fidélités.",
-      "showToCashier": "Présentez votre code QR en caisse.",
+      "showToCashier": "À présenter en caisse chez les commerces participants.",
       "enlarge": "Agrandir le QR",
       "countsLabel": "Résumé de votre fidélité",
       "memberships": "Adhésions",
       "rewards": "Récompenses",
       "coupons": "Coupons",
-      "countUnavailable": "Indisponible"
+      "countUnavailable": "Indisponible",
+      "requirements": "Exigences d’affichage du QR"
     },
     "qrActivity": {
       "title": "Activité de fidélité récente",
-      "description": "Seules les opérations enregistrées apparaissent ici. Cet historique ne prouve pas le scan actuel.",
-      "autoRefresh": "Nous recherchons automatiquement les mises à jour pendant deux minutes au maximum lorsque cet écran reste ouvert.",
-      "updated": "Votre activité de fidélité a été mise à jour. Les avantages enregistrés sont indiqués ci-dessous.",
+      "description": "Vos points, tampons et échanges enregistrés apparaissent ici. Ce n’est pas une preuve de scan actuel.",
+      "autoRefresh": "Vérifié automatiquement pendant deux minutes.",
+      "updated": "Activité mise à jour.",
       "refresh": "Actualiser l’activité",
       "loading": "Vérification…",
       "unavailable": "Activité indisponible. Réessayez.",
@@ -1111,7 +1112,7 @@
     },
     "scanBusiness": {
       "title": "Rejoindre un commerce",
-      "body": "Scannez le code QR d’un commerce avec votre caméra pour rejoindre son programme de fidélité. Le scan ouvre seulement la page du commerce ; vous choisissez de le rejoindre ou non.",
+      "body": "Scannez le QR d’un commerce. Le scan ouvre seulement sa page ; vous choisissez de le rejoindre.",
       "start": "Scanner un code QR de commerce",
       "notBusinessQr": "Ce n’est pas un code QR de commerce. Dirigez la caméra vers le code QR affiché par le commerce.",
       "scan": "Scanner un code QR de commerce",
@@ -1131,7 +1132,7 @@
       "imageInvalid": "Choisissez une image de moins de 10 Mo.",
       "imageUnreadable": "Aucun code QR lisible dans cette image. Essayez une autre image ou utilisez la caméra.",
       "scannerInputLabel": "Lecteur matériel ou lien du commerce",
-      "scannerInputHint": "Vous utilisez un lecteur USB ou Bluetooth, ou vous avez un lien ? Cliquez ici, scannez ou collez, puis appuyez sur Entrée.",
+      "scannerInputHint": "Lecteur USB ou Bluetooth, ou un lien : scannez ou collez, puis Entrée.",
       "scannerInputSubmit": "Ouvrir le commerce",
       "opening": "Ouverture de la page du commerce…",
       "openingSlow": "Cela prend plus de temps que prévu. Vérifiez votre connexion, puis réessayez.",
@@ -1142,7 +1143,7 @@
     "rewardWallet": {
       "frozenProgress": "Progression lors de la mise en pause ({date})",
       "businessHours": "Horaires publiés du commerce",
-      "businessHoursNote": "Ces horaires concernent le commerce dans son ensemble. Vérifiez auprès de la succursale avant de vous déplacer.",
+      "businessHoursNote": "Horaires généraux du commerce. Vérifiez la succursale.",
       "title": "Mes cartes et récompenses",
       "intro": "Voyez ce que vous pouvez utiliser, votre progression et où échanger vos récompenses.",
       "filtersLabel": "Filtrer les cartes et récompenses",
@@ -1176,7 +1177,7 @@
       "tierNext": "{count, number} points avant {name}",
       "pastProgrammes": "Programmes précédents",
       "offers": "Offres de récompenses",
-      "sharedBalance": "Chaque offre en points utilise le même solde dans ce commerce. La disponibilité est vérifiée lors de la demande.",
+      "sharedBalance": "Toutes les offres en points utilisent un même solde.",
       "records": "Coupons et activité des récompenses",
       "noRewards": "Aucune offre ni activité de récompense à afficher pour le moment.",
       "recentOnly": "Seules les récompenses disponibles et l’activité récente sont affichées.",
@@ -1479,7 +1480,7 @@
       "saveCodesTitle": "Enregistrez vos codes"
     },
     "cardQr": {
-      "show": "Afficher le QR",
+      "show": "Afficher mon QR",
       "title": "Votre QR client",
       "description": "Montrez ce code au caissier pour que l'établissement retrouve votre compte.",
       "note": "Ce QR sert uniquement à vous identifier. Un scan seul ne prouve pas un achat et n'attribue jamais de points, de tampons ni de récompenses ; l'établissement doit enregistrer l'activité.",

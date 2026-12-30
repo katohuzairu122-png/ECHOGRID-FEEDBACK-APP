@@ -64,7 +64,8 @@ export const TUTORIALS: readonly TutorialDefinition[] = [
 
   { id: 'myLoyalty', version: 1, workspace: 'customer', audience: customer, route: '/loyalty/dashboard/loyalties', steps: [title, { target: 'loyalty-wallet' }, { target: 'loyalty-wallet' }] },
   { id: 'join', version: 1, workspace: 'customer', audience: customer, route: '/loyalty/dashboard/loyalties', steps: [{ target: 'guidance-resume' }, content] },
-  { id: 'card', version: 1, workspace: 'customer', audience: customer, route: '/loyalty/dashboard/qr', steps: [title, content] },
+  // CX-LOYALTY-UNIFIED-01: the QR now lives on My Loyalty; the tour keeps its id and stored progress.
+  { id: 'card', version: 1, workspace: 'customer', audience: customer, route: '/loyalty/dashboard/loyalties', steps: [title, content] },
   { id: 'discover', version: 1, workspace: 'customer', audience: customer, route: '/loyalty/dashboard/discover', steps: [title, content] },
   { id: 'customerCommunity', version: 1, workspace: 'customer', audience: customer, route: '/loyalty/dashboard/community', steps: [title, content] },
   { id: 'customerMessages', version: 1, workspace: 'customer', audience: customer, route: '/loyalty/dashboard/messages', steps: [title, content] },

@@ -29,7 +29,8 @@ test('password return login preserves the requested QR destination on an isolate
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page).toHaveURL(new RegExp(`/loyalty/dashboard/qr(?:\\?|$)`));
+  // CX-LOYALTY-UNIFIED-01: the legacy QR destination redirects to the unified My Loyalty page after sign-in.
+  await expect(page).toHaveURL(new RegExp(`/loyalty/dashboard/loyalties(?:\\?|$)`));
   const cookies = await context.cookies();
   expect(cookies.some((cookie) =>
     cookie.name === '__Host-ff_customer_access' && cookie.httpOnly && cookie.secure)).toBe(true);

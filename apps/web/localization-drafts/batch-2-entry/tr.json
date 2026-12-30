@@ -783,7 +783,7 @@
         "membershipUnavailable": "Bu üyelikle ödül alınamıyor"
       },
       "qrPage": {
-        "title": "Müşteri QR kodum",
+        "title": "Tentaship QR’ım",
         "loading": "Müşteri QR kodunuz yükleniyor…",
         "instructions": "Sadakat avantajlarınızdan yararlanmak için QR kodunuzu kasiyere gösterin.",
         "scanningNote": "Bu QR kodu müşteri hesabınızı tanımlar. Yalnızca taranması puan ya da ödül kazandırmaz. İşletmenin uygun bir işlem kaydetmesi gerekir.",
@@ -807,7 +807,8 @@
         "memberships": "Üyelikler",
         "rewards": "Ödüller",
         "coupons": "Kuponlar",
-        "countUnavailable": "Kullanılamıyor"
+        "countUnavailable": "Kullanılamıyor",
+        "requirements": "QR gösterim gereklilikleri"
       },
       "qrActivity": {
         "title": "Son sadakat etkinlikleri",

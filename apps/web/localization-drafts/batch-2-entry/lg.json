@@ -783,7 +783,7 @@
         "membershipUnavailable": "Tosobola kufuna kirabo ng’okozesa obwammemba buno"
       },
       "qrPage": {
-        "title": "QR yange ey’omuguzi",
+        "title": "QR yange eya Tentaship",
         "loading": "QR yo ey’omuguzi eggulwawo…",
         "instructions": "Laga omukozi ku kkeesi koodi yo eya QR osobole okufuna emigaso gy’obwammemba.",
         "scanningNote": "QR eno emanyisa akawunti yo ey’omuguzi. Okusoma QR kwokka tekuwa bubonero wadde ebirabo; bizinensi erina okuwandiika ekikolwa ekikkirizibwa.",
@@ -807,7 +807,8 @@
         "memberships": "Obumemba",
         "rewards": "Ebirabo",
         "coupons": "Kuponi",
-        "countUnavailable": "Tekiriwo"
+        "countUnavailable": "Tekiriwo",
+        "requirements": "Ebyetaagisa okulaga QR"
       },
       "qrActivity": {
         "title": "Ebyakolebwa mu bwammemba gye buvuddeko",

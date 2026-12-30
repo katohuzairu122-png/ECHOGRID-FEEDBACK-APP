@@ -783,7 +783,7 @@
         "membershipUnavailable": "Für diese Mitgliedschaft ist keine Einlösung verfügbar"
       },
       "qrPage": {
-        "title": "Mein Kunden-QR-Code",
+        "title": "Mein Tentaship-QR",
         "loading": "Ihr Kunden-QR-Code wird geladen…",
         "instructions": "Zeigen Sie Ihren QR-Code an der Kasse, um Ihre Treuevorteile zu erhalten.",
         "scanningNote": "Dieser QR-Code identifiziert Ihr Kundenkonto. Durch das Scannen allein erhalten Sie keine Punkte oder Prämien. Das Unternehmen muss eine berechtigte Aktivität erfassen.",
@@ -807,7 +807,8 @@
         "memberships": "Mitgliedschaften",
         "rewards": "Prämien",
         "coupons": "Gutscheine",
-        "countUnavailable": "Nicht verfügbar"
+        "countUnavailable": "Nicht verfügbar",
+        "requirements": "Anforderungen an die QR-Anzeige"
       },
       "qrActivity": {
         "title": "Letzte Treueaktivitäten",

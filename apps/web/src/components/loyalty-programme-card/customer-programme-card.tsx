@@ -18,12 +18,14 @@ const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
  * LPC-07: the customer's card for the business's active programme: their own progress and the programme's public terms, plus rewards they have
  * earned and not yet received. Presentational: all data comes from GET /loyalty/me/accounts/:businessId/programme.
  */
-export function CustomerProgrammeCard({ card, businessId, wallet, hideQr }: {
+export function CustomerProgrammeCard({ card, businessId, wallet, hideQr, programmeName }: {
   card: CustomerProgrammeCardDto;
   businessId?: string | undefined;
   /** Wallet cards use explicit available records and never infer handover from a completed cycle. */
   wallet?: boolean;
   hideQr?: boolean;
+  /** The programme's own name, used on the card face when the business has no published design (wallet cards never say "Your rewards programme"). */
+  programmeName?: string | undefined;
 }) {
   const images = programmeImages(card, businessId);
   // Identity QR for the customer's own card; never a credential in markup, never a reward trigger.
@@ -52,11 +54,11 @@ export function CustomerProgrammeCard({ card, businessId, wallet, hideQr }: {
             <LoyaltyCardFace
               images={images}
               qrAction={qrAction}
-              design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') }}
+              design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: programmeName ?? t('title') }}
               state={state}
               stamps={v.stamps}
               threshold={v.threshold}
-              labels={{ count: v.expired ? t('stamps.expired') : t('stamps.count', { stamps: v.stamps, threshold: v.threshold }), reward: t('stamps.reward', { reward: name(v.rewardId) }), state: t(`stamps.state.${state}`), poweredBy: t('poweredBy') }}
+              labels={{ count: v.expired ? t('stamps.expired') : t('stamps.count', { stamps: v.stamps, threshold: v.threshold }), reward: t('stamps.reward', { reward: name(v.rewardId) }), state: wallet && state === 'new' ? '' : t(`stamps.state.${state}`), poweredBy: t('poweredBy') }}
             />
             {v.expiresAt ? <p className="text-xs text-neutral-500">{t('stamps.expires', { date: date(v.expiresAt) })}</p> : null}
             {v.completedCards > 0 ? <p className="text-xs text-neutral-500">{t('stamps.completed', { count: v.completedCards })}</p> : null}
@@ -73,7 +75,7 @@ export function CustomerProgrammeCard({ card, businessId, wallet, hideQr }: {
             <LoyaltyCardFace
               images={images}
               qrAction={qrAction}
-              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
+              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: programmeName ?? t('title') }}
               state={state}
               stamps={earned}
               threshold={Math.max(1, v.ladder.length)}
@@ -98,7 +100,7 @@ export function CustomerProgrammeCard({ card, businessId, wallet, hideQr }: {
             <LoyaltyCardFace
               images={images}
               qrAction={qrAction}
-              design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: t('title') }}
+              design={card.design ?? { ...DEFAULT_CARD_FACE, programmeName: programmeName ?? t('title') }}
               state={state}
               stamps={v.streak}
               threshold={v.required}
@@ -116,7 +118,7 @@ export function CustomerProgrammeCard({ card, businessId, wallet, hideQr }: {
             <LoyaltyCardFace
               images={images}
               qrAction={qrAction}
-              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
+              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: programmeName ?? t('title') }}
               state={state}
               stamps={completed}
               threshold={Math.max(1, v.missions.length)}
@@ -143,7 +145,7 @@ export function CustomerProgrammeCard({ card, businessId, wallet, hideQr }: {
             <LoyaltyCardFace
               images={images}
               qrAction={qrAction}
-              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: t('title') }}
+              design={card.design ?? { ...DEFAULT_CARD_FACE, progressStyle: 'progress_bar', programmeName: programmeName ?? t('title') }}
               state={state}
               stamps={0}
               threshold={1}
@@ -166,13 +168,9 @@ export function CustomerProgrammeCard({ card, businessId, wallet, hideQr }: {
     }
   }
 
-  return (
-    <Card data-testid="programme-card">
-      <CardHeader>
-        <CardTitle>{t('title')}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        {body}
+  const extra = (
+    <>
+      {body}
         {card.earnedRewards.length > 0 ? (
           <div data-testid="earned-waiting" className="space-y-1 rounded-lg bg-emerald-50 p-3">
             <p className="text-sm font-semibold text-emerald-900">{t('earned.title')}</p>
@@ -187,7 +185,15 @@ export function CustomerProgrammeCard({ card, businessId, wallet, hideQr }: {
             </ul>
           </div>
         ) : null}
-      </CardContent>
+    </>
+  );
+  if (wallet) return <div data-testid="programme-card" className="flex flex-col gap-3">{extra}</div>;
+  return (
+    <Card data-testid="programme-card">
+      <CardHeader>
+        <CardTitle>{t('title')}</CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-col gap-3">{extra}</CardContent>
     </Card>
   );
 }

@@ -17,7 +17,7 @@ export const OPEN_SLOW_AFTER_MS = 12_000;
  * Text that is not a business QR code is refused and nothing is opened. The hardware input is a single ordinary field that only
  * receives keys while the customer has focused it: nothing captures the keyboard globally, and the value is cleared at once and never logged.
  */
-export function ScanBusinessCard({ onTarget, disabled = false }: { onTarget?: (path: string) => void; disabled?: boolean } = {}) {
+export function ScanBusinessCard({ onTarget, disabled = false, compact = false }: { onTarget?: (path: string) => void; disabled?: boolean; compact?: boolean } = {}) {
   const t = useTranslations('loyalty.customer.scanBusiness');
   const id = useId();
   const [rejected, setRejected] = useState(false);
@@ -68,7 +68,8 @@ export function ScanBusinessCard({ onTarget, disabled = false }: { onTarget?: (p
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{t('title')}</CardTitle>
+        {/* CX-LOYALTY-UNIFIED-01: inside the My Loyalty "Join a business" panel the summary already names the section. */}
+        {compact ? null : <CardTitle>{t('title')}</CardTitle>}
         <CardDescription>{t('body')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">

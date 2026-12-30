@@ -89,9 +89,8 @@ export function RecentActivityPanel() {
   return (
     <section className="space-y-3 rounded-lg border p-4" aria-busy={busy}>
       <h2 className="text-lg font-semibold">{t('title')}</h2>
-      <p className="text-sm">{t('description')}</p>
-      <p className="text-xs text-neutral-600">{t('autoRefresh')}</p>
-      <Button disabled={busy} onClick={() => void refresh()}>
+      {/* CX-LOYALTY-UNIFIED-R03: no repeated explanations; the one explanatory sentence is the empty state. */}
+      <Button variant="outline" disabled={busy} onClick={() => void refresh()}>
         {busy ? t('loading') : t('refresh')}
       </Button>
       {failed && <p role="alert">{t('unavailable')}</p>}
@@ -103,7 +102,7 @@ export function RecentActivityPanel() {
       {data && (
         <div aria-live="polite" className="space-y-3">
           {data.purchases.length + data.rewards.length + data.handovers.length === 0 && (
-            <p>{t('empty')}</p>
+            <p className="text-sm">{t('description')}</p>
           )}
           {data.purchases.map((p, i) => (
             <div key={i} className="rounded-md border p-3">
@@ -158,12 +157,6 @@ export function RecentActivityPanel() {
           ))}
         </div>
       )}
-      <a href="/loyalty/dashboard/loyalties" className="block text-sm underline">
-        {t('loyalties')}
-      </a>
-      <Link href="/loyalty/dashboard/community" className="block text-sm underline">
-        {t('community')}
-      </Link>
     </section>
   );
 }

@@ -19,8 +19,8 @@ describe('RecentActivityPanel', () => {
     mocks.read.mockResolvedValue(empty);
     render(<RecentActivityPanel />);
     await waitFor(() => expect(mocks.read).toHaveBeenCalledTimes(1));
-    expect(await screen.findByText('No recorded activity yet.')).toBeInTheDocument();
-    expect(screen.getByText(/automatically for up to two minutes/i)).toBeInTheDocument();
+    expect(await screen.findByText(/recorded points, stamps and redemptions appear here/i)).toBeInTheDocument();
+    expect(screen.queryByText(/automatically for two minutes/i)).not.toBeInTheDocument(); // no repeated explanation
   });
 
   it('announces an authorized purchase and benefits returned by the activity service', async () => {
@@ -47,7 +47,7 @@ describe('RecentActivityPanel', () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(15_000);
     });
-    expect(screen.getByRole('status')).toHaveTextContent('Your loyalty activity has been updated.');
+    expect(screen.getByRole('status')).toHaveTextContent('Activity updated.');
     expect(screen.getByText('Purchase recorded')).toBeInTheDocument();
     expect(screen.getByText('+12 points recorded')).toBeInTheDocument();
     expect(screen.getByText('Stamp recorded')).toBeInTheDocument();

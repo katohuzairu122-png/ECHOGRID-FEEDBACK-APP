@@ -1,69 +1,15 @@
-import { customerApiFetch } from '@/lib/customer-api-client';
-import { getFormatter, getTranslations } from 'next-intl/server';
-import Link from 'next/link';
-import { rethrowControlFlow } from '@/lib/rethrow-control-flow';
-import { Suspense } from 'react';
-import { DeferredRecentActivity } from './deferred-recent-activity';
-import { CustomerQrDisplay } from './customer-qr-display';
-import { NotificationOptInPrompt } from '@/components/account/notification-opt-in-prompt';
-import { QrHomeCounters } from './qr-home-counters';
-import { QrHomeCountersStream } from './qr-home-counters-stream';
+import { redirect } from 'next/navigation';
+
 export const dynamic = 'force-dynamic';
-export default async function CustomerQrPage() {
-  const [t, joinBusiness, format, qr] = await Promise.all([
-    getTranslations('loyalty.customer.qrPage'),
-    getTranslations('loyalty.customer.scanBusiness'),
-    getFormatter(),
-    customerApiFetch<{ token: string; expiresAt: string }>('/loyalty/me/customer-qr', {
-      cache: 'no-store',
-    }).catch((error: unknown) => {
-      rethrowControlFlow(error);
-      return null;
-    }),
-  ]);
-  if (!qr) {
-    return (
-      <section className="mx-auto flex w-full max-w-2xl flex-col gap-5" role="alert">
-        <h1 className="text-2xl font-semibold">{t('title')}</h1>
-        <p>{t('loadErrorBody')}</p>
-        <div className="flex flex-wrap gap-3">
-          <Link className="underline" href="/loyalty/dashboard/qr">
-            {t('retry')}
-          </Link>
-          <Link className="underline" href="/loyalty/dashboard/community">
-            {t('backToCommunity')}
-          </Link>
-        </div>
-      </section>
-    );
+
+/**
+ * CX-LOYALTY-UNIFIED-01: "My customer QR" and "My loyalties" are one page, My Loyalty. Every legacy link to this route (bookmarks, invitation and
+ * check-in hand-offs, installed-app shortcuts) lands there with its query string intact. No customer data is read here.
+ */
+export default async function LegacyCustomerQrPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<never> {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(await searchParams)) {
+    for (const item of Array.isArray(value) ? value : value === undefined ? [] : [value]) query.append(key, item);
   }
-  return (
-    <section className="mx-auto flex w-full max-w-2xl flex-col gap-5">
-      <div className="text-center">
-        <h1 className="text-2xl font-semibold">{t('welcomeTitle')}</h1>
-        <p className="mt-1 text-sm">{t('welcomeTagline')}</p>
-      </div>
-      <CustomerQrDisplay
-        {...qr}
-        caption={t('showToCashier')}
-        initialExpiryLabel={format.dateTime(new Date(qr.expiresAt), { dateStyle: 'medium', timeStyle: 'short' })}
-      />
-      <Suspense fallback={<QrHomeCounters counts={null} />}>
-        <QrHomeCountersStream />
-      </Suspense>
-      <Link
-        className="inline-flex min-h-11 items-center justify-center rounded-lg border border-current/30 px-4 font-medium"
-        href="/loyalty/dashboard/loyalties?guide=activation"
-        data-testid="qr-join-business"
-      >
-        + {joinBusiness('title')}
-      </Link>
-      <p className="text-sm text-neutral-600">{t('scanningNote')}</p>
-      <NotificationOptInPrompt />
-      <DeferredRecentActivity />
-      <Link className="text-sm font-medium underline" href="/loyalty/dashboard/community">
-        {t('backToCommunity')}
-      </Link>
-    </section>
-  );
+  redirect(query.size ? `/loyalty/dashboard/loyalties?${query}` : '/loyalty/dashboard/loyalties');
 }
