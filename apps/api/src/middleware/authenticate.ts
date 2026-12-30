@@ -2,7 +2,7 @@ import { createMiddleware } from 'hono/factory';
 import type { Bindings } from '../config/env';
 import { verifyAccessToken } from '../auth/jwt';
 import { AppError } from '../lib/errors';
-import { createDb } from '../db/client';
+import { acquireReadDb } from './request-db';
 import { createRepositories } from '../repositories';
 import { isPlatformImpersonationEnabled } from '../platform/impersonation-policy';
 import { isCashierRouteAllowed, toApiPath } from './cashier-scope';
@@ -70,7 +70,7 @@ export const authenticate = createMiddleware<{ Bindings: Bindings; Variables: Au
       throw new AppError('Invalid or expired access token.', 401, 'UNAUTHENTICATED');
     }
 
-    const { db, close } = await createDb(c.env.HYPERDRIVE);
+    const { db, release } = await acquireReadDb(c);
     try {
       const repos = createRepositories(db);
       const users = repos.users;
@@ -103,7 +103,7 @@ export const authenticate = createMiddleware<{ Bindings: Bindings; Variables: Au
         c.set('impersonatedBy', payload.impersonatedBy);
       }
     } finally {
-      c.executionCtx.waitUntil(close());
+      release();
     }
 
     await next();

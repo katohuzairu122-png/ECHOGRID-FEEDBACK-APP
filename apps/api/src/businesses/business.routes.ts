@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { isBusinessAgreementEnabled } from '../legal/business-agreement.service';
 import { createBusinessSchema, updateBusinessSchema } from '@echo-grid-feedback/shared-types';
 import type { Bindings } from '../config/env';
+import { acquireReadDb } from '../middleware/request-db';
 import { createDb } from '../db/client';
 import { createRepositories } from '../repositories';
 import { authenticate, type AuthVariables } from '../middleware/authenticate';
@@ -36,13 +37,14 @@ export const businessRoutes = new Hono<Env>();
  * `authenticate` is required, not `resolveTenantContext`.
  */
 businessRoutes.get('/', authenticate, async (c) => {
-  const { db, close } = await createDb(c.env.HYPERDRIVE);
+  // TPAS-B: read-only, so it reuses the connection `authenticate` already opened for this request.
+  const { db, release } = await acquireReadDb(c);
   try {
     const service = new BusinessService(db);
     const businesses = await service.listForUser(c.get('userId'));
     return ok(c, businesses);
   } finally {
-    c.executionCtx.waitUntil(close());
+    release();
   }
 });
 

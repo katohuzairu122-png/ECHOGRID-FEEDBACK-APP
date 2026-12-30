@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { tenantAccessFromReads } from '../middleware/tenant-access-test-adapter';
 import { Hono } from 'hono';
 import type { Bindings } from '../config/env';
 import { AppError } from '../lib/errors';
@@ -30,17 +31,16 @@ vi.mock('../middleware/authenticate', () => ({
 vi.mock('../db/client', () => ({
   createDb: vi.fn(async () => ({ db: {}, close: async () => undefined })),
 }));
+async function matrixBranch(id: string, businessId: string) {
+  return businessId === 'business-a' && (id === 'branch-a' || id === 'branch-b') ? { id, businessId } : undefined;
+}
 vi.mock('../repositories', () => ({
   createRepositories: vi.fn(() => ({
     userBusinessRoles: { listForUserAtBusiness: mocks.membership },
     businesses: { findById: async () => ({ status: 'active' }) },
-    branches: {
-      findById: async (id: string, businessId: string) =>
-        businessId === 'business-a' && (id === 'branch-a' || id === 'branch-b')
-          ? { id, businessId }
-          : undefined,
-    },
+    branches: { findById: matrixBranch },
     permissions: { findEffectiveKeys: mocks.permissions },
+    tenantAccess: tenantAccessFromReads({ membership: mocks.membership, business: async () => ({ status: 'active' }), branch: matrixBranch, permissions: mocks.permissions }),
   })),
 }));
 const reached = () =>

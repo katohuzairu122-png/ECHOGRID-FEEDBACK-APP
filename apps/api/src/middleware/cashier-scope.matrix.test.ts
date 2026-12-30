@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { tenantAccessFromReads } from './tenant-access-test-adapter';
 import { Hono } from 'hono';
 import { sign } from 'hono/jwt';
 import type { Bindings } from '../config/env';
@@ -29,6 +30,7 @@ vi.mock('../repositories', () => ({
     businesses: { findById: mocks.business },
     branches: { findById: mocks.branch },
     permissions: { findEffectiveKeys: mocks.permissions },
+    tenantAccess: tenantAccessFromReads({ membership: mocks.membership, business: mocks.business, branch: mocks.branch, permissions: mocks.permissions }),
     refreshTokens: { isSessionLive: mocks.live },
   })),
 }));

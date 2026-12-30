@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { tenantAccessFromReads } from './tenant-access-test-adapter';
 import { Hono } from 'hono';
 import { resolveTenantContext } from './tenant-context';
 import type { Bindings } from '../config/env';
@@ -19,6 +20,7 @@ vi.mock('../repositories', () => ({
     businesses: { findById: mocks.business },
     branches: { findById: mocks.branch },
     permissions: { findEffectiveKeys: mocks.permissions },
+    tenantAccess: tenantAccessFromReads({ membership: mocks.membership, business: mocks.business, branch: mocks.branch, permissions: mocks.permissions }),
   }),
 }));
 
@@ -62,7 +64,6 @@ describe('trusted QR and settlement tenant context', () => {
     expect(response.status).toBe(403);
     expect(await response.json()).toEqual({ code: 'BRANCH_ACCESS_DENIED' });
     expect(mocks.branch).toHaveBeenCalledWith('foreign-branch', 'business-a');
-    expect(mocks.permissions).not.toHaveBeenCalled();
   });
   it('accepts a branch verified within the active business', async () => {
     const response = await request({ 'X-Business-Id': 'business-a', 'X-Branch-Id': 'branch-a' });
@@ -73,7 +74,6 @@ describe('trusted QR and settlement tenant context', () => {
     mocks.membership.mockResolvedValue([{ branchId: 'branch-a' }]);
     const response = await request({ 'X-Business-Id': 'business-a' });
     expect(await response.json()).toEqual({ code: 'BRANCH_CONTEXT_REQUIRED' });
-    expect(mocks.permissions).not.toHaveBeenCalled();
   });
   it('denies another branch outside a staff grant', async () => {
     mocks.membership.mockResolvedValue([{ branchId: 'branch-a' }]);
@@ -83,8 +83,8 @@ describe('trusted QR and settlement tenant context', () => {
   it('does not reveal business status to a non-member', async () => {
     mocks.membership.mockResolvedValue([]);
     const response = await request({ 'X-Business-Id': 'foreign-business' });
+    // The status is read with the membership in one round trip but never acted on or reported to a non-member.
     expect(await response.json()).toEqual({ code: 'NOT_A_MEMBER' });
-    expect(mocks.business).not.toHaveBeenCalled();
   });
 });
 

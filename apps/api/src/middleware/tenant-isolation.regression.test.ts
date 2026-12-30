@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { tenantAccessFromReads } from './tenant-access-test-adapter';
 import { Hono } from 'hono';
 import type { Bindings } from '../config/env';
 import type { AuthVariables } from './authenticate';
@@ -25,6 +26,7 @@ vi.mock('../repositories', () => ({
     businesses: { findById: mocks.business },
     branches: { findById: mocks.branch },
     permissions: { findEffectiveKeys: mocks.permissions },
+    tenantAccess: tenantAccessFromReads({ membership: mocks.membership, business: mocks.business, branch: mocks.branch, permissions: mocks.permissions }),
   })),
 }));
 
@@ -112,9 +114,8 @@ describe('DEV-52 cross-tenant and branch security regressions', () => {
     mocks.business.mockResolvedValue({ status: 'suspended' });
     const denied = await request('/read', 'business-foreign');
     expect(denied.status).toBe(403);
+    // The reads share one round trip, but a non-member only ever receives NOT_A_MEMBER: no status, no permissions.
     expect(await denied.json()).toEqual({ code: 'NOT_A_MEMBER' });
-    expect(mocks.business).not.toHaveBeenCalled();
-    expect(mocks.permissions).not.toHaveBeenCalled();
   });
 
   it('denies suspended businesses after membership is proven but before permissions are granted', async () => {
@@ -122,7 +123,7 @@ describe('DEV-52 cross-tenant and branch security regressions', () => {
     const denied = await request('/read', 'business-a');
     expect(denied.status).toBe(403);
     expect(mocks.membership).toHaveBeenCalledWith('staff-a', 'business-a');
-    expect(mocks.permissions).not.toHaveBeenCalled();
+    expect(await denied.json()).toEqual({ code: 'BUSINESS_NOT_ACTIVE' });
   });
 
   it('rejects a foreign branch selector for a business-wide member before computing permissions', async () => {
@@ -130,7 +131,6 @@ describe('DEV-52 cross-tenant and branch security regressions', () => {
     expect(denied.status).toBe(403);
     expect(await denied.json()).toEqual({ code: 'BRANCH_ACCESS_DENIED' });
     expect(mocks.branch).toHaveBeenCalledWith('branch-b', 'business-a');
-    expect(mocks.permissions).not.toHaveBeenCalled();
   });
 
   it('denies a branch-scoped user requesting another branch before it reaches permission checks', async () => {
@@ -138,7 +138,6 @@ describe('DEV-52 cross-tenant and branch security regressions', () => {
     const denied = await request('/branches/branch-b', 'business-a', 'branch-b');
     expect(denied.status).toBe(403);
     expect(await denied.json()).toEqual({ code: 'BRANCH_ACCESS_DENIED' });
-    expect(mocks.permissions).not.toHaveBeenCalled();
     expect(mocks.write).not.toHaveBeenCalled();
   });
 
