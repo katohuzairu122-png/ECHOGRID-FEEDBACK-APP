@@ -20,8 +20,10 @@ type Context = Exclude<GuidedQrResult, { status: 'unavailable' }>;
  * retrieval. No synthetic records, no client assertion of joining, no auto-enroll.
  * A protected verification flow or updated legal disclosure can still require
  * the established enrollment route. */
-export function CustomerActivation({ scope, automatic = true, joinToken }: {
+export function CustomerActivation({ scope, automatic = true, joinToken, complete = false }: {
   scope: string; automatic?: boolean;
+  /** The customer already holds a membership: no unfinished onboarding task, so no "Continue getting started" button. */
+  complete?: boolean;
   /** UGS-02: a business's join link opens the guide with that business found. The token is resolved by the API like a scanned code. */
   joinToken?: string | undefined;
 }) {
@@ -97,6 +99,7 @@ export function CustomerActivation({ scope, automatic = true, joinToken }: {
     testId="ugs-customer-activation-dialog"
     pauseLabel={g('browse')}
     forceOpen={Boolean(joinToken)}
+    showResume={!complete}
   >
     {!online && <p role="status" className="text-sm">{guide('offline')}</p>}
     <h3 className="text-base font-semibold">{context?.status === 'member' ? g('done') : g(`steps.${ids[step - 1]}.title`)}</h3>

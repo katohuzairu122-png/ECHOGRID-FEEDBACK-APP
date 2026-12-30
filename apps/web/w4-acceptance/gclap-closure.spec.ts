@@ -41,6 +41,14 @@ async function customer(locale: 'en' | 'ar' = 'en') {
   sql(`INSERT INTO customers (id, phone, phone_verified_at, preferred_locale) VALUES ('${id}', '${phone(id)}', now(), '${locale}')`);
   return id;
 }
+/** A synthetic customer has no membership, so My Loyalty opens the getting-started window; a real user chooses "Browse first". */
+const browseFirst = async (page: Page) => {
+  const dialog = page.getByTestId('ugs-customer-activation-dialog');
+  if (await dialog.waitFor({ state: 'visible', timeout: 5_000 }).then(() => true, () => false)) {
+    await dialog.getByRole('button', { name: 'Browse first', exact: true }).click();
+    await expect(dialog).toBeHidden();
+  }
+};
 const shot = async (page: Page, name: string) => { if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${name}.png`, fullPage: true }); };
 
 test('the one-time opt-in prompt: shown once, "Not now" ends it, choosing leads to preferences and a save ends it, nothing is switched on by itself', async ({ page, context }) => {
@@ -48,22 +56,26 @@ test('the one-time opt-in prompt: shown once, "Not now" ends it, choosing leads 
   await signIn(context, a, 'en');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin + '/loyalty/dashboard/qr', { waitUntil: 'networkidle' });
+  await browseFirst(page);
   await expect(page.getByTestId('notification-opt-in-prompt')).toBeVisible();
   expect(sql(`SELECT count(*) FROM customer_notification_categories WHERE customer_id = '${a}'`)).toBe('0'); // default off, nothing written by showing it
   await page.getByTestId('notification-opt-in-dismiss').click();
   await expect(page.getByTestId('notification-opt-in-prompt')).toHaveCount(0);
   await page.reload({ waitUntil: 'networkidle' });
+  await browseFirst(page);
   await expect(page.getByTestId('notification-opt-in-prompt')).toHaveCount(0);
   expect(sql(`SELECT count(*) FROM customer_notification_categories WHERE customer_id = '${a}'`)).toBe('0');
   // another customer is prompted independently and "Choose" opens the existing preferences screen
   await signIn(context, b, 'en');
   await page.goto(origin + '/loyalty/dashboard/qr', { waitUntil: 'networkidle' });
+  await browseFirst(page);
   await page.getByTestId('notification-opt-in-choose').click();
   await expect(page).toHaveURL(/\/loyalty\/dashboard\/profile\/notifications$/);
   await page.getByTestId('nc-surveys').check();
   await page.getByRole('button', { name: 'Save preferences' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Preferences saved.' })).toBeVisible();
   await page.goto(origin + '/loyalty/dashboard/qr', { waitUntil: 'networkidle' });
+  await browseFirst(page);
   await expect(page.getByTestId('notification-opt-in-prompt')).toHaveCount(0);
 });
 

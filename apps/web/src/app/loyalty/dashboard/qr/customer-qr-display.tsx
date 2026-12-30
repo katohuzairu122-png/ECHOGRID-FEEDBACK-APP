@@ -1,6 +1,6 @@
 'use client';
 import QRCode from 'react-qr-code';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui';
 import {
@@ -15,7 +15,7 @@ import { isQrExpired, msUntilRotation, QR_ROTATE_RETRY_MS } from '@/lib/customer
  * HFR-08C (owner decision): the customer has no manual rotate or revoke control; renewal is automatic, and emergency revocation is a
  * server-side operation that never touches the customer ID, memberships or ledgers (the revoke action remains in lib/actions).
  */
-export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel, caption }: CustomerQrCredential & { initialExpiryLabel?: string; caption?: string }) {
+export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel, caption, heading, note }: CustomerQrCredential & { initialExpiryLabel?: string; caption?: string; heading?: boolean; note?: string }) {
   const t = useTranslations('loyalty.customer.qrPage');
   const format = useFormatter();
   const [qr, setQr] = useState<CustomerQrCredential>({ token, expiresAt });
@@ -25,6 +25,8 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel, captio
   const inFlight = useRef(false);
   const enlarged = useRef<HTMLDialogElement>(null);
   const [big, setBig] = useState(false);
+  const [help, setHelp] = useState(false);
+  const helpId = useId();
   const common = useTranslations('common.workspace');
 
   const run = useCallback(
@@ -74,6 +76,28 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel, captio
   }, [qr.expiresAt, run]);
 
   const expired = isQrExpired(qr.expiresAt, now);
+  const requirementsBody = (
+    <>
+              <p className="flex flex-wrap gap-x-1">
+                <span>{t('validUntil')}</span>
+                <time dateTime={qr.expiresAt}>
+                  {/* SSR and browser ICU coverage can differ (for example Luganda). Reuse the server's initial label; only a later client rotation
+                      needs to format a new expiry on the device. */}
+                  {qr.expiresAt === expiresAt && initialExpiryLabel !== undefined
+                    ? initialExpiryLabel
+                    : format.dateTime(new Date(qr.expiresAt), { dateStyle: 'medium', timeStyle: 'short' })}
+                </time>
+                <span>({t('autoRenew')})</span>
+              </p>
+              {note ? <p>{note}</p> : null}
+              <details>
+                <summary className="cursor-pointer">{t('manualEntry')}</summary>
+                <p className="mt-1 break-all text-xs" dir="ltr">
+                  {qr.token}
+                </p>
+              </details>
+            </>
+  );
   return (
     <div className="w-full space-y-4" aria-busy={busy}>
       {expired ? (
@@ -88,10 +112,22 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel, captio
         </>
       ) : (
         <>
-          <div data-keep-light="" className="mx-auto w-fit max-w-full bg-white p-3 sm:p-4">
+          {heading ? (
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="text-base font-semibold">{t('title')}</h2>
+                {caption ? <p className="text-sm opacity-80">{caption}</p> : null}
+              </div>
+              {/* CX-LOYALTY-UNIFIED-R03: the display requirements are contextual help, opened from the card header. */}
+              <button type="button" onClick={() => setHelp((v) => !v)} aria-expanded={help} aria-controls={helpId} aria-label={t('requirements')} data-testid="qr-help"
+                className="grid size-9 shrink-0 place-items-center rounded-full border border-current/30 text-sm font-semibold">?</button>
+            </div>
+          ) : null}
+          {heading && help ? <div id={helpId} role="note" className="space-y-2 rounded-lg border border-current/20 p-3 text-sm" data-testid="qr-requirements">{requirementsBody}</div> : null}
+          <div data-keep-light="" className="mx-auto w-fit max-w-full rounded-2xl bg-white p-3 sm:p-4">
             <QRCode value={qr.token} size={220} title={t('qrTitle')} />
           </div>
-          {caption ? <p className="text-center">{caption}</p> : null}
+          {!heading && caption ? <p className="text-center">{caption}</p> : null}
           <div className="flex justify-center">
             <Button type="button" variant="ghost" onClick={() => setBig(true)}>
               {t('enlarge')}
@@ -109,24 +145,12 @@ export function CustomerQrDisplay({ token, expiresAt, initialExpiryLabel, captio
               </>
             ) : null}
           </dialog>
-          <details>
-            <summary>{t('manualEntry')}</summary>
-            <p className="break-all text-xs" dir="ltr">
-              {qr.token}
-            </p>
-          </details>
-          <p className="flex flex-wrap gap-x-1 text-sm">
-            <span>{t('validUntil')}</span>
-            <time dateTime={qr.expiresAt}>
-              {/* SSR and browser ICU coverage can differ (for example Luganda).
-                  Reuse the server's initial label; only a later client rotation
-                  needs to format a new expiry on the device. */}
-              {qr.expiresAt === expiresAt && initialExpiryLabel !== undefined
-                ? initialExpiryLabel
-                : format.dateTime(new Date(qr.expiresAt), { dateStyle: 'medium', timeStyle: 'short' })}
-            </time>
-            <span>({t('autoRenew')})</span>
-          </p>
+          {heading ? null : (
+            <details className="rounded-full border border-current/30 px-4 py-3 open:rounded-2xl" data-testid="qr-requirements">
+              <summary className="cursor-pointer text-center font-medium">{t('requirements')}</summary>
+              <div className="mt-3 space-y-3 text-sm">{requirementsBody}</div>
+            </details>
+          )}
         </>
       )}
       {error ? <p role="alert">{error}</p> : null}

@@ -783,7 +783,7 @@
         "membershipUnavailable": "此会员资格暂不能兑换奖励"
       },
       "qrPage": {
-        "title": "我的顾客二维码",
+        "title": "我的 Tentaship 二维码",
         "loading": "正在加载你的顾客二维码…",
         "instructions": "向收银员出示你的二维码，即可使用你的会员权益。",
         "scanningNote": "此二维码用于识别你的顾客账户。仅扫码不会获得积分或奖励；商家必须记录符合条件的活动。",
@@ -807,7 +807,8 @@
         "memberships": "会员资格",
         "rewards": "奖励",
         "coupons": "优惠券",
-        "countUnavailable": "不可用"
+        "countUnavailable": "不可用",
+        "requirements": "二维码展示要求"
       },
       "qrActivity": {
         "title": "近期会员活动",

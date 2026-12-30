@@ -783,7 +783,7 @@
         "membershipUnavailable": "Hindi puwedeng kumuha ng reward gamit ang membership na ito"
       },
       "qrPage": {
-        "title": "QR ko bilang customer",
+        "title": "Aking Tentaship QR",
         "loading": "Nilo-load ang QR mo bilang customer…",
         "instructions": "Ipakita ang QR code mo sa cashier para matanggap ang iyong mga benepisyo sa loyalty.",
         "scanningNote": "Tinutukoy ng QR na ito ang account mo bilang customer. Hindi sapat ang pag-scan lang para makakuha ng puntos o reward; kailangang magtala ang negosyo ng kwalipikadong aktibidad.",
@@ -807,7 +807,8 @@
         "memberships": "Mga membership",
         "rewards": "Mga gantimpala",
         "coupons": "Mga kupon",
-        "countUnavailable": "Hindi available"
+        "countUnavailable": "Hindi available",
+        "requirements": "Mga kinakailangan sa pagpapakita ng QR"
       },
       "qrActivity": {
         "title": "Kamakailang aktibidad sa loyalty",

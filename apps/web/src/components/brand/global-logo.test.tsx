@@ -26,10 +26,10 @@ describe('GLOBAL-LOGO: transparent platform mark', () => {
     expect(svg).toBe(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${BRAND_MARK_VIEWBOX}" fill="none">${brandMarkSvgBody('tentaship-mark')}</svg>`);
   });
 
-  it('preserves the existing safe zone and flattens the canvas only for Apple touch icons', () => {
+  it('keeps the mark inside the safe zone on the approved navy for every install icon', () => {
     const { container } = render(<><PwaIconMark canvasSize={192} /><PwaIconMark canvasSize={180} apple /></>);
     const [pwa, apple] = [...container.querySelectorAll('div')];
-    expect(pwa).toHaveStyle({ background: 'transparent' });
+    expect(pwa).toHaveStyle({ background: '#031824' });
     expect(pwa?.querySelector('svg')).toHaveAttribute('width', '115');
     expect(apple).toHaveStyle({ background: '#031824' });
     expect(apple?.querySelector('svg')).toHaveAttribute('width', '120');

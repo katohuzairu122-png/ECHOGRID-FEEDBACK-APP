@@ -35,4 +35,5 @@ async function markNotificationPromptDone(): Promise<void> {
 export async function dismissNotificationPromptAction(): Promise<void> {
   await markNotificationPromptDone();
   revalidatePath('/loyalty/dashboard/qr');
+  revalidatePath('/loyalty/dashboard/loyalties');
 }

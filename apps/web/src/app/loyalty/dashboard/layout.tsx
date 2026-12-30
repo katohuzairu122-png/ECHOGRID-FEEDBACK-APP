@@ -53,9 +53,8 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
   const offers = await getTranslations('loyalty.customer.offers');
   const hub = await getTranslations('loyalty.customer.accountHub');
   // UGS-01D: My Loyalty, Discover, Community, Messages, Activity, Profile and Settings, then the remaining destinations. Routes are unchanged.
-  // GCLAP-01 (owner correction): My QR is the first customer destination, then My loyalties; the rest follows unchanged.
+  // CX-LOYALTY-UNIFIED-01: the customer QR and the loyalty cards are ONE destination, "My Loyalty". The legacy /qr route redirects to it.
   const items: WorkspaceNavItem[] = [
-    { href: '/loyalty/dashboard/qr', label: shell('qr'), icon: 'qr' },
     {
       href: '/loyalty/dashboard/loyalties',
       label: t('brand'),
@@ -97,7 +96,6 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
     '/loyalty/dashboard/messages',
     '/loyalty/dashboard/account',
     '/loyalty/dashboard/profile',
-    '/loyalty/dashboard/qr',
   ];
 
   // UGS-01A: customer guidance context. Optional: a failure never makes the account unavailable.
@@ -129,7 +127,6 @@ export default async function LoyaltyDashboardLayout({ children }: { children: R
           persistentDarkChrome
           equalTabs
           primaryHrefs={[
-            '/loyalty/dashboard/qr',
             '/loyalty/dashboard/loyalties',
             '/loyalty/dashboard/community',
             '/loyalty/dashboard/messages',

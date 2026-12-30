@@ -44,7 +44,7 @@ describe('customer Cards reward wallet', () => {
     expect(screen.queryByText('Balance: 160 points')).not.toBeInTheDocument();
     expect(screen.getByText('40 / 40 · 0 to go')).toBeInTheDocument();
     expect(screen.getByText('40 / 80 · 40 to go')).toBeInTheDocument();
-    expect(screen.getByText(/same balance at this business/)).toBeInTheDocument();
+    expect(screen.getByText(/one shared balance/)).toBeInTheDocument();
     expect(screen.getByText('Next points target: Lunch')).toBeInTheDocument();
     expect(screen.getByText('Earlier card')).toBeInTheDocument();
   });
@@ -73,12 +73,11 @@ describe('customer Cards reward wallet', () => {
     expect(screen.queryByText('View redemption options')).not.toBeInTheDocument();
   });
 
-  it('preserves the scanner, identity QR and settlements, and has a meaningful zero-membership state', () => {
+  it('has a meaningful zero-membership state; the scanner, identity QR and settlement links live in the unified My Loyalty page', () => {
     renderWithIntl(<RewardWalletView wallet={{ businesses: [], hasMore: false }} tab="all" offset={0} />);
     expect(screen.getByText(/haven’t joined a loyalty program yet/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /scan a business qr code/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Show my customer QR' })).toHaveAttribute('href', '/loyalty/dashboard/qr');
-    expect(screen.getByRole('link', { name: 'Orphan settlements' })).toHaveAttribute('href', '/loyalty/dashboard/settlements');
+    expect(screen.queryByRole('link', { name: 'Show my customer QR' })).not.toBeInTheDocument(); // no duplicate QR link
+    expect(screen.getByRole('heading', { name: 'My cards & rewards' })).toBeInTheDocument();
   });
 
   it('normalizes route filters and handles bounded pagination without returning a ready match for affordability alone', () => {

@@ -1,4 +1,4 @@
-import { pauseActivationGuide } from './helpers/guidance';
+import { openLoyalty, pauseActivationGuide, pauseActivationGuideFromHome } from './helpers/guidance';
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { collapseDevelopmentBadge } from './helpers/development-chrome';
 import { signUpBusinessOwner, skipProgrammeSetup } from './helpers/signup';
@@ -18,7 +18,7 @@ async function createOwner(page: Page, label: string) {
   await page.getByLabel('Business name').fill(`Hub ${unique}`);
   await page.getByRole('button', { name: 'Create business' }).click();
   await skipProgrammeSetup(page);
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
   await collapseDevelopmentBadge(page); // the development-only issue badge must not cover fixed workspace controls
   return { email, businessName: `Hub ${unique}` };
 }
@@ -82,8 +82,8 @@ test('an owner lands in Loyalty and can open the Community hub; it is honest whi
   const { businessName } = shared!;
   await page.goto('/dashboard'); // the stable entry resolves to the owner's home
   await collapseDevelopmentBadge(page);
-  await expect(page).toHaveURL('/dashboard/loyalty');
-  await pauseActivationGuide(page);
+  await expect(page).toHaveURL('/dashboard/overview');
+  await pauseActivationGuideFromHome(page);
   await sidebar(page).getByRole('link', { name: 'Community', exact: true }).click();
   await expect(page).toHaveURL('/dashboard/community');
   await expect(page.getByRole('heading', { name: 'Community', exact: true, level: 1 })).toBeVisible();
@@ -140,10 +140,11 @@ test('an owner lands in Loyalty and can open the Community hub; it is honest whi
   await page.reload();
   await expect(page).toHaveURL('/dashboard/overview');
   await page.goto('/dashboard');
-  await expect(page).toHaveURL('/dashboard/loyalty'); // the entry resolves to the home, once
+  await expect(page).toHaveURL('/dashboard/overview'); // the entry resolves to the home, once
   await page.reload();
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
   await expect(page.getByTestId('ugs-activation-dialog')).toBeHidden();
+  await openLoyalty(page); // the paused guide is resumed from the programme page, where it lives
   await page.getByRole('button', { name: 'Continue getting started', exact: true }).click();
   await pauseActivationGuide(page);
   expect(errors).toEqual([]);
@@ -153,12 +154,13 @@ test('mobile: Business Overview, Loyalty and Menu; Serve customers and Messages 
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/dashboard');
   await collapseDevelopmentBadge(page);
-  await expect(page).toHaveURL('/dashboard/loyalty');
-  await pauseActivationGuide(page);
+  await expect(page).toHaveURL('/dashboard/overview');
+  await pauseActivationGuideFromHome(page);
   const bottom = bottomBar(page);
   await expect(bottom.getByRole('link')).toHaveCount(2);
   await expect(bottom.getByRole('link', { name: 'Dashboard', exact: true })).toBeVisible();
-  await expect(bottom.getByRole('link', { name: 'Loyalty', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(bottom.getByRole('link', { name: 'Dashboard', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(bottom.getByRole('link', { name: 'Loyalty', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('loyalty-home-mobile.png'), fullPage: true });
   const sheet = page.getByRole('dialog', { name: 'Menu' });
@@ -219,13 +221,13 @@ test('sign-in keeps secure return URLs and never leaves the site; the default ho
   await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page).toHaveURL(url => url.pathname === '/');
   await signIn('//evil.example/phish'); // an open-redirect attempt falls back to the normal home
-  await expect(page).toHaveURL('/dashboard/loyalty');
-  await pauseActivationGuide(page);
+  await expect(page).toHaveURL('/dashboard/overview');
+  await pauseActivationGuideFromHome(page);
   expect(new URL(page.url()).origin).toBe('http://localhost:3000');
   await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page).toHaveURL(url => url.pathname === '/');
   await signIn('/dashboard'); // the ordinary destination
-  await expect(page).toHaveURL('/dashboard/loyalty');
+  await expect(page).toHaveURL('/dashboard/overview');
 });
 
 test('My Posts: with publishing open the composer is offered; an unpublished business can save a draft but is told what is missing before it can submit', async ({ page }, testInfo) => {
