@@ -9,18 +9,18 @@ export async function pauseActivationGuide(page: Page) {
 }
 
 /**
- * Tapping Loyalty lands on the programme page. The API's real per-minute limit can briefly make the permission lookup fail (the entry then
- * shows the restricted state and stays put), so the tap is repeated until the redirect happens (never relaxed, never skipped).
+ * Tapping Loyalty lands directly on its overview. The API's real per-minute limit can temporarily block the management gate; wait for the actual dashboard.
  */
 export async function openLoyalty(page: Page) {
   await expect(async () => {
     await page.goto('/dashboard/loyalty');
-    await expect(page).toHaveURL(/\/dashboard\/loyalty\/programme/, { timeout: 5_000 });
+    await expect(page).toHaveURL('/dashboard/loyalty', { timeout: 5_000 });
+    await expect(page.getByTestId('loyalty-overview')).toBeVisible({ timeout: 5_000 });
   }).toPass({ timeout: 90_000, intervals: [1_000, 5_000, 15_000] });
 }
 
 /**
- * The business guide opens where the programme is set up. After landing on the dashboard the owner taps Loyalty (the programme page),
+ * The business guide opens where the programme is set up. After landing on the dashboard the owner taps Loyalty (the overview),
  * pauses the guide there and returns to the dashboard.
  */
 export async function pauseActivationGuideFromHome(page: Page) {

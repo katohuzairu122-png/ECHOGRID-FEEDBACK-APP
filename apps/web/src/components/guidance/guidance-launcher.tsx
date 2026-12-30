@@ -50,12 +50,13 @@ export function GuidanceLauncher() {
 
   if (!guidance) return null;
   const tutorial = tutorialForPath(pathname, guidance.eligible);
+  const inline = guidance.workspace === 'business' && (pathname === '/dashboard/loyalty' || pathname === '/dashboard/loyalty/overview');
   const resume = guidance.gettingStarted && !guidance.gettingStarted.complete ? guidance.gettingStarted : null;
 
   const launcher = (
-    <div ref={root} className="fixed bottom-[calc(8.5rem+env(safe-area-inset-bottom))] end-3 z-40 print:hidden lg:bottom-16 [body[data-report-open]_&]:hidden" data-guide="guidance-launcher">
+    <div ref={root} className={inline ? "relative shrink-0 z-40 print:hidden [body[data-report-open]_&]:hidden" : "fixed bottom-[calc(8.5rem+env(safe-area-inset-bottom))] end-3 z-40 print:hidden lg:bottom-16 [body[data-report-open]_&]:hidden"} data-guide="guidance-launcher">
       {open ? (
-        <div id={menuId} className="absolute bottom-full end-0 mb-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-lg border border-neutral-200 bg-white p-1 text-neutral-900 shadow-lg">
+        <div id={menuId} className={`absolute end-0 w-64 max-w-[calc(100vw-1.5rem)] rounded-lg border border-neutral-200 bg-white p-1 text-neutral-900 shadow-lg ${inline ? "top-full mt-2" : "bottom-full mb-2"}`}>
           {tutorial ? (
             <button type="button" className={item} onClick={() => { setOpen(false); guidance.start(tutorial.id); }}>{t('launcher.learnPage')}</button>
           ) : (
@@ -79,11 +80,11 @@ export function GuidanceLauncher() {
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
         data-testid="help-launcher-button"
-        className="inline-flex size-11 items-center justify-center rounded-full border border-neutral-300 bg-white text-lg font-semibold text-neutral-900 shadow-sm hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+        className={inline ? "inline-flex size-11 items-center justify-center rounded-full border border-current/20 text-lg font-semibold hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600" : "inline-flex size-11 items-center justify-center rounded-full border border-neutral-300 bg-white text-lg font-semibold text-neutral-900 shadow-sm hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"}
       >
         <span aria-hidden="true">{open ? '\u00d7' : '?'}</span>
       </button>
     </div>
   );
-  return host ? createPortal(launcher, host) : null;
+  return inline ? launcher : host ? createPortal(launcher, host) : null;
 }

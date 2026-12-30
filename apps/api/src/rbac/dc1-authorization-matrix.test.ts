@@ -247,6 +247,7 @@ const ROUTES: Route[] = [
     body: {},
     allowedFor: 'serve',
   },
+  { label: 'loyalty overview summary', method: 'GET', path: '/loyalty/overview-summary', allowedFor: 'accounts' },
   { label: 'account directory', method: 'GET', path: '/loyalty/accounts', allowedFor: 'accounts' },
   {
     label: 'account detail',

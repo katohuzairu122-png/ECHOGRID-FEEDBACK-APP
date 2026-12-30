@@ -5,6 +5,7 @@ import { createRepositories } from '../../src/repositories';
 import { BusinessService } from '../../src/businesses/business.service';
 import { LoyaltyAccountService } from '../../src/loyalty/loyalty-account.service';
 import { LoyaltyProgramService } from '../../src/loyalty/programs/program.service';
+import { readLoyaltyOverview } from '../../src/loyalty/loyalty-overview.service';
 import { redeemAccountEntitlement } from '../../src/loyalty/programs/entitlement.service';
 import { appDbOf } from '../helpers/runtime-db';
 
@@ -49,6 +50,25 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty lifecycle security review (i
     ownerId = (await repos.users.create({ email: `sec-${run}@example.test`, fullName: 'owner', passwordHash: 'x', status: 'active' })).id;
   });
   afterAll(async () => { await admin.end(); });
+
+  it('counts current members and cards, earned rewards and confirmed handovers exactly; never includes a second tenant or customer details', async () => {
+    const a = await fixture('LP-01', (reward) => ({ stampThreshold: 2, rewardId: reward, stampExpiryDays: null, resetPolicy: 'on_completion' }));
+    const b = await fixture('LP-01', (reward) => ({ stampThreshold: 2, rewardId: reward, stampExpiryDays: null, resetPolicy: 'on_completion' }));
+    const db = appDbOf(buildDb(admin));
+    expect(await readLoyaltyOverview(db, a.businessId)).toEqual({ activeMembers: 1, activeCards: 1, rewardsIssued: 0, redemptions: 0, recent: [] });
+    await buy(a, 5, `overview-a1-${run}`);
+    await buy(a, 5, `overview-a2-${run}`);
+    await buy(b, 5, `overview-b1-${run}`);
+    await buy(b, 5, `overview-b2-${run}`);
+    const entitlementId = (await admin.query('select id from loyalty_program_entitlements where loyalty_account_id=$1', [a.accountId])).rows[0].id as string;
+    const earned = await readLoyaltyOverview(db, a.businessId);
+    expect(earned).toMatchObject({ activeMembers: 1, activeCards: 1, rewardsIssued: 1, redemptions: 0 });
+    expect(earned.recent.map((row) => row.kind).sort()).toEqual(['purchase', 'purchase', 'rewardIssued']);
+    expect(earned.recent.every((row) => Object.keys(row).sort().join(',') === 'at,kind')).toBe(true);
+    await redeemAccountEntitlement(buildDb(admin), { businessId: a.businessId, accountId: a.accountId, entitlementId, redeemedBy: ownerId });
+    expect(await readLoyaltyOverview(db, a.businessId)).toMatchObject({ rewardsIssued: 1, redemptions: 1 });
+    expect(await readLoyaltyOverview(db, b.businessId)).toMatchObject({ rewardsIssued: 1, redemptions: 0 });
+  });
 
   it('a reversal racing the hand-over of the reward it revokes never reports a revoked reward that was actually handed over', async () => {
     const rounds = 40;

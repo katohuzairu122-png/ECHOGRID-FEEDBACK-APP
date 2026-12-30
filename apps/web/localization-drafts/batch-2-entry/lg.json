@@ -1622,6 +1622,19 @@
       }
     },
     "staff": {
+      "overview": {
+        "activeProgramme": "Pulogulaamu ekola",
+        "activeMembers": "Bammemba abakola",
+        "activeCards": "Kaadi z'obwesigwa ezikola",
+        "rewardsIssued": "Empeera eziweereddwa",
+        "redemptions": "Empeera ezifuniddwa",
+        "manageProgramme": "Ddukanya pulogulaamu",
+        "unavailable": "Tekiriwo",
+        "performance": "Enkola y'obwesigwa",
+        "countsNote": "Kaadi zikiikirira akawunti z’obwesigwa ezikola. Empeera n’ezifuniddwa ezikakasiddwa zibalibwa ku akawunti ezikyaterekeddwa.",
+        "recentActivity": "Ebikoleddwa gye buvuddeko",
+        "checkin": "Okukyalira kuwandiikiddwa"
+      },
       "serve": {
         "title": "Weereza bakasitoma",
         "subtitle": "Sikaani koodi ya QR eya kasitoma, oluvannyuma olonde ky’onookola. Okusikaani kwokka tekuwa bubonero era tekukozesa mpeera.",

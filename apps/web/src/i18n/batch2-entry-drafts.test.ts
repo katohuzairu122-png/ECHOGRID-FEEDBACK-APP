@@ -14,7 +14,7 @@ const review = resolve(__dirname, '../../scripts/i18n-batch2-drafts.mjs');
 describe('I18N-GLOBAL Batch 2 offline entry drafts', () => {
   it('reviews all twelve against the exact English source without changing availability', () => {
     const out = execFileSync(process.execPath, ['--experimental-strip-types', review], { encoding: 'utf8' });
-    expect(out).toMatch(/12 draft locales: 4403\/\d+ source keys each; 52836 checked strings\. This check activates no locale\./);
+    expect(out).toMatch(/12 draft locales: 4414\/\d+ source keys each; 52968 checked strings\. This check activates no locale\./);
     for (const code of BATCH_2_DRAFT_LOCALES) {
       const active = LOCALE_REGISTRY[code].available;
       expect(LOCALE_REGISTRY[code].readiness).toBe(active ? (isOwnerActivatedUnreviewed(code) ? 'owner-activated-unreviewed' : 'approved') : 'translation-in-development');

@@ -1622,6 +1622,19 @@
       }
     },
     "staff": {
+      "overview": {
+        "activeProgramme": "Mpango unaotumika",
+        "activeMembers": "Wanachama wanaotumika",
+        "activeCards": "Kadi hai za uaminifu",
+        "rewardsIssued": "Zawadi zilizotolewa",
+        "redemptions": "Zawadi zilizokombolewa",
+        "manageProgramme": "Simamia mpango",
+        "unavailable": "Haipatikani",
+        "performance": "Utendaji wa uaminifu",
+        "countsNote": "Kadi zinawakilisha akaunti hai za uaminifu. Zawadi na ukombozi uliothibitishwa ni jumla zilizorekodiwa katika akaunti zilizohifadhiwa.",
+        "recentActivity": "Shughuli za hivi karibuni",
+        "checkin": "Ziara imerekodiwa"
+      },
       "serve": {
         "title": "Hudumia wateja",
         "subtitle": "Changanua msimbo wa QR wa mteja kisha uchague hatua. Kuchanganua pekee hakutoi pointi wala hakutumii zawadi.",

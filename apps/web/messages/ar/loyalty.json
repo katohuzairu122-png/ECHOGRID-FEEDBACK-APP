@@ -1,5 +1,18 @@
 {
   "staff": {
+    "overview": {
+      "activeProgramme": "البرنامج النشط",
+      "activeMembers": "الأعضاء النشطون",
+      "activeCards": "بطاقات الولاء النشطة",
+      "rewardsIssued": "المكافآت الصادرة",
+      "redemptions": "عمليات الاسترداد",
+      "manageProgramme": "إدارة البرنامج",
+      "unavailable": "غير متاح",
+      "performance": "أداء الولاء",
+      "countsNote": "تمثل البطاقات حسابات الولاء النشطة. إجمالي المكافآت وعمليات الاسترداد المؤكدة مسجل للحسابات المحتفظ بها.",
+      "recentActivity": "النشاط الأخير",
+      "checkin": "تم تسجيل الزيارة"
+    },
     "title": "الولاء",
     "subnav": {
       "sectionOverview": "نظرة عامة",

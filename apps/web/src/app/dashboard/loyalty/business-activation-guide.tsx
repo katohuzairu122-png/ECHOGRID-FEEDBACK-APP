@@ -14,12 +14,12 @@ import type { ProgrammesOverviewDto } from '@/lib/loyalty-programmes';
  * UGS-01B: the step-by-step activation guide, shared by the places that land a business owner in Loyalty (the programme page and the accounts list).
  * Optional: it never makes an existing loyalty workspace unavailable. Its state is read from the backend here.
  */
-export async function loadBusinessActivationGuide(business: NonNullable<Awaited<ReturnType<typeof import('@/lib/business').getActiveBusiness>>>): Promise<ReactNode> {
+export async function loadBusinessActivationGuide(business: NonNullable<Awaited<ReturnType<typeof import('@/lib/business').getActiveBusiness>>>, existingOverview?: ProgrammesOverviewDto): Promise<ReactNode> {
   let guide: ReactNode = null;
   if (canConfigureProgramme(await getMyAccess()) && !(await isImpersonating())) {
     try {
       const user = await getCurrentUser();
-      const overview = await apiFetch<ProgrammesOverviewDto>('/loyalty/programmes', { businessId: business.id });
+      const overview = existingOverview ?? await apiFetch<ProgrammesOverviewDto>('/loyalty/programmes', { businessId: business.id });
       if (user) {
         const active = overview.programmes.some((p) => p.status === 'active');
         const scope = await guidanceScope('business', user.id, business.id);

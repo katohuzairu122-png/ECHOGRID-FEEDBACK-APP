@@ -89,6 +89,12 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     await expect(page.getByTestId('workspace-brand')).toContainText('Tentaship');
     await expect(page.getByTestId('loyalty-overview')).toBeVisible();
     await expect(page.getByTestId('loyalty-overview').locator('[aria-busy="true"]')).toHaveCount(0);
+    await expect(page.getByTestId('loyalty-overview').getByTestId('loyalty-sections')).toHaveCount(0);
+    await expect(page.getByTestId('stat-members')).toContainText('0');
+    await expect(page.getByTestId('stat-cards')).toContainText('0');
+    await expect(page.getByTestId('stat-issued')).toContainText('0');
+    await expect(page.getByTestId('stat-redeemed')).toContainText('0');
+    await expect(page.getByTestId('loyalty-active-programme')).toBeVisible();
     const footer = await page.evaluate(() => {
       const main = document.querySelector('#workspace-content')!;
       const legal = document.querySelector('[data-testid="locked-footer"]')!;
@@ -101,6 +107,23 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     expect(Math.abs(footer.navTop - footer.bottom)).toBeLessThanOrEqual(12);
     expect(await noOverflow(page)).toBe(true);
     await page.setViewportSize({ width: 390, height: 844 });
+    const marker = await page.evaluate(() => {
+      const value = String(performance.timeOrigin);
+      document.documentElement.dataset.loyaltyNavigationMarker = value;
+      return value;
+    });
+    const started = Date.now();
+    await page.getByTestId('feature-menu-button').click();
+    await page.getByTestId('feature-menu').getByRole('link', { name: loyaltyEn.staff.subnav.sectionMembers, exact: true }).click();
+    await expect(page).toHaveURL('/dashboard/loyalty/accounts');
+    await expect(page.getByTestId('loyalty-overview')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.dataset.loyaltyNavigationMarker)).toBe(marker);
+    console.log(`[TPAS-R03] overview → members URL and page ready: ${Date.now() - started}ms (disposable browser, not staging)`);
+    await page.getByTestId('feature-menu-button').click();
+    await page.getByTestId('feature-menu').getByRole('link', { name: loyaltyEn.staff.subnav.sectionOverview, exact: true }).click();
+    await expect(page).toHaveURL('/dashboard/loyalty');
+    await expect(page.getByTestId('loyalty-overview')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.dataset.loyaltyNavigationMarker)).toBe(marker);
   });
 
   await test.step('on a wide screen the icon is not shown (the section tabs stay on the page)', async () => {

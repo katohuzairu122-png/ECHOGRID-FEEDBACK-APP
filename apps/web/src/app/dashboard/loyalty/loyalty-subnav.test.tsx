@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 const m = vi.hoisted(() => ({ access: { known: true, permissions: new Set(['cashier:manage', 'loyalty:programme:configure', 'loyalty:accounts:view', 'settlement:view']) } as { known: boolean; permissions: Set<string> } }));
+vi.mock('@/lib/session', () => ({ isImpersonating: async () => false }));
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (k: string) => k }));
 vi.mock('@/lib/permissions', () => ({
   getMyAccess: async () => m.access,
