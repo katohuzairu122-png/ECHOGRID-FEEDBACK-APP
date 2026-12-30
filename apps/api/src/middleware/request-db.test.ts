@@ -9,10 +9,10 @@ import { acquireReadDb, requestDbScope } from './request-db';
 
 function run(app: Hono<{ Bindings: Bindings }>, path = '/') {
   const waits: Promise<unknown>[] = [];
-  const res = app.fetch(new Request(`https://example.test${path}`), { HYPERDRIVE: { connectionString: 'x' } } as unknown as Bindings, {
+  const res = Promise.resolve(app.fetch(new Request(`https://example.test${path}`), { HYPERDRIVE: { connectionString: 'x' } } as unknown as Bindings, {
     waitUntil: (p: Promise<unknown>) => { waits.push(p); }, passThroughOnException() {}, props: {},
-  });
-  return res.then(async (r) => { await Promise.all(waits); return r; });
+  }));
+  return res.then(async (r: Response) => { await Promise.all(waits); return r; });
 }
 
 beforeEach(() => {
