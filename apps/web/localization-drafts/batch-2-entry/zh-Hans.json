@@ -4727,6 +4727,28 @@
       "enroll": "登记加入",
       "verificationFirst": "登记加入前请先认证该企业。",
       "openVerification": "打开认证队列"
+    },
+    "nav": {
+      "header": "B2B",
+      "title": "商业网络",
+      "contextLabel": "商业网络导航",
+      "collapse": "收起菜单",
+      "expand": "展开菜单",
+      "allWorkspaces": "所有工作区",
+      "discover": "发现",
+      "procurement": "材料与采购",
+      "inquiries": "咨询",
+      "partnerships": "合作伙伴关系",
+      "collaboration": "搜索与协作",
+      "notifications": "通知",
+      "overview": "概览",
+      "settings": "网络设置",
+      "businesses": "企业",
+      "materials": "材料",
+      "services": "服务",
+      "tabsLabel": "发现分类",
+      "prompt": "请阅读参与条款，以启用网络的商业功能。",
+      "promptCta": "阅读参与条款"
     }
   },
   "feedback": {

@@ -4727,6 +4727,28 @@
       "enroll": "Enroll",
       "verificationFirst": "Verify this business before enrolling it.",
       "openVerification": "Open verification queue"
+    },
+    "nav": {
+      "header": "B2B",
+      "title": "Business Network",
+      "contextLabel": "Business Network navigation",
+      "collapse": "Collapse menu",
+      "expand": "Expand menu",
+      "allWorkspaces": "All workspaces",
+      "discover": "Discover",
+      "procurement": "Materials & Procurement",
+      "inquiries": "Inquiries",
+      "partnerships": "Partnerships",
+      "collaboration": "Search & Collaboration",
+      "notifications": "Notifications",
+      "overview": "Overview",
+      "settings": "Network Settings",
+      "businesses": "Businesses",
+      "materials": "Materials",
+      "services": "Services",
+      "tabsLabel": "Discovery categories",
+      "prompt": "Review the participation terms to activate commercial network features.",
+      "promptCta": "Read participation terms"
     }
   },
   "feedback": {

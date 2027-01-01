@@ -483,5 +483,27 @@
     "enroll": "Inscribir",
     "verificationFirst": "Verifica este negocio antes de inscribirlo.",
     "openVerification": "Abrir la cola de verificación"
+  },
+  "nav": {
+    "header": "B2B",
+    "title": "Red empresarial",
+    "contextLabel": "Navegación de la red empresarial",
+    "collapse": "Contraer menú",
+    "expand": "Expandir menú",
+    "allWorkspaces": "Todos los espacios",
+    "discover": "Descubrir",
+    "procurement": "Materiales y compras",
+    "inquiries": "Consultas",
+    "partnerships": "Alianzas",
+    "collaboration": "Búsqueda y colaboración",
+    "notifications": "Notificaciones",
+    "overview": "Resumen",
+    "settings": "Ajustes de la red",
+    "businesses": "Empresas",
+    "materials": "Materiales",
+    "services": "Servicios",
+    "tabsLabel": "Categorías de descubrimiento",
+    "prompt": "Revise los términos de participación para activar las funciones comerciales de la red.",
+    "promptCta": "Leer los términos de participación"
   }
 }

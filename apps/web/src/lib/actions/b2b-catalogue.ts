@@ -57,7 +57,7 @@ export async function saveCatalogueAction(action: Save, form: FormData): Promise
       : 'error';
     redirect(`${root}?notice=${notice}`);
   }
-  revalidatePath('/dashboard/network');
+  revalidatePath('/dashboard/network', 'layout');
   revalidatePath(root);
   redirect(`${root}?notice=saved`);
 }

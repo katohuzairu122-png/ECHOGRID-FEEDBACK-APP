@@ -483,5 +483,27 @@
     "enroll": "Inscrire",
     "verificationFirst": "Vérifiez cette entreprise avant de l'inscrire.",
     "openVerification": "Ouvrir la file de vérification"
+  },
+  "nav": {
+    "header": "B2B",
+    "title": "Réseau d’entreprises",
+    "contextLabel": "Navigation du réseau d’entreprises",
+    "collapse": "Réduire le menu",
+    "expand": "Développer le menu",
+    "allWorkspaces": "Tous les espaces",
+    "discover": "Découvrir",
+    "procurement": "Matériaux et approvisionnement",
+    "inquiries": "Demandes",
+    "partnerships": "Partenariats",
+    "collaboration": "Recherche et collaboration",
+    "notifications": "Notifications",
+    "overview": "Vue d’ensemble",
+    "settings": "Paramètres du réseau",
+    "businesses": "Entreprises",
+    "materials": "Matériaux",
+    "services": "Services",
+    "tabsLabel": "Catégories de découverte",
+    "prompt": "Consultez les conditions de participation pour activer les fonctions commerciales du réseau.",
+    "promptCta": "Lire les conditions de participation"
   }
 }

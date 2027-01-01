@@ -26,7 +26,7 @@ export async function acceptB2bParticipationTermsAction(
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
   if (formData.get('consent') !== version) {
-    redirect('/dashboard/network?error=terms-consent-required');
+    redirect('/dashboard/network/settings?error=terms-consent-required');
   }
   let receipt: { acceptanceRef: string };
   try {
@@ -36,10 +36,10 @@ export async function acceptB2bParticipationTermsAction(
       { version },
     );
   } catch {
-    redirect('/dashboard/network?error=terms-acceptance-failed');
+    redirect('/dashboard/network/settings?error=terms-acceptance-failed');
   }
-  revalidatePath('/dashboard/network');
-  redirect(`/dashboard/network?acceptanceRef=${encodeURIComponent(receipt.acceptanceRef)}`);
+  revalidatePath('/dashboard/network', 'layout');
+  redirect(`/dashboard/network/settings?acceptanceRef=${encodeURIComponent(receipt.acceptanceRef)}`);
 }
 
 export async function createB2bRequestAction(
@@ -60,7 +60,7 @@ export async function createB2bRequestAction(
     const code = error instanceof ApiError ? (error.code ?? 'failed') : 'failed';
     redirect(`/dashboard/network?error=${encodeURIComponent(code)}`);
   }
-  revalidatePath('/dashboard/network');
+  revalidatePath('/dashboard/network', 'layout');
   redirect('/dashboard/network?updated=1');
 }
 
@@ -71,7 +71,7 @@ export async function setB2bResearchInvitationPreferenceAction(
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
   if (action === 'opt-in' && formData.get('consent') !== 'b2b-research-invitations-v1') {
-    redirect('/dashboard/network?error=research-consent-required');
+    redirect('/dashboard/network/collaboration?error=research-consent-required');
   }
   try {
     await post(
@@ -80,10 +80,10 @@ export async function setB2bResearchInvitationPreferenceAction(
       action === 'opt-in' ? { consentVersion: 'b2b-research-invitations-v1' } : undefined,
     );
   } catch {
-    redirect('/dashboard/network?error=research-preference-failed');
+    redirect('/dashboard/network/collaboration?error=research-preference-failed');
   }
-  revalidatePath('/dashboard/network');
-  redirect('/dashboard/network?updated=1');
+  revalidatePath('/dashboard/network', 'layout');
+  redirect('/dashboard/network/collaboration?updated=1');
 }
 
 export async function submitB2bResearchResponseAction(
@@ -93,7 +93,7 @@ export async function submitB2bResearchResponseAction(
   const business = await getActiveBusiness();
   if (!business) redirect('/dashboard');
   if (formData.get('consent') !== 'b2b-research-response-v1') {
-    redirect('/dashboard/network?error=research-response-consent-required');
+    redirect('/dashboard/network/collaboration?error=research-response-consent-required');
   }
   const answers: Record<string, string | number | boolean> = {};
   for (const [name, raw] of formData.entries()) {
@@ -103,14 +103,14 @@ export async function submitB2bResearchResponseAction(
     const kind = name.slice(0, separator);
     const key = name.slice(separator + 1);
     if (!key || !raw) continue;
-    if (Object.hasOwn(answers, key)) redirect('/dashboard/network?error=research-response-invalid');
+    if (Object.hasOwn(answers, key)) redirect('/dashboard/network/collaboration?error=research-response-invalid');
     if (kind === 'rating') {
       const rating = Number(raw);
-      if (!Number.isInteger(rating)) redirect('/dashboard/network?error=research-response-invalid');
+      if (!Number.isInteger(rating)) redirect('/dashboard/network/collaboration?error=research-response-invalid');
       answers[key] = rating;
     } else if (kind === 'boolean') {
       if (raw !== 'true' && raw !== 'false')
-        redirect('/dashboard/network?error=research-response-invalid');
+        redirect('/dashboard/network/collaboration?error=research-response-invalid');
       answers[key] = raw === 'true';
     } else if (kind === 'choice') {
       answers[key] = raw;
@@ -123,10 +123,10 @@ export async function submitB2bResearchResponseAction(
     });
   } catch (error) {
     const code = error instanceof ApiError ? (error.code ?? 'failed') : 'failed';
-    redirect(`/dashboard/network?error=${encodeURIComponent(code)}`);
+    redirect(`/dashboard/network/collaboration?error=${encodeURIComponent(code)}`);
   }
-  revalidatePath('/dashboard/network');
-  redirect('/dashboard/network?updated=1');
+  revalidatePath('/dashboard/network', 'layout');
+  redirect('/dashboard/network/collaboration?updated=1');
 }
 
 export async function withdrawB2bResearchResponseAction(requestId: string): Promise<void> {
@@ -136,10 +136,10 @@ export async function withdrawB2bResearchResponseAction(requestId: string): Prom
     await post(`/b2b/research/requests/${requestId}/responses/withdraw`, business.id);
   } catch (error) {
     const code = error instanceof ApiError ? (error.code ?? 'failed') : 'failed';
-    redirect(`/dashboard/network?error=${encodeURIComponent(code)}`);
+    redirect(`/dashboard/network/collaboration?error=${encodeURIComponent(code)}`);
   }
-  revalidatePath('/dashboard/network');
-  redirect('/dashboard/network?updated=1');
+  revalidatePath('/dashboard/network', 'layout');
+  redirect('/dashboard/network/collaboration?updated=1');
 }
 
 export async function setB2bPartnerMarketingPreferenceAction(
@@ -174,10 +174,10 @@ export async function b2bRequestAction(
   try {
     await post(`/b2b/partnership-requests/${requestId}/${action}`, business.id, {});
   } catch {
-    redirect('/dashboard/network?error=action-failed');
+    redirect('/dashboard/network/partnerships?error=action-failed');
   }
-  revalidatePath('/dashboard/network');
-  redirect('/dashboard/network?updated=1');
+  revalidatePath('/dashboard/network', 'layout');
+  redirect('/dashboard/network/partnerships?updated=1');
 }
 
 export async function terminateB2bPartnershipAction(partnershipId: string): Promise<void> {
@@ -186,10 +186,10 @@ export async function terminateB2bPartnershipAction(partnershipId: string): Prom
   try {
     await post(`/b2b/partnerships/${partnershipId}/terminate`, business.id);
   } catch {
-    redirect('/dashboard/network?error=action-failed');
+    redirect('/dashboard/network/partnerships?error=action-failed');
   }
-  revalidatePath('/dashboard/network');
-  redirect('/dashboard/network?updated=1');
+  revalidatePath('/dashboard/network', 'layout');
+  redirect('/dashboard/network/partnerships?updated=1');
 }
 
 export async function markB2bNotificationReadAction(notificationId: string): Promise<void> {
@@ -198,10 +198,10 @@ export async function markB2bNotificationReadAction(notificationId: string): Pro
   try {
     await post(`/b2b/notifications/${notificationId}/read`, business.id);
   } catch {
-    redirect('/dashboard/network?error=action-failed');
+    redirect('/dashboard/network/notifications?error=action-failed');
   }
-  revalidatePath('/dashboard/network');
-  redirect('/dashboard/network?updated=1');
+  revalidatePath('/dashboard/network', 'layout');
+  redirect('/dashboard/network/notifications?updated=1');
 }
 
 export async function reportB2bItemAction(
@@ -223,7 +223,7 @@ export async function reportB2bItemAction(
   } catch {
     redirect('/dashboard/network?error=report-failed');
   }
-  revalidatePath('/dashboard/network');
+  revalidatePath('/dashboard/network', 'layout');
   redirect('/dashboard/network?updated=1');
 }
 

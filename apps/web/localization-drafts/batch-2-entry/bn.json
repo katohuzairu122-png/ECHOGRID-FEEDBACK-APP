@@ -4727,6 +4727,28 @@
       "enroll": "নথিভুক্ত করুন",
       "verificationFirst": "নথিভুক্ত করার আগে এই ব্যবসা যাচাই করুন।",
       "openVerification": "যাচাইয়ের সারি খুলুন"
+    },
+    "nav": {
+      "header": "B2B",
+      "title": "বিজনেস নেটওয়ার্ক",
+      "contextLabel": "বিজনেস নেটওয়ার্ক নেভিগেশন",
+      "collapse": "মেনু সংকুচিত করুন",
+      "expand": "মেনু প্রসারিত করুন",
+      "allWorkspaces": "সব ওয়ার্কস্পেস",
+      "discover": "অন্বেষণ",
+      "procurement": "উপকরণ ও সংগ্রহ",
+      "inquiries": "অনুসন্ধান",
+      "partnerships": "অংশীদারিত্ব",
+      "collaboration": "খোঁজ ও সহযোগিতা",
+      "notifications": "বিজ্ঞপ্তি",
+      "overview": "সংক্ষিপ্ত বিবরণ",
+      "settings": "নেটওয়ার্ক সেটিংস",
+      "businesses": "ব্যবসা",
+      "materials": "উপকরণ",
+      "services": "সেবা",
+      "tabsLabel": "অন্বেষণের বিভাগ",
+      "prompt": "নেটওয়ার্কের বাণিজ্যিক সুবিধা চালু করতে অংশগ্রহণের শর্তাবলি পড়ুন।",
+      "promptCta": "অংশগ্রহণের শর্তাবলি পড়ুন"
     }
   },
   "feedback": {

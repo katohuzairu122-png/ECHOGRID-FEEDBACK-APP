@@ -4727,6 +4727,28 @@
       "enroll": "Wandiisa",
       "verificationFirst": "Kakasa bizinesi eno nga tonnagiwandiisa.",
       "openVerification": "Ggulawo olukalala lw'okukakasa"
+    },
+    "nav": {
+      "header": "B2B",
+      "title": "Omukutu gw’bizinensi",
+      "contextLabel": "Okutambula mu mukutu gw’bizinensi",
+      "collapse": "Bikka menu",
+      "expand": "Yaza menu",
+      "allWorkspaces": "Ebifo byonna eby’omulimu",
+      "discover": "Zuula",
+      "procurement": "Ebikozesebwa n’okugula",
+      "inquiries": "Ebibuuzo",
+      "partnerships": "Enkolagana",
+      "collaboration": "Okunoonya n’okukolera awamu",
+      "notifications": "Ebiwandiiko",
+      "overview": "Ebimu ku byonna",
+      "settings": "Enteekateeka z’omukutu",
+      "businesses": "Bizinensi",
+      "materials": "Ebikozesebwa",
+      "services": "Empeereza",
+      "tabsLabel": "Ebika by’okuzuula",
+      "prompt": "Soma ebiragiro by’okwetaba olyoke otandike emirimu gy’omukutu egy’obusuubuzi.",
+      "promptCta": "Soma ebiragiro by’okwetaba"
     }
   },
   "feedback": {

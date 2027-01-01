@@ -4727,6 +4727,28 @@
       "enroll": "Kaydet",
       "verificationFirst": "Kaydetmeden önce bu işletmeyi doğrulayın.",
       "openVerification": "Doğrulama kuyruğunu aç"
+    },
+    "nav": {
+      "header": "B2B",
+      "title": "İş ağı",
+      "contextLabel": "İş ağı gezinmesi",
+      "collapse": "Menüyü daralt",
+      "expand": "Menüyü genişlet",
+      "allWorkspaces": "Tüm çalışma alanları",
+      "discover": "Keşfet",
+      "procurement": "Malzeme ve tedarik",
+      "inquiries": "Talepler",
+      "partnerships": "Ortaklıklar",
+      "collaboration": "Arama ve iş birliği",
+      "notifications": "Bildirimler",
+      "overview": "Genel bakış",
+      "settings": "Ağ ayarları",
+      "businesses": "İşletmeler",
+      "materials": "Malzemeler",
+      "services": "Hizmetler",
+      "tabsLabel": "Keşif kategorileri",
+      "prompt": "Ticari ağ özelliklerini etkinleştirmek için katılım koşullarını inceleyin.",
+      "promptCta": "Katılım koşullarını oku"
     }
   },
   "feedback": {

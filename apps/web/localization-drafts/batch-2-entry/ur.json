@@ -4727,6 +4727,28 @@
       "enroll": "شامل کریں",
       "verificationFirst": "اندراج سے پہلے اس کاروبار کی تصدیق کریں۔",
       "openVerification": "تصدیق کی قطار کھولیں"
+    },
+    "nav": {
+      "header": "B2B",
+      "title": "کاروباری نیٹ ورک",
+      "contextLabel": "کاروباری نیٹ ورک نیویگیشن",
+      "collapse": "مینو سمیٹیں",
+      "expand": "مینو پھیلائیں",
+      "allWorkspaces": "تمام ورک اسپیس",
+      "discover": "دریافت کریں",
+      "procurement": "مواد اور خریداری",
+      "inquiries": "استفسارات",
+      "partnerships": "شراکت داریاں",
+      "collaboration": "تلاش اور تعاون",
+      "notifications": "اطلاعات",
+      "overview": "جائزہ",
+      "settings": "نیٹ ورک کی ترتیبات",
+      "businesses": "کاروبار",
+      "materials": "مواد",
+      "services": "خدمات",
+      "tabsLabel": "دریافت کے زمرے",
+      "prompt": "نیٹ ورک کی تجارتی خصوصیات فعال کرنے کے لیے شرکت کی شرائط پڑھیں۔",
+      "promptCta": "شرکت کی شرائط پڑھیں"
     }
   },
   "feedback": {

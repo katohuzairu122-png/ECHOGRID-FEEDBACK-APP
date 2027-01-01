@@ -4727,6 +4727,28 @@
       "enroll": "नामांकित करें",
       "verificationFirst": "नामांकन से पहले इस व्यवसाय को सत्यापित करें।",
       "openVerification": "सत्यापन कतार खोलें"
+    },
+    "nav": {
+      "header": "B2B",
+      "title": "बिज़नेस नेटवर्क",
+      "contextLabel": "बिज़नेस नेटवर्क नेविगेशन",
+      "collapse": "मेनू समेटें",
+      "expand": "मेनू फैलाएँ",
+      "allWorkspaces": "सभी कार्यक्षेत्र",
+      "discover": "खोजें",
+      "procurement": "सामग्री और खरीद",
+      "inquiries": "पूछताछ",
+      "partnerships": "साझेदारियाँ",
+      "collaboration": "खोज और सहयोग",
+      "notifications": "सूचनाएँ",
+      "overview": "अवलोकन",
+      "settings": "नेटवर्क सेटिंग्स",
+      "businesses": "व्यवसाय",
+      "materials": "सामग्री",
+      "services": "सेवाएँ",
+      "tabsLabel": "खोज श्रेणियाँ",
+      "prompt": "नेटवर्क की व्यावसायिक सुविधाएँ सक्रिय करने के लिए भागीदारी की शर्तें पढ़ें।",
+      "promptCta": "भागीदारी की शर्तें पढ़ें"
     }
   },
   "feedback": {

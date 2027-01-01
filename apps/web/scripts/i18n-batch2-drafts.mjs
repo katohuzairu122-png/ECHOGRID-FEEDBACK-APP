@@ -64,6 +64,7 @@ const invariantBrandCopy = new Map([
   ['loyalty.communicationsCentre.channel.sms', 'SMS'],
   ['loyalty.communicationsCentre.channel.whatsapp', 'WhatsApp'],
   ['b2b.dashboard.title', 'Tentaship Business Network'],
+  ['b2b.nav.header', 'B2B'],
   [`${community}.eyebrow`, 'Tentaship Community'],
   [`${community}.feed.eyebrow`, 'Tentaship Community'],
   [`${community}.feed.official`, 'Tentaship'],
@@ -714,6 +715,7 @@ export function readEntryReview() {
     readiness: messages.b2b.readiness,
     termsConsole: messages.b2b.termsConsole,
     enrollmentQueue: messages.b2b.enrollmentQueue,
+    nav: messages.b2b.nav,
   }, messaging: { staff: messages.messaging.staff }, cashier: {
     brand: messages.cashier.brand, header: messages.cashier.header, account: messages.cashier.account,
     offline: messages.cashier.offline, error: messages.cashier.error, login: messages.cashier.login,
