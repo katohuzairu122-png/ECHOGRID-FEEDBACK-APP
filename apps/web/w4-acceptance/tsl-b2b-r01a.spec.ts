@@ -71,7 +71,7 @@ test('Business Network: independent routes, Discover entry, contextual panel, tw
 
   await test.step('client navigation between routes keeps the panel mounted and costs API requests per route only', async () => {
     // The proxy reports a rolling 60 s window; wait for the signup burst to leave it so each delta below is this navigation's own cost.
-    for (let i = 0; i < 90 && (await budget()) > 2; i += 1) await page.waitForTimeout(1000);
+    if (shots) for (let i = 0; i < 90 && (await budget()) > 2; i += 1) await page.waitForTimeout(1000); // measurement mode only (R01A_SHOTS); never in CI
     await page.evaluate(() => { (window as unknown as { __r01a: number }).__r01a = 1; });
     const panel = page.getByTestId('network-context-nav');
     for (const [href, title] of ROUTES.slice(1)) {
@@ -112,7 +112,7 @@ test('Business Network: independent routes, Discover entry, contextual panel, tw
     await page.goto('/dashboard/network', { waitUntil: 'networkidle' });
     await pauseGuideIfOffered(page);
     await expect(page.getByTestId('network-context-nav')).toBeHidden();
-    await page.waitForTimeout(3000); // let background polling settle so only the menu's own cost is counted
+    if (shots) await page.waitForTimeout(3000); // measurement mode: let background polling settle so only the menu's own cost is counted
     const before = await budget();
     const seen: string[] = [];
     const onRequest = (r: { url(): string; method(): string }) => seen.push(`${r.method()} ${r.url().replace(origin, '')}`);

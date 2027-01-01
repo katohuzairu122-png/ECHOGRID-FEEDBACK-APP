@@ -9,6 +9,8 @@ import authEn from '../messages/en/auth.json';
 const sql = (query: string) => execFileSync('psql', ['-X', '-qAt', '-h', '127.0.0.1', '-U', 'echogrid', '-d', 'echogrid_w4_test', '-c', query], { encoding: 'utf8', env: { ...process.env, PGPASSWORD: 'echogrid' } }).trim();
 const budget = async () => ((await (await fetch('http://127.0.0.1:8788/__w4/budget')).json()) as { recent: number }).recent;
 
+test.skip(!process.env.R01A_MEASURE, 'Manual measurement (set R01A_MEASURE=1 after tsl-b2b-r01a.spec.ts has created its synthetic owner); never part of CI.');
+
 test('full-load cost of /dashboard/network', async ({ page }) => {
   test.setTimeout(300_000);
   const email = sql(`SELECT email FROM users WHERE email LIKE 'w4n-%@example.test' ORDER BY created_at DESC LIMIT 1`);
