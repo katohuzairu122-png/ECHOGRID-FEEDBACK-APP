@@ -4727,6 +4727,28 @@
       "enroll": "Sajili",
       "verificationFirst": "Thibitisha biashara hii kabla ya kuisajili.",
       "openVerification": "Fungua foleni ya uthibitishaji"
+    },
+    "nav": {
+      "header": "B2B",
+      "title": "Mtandao wa biashara",
+      "contextLabel": "Urambazaji wa mtandao wa biashara",
+      "collapse": "Kunja menyu",
+      "expand": "Panua menyu",
+      "allWorkspaces": "Nafasi zote za kazi",
+      "discover": "Gundua",
+      "procurement": "Malighafi na manunuzi",
+      "inquiries": "Maulizo",
+      "partnerships": "Ushirikiano",
+      "collaboration": "Utafutaji na ushirikiano",
+      "notifications": "Arifa",
+      "overview": "Muhtasari",
+      "settings": "Mipangilio ya mtandao",
+      "businesses": "Biashara",
+      "materials": "Malighafi",
+      "services": "Huduma",
+      "tabsLabel": "Aina za ugunduzi",
+      "prompt": "Pitia masharti ya ushiriki ili kuwezesha vipengele vya kibiashara vya mtandao.",
+      "promptCta": "Soma masharti ya ushiriki"
     }
   },
   "feedback": {

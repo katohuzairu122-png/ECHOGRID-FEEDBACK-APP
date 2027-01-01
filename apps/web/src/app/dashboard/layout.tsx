@@ -17,6 +17,7 @@ import { GuidanceLauncher } from '@/components/guidance/guidance-launcher';
 import { businessGuidance } from '@/lib/guidance/server';
 import { loyaltySections } from './loyalty/loyalty-subnav';
 import { RELOCATED_LOYALTY_HREFS } from './loyalty/loyalty-navigation';
+import { NETWORK_ROOT, networkEntries } from '@/lib/network-navigation';
 
 /**
  * Defense-in-depth: middleware.ts already redirects unauthenticated
@@ -55,8 +56,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
   }).catch(() => null);
   // GUIDED-UX-01B: Loyalty and Community feature menus reuse the sections those features already show (same permission filter and labels).
   const featureMenus: ServerFeatureMenu[] = [];
+  let networkMenuLabels: { header: string; allWorkspaces: string } | null = null;
   if (kind === 'management' && !impersonating) {
-    const [tl, tc] = await Promise.all([getTranslations('loyalty.staff.subnav'), getTranslations('businessCommunity.tabs')]);
+    const [tl, tc, tn] = await Promise.all([getTranslations('loyalty.staff.subnav'), getTranslations('businessCommunity.tabs'), getTranslations('b2b.nav')]);
+    networkMenuLabels = { header: tn('header'), allWorkspaces: tn('allWorkspaces') };
     featureMenus.push(
       { id: 'loyalty', root: '/dashboard/loyalty', label: tl('navigationLabel'),
         excludedHrefs: [...RELOCATED_LOYALTY_HREFS, '/dashboard/loyalty/scan'],
@@ -66,6 +69,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
         { href: '/dashboard/community/posts', label: tc('posts') }, { href: '/dashboard/community/insights', label: tc('insights') }, { href: '/dashboard/community/notices', label: tc('notices') },
       ] },
     );
+    // TSL-UX-B2B-R01A: the Business Network contextual menu (registry-driven; the same destinations as its desktop panel) in the two-level drawer.
+    if (access.permissions.has('b2b:view')) {
+      featureMenus.push({ id: 'network', root: NETWORK_ROOT, label: tn('header'), hierarchical: true,
+        entries: networkEntries(access.permissions).map((entry) => ({ href: entry.href, label: tn(entry.id), matchHrefs: entry.owns })) });
+    }
   }
   const roots = [home, COMMUNITY_HOME, '/dashboard/loyalty', '/dashboard/loyalty/overview', '/dashboard/messages'];
   // UGS-01A: guidance context (opaque scope, eligible tutorials). Optional: a failure never makes the workspace unavailable.
@@ -88,8 +96,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
       skipLabel={t('skip')}
       context={
         <>
-          <ContextTitle mobileBrand items={registry.map(({ href, label }) => ({ href, label }))} fallback={t('business')} />
-          <FeatureMenu authorizedHrefs={registry.map((item) => item.href)} menus={featureMenus} />
+          <ContextTitle mobileBrand items={registry.map(({ href, label }) => ({ href, label: networkMenuLabels && href === NETWORK_ROOT ? networkMenuLabels.header : label }))} fallback={t('business')} />
+          <FeatureMenu authorizedHrefs={registry.map((item) => item.href)} menus={featureMenus} workspaces={registry.filter((item) => !item.menuOnly).map(({ href, label }) => ({ href, label }))} {...(networkMenuLabels ? { allWorkspacesLabel: networkMenuLabels.allWorkspaces } : {})} />
           {business && !impersonating && kind === 'management' && access.permissions.has('notifications:view') && access.permissions.has('loyalty:accounts:view') && (
             <OperationalInboxBadge key={business.id} scope="business" businessId={business.id} compact />
           )}

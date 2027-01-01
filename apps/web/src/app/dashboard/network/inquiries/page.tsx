@@ -28,8 +28,18 @@ export default async function WholesaleInbox({ searchParams }: { searchParams: P
   const href = (page: number) => `${root}?direction=${direction}&offset=${page}`;
   const opts = { businessId: business.id, cache: 'no-store' as const };
   let preference;
+  let notEnrolled = false;
   try { preference = await apiFetch<{ accepting: boolean }>('/b2b/inquiries/preference', opts); }
-  catch (e) { if (e instanceof ApiError && e.status === 404) notFound(); }
+  catch (e) { if (e instanceof ApiError && e.status === 404) notEnrolled = true; }
+  // TSL-UX-B2B-R01A: the workspace menu lists Inquiries for every b2b:view holder, so a business that has not joined the network sees the
+  // restriction and where to resolve it, not a missing page. Nothing is read or shown beyond that.
+  if (notEnrolled) {
+    const st = await getTranslations('b2b.networkStatus');
+    return <main className="mx-auto grid max-w-5xl gap-5 p-4 md:p-8">
+      <h1 className="text-3xl font-semibold">{t('inbox')}</h1>
+      <p data-testid="network-not-enrolled">{st('state.participationRequired')} <Link href="/dashboard/network/settings" className="underline">{st('state.participationCta')}</Link></p>
+    </main>;
+  }
   const accessState = await apiFetch<{ allowed: boolean }>('/b2b/commercial-access', opts).catch(() => null);
   const full = accessState?.allowed === true && access.permissions.has('b2b:message');
   const [data, exits] = await Promise.all([
@@ -37,7 +47,6 @@ export default async function WholesaleInbox({ searchParams }: { searchParams: P
     !full && canManage ? apiFetch<Exits>(`/b2b/inquiries/exits?offset=${offset}`, opts).catch(() => null) : null,
   ]);
   return <main className="mx-auto grid max-w-5xl gap-5 p-4 md:p-8">
-    <Link href="/dashboard/network" className="underline">{b('title')}</Link>
     <h1 className="text-3xl font-semibold">{t('inbox')}</h1>
     {(params.notice === 'error' || params.notice === 'saved') && <p role={params.notice === 'error' ? 'alert' : 'status'}>{t(params.notice)}</p>}
     {accessState?.allowed === false && <p>{b('commercialLocked')} <Link href="/dashboard/billing" className="underline">{b('upgradeGrowth')}</Link></p>}

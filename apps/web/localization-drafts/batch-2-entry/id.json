@@ -4727,6 +4727,28 @@
       "enroll": "Daftarkan",
       "verificationFirst": "Verifikasi bisnis ini sebelum mendaftarkannya.",
       "openVerification": "Buka antrean verifikasi"
+    },
+    "nav": {
+      "header": "B2B",
+      "title": "Jaringan bisnis",
+      "contextLabel": "Navigasi jaringan bisnis",
+      "collapse": "Ciutkan menu",
+      "expand": "Perluas menu",
+      "allWorkspaces": "Semua ruang kerja",
+      "discover": "Jelajahi",
+      "procurement": "Material dan pengadaan",
+      "inquiries": "Pertanyaan",
+      "partnerships": "Kemitraan",
+      "collaboration": "Pencarian dan kolaborasi",
+      "notifications": "Notifikasi",
+      "overview": "Ringkasan",
+      "settings": "Pengaturan jaringan",
+      "businesses": "Bisnis",
+      "materials": "Material",
+      "services": "Layanan",
+      "tabsLabel": "Kategori penjelajahan",
+      "prompt": "Tinjau ketentuan partisipasi untuk mengaktifkan fitur jaringan komersial.",
+      "promptCta": "Baca ketentuan partisipasi"
     }
   },
   "feedback": {

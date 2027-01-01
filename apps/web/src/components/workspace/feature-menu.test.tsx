@@ -105,3 +105,44 @@ it('provides the desktop-visible Loyalty overview menu with distinct page URLs a
   expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(entries.map((entry) => entry.href));
   expect(screen.getByRole('link', { name: 'Overview' })).toHaveAttribute('aria-current', 'page');
 });
+
+describe('TSL-UX-B2B-R01A two-level drawer', () => {
+  const menus = [{ id: 'network', root: '/dashboard/network', label: 'B2B', hierarchical: true, entries: [
+    { href: '/dashboard/network', label: 'Discover', matchHrefs: ['/dashboard/network', '/dashboard/network/catalogue/discover'] },
+    { href: '/dashboard/network/inquiries', label: 'Inquiries' },
+  ] }];
+  const workspaces = [{ href: '/dashboard', label: 'Dashboard' }, { href: '/dashboard/network', label: 'Business Network' }, { href: '/dashboard/loyalty', label: 'Loyalty' }];
+  const two = () => render(<NextIntlClientProvider locale="en" messages={messages}><FeatureMenu authorizedHrefs={['/dashboard/network']} menus={menus} workspaces={workspaces} allWorkspacesLabel="All workspaces" /></NextIntlClientProvider>);
+
+  it('opens on the contextual level with Discover highlighted and no server request', () => {
+    path = '/dashboard/network/catalogue/discover';
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    two();
+    fireEvent.click(screen.getByTestId('feature-menu-button'));
+    const current = screen.getAllByRole('link').filter((l) => l.getAttribute('aria-current') === 'page').map((l) => l.textContent);
+    expect(current).toEqual(['Discover']);
+    expect(screen.getByTestId('feature-menu-all-workspaces')).toBeTruthy();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    fetchSpy.mockRestore();
+  });
+
+  it('shows the global workspaces from the back control and returns to the contextual list from the parent', () => {
+    path = '/dashboard/network';
+    two();
+    fireEvent.click(screen.getByTestId('feature-menu-button'));
+    fireEvent.click(screen.getByTestId('feature-menu-all-workspaces'));
+    const global = screen.getByTestId('feature-menu-global');
+    expect(global.querySelectorAll('a').length).toBe(2);
+    expect(screen.getByTestId('feature-menu-parent').getAttribute('aria-current')).toBe('page');
+    fireEvent.click(screen.getByTestId('feature-menu-parent'));
+    expect(screen.queryByTestId('feature-menu-global')).toBeNull();
+    expect(screen.getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual(['/dashboard/network', '/dashboard/network/inquiries']);
+  });
+
+  it('is not hierarchical without the opt-in, so existing menus are unchanged', () => {
+    path = '/dashboard/loyalty';
+    render(<NextIntlClientProvider locale="en" messages={messages}><FeatureMenu authorizedHrefs={['/dashboard/loyalty']} menus={[{ id: 'loyalty', root: '/dashboard/loyalty', label: 'Loyalty sections', entries: [{ href: '/dashboard/loyalty', label: 'Accounts' }] }]} workspaces={workspaces} allWorkspacesLabel="All workspaces" /></NextIntlClientProvider>);
+    fireEvent.click(screen.getByTestId('feature-menu-button'));
+    expect(screen.queryByTestId('feature-menu-all-workspaces')).toBeNull();
+  });
+});

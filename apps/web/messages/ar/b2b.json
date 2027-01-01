@@ -483,5 +483,27 @@
     "enroll": "تسجيل",
     "verificationFirst": "وثّق هذا النشاط التجاري قبل تسجيله.",
     "openVerification": "فتح قائمة التوثيق"
+  },
+  "nav": {
+    "header": "B2B",
+    "title": "شبكة الأعمال",
+    "contextLabel": "التنقل في شبكة الأعمال",
+    "collapse": "طيّ القائمة",
+    "expand": "توسيع القائمة",
+    "allWorkspaces": "كل مساحات العمل",
+    "discover": "استكشاف",
+    "procurement": "المواد والمشتريات",
+    "inquiries": "الاستفسارات",
+    "partnerships": "الشراكات",
+    "collaboration": "البحث والتعاون",
+    "notifications": "الإشعارات",
+    "overview": "نظرة عامة",
+    "settings": "إعدادات الشبكة",
+    "businesses": "الأعمال",
+    "materials": "المواد",
+    "services": "الخدمات",
+    "tabsLabel": "فئات الاستكشاف",
+    "prompt": "راجع شروط المشاركة لتفعيل ميزات الشبكة التجارية.",
+    "promptCta": "قراءة شروط المشاركة"
   }
 }

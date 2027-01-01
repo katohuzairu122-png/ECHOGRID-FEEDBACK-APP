@@ -4727,6 +4727,28 @@
       "enroll": "Aufnehmen",
       "verificationFirst": "Verifizieren Sie dieses Unternehmen vor der Aufnahme.",
       "openVerification": "Verifizierungswarteschlange öffnen"
+    },
+    "nav": {
+      "header": "B2B",
+      "title": "Unternehmensnetzwerk",
+      "contextLabel": "Navigation des Unternehmensnetzwerks",
+      "collapse": "Menü einklappen",
+      "expand": "Menü ausklappen",
+      "allWorkspaces": "Alle Arbeitsbereiche",
+      "discover": "Entdecken",
+      "procurement": "Materialien und Beschaffung",
+      "inquiries": "Anfragen",
+      "partnerships": "Partnerschaften",
+      "collaboration": "Suche und Zusammenarbeit",
+      "notifications": "Benachrichtigungen",
+      "overview": "Übersicht",
+      "settings": "Netzwerkeinstellungen",
+      "businesses": "Unternehmen",
+      "materials": "Materialien",
+      "services": "Dienstleistungen",
+      "tabsLabel": "Entdeckungskategorien",
+      "prompt": "Lesen Sie die Teilnahmebedingungen, um die kommerziellen Netzwerkfunktionen zu aktivieren.",
+      "promptCta": "Teilnahmebedingungen lesen"
     }
   },
   "feedback": {

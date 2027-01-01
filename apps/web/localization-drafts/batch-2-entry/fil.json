@@ -4727,6 +4727,28 @@
       "enroll": "I-enroll",
       "verificationFirst": "I-verify muna ang negosyong ito bago i-enroll.",
       "openVerification": "Buksan ang pila ng beripikasyon"
+    },
+    "nav": {
+      "header": "B2B",
+      "title": "Business network",
+      "contextLabel": "Nabigasyon ng business network",
+      "collapse": "I-collapse ang menu",
+      "expand": "I-expand ang menu",
+      "allWorkspaces": "Lahat ng workspace",
+      "discover": "Tuklasin",
+      "procurement": "Mga materyales at procurement",
+      "inquiries": "Mga katanungan",
+      "partnerships": "Mga partnership",
+      "collaboration": "Paghahanap at pakikipagtulungan",
+      "notifications": "Mga abiso",
+      "overview": "Pangkalahatang-ideya",
+      "settings": "Mga setting ng network",
+      "businesses": "Mga negosyo",
+      "materials": "Mga materyales",
+      "services": "Mga serbisyo",
+      "tabsLabel": "Mga kategorya ng pagtuklas",
+      "prompt": "Basahin ang mga tuntunin sa pakikilahok para ma-activate ang mga komersyal na feature ng network.",
+      "promptCta": "Basahin ang mga tuntunin sa pakikilahok"
     }
   },
   "feedback": {

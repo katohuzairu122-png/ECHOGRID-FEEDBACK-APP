@@ -14,19 +14,25 @@ import { crossesCameraBoundary, isCameraPath } from '@/lib/camera-routes';
  * permission-filtered navigation. Below 1024 px only; wider screens keep the section tabs on the page.
  */
 /** A feature menu whose already permission-filtered, already translated destinations are computed on the server (Loyalty, Community). */
-export interface ServerFeatureMenu { id: string; root: string; label: string; entries: readonly { href: string; label: string; matchHrefs?: readonly string[] }[]; excludedHrefs?: readonly string[] }
+export interface ServerFeatureMenu { id: string; root: string; label: string; entries: readonly { href: string; label: string; matchHrefs?: readonly string[] }[]; excludedHrefs?: readonly string[]; /** Opts this workspace into the two-level drawer (global workspaces above its own destinations). */ hierarchical?: boolean }
 const matches = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + '/');
 
-export function FeatureMenu({ authorizedHrefs, menus = [] }: { authorizedHrefs: readonly string[]; menus?: readonly ServerFeatureMenu[] }) {
+/** TSL-UX-B2B-R01A: the global level of the hierarchical drawer (the same permission-filtered workspace list the sidebar shows). */
+export interface FeatureMenuWorkspace { href: string; label: string }
+
+export function FeatureMenu({ authorizedHrefs, menus = [], workspaces = [], allWorkspacesLabel }: {
+  authorizedHrefs: readonly string[]; menus?: readonly ServerFeatureMenu[]; workspaces?: readonly FeatureMenuWorkspace[]; allWorkspacesLabel?: string;
+}) {
   const pathname = usePathname() ?? '';
   const server = menus.find((m) => (matches(pathname, m.root) || m.entries.some((entry) => entry.matchHrefs?.some((href) => matches(pathname, href)))) &&
     !m.excludedHrefs?.some((href) => matches(pathname, href)) && authorizedHrefs.includes(m.root) && m.entries.length > 0);
   const def = server ? null : featureMenuFor(pathname, authorizedHrefs);
   const [open, setOpen] = useState(false);
+  const [level, setLevel] = useState<'context' | 'global'>('context');
   const tn = useTranslations('dashboard.surveys.nav');
   const tf = useTranslations('loyalty.surveyFormats.nav');
   const tc = useTranslations('common.actions');
-  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => { setOpen(false); setLevel('context'); }, [pathname]);
   if (!def && !server) return null;
   const label = (source: string, key: string) => (source === 'surveyFormatsNav' ? tf(key as 'create' | 'insights') : tn(key as 'overview'));
   const menuLabel = server ? server.label : tn('label');
@@ -41,10 +47,11 @@ export function FeatureMenu({ authorizedHrefs, menus = [] }: { authorizedHrefs: 
     }
   }
   const current = active?.href;
+  const hierarchical = Boolean(server?.hierarchical && allWorkspacesLabel && workspaces.length > 0);
   // Overview has no in-body primary tabs at any width; its feature menu is therefore also available on desktop.
   const loyaltyOverview = server?.id === 'loyalty' && (pathname === root || pathname === root + '/overview');
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={(next) => { setOpen(next); if (!next) setLevel('context'); }}>
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -60,26 +67,61 @@ export function FeatureMenu({ authorizedHrefs, menus = [] }: { authorizedHrefs: 
         data-testid="feature-menu"
         className="max-sm:bottom-0 max-sm:left-0 max-sm:top-auto max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none"
       >
-        <DialogTitle>{menuLabel}</DialogTitle>
-        <nav aria-label={menuLabel} className="mt-3">
-          <ul className="flex flex-col">
-            {rows.map((e) => {
-              const NavigationLink = isCameraPath(e.href) || crossesCameraBoundary(pathname, e.href) ? 'a' : Link;
-              return (
-                <li key={e.href}>
-                  <NavigationLink
-                    href={e.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={current === e.href ? 'page' : undefined}
-                    className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-neutral-100 aria-[current=page]:bg-neutral-100 focus-visible:outline-2"
-                  >
-                    {e.text}
-                  </NavigationLink>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        {hierarchical && level === 'global' ? (
+          <>
+            <DialogTitle>{allWorkspacesLabel}</DialogTitle>
+            <nav aria-label={allWorkspacesLabel} className="mt-3" data-testid="feature-menu-global">
+              <ul className="flex flex-col">
+                {workspaces.map((w) => {
+                  const own = w.href === root;
+                  const NavigationLink = isCameraPath(w.href) || crossesCameraBoundary(pathname, w.href) ? 'a' : Link;
+                  return (
+                    <li key={w.href}>
+                      {own ? (
+                        <button type="button" aria-current="page" aria-expanded={false} onClick={() => setLevel('context')} data-testid="feature-menu-parent"
+                          className="flex min-h-11 w-full items-center justify-between rounded-md bg-neutral-100 px-3 text-start text-sm font-semibold focus-visible:outline-2">
+                          <span>{w.label}</span><span aria-hidden="true">›</span>
+                        </button>
+                      ) : (
+                        <NavigationLink href={w.href} {...(NavigationLink === Link ? { prefetch: false } : {})} onClick={() => setOpen(false)}
+                          className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-neutral-100 focus-visible:outline-2">{w.label}</NavigationLink>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </>
+        ) : (
+          <>
+            <DialogTitle>{hierarchical ? <button type="button" aria-expanded={true} onClick={() => setLevel('global')} data-testid="feature-menu-parent"
+              className="flex min-h-11 w-full items-center gap-2 text-start focus-visible:outline-2"><span aria-hidden="true">‹</span><span>{menuLabel}</span></button> : menuLabel}</DialogTitle>
+            <nav aria-label={menuLabel} className="mt-3">
+              <ul className="flex flex-col">
+                {rows.map((e) => {
+                  const NavigationLink = isCameraPath(e.href) || crossesCameraBoundary(pathname, e.href) ? 'a' : Link;
+                  return (
+                    <li key={e.href}>
+                      <NavigationLink
+                        href={e.href}
+                        {...(hierarchical && NavigationLink === Link ? { prefetch: false } : {})}
+                        onClick={() => setOpen(false)}
+                        aria-current={current === e.href ? 'page' : undefined}
+                        className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-neutral-100 aria-[current=page]:bg-neutral-100 focus-visible:outline-2"
+                      >
+                        {e.text}
+                      </NavigationLink>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            {hierarchical && (
+              <button type="button" onClick={() => setLevel('global')} data-testid="feature-menu-all-workspaces"
+                className="mt-2 flex min-h-11 w-full items-center gap-2 rounded-md px-3 text-sm font-medium focus-visible:outline-2"><span aria-hidden="true">‹</span><span>{allWorkspacesLabel}</span></button>
+            )}
+          </>
+        )}
         <button type="button" onClick={() => setOpen(false)} className="mt-4 min-h-11 rounded-md border border-neutral-300 px-4 text-sm">{tc('close')}</button>
       </DialogContent>
     </Dialog>
