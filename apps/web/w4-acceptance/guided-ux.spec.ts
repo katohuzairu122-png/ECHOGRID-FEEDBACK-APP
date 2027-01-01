@@ -81,6 +81,8 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     expect(await noOverflow(page)).toBe(true);
   });
 
+  // The disposable API applies one per-address floor to every browser in the suite: wait for the window to drain before a heavy step (no limit is changed).
+  await settleApiBudget();
   await test.step('TPAS: the branded short Loyalty overview fills the viewport; legal footer precedes fixed mobile navigation', async () => {
     await page.setViewportSize({ width: 390, height: 1200 });
     await page.goto('/dashboard/loyalty/overview');
@@ -153,6 +155,8 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     expect(await noOverflow(page)).toBe(true);
   });
 
+  // The disposable API applies one per-address floor to every browser in the suite: wait for the window to drain before a heavy step (no limit is changed).
+  await settleApiBudget();
   await test.step('loyalty programme is three guided steps: typed settings survive the preview, activation is only on the last step, a draft saves', async () => {
     const businessId = sql(`SELECT b.id FROM businesses b JOIN users u ON u.id = b.created_by WHERE u.email = '${slug}@example.test'`);
     const pg = loyaltyEn.programmes;
@@ -181,6 +185,8 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     expect(sql(`SELECT status FROM loyalty_programs WHERE business_id = '${businessId}'`)).toBe('draft');
   });
 
+  // The disposable API applies one per-address floor to every browser in the suite: wait for the window to drain before a heavy step (no limit is changed).
+  await settleApiBudget();
   await test.step('the staff invitation is three guided steps; nothing is sent before the final gate', async () => {
     await page.goto('/dashboard/settings/team');
     await page.getByRole('button', { name: authEn.teamAccess.invite, exact: true }).click();
@@ -201,6 +207,8 @@ test('feature menu on Surveys (narrow only) and the guided staff invitation', as
     expect(sql(`SELECT count(*) FROM team_invitations WHERE email = '${slug}-invitee@example.test'`)).toBe('1');
   });
   // GUIDED-UX-01H: the guided surfaces in Arabic (right-to-left) at the narrowest supported width.
+  // The disposable API applies one per-address floor to every browser in the suite: wait for the window to drain before a heavy step (no limit is changed).
+  await settleApiBudget();
   await test.step('Arabic at 320 px: every guided surface is right-to-left with no overflow and no overlapping controls', async () => {
     await context.addCookies([{ name: 'ff_locale', value: 'ar', url: origin }]);
     await page.setViewportSize({ width: 320, height: 640 });
