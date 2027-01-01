@@ -214,7 +214,7 @@ loyaltyRoutes.get('/accounts', requirePermission('loyalty:accounts:view'), requi
 });
 
 loyaltyRoutes.get('/accounts/:id', requirePermission('loyalty:accounts:view'), requireBusinessWideAccess, async (c) => {
-  return withDb(c, async (db) => {
+  return withReadDb(c, async (db) => {
     const account = await new LoyaltyAccountService(db).getAccount(c.req.param('id'), c.get('businessId'));
     return ok(c, account);
   });
@@ -283,7 +283,7 @@ loyaltyRoutes.get('/accounts/:id/transactions', requirePermission('loyalty:accou
   const url = new URL(c.req.url);
   const limit = Number(url.searchParams.get('limit')) || undefined;
   const offset = Number(url.searchParams.get('offset')) || undefined;
-  return withDb(c, async (db) => {
+  return withReadDb(c, async (db) => {
     const items = await new LoyaltyAccountService(db).listTransactions(
       c.get('businessId'),
       c.req.param('id'),
@@ -701,11 +701,11 @@ const purchaseListQuery = z.object({
 });
 loyaltyRoutes.get('/purchases', requirePermission('loyalty:adjust'), requireBusinessWideAccess, async (c) => {
   const q = purchaseListQuery.parse(Object.fromEntries(new URL(c.req.url).searchParams));
-  return withDb(c, async (db) => ok(c, await listPurchases(db, { businessId: c.get('businessId'), ...q })));
+  return withReadDb(c, async (db) => ok(c, await listPurchases(db, { businessId: c.get('businessId'), ...q })));
 });
 loyaltyRoutes.get('/purchases/:purchaseEventId', requirePermission('loyalty:adjust'), requireBusinessWideAccess, async (c) => {
   const purchaseEventId = z.uuid().parse(c.req.param('purchaseEventId'));
-  return withDb(c, async (db) => ok(c, await getPurchase(db, c.get('businessId'), purchaseEventId)));
+  return withReadDb(c, async (db) => ok(c, await getPurchase(db, c.get('businessId'), purchaseEventId)));
 });
 loyaltyRoutes.get('/purchases/:purchaseEventId/reversal-preview', requirePermission('loyalty:adjust'), requireBusinessWideAccess, async (c) => {
   const purchaseEventId = z.uuid().parse(c.req.param('purchaseEventId'));
@@ -808,7 +808,9 @@ const confirmSchema = z.strictObject({ confirm: z.literal(true) });
 loyaltyRoutes.get('/programmes', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
   return withReadDb(c, async (db) => {
     const service = new LoyaltyProgramService(db);
-    const [programmes, setupState] = await Promise.all([service.list(c.get('businessId')), service.setupState(c.get('businessId'))]);
+    // TPAS-B R02: one shared read connection serialises queries, so the programme list answers the "any programme?" question itself.
+    const programmes = await service.list(c.get('businessId'));
+    const setupState = await service.setupStateGiven(c.get('businessId'), programmes.length > 0);
     return ok(c, { registry: service.registry(), setupState, programmes });
   });
 });
@@ -878,12 +880,12 @@ loyaltyRoutes.get('/starter/draft', requirePermission('rewards:manage'), require
 
 loyaltyRoutes.get('/programmes/:id', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
   const id = programmeIdParam.parse(c.req.param('id'));
-  return withDb(c, async (db) => ok(c, await new LoyaltyProgramService(db).get(c.get('businessId'), id)));
+  return withReadDb(c, async (db) => ok(c, await new LoyaltyProgramService(db).get(c.get('businessId'), id)));
 });
 
 loyaltyRoutes.get('/programmes/:id/history', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
   const id = programmeIdParam.parse(c.req.param('id'));
-  return withDb(c, async (db) => ok(c, await new LoyaltyProgramService(db).history(c.get('businessId'), id)));
+  return withReadDb(c, async (db) => ok(c, await new LoyaltyProgramService(db).history(c.get('businessId'), id)));
 });
 
 loyaltyRoutes.get('/programmes/:id/redemption-schedule', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
@@ -1030,7 +1032,7 @@ loyaltyRoutes.post('/programmes/:id/retire', requirePermission('rewards:manage')
 // ---- Tiers (Block 4 -- program configuration) -----------------------------
 
 loyaltyRoutes.get('/tiers', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
-  return withDb(c, async (db) => {
+  return withReadDb(c, async (db) => {
     const tiers = await new LoyaltyTierService(createRepositories(db)).list(c.get('businessId'));
     return ok(c, tiers);
   });
@@ -1130,7 +1132,7 @@ loyaltyRoutes.delete('/rewards/:id', requirePermission('rewards:manage'), requir
 // service returns them (see campaignDashboardSchema's own comment in
 // shared-types/src/loyalty.ts for why that split exists).
 loyaltyRoutes.get('/rewards/:id/dashboard', requirePermission('loyalty:view'), requireBusinessWideAccess, async (c) => {
-  return withDb(c, async (db) => {
+  return withReadDb(c, async (db) => {
     const dashboard = await new LoyaltyRewardService(createRepositories(db)).getCampaignDashboard(
       c.req.param('id'),
       c.get('businessId'),

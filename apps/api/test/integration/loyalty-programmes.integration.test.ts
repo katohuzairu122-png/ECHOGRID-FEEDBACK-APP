@@ -108,6 +108,7 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty programmes (integration)', (
     expect(history.events.map((e) => e.eventType)).toEqual(['created', 'validated', 'activated']);
     expect(history.versions).toHaveLength(1);
     expect(await programmes.setupState(businessId)).toBe('configured');
+    expect(await programmes.setupStateGiven(businessId, true)).toBe(await programmes.setupState(businessId)); // TPAS-B R02: the list-derived answer equals the lookup
   });
 
   it('earns under the active programme with provenance, applies a new version to FUTURE events only, and normalises the configuration', async () => {
@@ -230,6 +231,7 @@ describe.skipIf(!process.env.DATABASE_URL)('loyalty programmes (integration)', (
   it('Configure Later: a business created through registration can enrol and be served but earns nothing until a programme is active', async () => {
     const later = (await new BusinessService(appDbOf(buildDb(admin))).createBusiness({ name: `LPC later ${run}` } as never, ownerId)).businessId;
     expect(await programmes.setupState(later)).toBe('pending'); // set by registration itself, with no extra call
+    expect(await programmes.setupStateGiven(later, false)).toBe('pending'); // a recorded setup state wins over the programme count
     const member = await makeMember(later);
     const result = await buy(member.accountId, 20, `later-${run}`, later);
     expect(result.account.points).toBe(0);

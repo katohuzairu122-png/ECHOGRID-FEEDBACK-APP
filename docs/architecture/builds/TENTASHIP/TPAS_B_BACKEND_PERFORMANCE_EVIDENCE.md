@@ -83,3 +83,10 @@ With an Owner-approved synthetic staging identity (never a customer account), re
 
 - Staging/production gains depend on Worker-to-Hyperdrive and Hyperdrive-to-Neon distance; the round trips removed are certain, the milliseconds are not.
 - Not done, with reasons: more GET handlers can opt in with `acquireReadDb` after a read-only review; `GET /loyalty/programmes` still runs `list` and `setupState` as separate reads; no new index (the hot reads are primary-key or tenant-prefixed).
+
+## Round 2 (TPAS-B R02, Owner-approved leftovers)
+
+- Eight more business-wide loyalty GETs opt into the shared read connection after a read-only review of each handler and service: `/loyalty/accounts/:id`, `/accounts/:id/transactions`, `/tiers`, `/rewards/:id/dashboard`, `/programmes/:id`, `/programmes/:id/history`, `/purchases`, `/purchases/:purchaseEventId`. Left on their own connection on purpose: `/settings` (creates defaults on first read), `/starter/draft` (opens a draft), `/transitions`, `/kiosk-checkins`, `/accounts/:id/entitlements`, `/accounts/:id/workspace`, `/redemptions/:code`. Authorization, permission keys and response shapes are unchanged.
+- `GET /loyalty/programmes` now derives the "any programme?" answer from the list it already read (`setupStateGiven`), removing one statement when no setup row exists. A shared connection serialises queries, so the earlier parallel read gained nothing. Local bench (disposable DB, 3 ms one-way delay): statements 5 to 4, p50 about 72 ms to about 60 ms (indicative only, not a staging measurement).
+- Tests: API unit suite 475 files / 6322 tests pass; real-PostgreSQL programme, tenant-access and loyalty security-review suites pass (25 tests), including equality of `setupStateGiven` with `setupState`.
+

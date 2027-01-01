@@ -443,6 +443,13 @@ export class LoyaltyProgramService {
     return any ? 'configured' : 'legacy';
   }
 
+  /** Same answer as setupState, for a caller that already listed the business's programmes (saves the second lookup). */
+  async setupStateGiven(businessId: string, hasProgrammes: boolean): Promise<'legacy' | 'pending' | 'configured'> {
+    const [row] = await this.db.select({ state: loyaltyProgramSetup.state }).from(loyaltyProgramSetup).where(eq(loyaltyProgramSetup.businessId, businessId)).limit(1);
+    if (row) return row.state as 'pending' | 'configured';
+    return hasProgrammes ? 'configured' : 'legacy';
+  }
+
   // ---- internals ---------------------------------------------------------------------------------------------------------------------
 
   /** Serialises every programme change for one business, so concurrent activations never interleave. The partial unique index is the backstop. */
