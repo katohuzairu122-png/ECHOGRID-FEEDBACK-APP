@@ -9,6 +9,7 @@ import { managementGate } from '@/lib/workspace-guard';
 import { createB2bRequestAction, reportB2bItemAction } from '@/lib/actions/b2b';
 import { CommercialContactCard } from '../../commercial-contact';
 import { InquiryForm } from '../../inquiry-form';
+import { SubmitButton } from '@/components/ui/submit-button';
 
 type Profile = {
   businessId: string;
@@ -107,9 +108,9 @@ export default async function BusinessNetworkProfilePage({
             maxLength={1000}
             className="min-h-24 rounded-md border border-neutral-300 bg-white p-3 text-sm text-neutral-900"
           />
-          <button className="justify-self-start ws-solid rounded-md px-4 py-2 text-sm font-medium">
+          <SubmitButton className="justify-self-start ws-solid rounded-md px-4 py-2 text-sm font-medium">
             {t('sendRequest')}
-          </button>
+          </SubmitButton>
         </form>}
         {plan?.allowed === false && (
           <p className="mt-4">{t('commercialLocked')} <Link href="/dashboard/billing" className="underline">{t('upgradeGrowth')}</Link></p>
@@ -138,7 +139,7 @@ export default async function BusinessNetworkProfilePage({
             <option value="unauthorized_content">{reasons('reportReason.unauthorized_content')}</option>
             <option value="other">{reasons('reportReason.other')}</option>
           </select>
-          <button className="rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('report')}</button>
+          <SubmitButton className="rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('report')}</SubmitButton>
         </form>
       </article>
       {plan?.allowed && catalogue && <CommercialContactCard businessId={business.id} handle={handle} />}

@@ -61,7 +61,7 @@ export async function createB2bRequestAction(
     redirect(`/dashboard/network?error=${encodeURIComponent(code)}`);
   }
   revalidatePath('/dashboard/network', 'layout');
-  redirect('/dashboard/network?updated=1');
+  redirect('/dashboard/network/partnerships?updated=1'); // UWS-05 FINISH: the new request is listed under Partnerships
 }
 
 export async function setB2bResearchInvitationPreferenceAction(

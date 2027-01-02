@@ -4748,7 +4748,8 @@
       "services": "Mga serbisyo",
       "tabsLabel": "Mga kategorya ng pagtuklas",
       "prompt": "Basahin ang mga tuntunin sa pakikilahok para ma-activate ang mga komersyal na feature ng network.",
-      "promptCta": "Basahin ang mga tuntunin sa pakikilahok"
+      "promptCta": "Basahin ang mga tuntunin sa pakikilahok",
+      "confirm": "Hindi na ito maibabalik. Magpatuloy?"
     }
   },
   "feedback": {

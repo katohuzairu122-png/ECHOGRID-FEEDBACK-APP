@@ -4748,7 +4748,8 @@
       "services": "Serviços",
       "tabsLabel": "Categorias de descoberta",
       "prompt": "Leia os termos de participação para ativar os recursos comerciais da rede.",
-      "promptCta": "Ler os termos de participação"
+      "promptCta": "Ler os termos de participação",
+      "confirm": "Isto não pode ser desfeito. Continuar?"
     }
   },
   "feedback": {

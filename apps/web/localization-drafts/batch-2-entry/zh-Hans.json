@@ -4748,7 +4748,8 @@
       "services": "服务",
       "tabsLabel": "发现分类",
       "prompt": "请阅读参与条款，以启用网络的商业功能。",
-      "promptCta": "阅读参与条款"
+      "promptCta": "阅读参与条款",
+      "confirm": "此操作无法撤销。是否继续？"
     }
   },
   "feedback": {

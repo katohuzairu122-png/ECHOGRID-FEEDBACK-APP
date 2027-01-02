@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { apiFetch } from '@/lib/api-client';
 import { saveCommercialContacts } from '@/lib/actions/b2b-engagement';
+import { SubmitButton } from '@/components/ui/submit-button';
 
 const fields = ['telephone', 'email', 'whatsapp', 'website', 'address'] as const;
 type Values = Record<(typeof fields)[number], string | null>;
@@ -23,7 +24,7 @@ export async function BusinessContactConsent({ businessId }: { businessId: strin
           {t('publishField', { field: t(field) })}
         </label>
       </div>)}
-      <button className="w-fit rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('save')}</button>
+      <SubmitButton className="w-fit rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('save')}</SubmitButton>
     </form>
   </section>;
 }

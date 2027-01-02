@@ -4748,7 +4748,8 @@
       "services": "Empeereza",
       "tabsLabel": "Ebika by’okuzuula",
       "prompt": "Soma ebiragiro by’okwetaba olyoke otandike emirimu gy’omukutu egy’obusuubuzi.",
-      "promptCta": "Soma ebiragiro by’okwetaba"
+      "promptCta": "Soma ebiragiro by’okwetaba",
+      "confirm": "Kino tekiddizibwawo. Weyongereyo?"
     }
   },
   "feedback": {

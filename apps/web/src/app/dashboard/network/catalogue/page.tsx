@@ -8,6 +8,7 @@ import { getMyAccess } from '@/lib/permissions';
 import { managementGate } from '@/lib/workspace-guard';
 import { BusinessContactConsent } from '../commercial-contact';
 import { availability, classes, kinds, type Listing } from './catalogue-options';
+import { SubmitButton } from '@/components/ui/submit-button';
 
 const root = '/dashboard/network/catalogue';
 const input = 'block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900';
@@ -44,7 +45,7 @@ export default async function CommercialCataloguePage({ searchParams }: { search
   const info = notice === 'saved' || notice === 'error' || notice === 'profileRequired' || notice === 'versionConflict' ? notice : undefined;
   return <main className="mx-auto grid max-w-5xl gap-6 p-4 md:p-8">
     <nav className="flex flex-wrap gap-4 text-sm">
-      <Link href="/dashboard/network" className="underline">{t('back')}</Link>
+      <Link href="/dashboard/network/settings" className="underline">{t('back')}</Link>
       <Link href="/dashboard/network/catalogue/discover" className="underline">{t('discover')}</Link>
     </nav>
     <h1 className="text-3xl font-semibold">{t('title')}</h1>
@@ -62,7 +63,7 @@ export default async function CommercialCataloguePage({ searchParams }: { search
             <input type="checkbox" name="classifications" value={value} defaultChecked={settings.classifications.includes(value)} />{t(`class.${value}`)}
           </label>)}</div>
         </fieldset>
-        <button className="w-fit rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('save')}</button>
+        <SubmitButton className="w-fit rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('save')}</SubmitButton>
       </form> : <p>{settings.discoverable ? t('visible') : t('hidden')}</p>}
     </section>
     {canManage && <BusinessContactConsent businessId={business.id} />}
@@ -99,7 +100,7 @@ function ListingAction({ t, listing, action }: { t: T; listing: Listing; action:
   return <form action={saveCatalogueAction.bind(null, action)}>
     <input name="version" type="hidden" value={listing.version} />
     <input name="id" type="hidden" value={listing.id} />
-    <button className={button}>{t(action)}</button>
+    <SubmitButton className={button}>{t(action)}</SubmitButton>
   </form>;
 }
 
@@ -119,6 +120,6 @@ function ListingForm({ t, listing, assets }: { t: T; listing?: Listing; assets: 
       <option value="">{t('noImage')}</option>
       {assets.map((a) => <option value={a.id} key={a.id}>{a.filename || a.id.slice(0, 8)}</option>)}
     </select></label> : <input type="hidden" name="imageAssetId" value={listing?.imageAssetId ?? ''} />}
-    <button className="w-fit rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('save')}</button>
+    <SubmitButton className="w-fit rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('save')}</SubmitButton>
   </form>;
 }

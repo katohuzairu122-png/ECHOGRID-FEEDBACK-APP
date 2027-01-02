@@ -4748,7 +4748,8 @@
       "services": "Huduma",
       "tabsLabel": "Aina za ugunduzi",
       "prompt": "Pitia masharti ya ushiriki ili kuwezesha vipengele vya kibiashara vya mtandao.",
-      "promptCta": "Soma masharti ya ushiriki"
+      "promptCta": "Soma masharti ya ushiriki",
+      "confirm": "Hatua hii haiwezi kutenduliwa. Endelea?"
     }
   },
   "feedback": {

@@ -4748,7 +4748,8 @@
       "services": "Hizmetler",
       "tabsLabel": "Keşif kategorileri",
       "prompt": "Ticari ağ özelliklerini etkinleştirmek için katılım koşullarını inceleyin.",
-      "promptCta": "Katılım koşullarını oku"
+      "promptCta": "Katılım koşullarını oku",
+      "confirm": "Bu işlem geri alınamaz. Devam edilsin mi?"
     }
   },
   "feedback": {

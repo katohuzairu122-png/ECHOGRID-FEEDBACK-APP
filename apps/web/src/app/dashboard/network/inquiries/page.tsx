@@ -7,6 +7,7 @@ import { getActiveBusiness } from '@/lib/business';
 import { getMyAccess } from '@/lib/permissions';
 import { publicMediaUrl } from '@/lib/public-media';
 import { managementGate } from '@/lib/workspace-guard';
+import { SubmitButton } from '@/components/ui/submit-button';
 
 const root = '/dashboard/network/inquiries';
 type Row = { id: string; kind: 'inquiry' | 'partnership'; status: 'open' | 'closed' | 'active'; direction: string; businessName: string;
@@ -22,7 +23,7 @@ export default async function WholesaleInbox({ searchParams }: { searchParams: P
   const access = await getMyAccess();
   if (!access.permissions.has('b2b:view')) notFound();
   const canManage = access.permissions.has('b2b:manage');
-  const [params, t, b, fmt] = await Promise.all([searchParams, getTranslations('b2b.engagement'), getTranslations('b2b.dashboard'), getFormatter()]);
+  const [params, t, b, fmt, nv] = await Promise.all([searchParams, getTranslations('b2b.engagement'), getTranslations('b2b.dashboard'), getFormatter(), getTranslations('b2b.nav')]);
   const direction = params.direction === 'incoming' || params.direction === 'outgoing' ? params.direction : 'all';
   const offset = params.offset && /^\d{1,5}$/.test(params.offset) ? Number(params.offset) : 0;
   const href = (page: number) => `${root}?direction=${direction}&offset=${page}`;
@@ -54,7 +55,7 @@ export default async function WholesaleInbox({ searchParams }: { searchParams: P
       <h2 className="font-semibold">{t('preference')}</h2>
       <p>{t(preference.accepting ? 'accepting' : 'notAccepting')}</p>
       <form action={saveInquiryPreference.bind(null, !preference.accepting)} className="mt-2">
-        <button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t(preference.accepting ? 'turnOff' : 'turnOn')}</button>
+        <SubmitButton className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t(preference.accepting ? 'turnOff' : 'turnOn')}</SubmitButton>
       </form>
     </section>}
     {full && <nav className="flex flex-wrap gap-4" aria-label={t('conversationFilters')}>
@@ -83,7 +84,7 @@ export default async function WholesaleInbox({ searchParams }: { searchParams: P
       <h2 className="font-semibold">{t('manageWithoutAccess')}</h2>
       {exits.data.map((row) => <div className="flex flex-wrap gap-2" key={row.id}>
         <span dir="ltr">{row.id.slice(0, 8)}</span><span>{t(row.status)}</span>
-        {row.status === 'open' && <form action={updateInquiry.bind(null, row.id, 'close')}><button className="underline">{t('close')}</button></form>}
+        {row.status === 'open' && <form action={updateInquiry.bind(null, row.id, 'close')}><SubmitButton confirmMessage={nv('confirm')} className="underline">{t('close')}</SubmitButton></form>}
         <Link href={`${root}/${row.id}`} prefetch={false} className="underline">{t('manage')}</Link>
       </div>)}
     </section>}

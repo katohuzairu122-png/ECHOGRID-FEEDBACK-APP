@@ -13,6 +13,7 @@ import {
   sendB2bMessageAction,
   setB2bPartnerMarketingPreferenceAction,
 } from '@/lib/actions/b2b';
+import { SubmitButton } from '@/components/ui/submit-button';
 
 type Message = { id: string; senderBusinessId: string; body: string; createdAt: string };
 type Proposal = {
@@ -41,7 +42,7 @@ export default async function PartnershipWorkspacePage({
     return <BusinessNetworkRoleDenied />;
   const { partnershipId } = await params;
   const t = await getTranslations('b2b.conversation');
-  const [dashboard, catalogue] = await Promise.all([getTranslations('b2b.dashboard'), getTranslations('b2b.catalogue')]);
+  const [dashboard, catalogue, nv] = await Promise.all([getTranslations('b2b.dashboard'), getTranslations('b2b.catalogue'), getTranslations('b2b.nav')]);
   const canManage = access.permissions.has('b2b:manage');
   const filter = await searchParams;
   let messages: Message[] = [];
@@ -93,7 +94,7 @@ export default async function PartnershipWorkspacePage({
   }
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-6 p-4 md:p-8">
-      <Link href="/dashboard/network" className="inline-flex items-center gap-1 self-start text-sm underline">
+      <Link href="/dashboard/network/partnerships" className="inline-flex items-center gap-1 self-start text-sm underline">
         <span aria-hidden="true" className="rtl:rotate-180">←</span>{catalogue('back')}
       </Link>
       <header>
@@ -116,7 +117,7 @@ export default async function PartnershipWorkspacePage({
           <ul className="grid gap-2">
             {exits.map((proposal) => <li key={proposal.id}>
               <form action={b2bProposalAction.bind(null, proposal.canWithdraw ? 'withdraw' : 'decline', proposal.id, partnershipId)}>
-                <button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t(proposal.canWithdraw ? 'withdraw' : 'declined')} · {proposal.id.slice(0, 8)}</button>
+                <SubmitButton className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t(proposal.canWithdraw ? 'withdraw' : 'declined')} · {proposal.id.slice(0, 8)}</SubmitButton>
               </form>
             </li>)}
           </ul>
@@ -162,11 +163,11 @@ export default async function PartnershipWorkspacePage({
                       <span>{t('partnerMarketingConsentConfirmation')}</span>
                     </label>
                   )}
-                  <button className="justify-self-start rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50 text-sm">
+                  <SubmitButton className="justify-self-start rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50 text-sm">
                     {marketingPreference.status === 'opted_in'
                       ? t('withdrawPartnerMarketingConsent')
                       : t('optInPartnerMarketing')}
-                  </button>
+                  </SubmitButton>
                 </form>
               )}
             </section>
@@ -205,9 +206,9 @@ export default async function PartnershipWorkspacePage({
                 maxLength={4000}
                 className="min-h-24 rounded-md border border-neutral-300 bg-white p-3 text-sm text-neutral-900"
               />
-              <button className="justify-self-start ws-solid rounded-md px-4 py-2 text-sm font-medium">
+              <SubmitButton className="justify-self-start ws-solid rounded-md px-4 py-2 text-sm font-medium">
                 {t('send')}
-              </button>
+              </SubmitButton>
             </form>
           </section>
           <section className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
@@ -236,7 +237,7 @@ export default async function PartnershipWorkspacePage({
                             partnershipId,
                           )}
                         >
-                          <button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('withdraw')}</button>
+                          <SubmitButton confirmMessage={nv('confirm')} className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('withdraw')}</SubmitButton>
                         </form>
                       ) : (
                         <>
@@ -248,9 +249,9 @@ export default async function PartnershipWorkspacePage({
                               partnershipId,
                             )}
                           >
-                            <button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">
+                            <SubmitButton className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">
                               {t('respond')} · {t('accepted')}
-                            </button>
+                            </SubmitButton>
                           </form>
                           <form
                             action={b2bProposalAction.bind(
@@ -260,9 +261,9 @@ export default async function PartnershipWorkspacePage({
                               partnershipId,
                             )}
                           >
-                            <button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">
+                            <SubmitButton confirmMessage={nv('confirm')} className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">
                               {t('respond')} · {t('declined')}
-                            </button>
+                            </SubmitButton>
                           </form>
                         </>
                       )}
@@ -305,9 +306,9 @@ export default async function PartnershipWorkspacePage({
                 maxLength={2000}
                 className="min-h-28 rounded-md border border-neutral-300 bg-white p-3 text-sm text-neutral-900"
               />
-              <button className="justify-self-start ws-solid rounded-md px-4 py-2 text-sm font-medium">
+              <SubmitButton className="justify-self-start ws-solid rounded-md px-4 py-2 text-sm font-medium">
                 {t('createProposal')}
-              </button>
+              </SubmitButton>
             </form>
           </section>
         </>
