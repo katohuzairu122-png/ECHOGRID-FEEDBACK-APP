@@ -108,8 +108,15 @@ test('business owner routes: measurements and screenshots', async ({ page }) => 
           ).toEqual([]);
           if (width < 1024) {
             expect(m.headerHeight, `${route} ${width} header height`).toBeLessThanOrEqual(64);
-            await expect(page.getByTestId('workspace-brand')).toBeVisible();
-            await expect(page.getByTestId('workspace-brand')).toContainText('Tentaship');
+            if (m.headerTitle === 'Tentaship Loyalty') {
+              // COMMUNITY-HUB-UX-01 (Owner instruction 2027-01-02): when the header title IS the platform name, the compact logo line is omitted
+              // so the brand is never repeated; the identity is still on screen, as the title itself.
+              await expect(page.getByTestId('context-title')).toContainText('Tentaship');
+              await expect(page.getByTestId('workspace-brand')).toHaveCount(0);
+            } else {
+              await expect(page.getByTestId('workspace-brand')).toBeVisible();
+              await expect(page.getByTestId('workspace-brand')).toContainText('Tentaship');
+            }
           }
         }
         if (width === 390 || width === 1280)
