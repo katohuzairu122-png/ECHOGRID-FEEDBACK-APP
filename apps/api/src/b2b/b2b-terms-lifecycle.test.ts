@@ -7,7 +7,7 @@ import {
   b2bTermsVersions,
 } from '../db/schema';
 import { AppError } from '../lib/errors';
-import { B2bParticipationService } from './b2b-participation.service';
+import { B2bParticipationService, hasUnresolvedPlaceholders } from './b2b-participation.service';
 
 function draftDb(admin: { id: string; status: string; platformRole: string } | null) {
   const writes: Array<{ table: unknown; values: Record<string, unknown> }> = [];
@@ -202,5 +202,30 @@ describe('B2B participation terms activation (B2B-ACTIVATION-01)', () => {
       })).rejects.toMatchObject({ code });
       expect(writes).toHaveLength(0);
     }
+  });
+});
+
+describe('LEGAL-B2B-READINESS: activation is blocked while a policy pin is unresolved', () => {
+  it('detects pin slots and engineering notes, not ordinary text or counsel markers', () => {
+    expect(hasUnresolvedPlaceholders('Privacy Policy, version [PIN REQUIRED: exact published version id]')).toBe(true);
+    expect(hasUnresolvedPlaceholders('note [ENGINEERING NOTE, not part of the text: x]')).toBe(true);
+    expect(hasUnresolvedPlaceholders('[pin required]')).toBe(true);
+    expect(hasUnresolvedPlaceholders('Retention three years. [COUNSEL: confirm the periods.]')).toBe(false);
+    expect(hasUnresolvedPlaceholders('Privacy Policy version 3 (digest abc).')).toBe(false);
+  });
+
+  it('refuses to activate an approved, digest-confirmed version whose text still has a pin slot, and writes nothing', async () => {
+    const text = 'Terms citing the Privacy Policy, version [PIN REQUIRED: exact published version id and content digest].';
+    const digest = await sha(text);
+    const { db, writes } = activationDb({
+      terms: { id: 't-3', version: 'v3', termsDigest: digest, state: 'draft' },
+      current: null,
+      text,
+      events: ['draft_created', 'submitted', 'approved'],
+    });
+    await expect(new B2bParticipationService(db).activateTerms({
+      platformAdminId: 'admin-2', version: 'v3', confirmDigest: digest, supersedesVersion: null, reason: 'Owner approved',
+    })).rejects.toMatchObject({ code: 'B2B_TERMS_UNRESOLVED_PLACEHOLDERS', status: 409 });
+    expect(writes).toHaveLength(0);
   });
 });

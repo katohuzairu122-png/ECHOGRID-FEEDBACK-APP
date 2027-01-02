@@ -30,12 +30,12 @@ A directory and private engagement service for businesses that use Tentaship. A 
 
 ## 5. Partnership requests and partnerships
 5.1 You may send a partnership request with a short reason. The other business may accept or reject it. Requests expire after the period shown in the product, and the platform limits how many requests you can send and how soon you can send another after a rejection.
-5.2 Either business may end a partnership at any time. Ending stops new messages; the history stays readable to both businesses as a record under section 9.
+5.2 Either business may end a partnership at any time, whatever its plan or acceptance status. Ending stops new messages and proposals, and the conversation is no longer available through the Business Network to either business. The commercial history (requests, messages, proposals and decisions) is preserved as a record under section 9 and is not deleted by ending; Tentaship can provide it where the law allows or requires (13.3). While a partnership is active, a business can read and add to the conversation only if both businesses are enrolled, the business holds the commercial access required by section 6, and it has accepted the current version of these terms.
 5.3 You are responsible for every agreement you make with another business, including price, delivery, quality, payment, tax and compliance. Tentaship does not process payments between businesses and takes no part in performance or disputes between them.
 
 ## 6. Commercial access
 6.1 Partnership requests from your side, inquiries, private messaging and research studies require a Tentaship plan that includes commercial access (Growth or higher) for **both** businesses.
-6.2 If a plan changes, existing conversations stay readable and you can always end a partnership; new commercial activity pauses until both businesses are entitled again.
+6.2 If a plan changes, existing conversations and proposals are preserved but cannot be read or added to through the Business Network by a business that no longer has commercial access, and new commercial activity pauses until both businesses are entitled again. You can always reject or cancel a request, end a partnership and withdraw from participation, whatever your plan.
 6.3 Participation and discovery are free. Tentaship charges no commission or referral fee on transactions between businesses. Tentaship subscription fees for your plan are separate and are not changed by these terms.
 
 ## 7. Confidentiality
@@ -71,7 +71,7 @@ A directory and private engagement service for businesses that use Tentaship. A 
 
 ## 14. Changes to these terms
 14.1 Material changes need a new version and a new explicit acceptance. A new version replaces the old one only when Tentaship activates it.
-14.2 A business that does not accept the new version keeps read access to its history but cannot start new commercial activity until it accepts.
+14.2 A business that has not accepted the current version cannot read or add to conversations or start new commercial activity until it accepts. It keeps the right to reject or cancel requests, end partnerships and withdraw from participation, its history is preserved under section 9, and no customer personal data is exposed at any point. [ENGINEERING NOTE, not part of the text: the platform does not yet deny conversation access when a business has not accepted a newer version (see LEGAL_B2B_READINESS, gap G1). This clause describes the intended rule and must not be relied on for a second terms version until that gap is closed or the clause is reworded.]
 
 ---
 
@@ -79,6 +79,9 @@ A directory and private engagement service for businesses that use Tentaship. A 
 15.1 The English text is the binding text. Any translation is provided for information only and says so; if they differ, the English text prevails. [COUNSEL: binding translations are required before public launch in other markets.]
 
 ---
+
+## Corrections after the Owner's 2027-01-02 readiness directive (LEGAL-B2B-READINESS)
+Clauses 5.2, 6.2 and 14.2 were corrected to match the verified runtime (message and proposal reads require an ACTIVE partnership, both businesses' active participation and the caller's commercial entitlement, answering 403 ENTITLEMENT_REQUIRED; an ended partnership's messages are not readable through the product; termination, rejection, cancellation, withdrawal and the lifecycle history are not entitlement-gated; enforcement of acceptance of a NEWER terms version is not implemented) and to deny restricted conversation access while entitlement or acceptance is absent, while preserving history and exit rights.
 
 ## Decision record and open items (v0.3)
 | # | Clause | Owner decision 2027-01-02 | Status in this draft |
