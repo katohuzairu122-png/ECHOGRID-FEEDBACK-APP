@@ -75,6 +75,23 @@ test('populated Business Network: states, privacy, layout, accessibility and PWA
   // Privacy regression (F1): the counterparty's internal business id is nowhere in the rendered thread document.
   expect(await page.content()).not.toContain(supplierId);
 
+  // ---- UWS-05 (TSL-B2B-RECON-03): REVIEW (cancelling the confirmation sends nothing), EXECUTE (single submission) and FINISH / RETURN (stays on the thread, now closed, with a notice).
+  const closeButton = page.getByRole('button', { name: 'Close inquiry', exact: true }).first();
+  await expect(closeButton).toBeVisible();
+  let asked = 0;
+  page.once('dialog', (dialog) => { asked += 1; void dialog.dismiss(); });
+  await closeButton.click();
+  await page.waitForTimeout(500);
+  expect(asked).toBe(1);
+  await expect(page).toHaveURL(new RegExp(`${threadHref}$`)); // nothing was sent and the person stays where they were
+  expect(await closeButton.isDisabled()).toBe(false);
+  page.once('dialog', (dialog) => { asked += 1; void dialog.accept(); });
+  await closeButton.click();
+  await expect(closeButton).toBeDisabled(); // EXECUTE: busy while the action runs, so a second tap cannot submit again
+  await expect(page).toHaveURL(new RegExp(`${threadHref}\\?notice=saved$`), { timeout: 60_000 }); // FINISH: the thread itself, now showing its closed state, with a success notice
+  await expect(closeButton).toBeHidden();
+  await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible();
+
   // ---- Moderation, as a real platform administrator.
   const adminContext = await browser.newContext({ baseURL: 'http://localhost:3000' });
   const admin = await adminContext.newPage();
