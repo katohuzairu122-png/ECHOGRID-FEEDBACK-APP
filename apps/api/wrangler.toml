@@ -449,6 +449,10 @@ TENTASHIP_SHUFFLE_DISCOVERY_ENABLED = "true"
 # Rollback: remove these two lines and redeploy staging.
 B2B_CATALOGUE_ENABLED = "true"
 B2B_INQUIRIES_ENABLED = "true"
+# TSL-B2B-RECON-04 Block 03 (Owner instruction 2027-01-02): the terms ACTIVATION route, STAGING ONLY. It only opens the route: the draft, independent review (a different
+# administrator) and digest-confirmed activation lifecycle still applies, and no terms version exists until the Owner approves text. Production and every other config keep it absent.
+# Rollback: remove this line and redeploy staging.
+B2B_TERMS_ACTIVATION_ENABLED = "true"
 # --- CUSTOMER EMAIL SIGN-UP: STAGING ONLY, ACTIVATED (CUSTOMER-EMAIL-AUTH-STAGING-ACTIVATION-01). -----------------------------
 # The feature is ON in STAGING only, owner-authorized 2026-11-16. It must be "true" on BOTH this Worker and the web Worker
 # (the drift guard enforces that). Production sets nothing and stays off. Rollback: set "false" on both and redeploy. Values below are the
