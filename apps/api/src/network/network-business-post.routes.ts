@@ -13,6 +13,7 @@ import { AppError } from '../lib/errors';
 import { NETWORK_LOCALES } from '../db/schema/network-posts';
 import { isBusinessPublishingEnabled, isCommunityDirectPublicationEnabled, isCommunityScreeningEnabled, isPostImagesEnabled } from './network-flag';
 import { CommunityScreeningService } from './community-screening.service';
+import { CommunityPublicationService } from './community-publication.service';
 import { CommunityModerationService } from './community-moderation.service';
 import { BusinessAssetService } from '../assets/business-asset.service';
 import { ingestBusinessImage, readStoredImage, IMAGE_RESPONSE_HEADERS } from '../assets/ingest-image';
@@ -131,7 +132,9 @@ function screeningOpen(c: Context<Env>) {
 async function withScreening<T>(c: Context<Env>, work: (service: CommunityScreeningService) => Promise<T>): Promise<T> {
   const { db, close } = await createDb(c.env.HYPERDRIVE);
   try {
-    return await work(new CommunityScreeningService(db, resolveDailyPostCap(c.env.NETWORK_BUSINESS_DAILY_POST_CAP)));
+    // TSL-COMMUNITY-ACCESS-R01: the checklist follows the same active bundle as publication (profile not required only when that approved bundle says so).
+    const bundle = isCommunityDirectPublicationEnabled(c.env) ? await new CommunityPublicationService(db, { enabled: true }).activeBundle() : null;
+    return await work(new CommunityScreeningService(db, resolveDailyPostCap(c.env.NETWORK_BUSINESS_DAILY_POST_CAP), { profileRequired: bundle?.parameters.requirePublishedProfile !== false }));
   } finally {
     c.executionCtx.waitUntil(close());
   }

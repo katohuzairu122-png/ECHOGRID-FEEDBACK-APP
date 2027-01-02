@@ -1120,3 +1120,6 @@ Owner directive: prepare Privacy Policy, Data Processing Agreement and Moderatio
 
 ### AUTH-UX-01 (2027-01-02)
 Owner-reported: business signup copy still said "feedback" (now "Set up rewards and collect customer feedback across your branches." in en/es/fr/ar; the twelve activated drafts keep their own wording and their release pins were recomputed for the changed English source bytes), and the email-verification page ignored Night mode (it and seven other sign-in-adjacent pages now carry the themed scope; test extended). Status: implemented, tested locally (web 268 files / 1701 tests); not CI verified, not merged, not deployed. The es/fr/ar sentences are new wording not yet reviewed by a native speaker.
+
+### TSL-COMMUNITY-ACCESS-R01 Blocks B to G (2027-01-02)
+Owner directive: automatic Community participation for an active paid business, self-service publishing after automated validation, customer privacy preserved, subscription lifecycle, UWS-05, validation. Status: **implemented and tested locally** (API, shared types, web panel; database guard checked on the local test database). **Not CI verified, not merged, not deployed, not activated.** Migration 0217 is a file only; the publication bundle, the two controls and decisions C1 to C6 are Owner gates. Record: `COMMUNITY_ACCESS_R01_SELF_SERVICE.md`.

@@ -97,6 +97,8 @@ export interface ScreeningInput {
 export interface ScreeningContext {
   businessActive?: boolean | undefined;
   profilePublished?: boolean | undefined;
+  /** TSL-COMMUNITY-ACCESS-R01: false when the active self-service bundle does not require a published public profile (the check is then not applicable). Absent = required. */
+  profileRequired?: boolean | undefined;
   /** Hostname of the website on the PUBLISHED profile, or null when there is none. */
   allowedLinkHost?: string | null | undefined;
   /** Normalised bodies (or raw bodies) of the business's recent posts, excluding the post being checked. */
@@ -251,7 +253,7 @@ export function evaluateScreening(input: ScreeningInput, context: ScreeningConte
   checks.push(context.businessActive === undefined ? result('business_account', 'checking')
     : context.businessActive ? result('business_account', 'passed') : result('business_account', 'needs_correction', { reasonCode: 'business_inactive' }));
 
-  checks.push(context.profilePublished === undefined ? result('profile_published', 'checking')
+  checks.push(context.profileRequired === false ? { id: 'profile_published', status: 'passed', applicable: false } : context.profilePublished === undefined ? result('profile_published', 'checking')
     : context.profilePublished ? result('profile_published', 'passed') : result('profile_published', 'needs_correction', { reasonCode: 'profile_unpublished' }));
 
   checks.push(!policy.termsAcknowledgementRequired ? { id: 'terms_acknowledgement', status: 'passed', applicable: false }

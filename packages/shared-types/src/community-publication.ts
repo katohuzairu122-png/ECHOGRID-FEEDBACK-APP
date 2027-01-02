@@ -11,7 +11,7 @@ export type PublicationOutcome = (typeof PUBLICATION_OUTCOMES)[number];
 export const PUBLICATION_ROUTE_REASONS = [
   'not_verified', 'verification_expired', 'enforcement_level_l1', 'publishing_suspended', 'terms_not_acknowledged', 'direct_limit_reached',
   'resubmission_after_rejection', 'restricted_subject', 'picture_attached', 'language_not_covered', 'policy_inactive', 'facts_unknown', 'control_off',
-  'business_inactive', 'profile_unpublished', 'screening_review_required',
+  'business_inactive', 'profile_unpublished', 'screening_review_required', 'plan_not_eligible',
 ] as const;
 export type PublicationRouteReason = (typeof PUBLICATION_ROUTE_REASONS)[number];
 
@@ -48,6 +48,19 @@ export interface PublicationParameters {
   /** Locales for which the screening rule set has reliable wording lists. */
   coveredLocales: readonly string[];
   termsAcknowledgementRequired: boolean;
+  /**
+   * TSL-COMMUNITY-ACCESS-R01 (self-service policy). Every flag is OPTIONAL and an absent flag keeps the original, stricter behaviour, so bundles stored before
+   * this block evaluate exactly as they did. A self-service bundle sets `requirePaidPlan: true` and relaxes the others; the independent approval of that
+   * bundle is still required before it can be active.
+   */
+  /** true: the business must hold an eligible paid plan (fact `entitled`). */
+  requirePaidPlan?: boolean;
+  /** false: a published public profile is not needed to publish. Default true. */
+  requirePublishedProfile?: boolean;
+  /** false: business verification is not needed to publish. Default true (B2B verification is unrelated either way). */
+  requireVerification?: boolean;
+  /** false: a post with a picture is published like any other once the picture passes media validation. Default true (pictures wait for review). */
+  pictureRoutesToReview?: boolean;
 }
 
 export const BUILTIN_PUBLICATION_PARAMETERS: PublicationParameters = {
@@ -156,6 +169,8 @@ export interface PublicationFacts {
   bundleActive: boolean;
   businessActive: Tri;
   profilePublished: Tri;
+  /** Server-derived paid-plan entitlement. undefined = the active bundle does not require it; null = required but unknown. */
+  entitled?: boolean | null | undefined;
   verification: 'verified' | 'expired' | 'not_verified' | null;
   enforcementLevel: 0 | 1 | 2 | null;
   publishingSuspended: Tri;
@@ -181,6 +196,7 @@ export function evaluatePublication(facts: PublicationFacts, params: Publication
   const reasons = new Set<PublicationRouteReason>();
   const snapshot: PublicationDecision['snapshot'] = {
     controlOn: facts.controlOn, bundleActive: facts.bundleActive, businessActive: facts.businessActive, profilePublished: facts.profilePublished,
+    entitled: facts.entitled === undefined ? 'not_required' : facts.entitled,
     verification: facts.verification, enforcementLevel: facts.enforcementLevel, publishingSuspended: facts.publishingSuspended,
     termsAcknowledged: facts.termsAcknowledged === undefined ? 'not_required' : facts.termsAcknowledged,
     directLast24h: facts.directLast24h, directLast7d: facts.directLast7d, priorRejectionOnPost: facts.priorRejectionOnPost,
@@ -192,13 +208,15 @@ export function evaluatePublication(facts: PublicationFacts, params: Publication
 
   if (!facts.controlOn) reasons.add('control_off');
   if (!facts.bundleActive) reasons.add('policy_inactive');
-  if (facts.businessActive === null || facts.profilePublished === null || facts.enforcementLevel === null || facts.publishingSuspended === null
+  if (facts.businessActive === null || (params.requirePublishedProfile !== false && facts.profilePublished === null) || facts.enforcementLevel === null || facts.publishingSuspended === null
     || facts.directLast24h === null || facts.directLast7d === null || facts.priorRejectionOnPost === null || facts.termsAcknowledged === null
-    || facts.verification === null || facts.screening === null || facts.screening.verdict === 'checking') reasons.add('facts_unknown');
+    || (params.requirePaidPlan === true && (facts.entitled === null || facts.entitled === undefined))
+    || (params.requireVerification !== false && facts.verification === null) || facts.screening === null || facts.screening.verdict === 'checking') reasons.add('facts_unknown');
   if (facts.businessActive === false) reasons.add('business_inactive');
-  if (facts.profilePublished === false) reasons.add('profile_unpublished');
-  if (facts.verification === 'not_verified') reasons.add('not_verified');
-  if (facts.verification === 'expired') reasons.add('verification_expired');
+  if (params.requirePublishedProfile !== false && facts.profilePublished === false) reasons.add('profile_unpublished');
+  if (params.requirePaidPlan === true && facts.entitled === false) reasons.add('plan_not_eligible');
+  if (params.requireVerification !== false && facts.verification === 'not_verified') reasons.add('not_verified');
+  if (params.requireVerification !== false && facts.verification === 'expired') reasons.add('verification_expired');
   if (facts.enforcementLevel !== null && facts.enforcementLevel >= 1) reasons.add('enforcement_level_l1');
   if (facts.publishingSuspended === true) reasons.add('publishing_suspended');
   if (facts.termsAcknowledged === false) reasons.add('terms_not_acknowledged');
@@ -206,7 +224,7 @@ export function evaluatePublication(facts: PublicationFacts, params: Publication
   if (facts.directLast7d !== null && facts.directLast7d >= params.directPer7d) reasons.add('direct_limit_reached');
   if (facts.priorRejectionOnPost === true) reasons.add('resubmission_after_rejection');
   if (facts.riskTiers.length > 0) reasons.add('restricted_subject');
-  if (facts.hasImage) reasons.add('picture_attached');
+  if (facts.hasImage && params.pictureRoutesToReview !== false) reasons.add('picture_attached');
   if (!params.coveredLocales.includes(facts.contentLocale)) reasons.add('language_not_covered');
   if (facts.screening?.verdict === 'review_required') reasons.add('screening_review_required');
 

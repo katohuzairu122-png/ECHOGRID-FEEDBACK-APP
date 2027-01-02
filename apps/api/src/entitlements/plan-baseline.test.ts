@@ -13,9 +13,13 @@ describe('CCP-OD-01 Starter/Growth capability baseline', () => {
     const keys = new Set(APPROVED_SUBSCRIPTION_CATALOG.map((p) => p.key));
     for (const p of APPROVED_PLAN_ENTITLEMENTS) expect(keys.has(p.planId)).toBe(true);
     expect(APPROVED_PLAN_ENTITLEMENTS.map((p) => p.planId)).toEqual(['starter', 'growth', 'business']);
-    expect(planOf('starter').features).toEqual(['loyalty_programmes', 'card_design']);
-    expect([...planOf('growth').features].sort()).toEqual(['analytics_advanced', 'automation_workflows', 'b2b_commercial', 'card_design', 'loyalty_programmes', 'marketing_email', 'marketing_sms', 'marketing_whatsapp', 'segments_rfm']);
+    expect(planOf('starter').features).toEqual(['loyalty_programmes', 'card_design', 'community_publishing']); // TSL-COMMUNITY-ACCESS-R01: every approved paid plan
+    expect([...planOf('growth').features].sort()).toEqual(['analytics_advanced', 'automation_workflows', 'b2b_commercial', 'card_design', 'community_publishing', 'loyalty_programmes', 'marketing_email', 'marketing_sms', 'marketing_whatsapp', 'segments_rfm']);
     expect([...planOf('business').features].sort()).toEqual([...planOf('growth').features, 'integrations_centre', 'sandbox'].sort());
+  });
+  it('Free and unlisted plans never hold Community publishing', () => {
+    expect(APPROVED_PLAN_ENTITLEMENTS.some((p) => p.planId === 'free' || p.planId === 'enterprise')).toBe(false);
+    for (const p of APPROVED_PLAN_ENTITLEMENTS) expect(p.features).toContain('community_publishing');
   });
   it('approves NO numeric limit of any kind', () => {
     for (const p of APPROVED_PLAN_ENTITLEMENTS) expect(Object.keys(p.limits)).toEqual([]);

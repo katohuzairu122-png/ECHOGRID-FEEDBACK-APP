@@ -95,7 +95,9 @@ export interface PostEligibility {
   profilePublished: boolean;
   canPrepareDrafts: boolean;
   canSubmit: boolean;
-  missing: ('business_active' | 'profile_published')[];
+  missing: ('business_active' | 'profile_published' | 'paid_plan')[];
+  /** TSL-COMMUNITY-ACCESS-R01: the active self-service policy needs a paid plan this business does not hold (no plan detail is sent). */
+  planRequired?: boolean;
   /** MEDIA-FINAL-01C: derived by the API, never by the page. Absent only when talking to an older API. */
   state?: 'eligible' | 'missing_requirements' | 'pending_review' | 'restricted';
   /** MEDIA-FINAL-01A: the business's authoritative publisher identity. */
@@ -109,7 +111,7 @@ export function parsePostEligibility(value: unknown): PostEligibility | null {
   const v = value as Record<string, unknown>;
   if (typeof v.businessActive !== 'boolean' || typeof v.profilePublished !== 'boolean' || typeof v.canPrepareDrafts !== 'boolean' || typeof v.canSubmit !== 'boolean') return null;
   if (typeof v.publicationState !== 'string' || !STATES.includes(v.publicationState)) return null;
-  if (!Array.isArray(v.missing) || v.missing.some((m) => m !== 'business_active' && m !== 'profile_published')) return null;
+  if (!Array.isArray(v.missing) || v.missing.some((m) => m !== 'business_active' && m !== 'profile_published' && m !== 'paid_plan')) return null;
   const state = typeof v.state === 'string' && ['eligible', 'missing_requirements', 'pending_review', 'restricted'].includes(v.state) ? v.state : undefined;
   const id = v.identity as { logoAssetId?: unknown; verified?: unknown } | undefined;
   const identity = id && typeof id.verified === 'boolean' && (id.logoAssetId === null || typeof id.logoAssetId === 'string') ? { logoAssetId: id.logoAssetId as string | null, verified: id.verified } : undefined;

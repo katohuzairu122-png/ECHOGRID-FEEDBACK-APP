@@ -10,6 +10,7 @@ import {
 } from '../db/schema';
 import { CommunityScreeningService } from './community-screening.service';
 import { CommunityPostingTermsService } from './community-posting-terms.service';
+import { readCommunityEntitlement } from './community-access';
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
 type Runner = Database | Tx;
@@ -112,7 +113,7 @@ export class CommunityPublicationService {
     const { businessId, post, revision } = args;
     const bundle = await this.activeBundle();
     const params = bundle?.parameters ?? BUILTIN_PUBLICATION_PARAMETERS;
-    const screeningSvc = new CommunityScreeningService(this.db as Database, this.options.dailyCap);
+    const screeningSvc = new CommunityScreeningService(this.db as Database, this.options.dailyCap, { profileRequired: params.requirePublishedProfile !== false });
     const policy = await screeningSvc.activePolicy();
     const ctx = await screeningSvc.context(businessId, post.id, policy);
     const screening = evaluateScreening({ body: revision.body, linkUrl: revision.linkUrl, contentLocale: revision.contentLocale, hasImage: revision.imageAssetId !== null }, ctx, policy);
@@ -128,6 +129,7 @@ export class CommunityPublicationService {
     const facts: PublicationFacts = {
       controlOn: this.options.enabled, bundleActive: bundle !== null,
       businessActive: ctx.businessActive ?? null, profilePublished: ctx.profilePublished ?? null,
+      entitled: params.requirePaidPlan === true ? await readCommunityEntitlement(this.db as Database, businessId) : undefined,
       verification: await this.verification(businessId),
       enforcementLevel: level.level, publishingSuspended: level.level >= 2,
       termsAcknowledged: terms, directLast24h: counts.d24, directLast7d: counts.d7,

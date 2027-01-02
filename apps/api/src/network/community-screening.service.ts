@@ -35,7 +35,7 @@ export type RecordedScreening = ScreeningResult & { decisionId: string; recorded
  * Failure to evaluate is an error (503), never an implied pass.
  */
 export class CommunityScreeningService {
-  constructor(private readonly db: Database, private readonly dailyCap: number = NETWORK_BUSINESS_DAILY_POST_CAP) {}
+  constructor(private readonly db: Database, private readonly dailyCap: number = NETWORK_BUSINESS_DAILY_POST_CAP, private readonly options: { profileRequired?: boolean } = {}) {}
 
   /** The active stored policy, or the built-in provisional one when none is active. An active policy that cannot be read or validated fails closed. */
   async activePolicy(): Promise<ScreeningPolicy> {
@@ -48,7 +48,7 @@ export class CommunityScreeningService {
   }
 
   /** Facts only the server knows, for one business, excluding the post being checked (if any). */
-  async context(businessId: string, excludePostId: string | null, policy: ScreeningPolicy): Promise<ScreeningContext> {
+  async context(businessId: string, excludePostId: string | null, policy: ScreeningPolicy, opts: { profileRequired?: boolean } = this.options): Promise<ScreeningContext> {
     const [biz] = await this.db.select({ status: businesses.status, state: businessPublicProfiles.publicationState })
       .from(businesses).leftJoin(businessPublicProfiles, eq(businessPublicProfiles.businessId, businesses.id)).where(eq(businesses.id, businessId));
     const site = await this.db.execute(sql`
@@ -68,6 +68,7 @@ export class CommunityScreeningService {
     return {
       businessActive: biz?.status === 'active',
       profilePublished: (biz?.state ?? 'none') === 'published',
+      ...(opts?.profileRequired === false ? { profileRequired: false } : {}),
       allowedLinkHost,
       recentBodies: (recent.rows as { body: string }[]).map((r) => r.body),
       postsInLast24h: n,

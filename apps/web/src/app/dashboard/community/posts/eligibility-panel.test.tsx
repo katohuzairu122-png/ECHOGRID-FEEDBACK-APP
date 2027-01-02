@@ -3,11 +3,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import bc from '../../../../../messages/en/businessCommunity.json';
 import loyalty from '../../../../../messages/en/loyalty.json';
+import dashboard from '../../../../../messages/en/dashboard.json';
 import { deriveEligibilityView, type PostEligibility } from '@/lib/business-posts';
 
 vi.mock('server-only', () => ({}));
 const resolve = (namespace: string, key: string) => {
-  const v = [...namespace.split('.'), ...key.split('.')].reduce<unknown>((n, part) => (n as Record<string, unknown> | undefined)?.[part], { businessCommunity: bc, loyalty });
+  const v = [...namespace.split('.'), ...key.split('.')].reduce<unknown>((n, part) => (n as Record<string, unknown> | undefined)?.[part], { businessCommunity: bc, loyalty, dashboard });
   if (typeof v !== 'string') throw new Error(`missing message ${namespace}.${key}`);
   return v;
 };
@@ -42,5 +43,11 @@ describe('MEDIA-FINAL-01C publishing eligibility', () => {
     cleanup();
     render(<EligibilityPanel view="restricted" eligibility={{ ...base, state: 'restricted' }} />);
     expect(screen.getByRole('link', { name: 'Open moderation notices' }).getAttribute('href')).toBe('/dashboard/community/notices');
+  });
+  it('TSL-COMMUNITY-ACCESS-R01: a missing paid plan is named, links to billing, and does not ask for a profile when none is missing', () => {
+    render(<EligibilityPanel view="missing_requirements" eligibility={{ ...base, state: 'missing_requirements', canSubmit: false, planRequired: true, missing: ['paid_plan'] }} />);
+    expect(screen.getByText('No active plan')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'See plans' }).getAttribute('href')).toBe('/dashboard/billing');
+    expect(screen.queryByRole('link', { name: /profile/i })).toBeNull();
   });
 });

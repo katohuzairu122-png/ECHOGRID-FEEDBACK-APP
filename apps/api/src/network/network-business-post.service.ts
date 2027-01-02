@@ -7,6 +7,8 @@ import { businesses } from '../db/schema/businesses';
 import { businessAssets } from '../db/schema/business-assets';
 import { AppError } from '../lib/errors';
 import { CommunityPublicationService } from './community-publication.service';
+import { readCommunityEntitlement } from './community-access';
+import type { PublicationParameters } from '@echo-grid-feedback/shared-types';
 import { assertEditWindowOpen, editWindowFor } from './network-edit-window';
 import { newProfileHandle } from '../business-profile/profile-handle';
 import {
@@ -71,7 +73,9 @@ export type PostEligibility = {
   profilePublished: boolean;
   canPrepareDrafts: boolean;
   canSubmit: boolean;
-  missing: ('business_active' | 'profile_published')[];
+  missing: ('business_active' | 'profile_published' | 'paid_plan')[];
+  /** TSL-COMMUNITY-ACCESS-R01: server-derived. The active self-service policy requires a paid plan and this business holds none (nothing about the plan itself is disclosed). */
+  planRequired?: boolean;
   /** MEDIA-FINAL-01C: server-derived. `restricted` = the business or its public profile is suspended; `pending_review` = the profile is awaiting platform review. The page never decides this. */
   state?: 'eligible' | 'missing_requirements' | 'pending_review' | 'restricted';
   /** MEDIA-FINAL-01A: the business's authoritative publisher identity (logo asset id and verified status). */
@@ -79,6 +83,8 @@ export type PostEligibility = {
 };
 
 const notFound = () => new AppError('Not found.', 404, 'NETWORK_NOT_FOUND');
+/** 403 with the SAME stable code the other paid features use; the response never names a plan or a price. */
+const planRequired = () => new AppError('Your plan does not include publishing to Community.', 403, 'ENTITLEMENT_REQUIRED');
 const conflict = (message: string, code = 'NETWORK_STATE_CONFLICT') => new AppError(message, 409, code);
 
 function contentError(error: unknown): never {
@@ -244,11 +250,22 @@ export class NetworkBusinessPostService {
     const restricted = x?.business_status === 'suspended' || base.publicationState === 'suspended';
     const state: PostEligibility['state'] = restricted ? 'restricted'
       : base.canSubmit ? 'eligible'
+        : base.planRequired ? 'missing_requirements'
         : base.businessActive && x?.profile_pending ? 'pending_review' : 'missing_requirements';
     return { ...base, state, identity: { logoAssetId: x?.logo_asset_id ?? null, verified: x?.verified === true } };
   }
 
+  /**
+   * TSL-COMMUNITY-ACCESS-R01: the ACTIVE, independently approved publication bundle decides whether a published public profile and a paid plan are needed.
+   * With the direct-publication control closed, or no active bundle, or a bundle that sets neither flag, behaviour is exactly the pre-existing one.
+   */
+  private async policy(runner: Pick<Database, 'select'>): Promise<PublicationParameters | null> {
+    if (!this.directPublication.enabled) return null;
+    return (await new CommunityPublicationService(runner as unknown as Database, this.directPublication).activeBundle())?.parameters ?? null;
+  }
+
   private async readEligibility(runner: Pick<Database, 'select'>, businessId: string): Promise<PostEligibility> {
+    const params = await this.policy(runner);
     const [row] = await runner.select({ status: businesses.status, state: businessPublicProfiles.publicationState })
       .from(businesses).leftJoin(businessPublicProfiles, eq(businessPublicProfiles.businessId, businesses.id)).where(eq(businesses.id, businessId));
     const businessActive = row?.status === 'active';
@@ -256,8 +273,11 @@ export class NetworkBusinessPostService {
     const profilePublished = publicationState === 'published';
     const missing: PostEligibility['missing'] = [];
     if (!businessActive) missing.push('business_active');
-    if (!profilePublished) missing.push('profile_published');
-    return { businessActive, publicationState, profilePublished, canPrepareDrafts: businessActive, canSubmit: businessActive && profilePublished, missing };
+    const profileNeeded = params?.requirePublishedProfile !== false;
+    if (profileNeeded && !profilePublished) missing.push('profile_published');
+    const planRequired = params?.requirePaidPlan === true && !(await readCommunityEntitlement(runner, businessId));
+    if (planRequired) missing.push('paid_plan');
+    return { businessActive, publicationState, profilePublished, canPrepareDrafts: businessActive, canSubmit: missing.length === 0, missing, ...(params?.requirePaidPlan === true ? { planRequired } : {}) };
   }
 
   /** Submit for platform review. The business must have a PUBLISHED profile and be active at this moment (and again, in the database, when it goes live). */
@@ -270,9 +290,10 @@ export class NetworkBusinessPostService {
       if (!requirements.businessActive) {
         throw conflict('Your business is not active, so posts cannot be submitted.', 'NETWORK_BUSINESS_INACTIVE');
       }
-      if (!requirements.profilePublished) {
+      if (requirements.missing.includes('profile_published')) {
         throw new AppError('Your business profile must be published before posts can be submitted.', 409, 'NETWORK_PROFILE_NOT_PUBLISHED', { publicationState: requirements.publicationState });
       }
+      if (requirements.planRequired) throw planRequired();
       const [draft] = await tx.select().from(networkPostRevisions)
         .where(and(eq(networkPostRevisions.postId, post.id), eq(networkPostRevisions.status, 'draft'))).for('update');
       if (!draft) throw conflict('There is no draft to submit.');
@@ -315,9 +336,10 @@ export class NetworkBusinessPostService {
       if (post.state !== 'archived') throw conflict('Only an archived post can be restored.', 'NETWORK_STATE_CONFLICT');
       const requirements = await this.readEligibility(tx, businessId);
       if (!requirements.businessActive) throw conflict('Your business is not active, so posts cannot be restored.', 'NETWORK_BUSINESS_INACTIVE');
-      if (!requirements.profilePublished) {
+      if (requirements.missing.includes('profile_published')) {
         throw new AppError('Your business profile must be published before a post can be restored.', 409, 'NETWORK_PROFILE_NOT_PUBLISHED', { publicationState: requirements.publicationState });
       }
+      if (requirements.planRequired) throw planRequired();
       const days = this.directPublication.expiryDays ?? NETWORK_DEFAULT_EXPIRY_DAYS;
       await tx.update(networkPosts).set({ state: 'published', stateChangedAt: sql`now()`, expiresAt: sql`now() + make_interval(days => ${days})` }).where(eq(networkPosts.id, post.id));
     });
