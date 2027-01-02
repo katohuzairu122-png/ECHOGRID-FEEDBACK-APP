@@ -39,7 +39,7 @@ export default async function AccountChooserPage({ searchParams }: { searchParam
   const t = await getTranslations('auth.accountChooser');
   const option = 'flex min-h-16 flex-col justify-center rounded-lg border border-neutral-200 bg-white px-5 py-3 text-start hover:border-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600';
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-neutral-50 px-4 py-8">
+    <main data-ws-root="" className="flex min-h-screen flex-col items-center justify-center gap-6 bg-neutral-50 px-4 py-8">
       <Logo variant="full" iconSize={40} />
       <Card className="w-full max-w-md">
         <CardHeader>

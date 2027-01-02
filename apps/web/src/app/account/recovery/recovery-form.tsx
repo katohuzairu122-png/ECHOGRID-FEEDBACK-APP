@@ -34,7 +34,7 @@ export function CustomerRecoveryStartForm() {
   const [identifier, setIdentifier] = useState<'email' | 'phone'>('email');
   const t = useTranslations('loyalty.customer.accountRecovery');
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-5 sm:p-8">
+    <main data-ws-root="" className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-5 sm:p-8">
       <LanguageSelector className="w-40 self-end" />
       <Logo variant="full" iconSize={40} />
       <Card className="w-full max-w-lg">
@@ -303,7 +303,7 @@ export function RecoveryEmailLanding() {
     }
   }, []);
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-5 sm:p-8">
+    <main data-ws-root="" className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-5 sm:p-8">
       <LanguageSelector className="w-40 self-end" />
       <Logo variant="full" iconSize={40} />
       <Card className="w-full max-w-lg">
@@ -384,7 +384,7 @@ export function RecoveryCancellationForm() {
     setCredential(value);
   }, []);
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-5 sm:p-8">
+    <main data-ws-root="" className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-5 sm:p-8">
       <LanguageSelector className="w-40 self-end" />
       <Logo variant="full" iconSize={40} />
       <Card className="w-full max-w-lg">
