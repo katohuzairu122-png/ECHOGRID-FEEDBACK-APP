@@ -24,7 +24,7 @@ export function titleForPath(pathname: string, items: ContextTitleItem[], fallba
  * permission-filtered navigation registry), never the business or organisation. When the page body's first heading says the same thing, the body
  * heading stays in the document for assistive technology and the outline but is not shown a second time (one visible title).
  */
-export function ContextTitle({ items, fallback, mobileBrand = false }: { items: ContextTitleItem[]; fallback: string; mobileBrand?: boolean }) {
+export function ContextTitle({ items, fallback, mobileBrand = false, brandTitle }: { items: ContextTitleItem[]; fallback: string; mobileBrand?: boolean; brandTitle?: string }) {
   const pathname = usePathname();
   const title = titleForPath(pathname, items, fallback);
   useEffect(() => {
@@ -46,7 +46,8 @@ export function ContextTitle({ items, fallback, mobileBrand = false }: { items: 
     return () => { observer.disconnect(); style.remove(); };
   }, [pathname, title]);
   const titleText = <p data-testid="context-title" data-guide="page-title" className="min-w-0 flex-1 truncate text-base font-semibold" title={title}>{title}</p>;
-  if (!mobileBrand) return titleText;
+  // When the title IS the platform name, the compact logo line above it would repeat it, so it is omitted.
+  if (!mobileBrand || (brandTitle !== undefined && title === brandTitle)) return titleText;
   // The compact identity occupies the existing title column, not an extra toolbar row.
   return (
     <div className="min-w-0 flex-1">

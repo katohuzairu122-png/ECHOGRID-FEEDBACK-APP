@@ -341,14 +341,15 @@ describe('layout', () => {
     expect(screen.getByTestId('community-business-name')).toHaveTextContent('Buddy Coffee');
     expect(screen.getByRole('heading', { level: 1, name: 'Community' })).toBeInTheDocument();
     const tabs = screen.getByRole('navigation', { name: 'Community sections' });
-    expect(within(tabs).getAllByRole('link').map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-      ['Home', '/dashboard/community'],
+    // Icon tabs (one line): every link keeps its name as the accessible label; the first tab is the Community section itself (the former Home).
+    expect(within(tabs).getAllByRole('link').map((a) => [a.getAttribute('aria-label'), a.getAttribute('href')])).toEqual([
+      ['Community', '/dashboard/community'],
       ['Participation', '/dashboard/community/participation'],
       ['My Posts', '/dashboard/community/posts'],
       ['Insights', '/dashboard/community/insights'],
       ['Notices', '/dashboard/community/notices'],
     ]);
-    expect(within(tabs).getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
+    expect(within(tabs).getByRole('link', { name: 'Community' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByText('child-content')).toBeInTheDocument();
   });
 });
