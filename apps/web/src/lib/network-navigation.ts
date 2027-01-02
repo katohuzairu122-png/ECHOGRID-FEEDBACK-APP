@@ -47,3 +47,12 @@ export function activeNetworkEntry(pathname: string, entries: readonly NetworkNa
 }
 
 export const inNetworkWorkspace = (pathname: string) => within(pathname, NETWORK_ROOT);
+
+/**
+ * R01G (UWS-05 FINISH / RETURN): the authorised feature a Business Network notice belongs to. The API's notice carries only its event type, so the
+ * destination is the owning route, never a guessed record. Unknown types get no link rather than a dead one.
+ */
+const PARTNERSHIP_NOTICE = /^(request_(received|cancelled|expired)|partnership_(established|terminated)|proposal_(received|responded)|message_received)$/;
+export function noticeDestination(eventType: string): string | null {
+  return PARTNERSHIP_NOTICE.test(eventType) ? '/dashboard/network/partnerships' : null;
+}

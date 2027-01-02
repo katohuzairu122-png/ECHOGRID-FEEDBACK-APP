@@ -26,6 +26,7 @@ import {
   acceptB2bParticipationTermsAction,
 } from '@/lib/actions/b2b';
 import { SubmitButton } from '@/components/ui/submit-button';
+import { noticeDestination } from '@/lib/network-navigation';
 
 type Participation = {
   status: 'active' | 'suspended' | 'withdrawn' | 'not_enrolled';
@@ -744,6 +745,9 @@ export async function NetworkWorkspace({
                 <div>
                   <h3 className="font-medium">{notification.subject}</h3>
                   <p className="text-sm text-neutral-600">{notification.body}</p>
+                  {noticeDestination(notification.eventType) && (
+                    <Link href={noticeDestination(notification.eventType)!} className="text-sm underline underline-offset-4">{engagementT('open')}</Link>
+                  )}
                 </div>
                 {!readAt && (
                   <form action={markB2bNotificationReadAction.bind(null, notification.id)}>

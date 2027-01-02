@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { NETWORK_NAV, NETWORK_ROOT, activeNetworkEntry, inNetworkWorkspace, networkEntries } from './network-navigation';
+import { NETWORK_NAV, NETWORK_ROOT, activeNetworkEntry, inNetworkWorkspace, networkEntries, noticeDestination } from './network-navigation';
 
 const id = (path: string) => activeNetworkEntry(path)?.id;
 
@@ -34,5 +34,15 @@ describe('Business Network navigation registry', () => {
     expect(inNetworkWorkspace('/dashboard/network')).toBe(true);
     expect(inNetworkWorkspace('/dashboard/network/inquiries')).toBe(true);
     expect(inNetworkWorkspace('/dashboard/networking')).toBe(false);
+  });
+});
+
+describe('noticeDestination (R01G)', () => {
+  it.each(['request_received', 'request_cancelled', 'request_expired', 'partnership_established', 'partnership_terminated', 'proposal_received', 'proposal_responded', 'message_received'])('routes %s to Partnerships', (type) => {
+    expect(noticeDestination(type)).toBe('/dashboard/network/partnerships');
+  });
+  it('gives an unknown type no link instead of a dead one', () => {
+    expect(noticeDestination('something_new')).toBeNull();
+    expect(noticeDestination('')).toBeNull();
   });
 });
