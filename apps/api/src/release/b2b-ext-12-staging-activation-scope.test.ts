@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * B2B-EXT-12: the two Business Network controls are "true" in the API STAGING vars table only. Production, the default block, local and mail-receiver
+ * B2B-EXT-12: the Business Network controls are "true" in the API STAGING vars table only. Production, the default block, local and mail-receiver
  * configuration keep them absent, and the retired prize-era controls are untouched.
  */
 const root = join(process.cwd(), '../..');
 const read = (f: string) => readFileSync(join(root, f), 'utf8');
 const stagingOf = (t: string) => /\[env\.staging\.vars\][\s\S]*?(?=\n\[)/.exec(t)?.[0] ?? '';
-const KEYS = ['B2B_CATALOGUE_ENABLED', 'B2B_INQUIRIES_ENABLED'];
+const KEYS = ['B2B_CATALOGUE_ENABLED', 'B2B_INQUIRIES_ENABLED', 'B2B_TERMS_ACTIVATION_ENABLED']; // the third: TSL-B2B-RECON-04 Block 03, staging only
 
 describe('B2B-EXT-12 staging-only activation scope', () => {
   it('API: exactly "true" in staging vars, absent everywhere else', () => {
