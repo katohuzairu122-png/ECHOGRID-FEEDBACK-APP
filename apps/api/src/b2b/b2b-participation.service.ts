@@ -39,6 +39,14 @@ export const B2B_ACCEPTANCE_AUTHORITY_KEY = 'b2b:manage';
 const deny = (status: 403 | 404 | 409 | 422, code: string, message: string) =>
   new AppError(message, status, code);
 
+/**
+ * LEGAL-B2B-READINESS: text that still carries a policy-version pin slot or an engineering note is a draft, never binding terms. Activation refuses it, so
+ * a version cannot go live while the Privacy Policy or Data Processing Agreement it cites has not been pinned. Counsel markers are NOT blocked here: they
+ * are an Owner decision per environment (open before public launch, acceptable for staging mechanics testing).
+ */
+export const UNRESOLVED_PLACEHOLDER = /\[(?:PIN REQUIRED|ENGINEERING NOTE)[^\]]*\]/i;
+export const hasUnresolvedPlaceholders = (text: string): boolean => UNRESOLVED_PLACEHOLDER.test(text);
+
 export async function digestTerms(text: string): Promise<string> {
   const bytes = new TextEncoder().encode(text);
   const hash = await crypto.subtle.digest('SHA-256', bytes);
@@ -289,6 +297,9 @@ export class B2bParticipationService {
       }
       if ((await digestTerms(document.termsText)) !== terms.termsDigest || input.confirmDigest !== terms.termsDigest) {
         throw deny(409, 'B2B_TERMS_DIGEST_MISMATCH', 'The confirmed digest does not match the approved terms text.');
+      }
+      if (hasUnresolvedPlaceholders(document.termsText)) {
+        throw deny(409, 'B2B_TERMS_UNRESOLVED_PLACEHOLDERS', 'These terms still contain an unresolved policy-version pin or engineering note and cannot be activated.');
       }
       const [current] = await tx
         .select()
