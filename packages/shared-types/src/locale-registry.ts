@@ -55,18 +55,18 @@ const unreviewed = (revision: string): LocaleApprovalEvidence => ({
  * and fails CI until the record is renewed.
  */
 const RELEASE_APPROVALS: Readonly<Partial<Record<PriorityLocale, LocaleApprovalEvidence>>> = Object.freeze({
-  hi: unreviewed('sha256:acdba5f01b0ddbe3de1b43b54358daac6fff0dfe6a832dbb24531f287006538e'),
-  ur: unreviewed('sha256:85e97b7a2349adcb24460108bed86da13ec3402607d0da7c682d7d3d57c412bc'),
-  fil: unreviewed('sha256:90c4166c27eeb7e7c758e9699297438de4e0097d8593b816af581cf07f46b3e0'),
-  bn: unreviewed('sha256:3813052b8cacb51d62a74fff3fedc046c10c4a23e41924846af3a88c5d7a082c'),
-  sw: unreviewed('sha256:6aaa889f6b69690ad2a5e82b0e6917b47133365ef1238523f7af4e66d2db363a'),
-  lg: unreviewed('sha256:b1af48911576919825db3afe6b831b0e24ca8c278f206fd4c5d3eacd5053cc7d'),
-  tr: unreviewed('sha256:23345e439f09d854fcb771b193a62216657eb992c272b9e298108f905d542fa1'),
-  de: unreviewed('sha256:e381a3b41d88d6c283b44bfb480f79728d77e6f9819cbabbc92d054ec009c561'),
-  pt: unreviewed('sha256:d7855f45645783232e9e7f2fec1ccd5bf078875c8432b35050b03081c235dacd'),
-  ru: unreviewed('sha256:aeac9150b16c420a0b26e081012a908ff44d546627bf293dc05e3271b0ed7a78'),
-  id: unreviewed('sha256:6e4965d2efda3738dfaf7e299d9ba8499a3a4c5cbdb35ffe9a3efee2acd8839e'),
-  'zh-Hans': unreviewed('sha256:84605b7707f410f7d80664aa680a906e54330bc9385365f80d0ed375f2691cfe'),
+  hi: unreviewed('sha256:405a9b818f3bb08ace25326088fe61ff82d6daa7a64a4408982455e42b1ef7fd'),
+  ur: unreviewed('sha256:6eff689bc33965e18dfa9df81bde7e701eabb2b97a6e4c897fa31affce4dbdb2'),
+  fil: unreviewed('sha256:902065b98944c964bc3ed5a1862793a86faf4ddcb8fdfeb375dda2f2e8793d3f'),
+  bn: unreviewed('sha256:4eb79b202eebed04970032fb9641474a14b6087c470692798fcb45c2a2b4e219'),
+  sw: unreviewed('sha256:97fdb09f1f1a08ebeebb7b8ee7acfd29c0d902ed8e56c5da3183a0d6db76b2a8'),
+  lg: unreviewed('sha256:99ec60e8c7c496141838d4fc650a9790cf2d802cb42e1ccada51608e26299f33'),
+  tr: unreviewed('sha256:6579afce91790666bb52e2c09f075174912164e8e26a438025a040a63ef71361'),
+  de: unreviewed('sha256:70892d56a4bb341c2a4f84efec31f3c1c6d40647ad593c7e3d05dcb224eb7604'),
+  pt: unreviewed('sha256:e1b170a5682fd77437fa063e9fc3f19fcdf555adb1e8c821c1a1c3aa165f6939'),
+  ru: unreviewed('sha256:9756ed32e7d01197596c6915bbf42a9229bf10d74cf83cebf9b187db9b1b35c2'),
+  id: unreviewed('sha256:8c0bdc1589888f4fce3c7ffab79fc9ceb02877c32cf4cc78557807cad1eadb57'),
+  'zh-Hans': unreviewed('sha256:fc7ef45139d29aac9b21574626564049d683f0bc9e0f2689d49febdd89e735d1'),
 });
 const present = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0;
 

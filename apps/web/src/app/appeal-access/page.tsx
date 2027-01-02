@@ -8,7 +8,7 @@ export const metadata: Metadata = { referrer: 'no-referrer', robots: { index: fa
 
 export default function AppealAccessPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center gap-8 bg-neutral-50 p-6 sm:p-8">
+    <main data-ws-root="" className="flex min-h-screen flex-col items-center gap-8 bg-neutral-50 p-6 sm:p-8">
       <Logo variant="full" iconSize={40} />
       <AppealAccess />
     </main>

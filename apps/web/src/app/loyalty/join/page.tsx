@@ -34,7 +34,7 @@ export default async function LoyaltyJoinPage({
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-neutral-50 px-4 py-8 sm:px-8">
+    <main data-ws-root="" className="flex min-h-screen flex-col items-center justify-center gap-6 bg-neutral-50 px-4 py-8 sm:px-8">
       <HomeLogoLink iconSize={40} />
       <div className="w-full max-w-xl">
         <h1 className="text-center text-2xl font-semibold text-neutral-900">{t('title')}</h1>
