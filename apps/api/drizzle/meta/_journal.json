@@ -1520,6 +1520,13 @@
       "when": 1798479182157,
       "tag": "0216_staff_mfa_recovery",
       "breakpoints": true
+    },
+    {
+      "idx": 217,
+      "version": "7",
+      "when": 1798479183157,
+      "tag": "0217_community_self_service_guard",
+      "breakpoints": true
     }
   ]
 }

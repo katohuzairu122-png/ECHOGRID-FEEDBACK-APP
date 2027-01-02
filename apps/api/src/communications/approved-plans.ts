@@ -21,7 +21,7 @@ import type { GatedFeature, PlanEntitlements } from '../entitlements/entitlement
  *  - Enterprise is CONTRACTUAL: it is not listed here, so it is refused until contract-specific entitlements are supplied. Free has no gated capability.
  * Still capabilities only: no numeric limit is approved here (customer capacity is its own policy in `entitlements/customer-capacity.ts`).
  */
-const STARTER_FEATURES: readonly GatedFeature[] = ['loyalty_programmes', 'card_design'];
+const STARTER_FEATURES: readonly GatedFeature[] = ['loyalty_programmes', 'card_design', 'community_publishing'];
 const GROWTH_FEATURES: readonly GatedFeature[] = [...STARTER_FEATURES, 'marketing_email', 'marketing_sms', 'marketing_whatsapp', 'automation_workflows', 'segments_rfm', 'analytics_advanced', 'b2b_commercial'];
 const BUSINESS_FEATURES: readonly GatedFeature[] = [...GROWTH_FEATURES, 'integrations_centre', 'sandbox'];
 

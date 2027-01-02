@@ -6,7 +6,7 @@ import { b2bPartnerships, businessSubscriptions, subscriptionPlans } from '../db
 import { AppError } from '../lib/errors';
 import type { TenantVariables } from '../middleware/tenant-context';
 import { APPROVED_PLAN_ENTITLEMENTS } from '../communications/approved-plans';
-import type { PlanEntitlements } from '../entitlements/entitlement-gate';
+import type { GatedFeature, PlanEntitlements } from '../entitlements/entitlement-gate';
 import { decideEntitlement } from '../entitlements/entitlement-enforcement';
 
 /**
@@ -30,13 +30,23 @@ export function allowsCommercialSubscription(
   now: Date,
   plans: readonly PlanEntitlements[] = APPROVED_PLAN_ENTITLEMENTS,
 ): boolean {
+  return allowsFeatureSubscription('b2b_commercial', subscription, now, plans);
+}
+
+/** The shared paid-access rule for one gated feature (also used by Community self-service): a stale `active` mirror past its recorded paid period never confers access. */
+export function allowsFeatureSubscription(
+  feature: GatedFeature,
+  subscription: CommercialSubscription,
+  now: Date,
+  plans: readonly PlanEntitlements[] = APPROVED_PLAN_ENTITLEMENTS,
+): boolean {
   if (!Number.isFinite(now.getTime())) return false;
   // A stale active mirror must not confer access beyond a recorded paid period.
   // Older active rows without a period retain the existing status-based rule.
   const end = subscription.currentPeriodEnd;
   if (subscription.status === 'active' && end !== null &&
       (!Number.isFinite(end.getTime()) || end.getTime() <= now.getTime())) return false;
-  return decideEntitlement('b2b_commercial', subscription, plans, now).allowed;
+  return decideEntitlement(feature, subscription, plans, now).allowed;
 }
 
 export async function isCommercialEntitled(db: Pick<Database, 'select'>, businessId: string, plans: readonly PlanEntitlements[] = APPROVED_PLAN_ENTITLEMENTS, now: Date = new Date()): Promise<boolean> {
