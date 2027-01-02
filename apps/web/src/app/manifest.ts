@@ -2,14 +2,16 @@ import type { MetadataRoute } from 'next';
 import { headers } from 'next/headers';
 import { isCashierHost } from '@/lib/cashier/host';
 import { cashierManifest } from '@/lib/cashier/manifest';
+import { isStagingEnvironment } from '@/lib/environment-label';
 
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
   // CASHIER-PWA-01 C4: on the dedicated cashier origin the app that installs is the cashier app, so the root manifest
   // URL (which every page links to) answers with the cashier manifest there. Anywhere else it is unchanged.
   if (isCashierHost((await headers()).get('host'))) return cashierManifest();
+  const staging = isStagingEnvironment();
   return {
-    name: 'Tentaship',
-    short_name: 'Tentaship',
+    name: staging ? 'Tentaship (STAGING)' : 'Tentaship',
+    short_name: staging ? 'STAGING' : 'Tentaship',
     description: 'One account. Every loyalty.',
     start_url: '/',
     scope: '/',

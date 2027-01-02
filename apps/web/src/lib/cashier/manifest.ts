@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { isStagingEnvironment } from '@/lib/environment-label';
 
 /**
  * The cashier app's web app manifest: its own identity, scope and start URL, so it installs as a separate app from the
@@ -6,8 +7,8 @@ import type { MetadataRoute } from 'next';
  */
 export function cashierManifest(): MetadataRoute.Manifest {
   return {
-    name: 'Tentaship Cashier',
-    short_name: 'Tentaship',
+    name: isStagingEnvironment() ? 'Tentaship Cashier (STAGING)' : 'Tentaship Cashier',
+    short_name: isStagingEnvironment() ? 'STAGING' : 'Tentaship',
     description: 'Serve customers and handle loyalty at the counter.',
     id: '/cashier',
     start_url: '/cashier/',

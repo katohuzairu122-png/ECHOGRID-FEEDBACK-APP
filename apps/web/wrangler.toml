@@ -89,6 +89,8 @@ workers_dev = true
 routes = []
 
 [env.staging.vars]
+# ENV-LABEL-01: shows the STAGING label (banner, tab title, install name and icon band). STAGING ONLY; production leaves it unset. Rollback: remove and redeploy.
+APP_ENVIRONMENT = "staging"
 API_BASE_URL = "https://echo-grid-feedback-api-staging.katohuzairu122.workers.dev"
 APP_URL = "https://echo-grid-feedback-web-staging.katohuzairu122.workers.dev"
 NODE_ENV = "production"
@@ -127,6 +129,7 @@ workers_dev = true
 routes = []
 
 [env.cashier-staging.vars]
+APP_ENVIRONMENT = "staging"
 API_BASE_URL = "https://echo-grid-feedback-api-staging.katohuzairu122.workers.dev"
 APP_URL = "https://echo-grid-feedback-cashier-staging.katohuzairu122.workers.dev"
 NODE_ENV = "production"

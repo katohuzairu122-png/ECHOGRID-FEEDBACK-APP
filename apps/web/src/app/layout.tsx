@@ -4,6 +4,8 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import { textDirection } from '@echo-grid-feedback/shared-types';
 import { APP_URL } from '@/lib/app-url';
+import { EnvironmentBanner } from '@/components/ds/environment-banner';
+import { stagingTitlePrefix } from '@/lib/environment-label';
 import { PwaServiceWorkerRegistration } from '@/components/pwa-service-worker-registration';
 import { ReportIssueMount } from '@/components/quality/report-issue-mount';
 import { TranslationNoticeMount } from '@/components/translation/translation-notice-mount';
@@ -30,9 +32,12 @@ const poppins = Poppins({
 const TAGLINE = 'One account. Every loyalty.';
 const DESCRIPTION = `Tentaship — ${TAGLINE} The loyalty network: one customer account for the loyalty programs of participating businesses, with feedback, rewards and customer insights for businesses. An INFINICUS Company.`;
 
-export const metadata: Metadata = {
+// ENV-LABEL-01: evaluated per request so the staging Workers show "[STAGING]" in the tab, history and iOS home-screen name; production is unchanged.
+export function generateMetadata(): Metadata {
+  const prefix = stagingTitlePrefix();
+  return {
   metadataBase: new URL(APP_URL),
-  title: { default: 'Tentaship', template: '%s · Tentaship' },
+  title: { default: `${prefix}Tentaship`, template: `${prefix}%s · Tentaship` },
   description: DESCRIPTION,
   openGraph: {
     title: 'Tentaship',
@@ -50,9 +55,10 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'Tentaship',
+    title: `${prefix}Tentaship`,
   },
-};
+  };
+}
 
 export const viewport: Viewport = {
   // Default (dark) browser chrome; the theme provider updates it when the person switches Day/Night (CX-23).
@@ -100,6 +106,7 @@ export default async function RootLayout({
           <NextIntlClientProvider locale={locale} messages={clientMessages} formats={formats}>
             <LanguagePreviewProvider enabled={languagePreview}>
               {languagePreview && <p lang="en" dir="ltr" className="px-3 py-1 text-center text-xs" role="status">Local language preview. Drafts are not approved for release.</p>}
+              <EnvironmentBanner />
               <TranslationNoticeMount />
               {children}
               <ReportIssueMount />
