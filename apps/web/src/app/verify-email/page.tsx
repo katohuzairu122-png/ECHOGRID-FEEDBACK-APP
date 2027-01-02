@@ -9,7 +9,7 @@ export default async function VerifyEmailPage({ searchParams }: { searchParams: 
   const [{ token, next: requestedNext }, t] = await Promise.all([searchParams, getTranslations('auth.businessVerification')]);
   const next = safeInternalPath(requestedNext, '/dashboard');
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-8">
+    <main data-ws-root="" className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-8">
       <Logo variant="full" iconSize={40} />
       <Card className="w-full max-w-sm">
         <CardHeader>

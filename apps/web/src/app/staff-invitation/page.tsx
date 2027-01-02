@@ -10,7 +10,7 @@ export const metadata: Metadata = { referrer: 'no-referrer', robots: { index: fa
 export default async function StaffInvitationPage() {
   const signedIn = await hasSession();
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-8">
+    <main data-ws-root="" className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-8">
       <Logo variant="full" iconSize={40} />
       <StaffInvitationAccept signedIn={signedIn} />
     </main>

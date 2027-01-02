@@ -43,7 +43,7 @@ export function SignupRequestForm({ next, minLength, acceptance = null, legalLoc
   }, [state.sent]);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-8">
+    <main data-ws-root="" className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-50 p-8">
       <LanguageSelector className="w-40 self-end" />
       <HomeLogoLink iconSize={40} />
       <Card className="w-full max-w-sm">
