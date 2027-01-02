@@ -25,6 +25,7 @@ import {
   withdrawB2bResearchResponseAction,
   acceptB2bParticipationTermsAction,
 } from '@/lib/actions/b2b';
+import { SubmitButton } from '@/components/ui/submit-button';
 
 type Participation = {
   status: 'active' | 'suspended' | 'withdrawn' | 'not_enrolled';
@@ -311,7 +312,7 @@ export async function NetworkWorkspace({
       {view === 'settings' && catalogue.data && (
         <SectionCard headingId="settings-links-title" title={nav('settings')}>
           <ul className="mt-1 flex flex-col gap-1" data-testid="network-settings-links">
-            <li><Link href="/dashboard/network/catalogue#commercial-profile" className="flex min-h-11 items-center underline underline-offset-4">{overviewT('commercialProfile')}</Link></li>
+            <li><Link href="/dashboard/network/catalogue" className="flex min-h-11 items-center underline underline-offset-4">{overviewT('commercialProfile')}</Link></li>
             <li><Link href="/dashboard/network/catalogue" className="flex min-h-11 items-center underline underline-offset-4">{overviewT('manageListings')}</Link></li>
           </ul>
         </SectionCard>
@@ -353,9 +354,9 @@ export async function NetworkWorkspace({
                     />
                     <span>{t('termsConsent')}</span>
                   </label>
-                  <button className="w-fit rounded bg-slate-900 px-4 py-2 text-white">
+                  <SubmitButton className="w-fit rounded bg-slate-900 px-4 py-2 text-white">
                     {t('acceptTerms')}
-                  </button>
+                  </SubmitButton>
                 </form>
               )}
           </div>
@@ -388,11 +389,11 @@ export async function NetworkWorkspace({
                 <span>{t('researchConsentConfirmation')}</span>
               </label>
             )}
-            <button className="rounded border px-3 py-2 text-sm">
+            <SubmitButton className="rounded border px-3 py-2 text-sm">
               {researchPreference.status === 'opted_in'
                 ? t('withdrawResearchInvitations')
                 : t('optInResearchInvitations')}
-            </button>
+            </SubmitButton>
           </form>
         )}
       </SectionCard>
@@ -409,9 +410,9 @@ export async function NetworkWorkspace({
                     <div className="mt-3 flex flex-wrap items-center gap-3">
                       <p className="text-sm text-neutral-600">{t('researchResponseSubmitted')}</p>
                       <form action={withdrawB2bResearchResponseAction.bind(null, request.id)}>
-                        <button className="rounded border px-3 py-2 text-sm">
+                        <SubmitButton confirmMessage={nav('confirm')} className="rounded border px-3 py-2 text-sm">
                           {t('withdrawResearchResponse')}
-                        </button>
+                        </SubmitButton>
                       </form>
                     </div>
                   ) : request.responseStatus === 'withdrawn' ? (
@@ -480,9 +481,9 @@ export async function NetworkWorkspace({
                         />
                         <span>{t('researchResponseConsent')}</span>
                       </label>
-                      <button className="w-fit rounded bg-slate-900 px-4 py-2 text-white">
+                      <SubmitButton className="w-fit rounded bg-slate-900 px-4 py-2 text-white">
                         {t('submitResearchResponse')}
-                      </button>
+                      </SubmitButton>
                     </form>
                   )}
                 </li>
@@ -548,9 +549,9 @@ export async function NetworkWorkspace({
               ))}
             </datalist>
           </label>
-          <button className="rounded bg-slate-900 px-4 py-2 text-white sm:col-span-2 lg:col-span-4">
+          <SubmitButton className="rounded bg-slate-900 px-4 py-2 text-white sm:col-span-2 lg:col-span-4">
             {t('applyFilters')}
-          </button>
+          </SubmitButton>
         </form>
         {!directory ? (
           <SectionState read={directoryRead} labels={stateLabels} />
@@ -599,9 +600,9 @@ export async function NetworkWorkspace({
                         className="rounded border p-2"
                       />
                     </label>
-                    <button className="justify-self-start rounded bg-slate-900 px-3 py-2 text-sm text-white">
+                    <SubmitButton className="justify-self-start rounded bg-slate-900 px-3 py-2 text-sm text-white">
                       {t('sendRequest')}
-                    </button>
+                    </SubmitButton>
                   </form>
                 )}
                 <form
@@ -628,7 +629,7 @@ export async function NetworkWorkspace({
                     <option value="harassment">{engagementT('reportReason.harassment')}</option>
                     <option value="other">{engagementT('reportReason.other')}</option>
                   </select>
-                  <button className="text-sm underline">{t('report')}</button>
+                  <SubmitButton className="text-sm underline">{t('report')}</SubmitButton>
                 </form>
               </li>
             ))}
@@ -658,6 +659,7 @@ export async function NetworkWorkspace({
           direction="incoming"
           empty={incoming ? t('empty') : <SectionState read={incomingRead} labels={stateLabels} />}
           actionLabels={t}
+          confirmMessage={nav('confirm')}
           canManage={canManage}
           hasCommercial={hasCommercial}
           pageOffset={incomingOffset}
@@ -671,6 +673,7 @@ export async function NetworkWorkspace({
           direction="outgoing"
           empty={outgoing ? t('empty') : <SectionState read={outgoingRead} labels={stateLabels} />}
           actionLabels={t}
+          confirmMessage={nav('confirm')}
           canManage={canManage}
           hasCommercial={hasCommercial}
           pageOffset={outgoingOffset}
@@ -702,9 +705,9 @@ export async function NetworkWorkspace({
                     {t('openConversation')}
                   </Link>}
                   {canManage && <form action={terminateB2bPartnershipAction.bind(null, p.id)}>
-                    <button className="rounded border border-red-300 px-3 py-2 text-sm">
+                    <SubmitButton confirmMessage={nav('confirm')} className="rounded border border-red-300 px-3 py-2 text-sm">
                       {t('terminate')}
-                    </button>
+                    </SubmitButton>
                   </form>}
                 </div>
               </li>
@@ -744,7 +747,7 @@ export async function NetworkWorkspace({
                 </div>
                 {!readAt && (
                   <form action={markB2bNotificationReadAction.bind(null, notification.id)}>
-                    <button className="text-sm underline">{t('markRead')}</button>
+                    <SubmitButton className="text-sm underline">{t('markRead')}</SubmitButton>
                   </form>
                 )}
               </li>
@@ -778,6 +781,7 @@ function RequestList({
   direction,
   empty,
   actionLabels,
+  confirmMessage,
   canManage,
   hasCommercial,
   pageOffset,
@@ -790,6 +794,7 @@ function RequestList({
   direction: 'incoming' | 'outgoing';
   empty: ReactNode;
   actionLabels: (key: 'accept' | 'reject' | 'cancel' | 'empty' | 'previousPage' | 'nextPage') => string;
+  confirmMessage: string;
   canManage: boolean;
   hasCommercial: boolean;
   pageOffset: number;
@@ -816,9 +821,9 @@ function RequestList({
                     : (['cancel'] as const)
                   ).map((action) => (
                     <form key={action} action={b2bRequestAction.bind(null, action, request.id)}>
-                      <button className="rounded border px-3 py-2 text-sm">
+                      <SubmitButton {...(action === 'accept' ? {} : { confirmMessage })} className="rounded border px-3 py-2 text-sm">
                         {actionLabels(action)}
-                      </button>
+                      </SubmitButton>
                     </form>
                   ))}
                 </div>

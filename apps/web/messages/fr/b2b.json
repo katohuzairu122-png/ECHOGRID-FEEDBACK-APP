@@ -504,6 +504,7 @@
     "services": "Services",
     "tabsLabel": "Catégories de découverte",
     "prompt": "Consultez les conditions de participation pour activer les fonctions commerciales du réseau.",
-    "promptCta": "Lire les conditions de participation"
+    "promptCta": "Lire les conditions de participation",
+    "confirm": "Cette action est irréversible. Continuer ?"
   }
 }

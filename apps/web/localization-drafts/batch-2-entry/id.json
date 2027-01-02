@@ -4748,7 +4748,8 @@
       "services": "Layanan",
       "tabsLabel": "Kategori penjelajahan",
       "prompt": "Tinjau ketentuan partisipasi untuk mengaktifkan fitur jaringan komersial.",
-      "promptCta": "Baca ketentuan partisipasi"
+      "promptCta": "Baca ketentuan partisipasi",
+      "confirm": "Tindakan ini tidak dapat dibatalkan. Lanjutkan?"
     }
   },
   "feedback": {

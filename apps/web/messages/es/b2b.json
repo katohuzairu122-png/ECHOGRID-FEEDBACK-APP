@@ -504,6 +504,7 @@
     "services": "Servicios",
     "tabsLabel": "Categorías de descubrimiento",
     "prompt": "Revise los términos de participación para activar las funciones comerciales de la red.",
-    "promptCta": "Leer los términos de participación"
+    "promptCta": "Leer los términos de participación",
+    "confirm": "Esta acción no se puede deshacer. ¿Continuar?"
   }
 }

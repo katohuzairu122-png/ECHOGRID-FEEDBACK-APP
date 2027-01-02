@@ -8,6 +8,7 @@ import { getMyAccess } from '@/lib/permissions';
 import { managementGate } from '@/lib/workspace-guard';
 import { CommercialContactCard } from '../../commercial-contact';
 import { InquiryRead } from './inquiry-read';
+import { SubmitButton } from '@/components/ui/submit-button';
 
 const root = '/dashboard/network/inquiries';
 type Thread = { id: string; status: 'open' | 'closed'; peerName: string | null; peerHandle: string | null;
@@ -20,7 +21,7 @@ export default async function InquiryPage({ params, searchParams }: { params: Pr
   if (guard) return guard;
   const access = await getMyAccess();
   if (!access.permissions.has('b2b:view')) notFound();
-  const [{ id }, query, t, b, fmt] = await Promise.all([params, searchParams, getTranslations('b2b.engagement'), getTranslations('b2b.dashboard'), getFormatter()]);
+  const [{ id }, query, t, b, fmt, nv] = await Promise.all([params, searchParams, getTranslations('b2b.engagement'), getTranslations('b2b.dashboard'), getFormatter(), getTranslations('b2b.nav')]);
   if (!/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id)) notFound();
   const offset = query.offset && /^\d{1,5}$/.test(query.offset) ? Number(query.offset) : 0;
   const path = `${root}/${id}`;
@@ -51,21 +52,21 @@ export default async function InquiryPage({ params, searchParams }: { params: Pr
       </nav>
       {thread.status === 'open' && <form action={updateInquiry.bind(null, id, 'reply')} className="grid gap-3">
         <label>{t('reply')}<textarea required name="body" maxLength={4000} className="block w-full rounded-md border border-neutral-300 bg-white p-3 text-sm text-neutral-900" /></label>
-        <button className="w-fit rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('send')}</button>
+        <SubmitButton className="w-fit rounded-md border border-neutral-300 bg-white px-4 py-2 text-sm font-medium hover:bg-neutral-50">{t('send')}</SubmitButton>
       </form>}
     </>}
     {canManage && <section className="grid gap-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
       <h2 className="font-semibold">{t('manage')}</h2>
       <div className="flex flex-wrap gap-3">
-        {(!thread || thread.status === 'open') && <form action={updateInquiry.bind(null, id, 'close')}><button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('close')}</button></form>}
-        <form action={updateInquiry.bind(null, id, 'block')}><button className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('block')}</button></form>
+        {(!thread || thread.status === 'open') && <form action={updateInquiry.bind(null, id, 'close')}><SubmitButton confirmMessage={nv('confirm')} className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('close')}</SubmitButton></form>}
+        <form action={updateInquiry.bind(null, id, 'block')}><SubmitButton confirmMessage={nv('confirm')} className="rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('block')}</SubmitButton></form>
       </div>
       <details><summary>{t('report')}</summary><form action={updateInquiry.bind(null, id, 'report')} className="mt-2 grid gap-2">
         <label>{t('reason')}<select name="reasonCode" className="block rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900">
           {(['spam', 'harassment', 'misrepresentation', 'unauthorized_content', 'other'] as const).map((item) => <option key={item} value={item}>{t(`reportReason.${item}`)}</option>)}
         </select></label>
         <textarea aria-label={t('details')} name="details" maxLength={1000} className="w-full rounded-md border border-neutral-300 bg-white p-2 text-sm text-neutral-900" />
-        <button className="w-fit rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('report')}</button>
+        <SubmitButton className="w-fit rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium hover:bg-neutral-50">{t('report')}</SubmitButton>
       </form></details>
     </section>}
   </main>;

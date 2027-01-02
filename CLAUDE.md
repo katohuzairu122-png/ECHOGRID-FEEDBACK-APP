@@ -59,6 +59,22 @@ Starter set-up continuation (D12-MASTER-R01): the flow runs in one window per de
 Consolidated completion (D12-MASTER-R02A-H): business-level colours (PROF-01, migration 0213 columns), runtimes for Referral, Cashback, Subscription and Coalition, each behind its own control (`REFERRAL_LOYALTY_ENABLED`, `CASHBACK_LOYALTY_ENABLED`, `SUBSCRIPTION_LOYALTY_ENABLED`, `COALITION_LOYALTY_ENABLED`) and Owner activation with the exact merchant-funding acceptance. No money moves: cashback is non-withdrawable store credit, subscriptions use a synthetic payment adapter only, coalition cross-business redemption and settlement have no code path. Programme transitions use the single Owner-only runtime described below (the parallel service was removed; migration 0214 drops its unused table). Details and gates: `docs/architecture/builds/TENTASHIP/D12_MASTER_R02_FAMILY_RUNTIMES.md`.
 
 
+## Universal Five-Step Workflow Standard (UWS-05)
+
+Owner standard (TSL-B2B-RECON-03, 2027-01-02). Every operational workflow, button and form in the product follows five stages, combined on one screen where that is logical and never padded with extra screens:
+
+1. START: a clear entry with its purpose and the permission it needs (unavailable controls explain why, never silently absent or dead).
+2. INPUT: only the information the operation needs, validated on the server, with preserved values on error.
+3. REVIEW: what will happen before it happens; a destructive or irreversible action asks for confirmation (`SubmitButton` `confirmMessage`).
+4. EXECUTE: one submission only. Submit controls use `components/ui/submit-button.tsx` (disabled and busy while running); the server action stays the authority and uses idempotency where the API supports it.
+5. FINISH and RETURN or REDIRECT: an explicit success or failure state and a defined destination (the screen that now shows the result, or the screen the person came from). No dead ends.
+
+New or changed buttons and workflows must state their five stages in the PR, and the compliance register is `docs/architecture/builds/TENTASHIP/TSL_B2B_RECON_03_RECONCILIATION_REGISTER.md` (B2B) and `FOLLOW_UP_SCHEDULE.md`.
+
+## Business Network workspace (TSL-UX-B2B-R01A, merged)
+
+Eight independent routes under `/dashboard/network` (Discover is the entry), a persistent layout with a desktop contextual panel and a two-level header drawer, driven by `apps/web/src/lib/network-navigation.ts` (presentation only; every route keeps its own server-side checks). Existing services are reused; do not build a second catalogue, inquiry, partnership, notification, verification or participation mechanism. Status register and gates: `docs/architecture/builds/TENTASHIP/TSL_B2B_RECON_03_RECONCILIATION_REGISTER.md`.
+
 ## Standing release rules
 
 - The Owner merges pull requests. Do not merge.

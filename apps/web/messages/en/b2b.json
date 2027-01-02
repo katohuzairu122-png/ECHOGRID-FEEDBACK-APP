@@ -504,6 +504,7 @@
     "services": "Services",
     "tabsLabel": "Discovery categories",
     "prompt": "Review the participation terms to activate commercial network features.",
-    "promptCta": "Read participation terms"
+    "promptCta": "Read participation terms",
+    "confirm": "This cannot be undone. Continue?"
   }
 }
