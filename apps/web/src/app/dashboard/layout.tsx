@@ -31,6 +31,9 @@ import { NETWORK_ROOT, networkEntries } from '@/lib/network-navigation';
  * that gets the impersonated user's name/email, and only when actually
  * impersonating, not on every dashboard page load for every ordinary user.
  */
+/** Owner instruction 2027-01-02: Community pages show only the platform name in the header; the section itself is the first tab. Brand names are not translated. */
+const PLATFORM_TITLE = 'Tentaship Loyalty';
+
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   await keepStaffSurfacesOffCashierHost();
   if (!(await hasSession())) {
@@ -58,14 +61,14 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const featureMenus: ServerFeatureMenu[] = [];
   let networkMenuLabels: { header: string; allWorkspaces: string } | null = null;
   if (kind === 'management' && !impersonating) {
-    const [tl, tc, tn] = await Promise.all([getTranslations('loyalty.staff.subnav'), getTranslations('businessCommunity.tabs'), getTranslations('b2b.nav')]);
+    const [tl, tc, tn, tnav] = await Promise.all([getTranslations('loyalty.staff.subnav'), getTranslations('businessCommunity.tabs'), getTranslations('b2b.nav'), getTranslations('dashboard.nav')]);
     networkMenuLabels = { header: tn('header'), allWorkspaces: tn('allWorkspaces') };
     featureMenus.push(
       { id: 'loyalty', root: '/dashboard/loyalty', label: tl('navigationLabel'),
         excludedHrefs: [...RELOCATED_LOYALTY_HREFS, '/dashboard/loyalty/scan'],
         entries: loyaltySections(access).map(({ href, key, matchHrefs }) => ({ href, label: tl(key), matchHrefs })) },
       { id: 'community', root: COMMUNITY_HOME, label: tc('label'), entries: [
-        { href: '/dashboard/community', label: tc('home') }, { href: '/dashboard/community/participation', label: tc('participation') },
+        { href: '/dashboard/community', label: tnav('community') }, { href: '/dashboard/community/participation', label: tc('participation') },
         { href: '/dashboard/community/posts', label: tc('posts') }, { href: '/dashboard/community/insights', label: tc('insights') }, { href: '/dashboard/community/notices', label: tc('notices') },
       ] },
     );
@@ -96,7 +99,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       skipLabel={t('skip')}
       context={
         <>
-          <ContextTitle mobileBrand items={registry.map(({ href, label }) => ({ href, label: networkMenuLabels && href === NETWORK_ROOT ? networkMenuLabels.header : label }))} fallback={t('business')} />
+          <ContextTitle mobileBrand brandTitle={PLATFORM_TITLE} items={registry.map(({ href, label }) => ({ href, label: networkMenuLabels && href === NETWORK_ROOT ? networkMenuLabels.header : href === COMMUNITY_HOME ? PLATFORM_TITLE : label }))} fallback={t('business')} />
           <FeatureMenu authorizedHrefs={registry.map((item) => item.href)} menus={featureMenus} workspaces={registry.filter((item) => !item.menuOnly).map(({ href, label }) => ({ href, label }))} {...(networkMenuLabels ? { allWorkspacesLabel: networkMenuLabels.allWorkspaces } : {})} />
           {business && !impersonating && kind === 'management' && access.permissions.has('notifications:view') && access.permissions.has('loyalty:accounts:view') && (
             <OperationalInboxBadge key={business.id} scope="business" businessId={business.id} compact />
